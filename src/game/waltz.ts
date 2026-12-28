@@ -13,10 +13,15 @@ export class Waltz implements Activity {
   private readonly center: Vector3;
   private readonly spot = new Vector3();
   focus: Vector3 | null = null;
+  private readonly look = { position: new Vector3(), target: new Vector3() };
 
   constructor(private readonly stage: Stage) {
     this.center = stage.world.landmarks.at('gazebo', 0, 0, 0);
     this.center.y = stage.world.terrain.heightAt(this.center.x, this.center.z);
+  }
+
+  get view(): typeof this.look | null {
+    return this.dancing ? this.look : null;
   }
 
   get spots(): Vector3[] {
@@ -51,7 +56,10 @@ export class Waltz implements Activity {
     this.stage.hold('walk');
     this.stage.sound.play('waltz');
     const tall = this.stage.engine.camera.aspect < 1;
-    this.stage.rig.chase = { distance: tall ? 4.8 : 4.1, height: 0.35, look: 1.1, turn: 0, widen: 0 };
+    const { landmarks } = this.stage.world;
+    // 기둥에 가리지 않도록 난간이 트인 쪽에서 바라본다.
+    this.look.position.copy(landmarks.at('gazebo', 0, 1.65, tall ? 6.4 : 5));
+    this.look.target.copy(landmarks.at('gazebo', 0, tall ? 1.35 : 1.2, 0));
   }
 
   stop(): void {
@@ -59,7 +67,6 @@ export class Waltz implements Activity {
     this.dancing = false;
     this.focus = null;
     this.stage.sound.play(null);
-    this.stage.rig.chase = null;
     this.stage.companion?.relax();
     this.stage.hold(null);
     this.stage.sync.sendEvent({ type: 'show', name: 'waltz:end' });
@@ -91,7 +98,7 @@ export class Waltz implements Activity {
     const beat = now / TURN;
     const turn = (beat - Math.floor(beat)) * Math.PI * 2 + Math.sin(beat * Math.PI * 2 * 3) * 0.12;
     const drift = now * 0.16;
-    this.spot.set(this.center.x + Math.cos(drift) * 0.95, this.center.y, this.center.z + Math.sin(drift) * 0.95);
+    this.spot.set(this.center.x + Math.cos(drift) * 0.7, this.center.y, this.center.z + Math.sin(drift) * 0.7);
     const lead = sync.me.who === 'a' ? 0 : Math.PI;
     const place = (angle: number) => new Vector3(this.spot.x + Math.sin(angle) * RADIUS, this.center.y + Math.abs(Math.sin(beat * Math.PI * 2 * 1.5)) * 0.025, this.spot.z + Math.cos(angle) * RADIUS);
     motion.position.lerp(place(turn + lead), 1 - Math.exp(-7 * dt));

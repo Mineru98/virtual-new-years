@@ -408,7 +408,7 @@ void main() {
   vec4 view = viewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * view;
   gl_PointSize = clamp((0.15 + seed.x * 0.13) * uScale / max(-view.z, 0.1), 7.0, 80.0);
-  vLight = sin(rise * 3.1416) * (0.65 + 0.35 * sin(uTime * 3.0 + seed.y * 30.0)) * smoothstep(1.2, 3.0, -view.z);
+  vLight = sin(rise * 3.1416) * (0.65 + 0.35 * sin(uTime * 3.0 + seed.y * 30.0)) * smoothstep(3.2, 7.0, -view.z);
 }`,
     fragmentShader: /* glsl */ `
 varying float vLight;

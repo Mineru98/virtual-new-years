@@ -151,6 +151,8 @@ export class Landmarks {
       const group = new Group();
       group.position.set(x, terrain.land.heightAt(x, z) + up, z);
       group.rotation.y = heading;
+      // 말판이 잘 보이도록 멍석은 조금 크게 깐다.
+      if (name === 'yut') group.scale.setScalar(1.5);
       group.updateMatrixWorld(true);
       this.spots.set(name, group);
       this.group.add(group);

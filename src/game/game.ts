@@ -80,7 +80,7 @@ const arrivals: Record<PlaceName, [number, number, number]> = {
   belfry: [places.belfry.x + 7.6, places.belfry.z - 5.5, 2.2 + Math.PI],
   harbor: [places.harbor.x - 6, places.harbor.z - 2, 1.1],
   balloon: [places.balloon.x - 1, places.balloon.z + 4, 2.4],
-  plaza: [places.plaza.x - 1, places.plaza.z + 18, Math.PI],
+  plaza: [places.plaza.x - 1, places.plaza.z + 13, Math.PI],
 };
 
 const other = (who: Who): Who => (who === 'a' ? 'b' : 'a');

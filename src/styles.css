@@ -490,7 +490,7 @@ body {
 
 .headline {
   position: absolute;
-  inset: 21vh 20px auto;
+  inset: max(24vh, calc(var(--safe-top) + 150px)) 20px auto;
   margin: 0;
   text-align: center;
   font: 700 clamp(28px, 7.4vw, 46px) / 1.3 var(--title);
@@ -541,6 +541,11 @@ body {
 
 .toast[data-visible='false'] {
   opacity: 0;
+}
+
+/* 창을 열어 두는 동안에는 큰 글씨를 숨긴다. */
+#ui:has(.sheet) .headline {
+  visibility: hidden;
 }
 
 /* 메뉴를 열면 알림이 항목을 가리지 않도록 메뉴 아래로 내린다. */
@@ -1203,7 +1208,7 @@ input.wish {
 }
 
 /* 가로로 든 휴대폰 */
-@media (max-height: 480px) {
+@media (max-height: 520px) {
   .lobby h1 {
     top: calc(var(--safe-top) + 2px);
     font-size: 30px;
@@ -1215,7 +1220,12 @@ input.wish {
   }
 
   .headline {
-    top: 12vh;
+    top: calc(var(--safe-top) + 58px);
+  }
+
+  .toast {
+    top: auto;
+    bottom: calc(var(--safe-bottom) + 84px);
   }
 
   .menu .items {

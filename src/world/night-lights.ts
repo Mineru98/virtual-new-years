@@ -18,8 +18,11 @@ export class NightLights {
   private readonly lamps: Lamp[] = [];
   private readonly slots: { light: PointLight; lamp: Lamp | null; level: number }[];
   private sincePick = 1;
+  /** 두 사람이 어둠에 묻히지 않도록 카메라 쪽에서 비추는 옅은 빛 */
+  private readonly fill = new PointLight('#ffd3a4', 0, 9, 1.4);
 
   constructor(count: number) {
+    this.group.add(this.fill);
     this.slots = Array.from({ length: count }, () => {
       const light = new PointLight('#ffb870', 0, 12, 1.8);
       this.group.add(light);
@@ -32,7 +35,9 @@ export class NightLights {
     return lamp;
   }
 
-  update(dt: number, time: number, focus: Vector3): void {
+  update(dt: number, time: number, focus: Vector3, camera: Vector3): void {
+    this.fill.position.copy(camera).sub(focus).setY(0).setLength(2.3).add(focus).setY(focus.y + 2.3);
+    this.fill.intensity = air.uLamps.value * 4.2;
     this.sincePick += dt;
     if (this.sincePick > 0.4) {
       this.sincePick = 0;

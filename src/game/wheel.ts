@@ -1,7 +1,7 @@
 import { InstancedMesh, Matrix4, Mesh, Quaternion, Vector3, type Object3D } from 'three';
 import { layout } from '../world/landmarks';
 import type { WorldState } from '../net/messages';
-import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from './activity';
+import { flatDistance, type Activity, type Prompt, type Quit, type Stage, type Tool } from './activity';
 
 const REACH = 3.2;
 const RADIUS = 11.2;
@@ -27,6 +27,7 @@ export class Wheel implements Activity {
   private readonly spot = new Vector3();
   focus: Vector3 | null = null;
   private top = false;
+  private facing = true;
 
   constructor(private readonly stage: Stage) {
     const { landmarks } = stage.world;
@@ -110,11 +111,28 @@ export class Wheel implements Activity {
     this.top = false;
     if (companion) companion.ride = WHEEL * 2 + (1 - this.seat);
     this.focus = new Vector3();
-    const tall = stage.engine.camera.aspect < 1;
-    stage.rig.chase = { distance: tall ? 5.6 : 4.7, height: 0.5, look: 0.7, turn: 0, widen: 4 };
-    stage.rig.yaw = layout.ferris[2] + 0.5;
-    stage.rig.pitch = -0.02;
+    this.look('faces');
     stage.sound.door();
+  }
+
+  tools(): Tool[] {
+    if (this.seat === null) return [];
+    return [this.facing ? { icon: 'eye', label: '바다 보기', act: () => this.look('sea') } : { icon: 'eye', label: '둘이 보기', act: () => this.look('faces') }];
+  }
+
+  /** faces는 바깥에서 두 사람을 보고, sea는 앉은 자리에서 바다를 본다. */
+  private look(kind: 'faces' | 'sea'): void {
+    const { rig, engine } = this.stage;
+    this.facing = kind === 'faces';
+    const tall = engine.camera.aspect < 1;
+    if (this.facing) {
+      rig.chase = { distance: tall ? 5.2 : 4.4, height: 0.5, look: 0.85, turn: 0, widen: 2 };
+      rig.yaw = layout.ferris[2] + Math.PI - 0.5;
+    } else {
+      rig.chase = { distance: 0.75, height: 0.12, look: 1.42, turn: 0, widen: 10 };
+      rig.yaw = layout.ferris[2];
+    }
+    rig.pitch = -0.04;
   }
 
   stop(): void {

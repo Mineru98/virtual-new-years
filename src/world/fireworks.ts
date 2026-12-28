@@ -58,8 +58,8 @@ void main() {
   p.y -= spark.z * 1.7 * age * age * 0.5;
   vec4 view = viewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * view;
-  float size = mix(0.5, 0.95 - 0.5 * life, spark.z);
-  gl_PointSize = clamp(size * uScale / max(-view.z, 1.0), 1.6, 26.0);
+  float size = mix(1.3, 2.6 - 1.3 * life, spark.z);
+  gl_PointSize = clamp(size * uScale / max(-view.z, 1.0), 2.5, 34.0);
   float twinkle = 0.7 + 0.3 * sin(uTime * 26.0 + position.x * 3.1 + velocity.x * 17.0);
   float light = smoothstep(0.0, 0.03, life) * pow(1.0 - life, 1.4) * mix(1.0, twinkle, smoothstep(0.35, 0.7, life));
   vColor = mix(vec3(1.0, 0.96, 0.88), tint, smoothstep(0.0, 0.16, life)) * light * mix(1.1, 2.6, uNight);
@@ -69,7 +69,7 @@ void main() {
 varying vec3 vColor;
 void main() {
   float d = length(gl_PointCoord * 2.0 - 1.0);
-  gl_FragColor = vec4(vColor * (smoothstep(1.0, 0.0, d) * 0.8 + smoothstep(0.4, 0.0, d) * 1.6), 1.0);
+  gl_FragColor = vec4(vColor * (pow(max(1.0 - d, 0.0), 2.0) * 0.85 + smoothstep(0.38, 0.0, d) * 1.9), 1.0);
   ${outputChunk}
 }`,
     });

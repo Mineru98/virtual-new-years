@@ -149,7 +149,7 @@ export class World {
     this.daylight.update(dt, this.minutes, focus);
     this.ground.update(camera.position);
     this.flora.update(dt, camera);
-    this.lights.update(dt, time, focus);
+    this.lights.update(dt, time, focus, camera.position);
     this.turnBeacon(dt, time);
     (this.grass.material as unknown as { uniforms: { uFocus: { value: Vector3 } } }).uniforms.uFocus.value.copy(camera.position);
   }

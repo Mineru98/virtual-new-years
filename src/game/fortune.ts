@@ -29,9 +29,12 @@ export class Fortune implements Activity {
     const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
     stage.sound.clack(1);
     stage.sound.ornament();
-    stage.stamp('fortune');
-    stage.open((close) =>
-      fortuneCard(
+    stage.open((shut) => {
+      const close = () => {
+        shut();
+        stage.stamp('fortune');
+      };
+      return fortuneCard(
         fortune,
         () => {
           close();
@@ -40,8 +43,8 @@ export class Fortune implements Activity {
           stage.say('운세 종이를 묶었어요. 좋은 일은 남고 나쁜 일은 날아가요.');
         },
         close,
-      ),
-    );
+      );
+    });
   }
 
   private wish(): void {

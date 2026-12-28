@@ -44,6 +44,20 @@ export const pads: Pad[] = [
   { ...places.plaza, r: 24, soft: 18, bare: 0.45 },
 ];
 
+/** 키 큰 풀을 베어 둔 자리. [x, z, 반지름] */
+export const clearings: [number, number, number][] = [
+  [places.balloon.x + 8, places.balloon.z + 14, 8],
+  [places.balloon.x + 7, places.balloon.z - 5, 6.5],
+  [places.balloon.x - 1, places.balloon.z + 5, 5],
+  [places.balloon.x - 14, places.balloon.z + 7.8, 9.5],
+  [places.balloon.x - 6, places.balloon.z + 7, 6],
+  [places.belfry.x + 9, places.belfry.z - 7, 7],
+  [places.belfry.x, places.belfry.z, 12],
+  [places.lighthouse.x - 16, places.lighthouse.z + 6, 9],
+  [places.camp.x - 3, places.camp.z + 3, 11],
+  [places.observatory.x + 3, places.observatory.z + 4, 11],
+];
+
 /** 섬을 한 바퀴 도는 길 */
 export const loopRoad: [number, number][] = [
   [28, 14],

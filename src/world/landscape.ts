@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, DataTexture, HalfFloatType, LinearFilter, RedFormat, RGBAFormat, UnsignedByteType, Vector3 } from 'three';
 import { DataUtils } from 'three';
 import { bump, clamp, fbm, lerp, smoothstep, valueNoise } from './noise';
-import { capeRoad, coast, loopRoad, pads } from './places';
+import { capeRoad, clearings, coast, loopRoad, pads } from './places';
 
 export const CELL = 2;
 export const WEST = -360;
@@ -99,6 +99,10 @@ export class Landscape {
         let sum = 0;
         for (let k = 0; k < 12; k++) sum += wild(x + Math.cos(k) * r * 0.6, z + Math.sin(k) * r * 0.6);
         level = Math.max(1.9, sum / 12);
+        // 큰길 옆이면 길에서 걸어 들어갈 수 있게 길의 높이에 맞춘다.
+        const road = this.nearestOn(this.loop, x, z);
+        const gap = Math.hypot(road.x - x, road.z - z);
+        level = lerp(level, road.y + 0.3, 0.9 * (1 - smoothstep(r + 10, r + 34, gap)));
       }
       this.around(x, z, r + soft, (at, px, pz) => {
         const edge = (valueNoise(px / 7, pz / 7) - 0.5) * 5;
@@ -154,9 +158,10 @@ export class Landscape {
         const rock = smoothstep(0.62, 0.95, slope + (valueNoise(x / 6, z / 6) - 0.5) * 0.3);
         const inland = coast(z) - x;
         const grass = smoothstep(24, 40, inland + (valueNoise(x / 8, z / 8) - 0.5) * 12) * (1 - rock) * smoothstep(1.6, 2.2, h);
+        const mown = clearings.reduce((least, [cx, cz, r]) => Math.min(least, smoothstep(r - 1.5, r + 2, Math.hypot(x - cx, z - cz))), 1);
         const snow = smoothstep(17, 33, h + (fbm(x / 30, z / 30, 3) - 0.5) * 26) * (1 - smoothstep(0.8, 1.3, slope));
         const worn = Math.max(bare[at], 1 - smoothstep(ROAD_HALF + 0.2, ROAD_HALF + 3.2, roadDistance[at]));
-        cover[at * 4] = grass * (1 - worn) * 255;
+        cover[at * 4] = grass * (1 - worn) * mown * 255;
         cover[at * 4 + 1] = snow * (1 - worn * 0.75) * 255;
         cover[at * 4 + 2] = worn * 255;
         cover[at * 4 + 3] = rock * 255;
