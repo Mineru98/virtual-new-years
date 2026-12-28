@@ -122,7 +122,7 @@ export default async (area: Area): Promise<void> => {
   }
   // 배 타는 계단
   for (let k = 0; k < 3; k++) stone.box([19.85 - k * 0.32, -1.2, -1.1], [0.34, 1.2 + Y - 0.2 * (k + 1), 2.6], '#c9bfad', 'stone');
-  for (let k = 0; k < 2; k++) stone.box([-46.6, -1.2, -2.86 + k * 0.3], [2.4, 1.2 + Y - 0.22 * (k + 1), 0.32], '#c9bfad', 'stone');
+  for (let k = 0; k < 2; k++) stone.box([-48.6, -1.2, -2.86 + k * 0.3], [2.4, 1.2 + Y - 0.22 * (k + 1), 0.32], '#c9bfad', 'stone');
   const banks = stone.mesh(prop);
   banks.castShadow = banks.receiveShadow = true;
   join(banks);
@@ -205,10 +205,10 @@ export default async (area: Area): Promise<void> => {
 
   // 줄무늬 말뚝과 매어 둔 배
   const poles: [number, number, number, number?, number?][] = [];
-  for (const [x, z] of [[18.6, -2.6], [18.4, 3.3], [10.6, 3.35], [7.4, -2.9], [-13.6, 3.4], [-15.2, -2.8], [-24.8, -3.4], [-24.8, 3.6], [-35.4, 2.5], [-35.4, -2.6], [-50.2, 2.6], [-55.6, -2.6]] as const) poles.push([x, 0, z, x, 0.94 + 0.1 * Math.sin(x)]);
+  for (const [x, z] of [[19.3, -3.5], [19.2, 3.5], [10.6, 3.35], [7.4, -2.9], [-13.6, 3.4], [-15.2, -2.8], [-24.8, -3.4], [-24.8, 3.6], [-35.4, 2.5], [-35.4, -2.6], [-50.2, 2.6], [-55.6, -2.6]] as const) poles.push([x, 0, z, x, 0.94 + 0.1 * Math.sin(x)]);
   join(area.many(node('striped-pole'), poles));
   const gondola = boats.get('gondola') as Object3D;
-  join(area.many(gondola, [[9.2, 0, -2.55, Math.PI / 2], [-12.4, 0, -2.5, -Math.PI / 2 + 0.03], [-20.2, 0, 2.9, Math.PI / 2 - 0.02], [-52.8, 0, 1.95, Math.PI / 2]], false));
+  join(area.many(gondola, [[3.6, 0, -2.5, Math.PI / 2], [-12.4, 0, -2.5, -Math.PI / 2 + 0.03], [-20.2, 0, 2.9, Math.PI / 2 - 0.02], [-52.8, 0, 1.95, Math.PI / 2]], false));
 
   // 가로등
   const post = new Shape().cone([0, 0, 0], 0.2, 0.15, 0.3, 8, () => '#c9bfae', 'stone').cone([0, 0.3, 0], 0.055, 0.04, 2.5, 7, () => '#26302e', 'metal').box([0, 2.62, 0], [0.62, 0.05, 0.05], '#26302e', 'metal').cone([0, 3.18, 0], 0.17, 0.02, 0.16, 6, () => '#26302e', 'metal');
@@ -453,9 +453,9 @@ export default async (area: Area): Promise<void> => {
       label: '곤돌라 타기',
       at: [21, Y, -1.7],
       reach: 2,
-      exit: { at: [-46.6, Y, -4.3], heading: -Math.PI / 2 },
+      exit: { at: [-48.6, Y, -4.4], heading: -Math.PI / 2 },
       vehicle: ferry.boat,
-      path: [[14.4, 0, -0.9], [6, 0, -0.4], [BRIDGE, 0, 0], [-20, 0, 0.3], [-31, 0, 0.2], [BRIDGE2, 0, 0], [-46.6, 0, -1.2]],
+      path: [[14.4, 0, -0.9], [6, 0, -0.4], [BRIDGE, 0, 0], [-20, 0, 0.3], [-31, 0, 0.2], [BRIDGE2, 0, 0], [-48.4, 0, -1.2]],
       seconds: 66,
       seats: [{ at: [0.29, 0.345, -0.53] }, { at: [-0.29, 0.345, -0.53] }],
       sway: (time) => [0.025 * Math.sin(time * 1.1), 0.022 * Math.sin(time * 0.8)],
@@ -463,10 +463,10 @@ export default async (area: Area): Promise<void> => {
       start: '출발해 주세요',
       views: [
         { until: 0.2, eye: [-1.5, 1.75, 4.4], look: [0.15, 1, -1.4] },
-        { until: 0.4, eye: [1.35, 1.8, -3.9], look: [-0.5, 1.15, 6] },
+        { until: 0.41, eye: [0.05, 1.86, -2.05], look: [0, 1.0, 5] },
         { until: 0.62, eye: [-2.9, 1.25, 2.6], look: [0.35, 0.95, -0.7] },
         { until: 0.8, eye: [1.7, 1.55, 3.6], look: [-0.3, 1, -1.2] },
-        { until: 1, eye: [1.3, 1.85, -3.9], look: [-0.6, 1.2, 6] },
+        { until: 1, eye: [0.05, 1.86, -2.05], look: [-0.1, 1.05, 5] },
       ],
       notes: [
         { when: 0.03, line: '사공이 긴 노를 천천히 밀어요.', sound: 'pour' },

@@ -7,7 +7,7 @@ import propkit as pk
 import numpy as np
 
 BUILT = os.environ.get('AQUARIUM', '/root/work/models2/aquarium')
-r = Room('aquarium', tess=0.5)
+r = Room('aquarium', tess=0.8)
 rng = random.Random(27)
 X, Z, H = 8.0, 6.0, 4.6
 NAVY, DEEP, STEEL, TEAL, SAND = '#2a4568', '#1b2f4c', '#25364a', '#3f8fa6', '#d9c79a'
@@ -32,7 +32,7 @@ r.floor(-X, 1.5, FRONT, Z, '#3d5878', 'concrete', rough=0.22); r.floor(1.5, X, -
 r.floor(TX - TR, TX + TR, -Z, FRONT, '#324c6c', 'concrete', rough=0.2)
 r.ceiling(-X, X, FRONT, Z, H, '#16263f'); r.ceiling(1.5, X, -Z, FRONT, H, '#16263f')
 r.wall(X, Z, -X, Z, H, NAVY, holes=[(X - 2.3, 1.3, 0.0, 2.25)], reveal='#9fc4d8')
-r.wall(-X, Z, -X, FRONT, H, '#5e8fb2'); r.wall(X, -Z, X, Z, H, NAVY); r.wall(1.5, -Z, X, -Z, H, '#24405f')
+r.wall(-X, Z, -X, FRONT, H, '#6fa3c8'); r.wall(X, -Z, X, Z, H, NAVY); r.wall(1.5, -Z, X, -Z, H, '#24405f')
 r.wall(1.6, FRONT + 0.2, 1.6, -Z, H, '#24405f')                       # 무대 쪽에서 본 칸막이
 # 수조 속 벽: 게임에서 물빛 그림을 덮는다. 두 사람을 비추는 둘레 빛에도 쓰인다.
 r.wall(-X, -Z, 1.4, -Z, H, '#2c86c8', glow=0.22, layer='none'); r.wall(-X, FRONT, -X, -Z, H, '#2c86c8', glow=0.16, layer='none'); r.wall(1.4, -Z, 1.4, FRONT, H, '#2c86c8', glow=0.16, layer='none')
@@ -123,9 +123,9 @@ for x, y in ((3.0, 2.45), (6.4, 2.55), (6.0, 2.2)):
 for x in (2.35, 7.3):
     r.tube([(x, H, -4.9), (x, 3.2, -4.9)], 0.008, '#3a2a22', sides=4); r.cyl((x, 3.14, -4.9), 0.16, 0.05, '#5a3a28', sides=10); r.cyl((x, 2.9, -4.9), 0.17, 0.24, '#e2513f', top=0.15, sides=10, glow=0.55, layer='fabric'); r.cyl((x, 2.68, -4.9), 0.15, 0.22, '#3f6fb4', top=0.17, sides=10, glow=0.55, layer='fabric'); r.cyl((x, 2.63, -4.9), 0.14, 0.05, '#5a3a28', sides=10)
 # 객석: 물가의 둥근 나무 의자 두 줄
-for z, x0, x1 in ((-1.2, 2.7, 6.9), (-0.05, 3.1, 6.5)):
+for z, x0, x1 in ((-1.2, 4.03, 5.57), (-0.05, 3.1, 6.5)):
     r.box(((x0 + x1) / 2, 0.36, z), (x1 - x0, 0.07, 0.44), '#c79a68', layer='wood', rough=0.4, bevel=0.02)
-    for x in np.linspace(x0 + 0.35, x1 - 0.35, 4): r.box((x, 0, z), (0.14, 0.36, 0.34), '#33485e', rough=0.4, bevel=0.01)
+    for x in np.linspace(x0 + 0.25, x1 - 0.25, 2 if x1 - x0 < 2 else 4): r.box((x, 0, z), (0.14, 0.36, 0.34), '#33485e', rough=0.4, bevel=0.01)
 r.cushion((4.45, 0.42, -1.2), (0.48, 0.08, 0.42), '#d86a5a'); r.cushion((5.15, 0.42, -1.2), (0.48, 0.08, 0.42), '#4f86a8')
 
 # ───────── 펭귄 우리 ─────────
@@ -144,7 +144,7 @@ r.box((-6.4, 2.2, Z - 0.03), (1.5, 0.62, 0.05), '#c9a878', layer='wood', bevel=0
 
 # ───────── 해파리 방 ─────────
 JELLY = [(4.35, 5.25, 2.9), (5.75, 5.35, 3.4), (7.1, 4.95, 3.1), (7.3, 3.45, 3.4), (7.1, 1.95, 2.9)]
-r.box((5.95, 0.0, 3.8), (4.0, 0.012, 4.2), '#22334f', rough=0.08)
+r.box((5.95, 0.0, 3.8), (4.0, 0.012, 4.2), '#22334f', rough=0.28)
 for x, z, h in JELLY:
     r.cyl((x, 0, z), 0.62, 0.3, STEEL, sides=26, rough=0.35, bevel=0.03); r.cyl((x, 0.3, z), 0.57, 0.05, '#cfe8ff', sides=26, glow=0.8); r.cyl((x, h, z), 0.6, 0.24, STEEL, sides=26, rough=0.35, bevel=0.03); r.cyl((x, h - 0.03, z), 0.55, 0.03, '#cfe8ff', sides=26, glow=0.6)
     r.cyl((x, h + 0.24, z), 0.13, H - h - 0.24, STEEL, sides=10)
@@ -189,7 +189,7 @@ for x, z in ((-6.2, -3.4), (-3.0, -3.4), (-0.2, -3.4)): r.panel((x, 4.45, z), (2
 r.panel((-3.0, 2.2, -5.7), (8.5, 2.8), '#4aa8f0', 60, aim=(0, 0, 1))
 r.spot((-0.45, 4.3, 3.2), (-0.45, 0.4, 2.0), '#ffe6c0', 150, 60); r.spot((-0.6, 4.3, 4.4), (-0.6, 0.9, 5.7), '#ffe0b4', 90, 70)
 r.spot((3.6, 4.3, -1.6), (4.2, 0.8, -5.2), '#ffe2c2', 230, 60); r.spot((6.2, 4.3, -1.6), (5.6, 0.8, -5.2), '#ffd6e0', 200, 60)
-r.lamp((4.8, 3.6, -0.6), '#8fbcf0', 34, 0.5); r.lamp((-6.8, 3.6, 3.2), '#e6f6ff', 120, 0.5); r.lamp((1.6, 3.2, 4.6), '#ffd9a8', 40, 0.3); r.lamp((-3.0, 3.4, 3.2), '#9fc4ee', 34, 0.4); r.lamp((5.6, 2.8, 3.4), '#b49cf0', 26, 0.6)
+r.lamp((4.8, 3.6, -0.6), '#8fbcf0', 34, 0.5); r.lamp((-6.3, 3.5, 3.2), '#e6f6ff', 260, 0.6); r.lamp((1.6, 3.2, 4.6), '#ffd9a8', 40, 0.3); r.lamp((-3.0, 3.4, 3.2), '#9fc4ee', 34, 0.4); r.lamp((5.6, 2.8, 3.4), '#b49cf0', 26, 0.6)
 r.lamp((MX, 1.5, MZ - 0.6), '#ffe0a0', 10, 0.3)
 
 # ───────── 움직이는 것 ─────────
@@ -244,4 +244,7 @@ with r.part('conch'):
 with r.part('bucket'):
     r.lathe((0, 0, 0), [(0, 0), (0.12, 0), (0.15, 0.24), (0.155, 0.25), (0.14, 0.25), (0.13, 0.17), (0, 0.17)], '#8fb4c8', sides=18, metal=0.7, rough=0.3); r.tube([(-0.15, 0.24, 0), (-0.1, 0.36, 0), (0, 0.4, 0), (0.1, 0.36, 0), (0.15, 0.24, 0)], 0.007, '#cfd8dd', sides=5, metal=0.7, rough=0.3)
     for k in range(6): a = k * 1.1; r.ball((math.cos(a) * 0.06, 0.2 + 0.015 * k, math.sin(a) * 0.06), 0.035, '#b9ccd8', scale=(2.0 if k % 2 else 0.6, 0.6, 0.6 if k % 2 else 2.0), detail=1, metal=0.4, rough=0.3)
+if os.environ.get('COUNT'):
+    import collections
+    big = sorted(((sum(len(p.vertices) - 2 for p in o.data.polygons), o.get('hex', ''), tuple(round(v, 1) for v in o.data.vertices[0].co)) for o in r.static), reverse=True); print(len(r.static), sum(b[0] for b in big), big[:40]); sys.exit()
 r.save('room-aquarium')

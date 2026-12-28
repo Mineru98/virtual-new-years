@@ -48,7 +48,7 @@ export default async (area: Area): Promise<void> => {
     const coast = smoothstep(-84, -88, z);
     return near * (1 - shore) + (beyond + 4) * coast - 4 * shore;
   };
-  const paved = (x: number, z: number) => (Math.abs(x) < 13.5 && z > -26 && z < 41) || (x > -16 && x < 47 && z < -11) || (x > 38 && x < 47 && z < 15) || (x > 12 && x < 48 && z > 4 && z < 16);
+  const paved = (x: number, z: number) => (Math.abs(x) < 13.5 && z > -26 && z < 41) || (x > -16 && x < 47 && z < -11) || (x > 38 && x < 47 && z < 15) || (x > 12 && x < 48 && z > 4 && z < 16) || (x < -14 && x > -40 && z > 0 && z < 8) || (x < -38 && x > -57 && z > -13 && z < 8);
   area.ground({
     width: 220,
     depth: 268,
@@ -194,9 +194,10 @@ export default async (area: Area): Promise<void> => {
     lights.box([-5.5, Y + 1.97, z], [1.1, 0.04, 1.2], '#fff2cf').box([-4.89, Y + 2.05, z], [0.05, 0.22, 1.1], k ? '#ffd0e2' : '#cdeaff');
   }
   area.box(-5.5, 24.8, 0.75, 1.6);
+  const amber = new Shape();
   flights.forEach(([, x1, top], k) => {
     const from = k === 0 ? Y : flights[k - 1][2];
-    for (const z of [1.85, 6.15]) for (const [x, y] of [[x1 + 1.75, from], [x1 + 0.7, (from + top) / 2 + 0.1], [x1 - 0.25, top]]) lights.box([x, y, z], [0.18, 0.26, 0.18], '#ffb765');
+    for (const z of [1.85, 6.15]) for (const [x, y] of [[x1 + 1.75, from], [x1 + 0.7, (from + top) / 2 + 0.1], [x1 - 0.25, top]]) amber.box([x, y, z], [0.17, 0.24, 0.17], '#ff9d45').box([x, y + 0.24, z], [0.23, 0.05, 0.23], '#6b3d22');
   });
   // 둥근 상과 붉은 의자
   for (const [x, z] of [[-9.4, 14], [-9.2, 26.4], [9.4, 18.6], [9.6, 27]] as const) {
@@ -322,6 +323,11 @@ export default async (area: Area): Promise<void> => {
   const arch = gate.mesh(prop);
   arch.castShadow = arch.receiveShadow = true;
   area.group.add(arch);
+  for (const [x, y, w] of [[0, 6.9, 7.8], [-5.05, 5.2, 5.2], [5.05, 5.2, 5.2]]) for (const z of [-1.02, 1.02]) {
+    amber.box([x, y - 0.04, 40.6 + z], [w, 0.07, 0.07], '#ffb04a');
+    for (let k = 0; k * 0.62 < w - 0.3; k++) amber.ball([x - w / 2 + 0.3 + k * 0.62, y - 0.16, 40.6 + z], 0.09, 1, () => (k % 2 ? '#ff7a4a' : '#ffd27a'), 'none', 4, 6, 0);
+  }
+  area.group.add(amber.glow(prop, 0.16));
   for (const turn of [0, Math.PI]) {
     const board = area.sign('밤 시장', { width: 3.4, height: 0.9, back: '#7a1f16', color: '#ffe0a0', size: 0.74, glow: true });
     board.position.set(0, Y + 5, 40.6 + (turn ? -0.25 : 0.25));

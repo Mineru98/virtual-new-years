@@ -101,7 +101,7 @@ const swimmer = (uniforms: Record<string, IUniform>, motion: string, haze = 0.07
     uniforms,
     vertexShader: /* glsl */ `
 attribute vec4 color;
-uniform float uTime;
+uniform float uTime, uWarm;
 varying vec3 vTint, vWay, vAt;
 void main() {
   vec3 p = position;
@@ -158,7 +158,7 @@ export default async (area: Area): Promise<void> => {
   area.walk = [[-4.45, 7.8, -0.5, 5.8], [-7.8, -4.4, -0.55, 0.2], [TX - 1.12, TX + 1.12, -5.7, -0.4], [1.9, 7.8, -2, 0]];
   area.cage = [[-7.9, 7.9, -0.3, 5.9, 4.2], [2.7, 7.9, -5.4, 0.2, 4.2], [-7.2, 0.7, -5.2, -0.9, 3.9]];
   area.box(-0.45, 2.15, 1.75, 0.92);
-  area.box(4.8, -1.2, 0.85, 0.25);
+  area.box(4.8, -1.2, 0.8, 0.25);
   area.box(4.8, -0.05, 1.8, 0.25);
   area.box(-0.55, 5.75, 1.2, 0.32);
   area.box(-2.85, 4.95, 1.1, 0.3);
@@ -241,7 +241,7 @@ varying vec2 vAt;
 void main() {
   vec2 sway = vec2(texture2D(uNoise, vAt * 0.09 + uTime * 0.012).r, texture2D(uNoise, vAt * 0.09 - uTime * 0.01).b) - 0.5;
   float light = net(vAt * 1.5 + sway);
-  vec3 color = vec3(0.06, 0.42, 0.66) + vec3(0.55, 0.95, 1.0) * light;
+  vec3 color = vec3(0.025, 0.26, 0.47) + vec3(0.40, 0.80, 0.90) * light;
   // 물결에 일렁이는 달
   float d = length(vAt - vec2(0.3, -0.35) + sway * 0.55);
   color += vec3(1.0, 0.95, 0.76) * (smoothstep(0.66, 0.54, d) * 1.3 + 0.35 * exp(-d * 1.5)) * (0.45 + 1.3 * uMoon);
@@ -365,7 +365,8 @@ void main() {
   // ───── 물고기 떼 ─────
   const SCHOOL = 66;
   const COUNT = 104;
-  const fish = new InstancedMesh(fishShape(), swimmer(water, 'p.x += sin(uTime * 8.0 + id * 1.7 + p.z * 6.0) * 0.07 * (0.55 - p.z);'), COUNT);
+  const uWarm = { value: 0 };
+  const fish = new InstancedMesh(fishShape(), swimmer({ ...water, uWarm }, `p.x += sin(uTime * 8.0 + id * 1.7 + p.z * 6.0) * 0.07 * (0.55 - p.z);\n  if (id < ${SCHOOL}.0) vTint = mix(vTint, vec3(1.5, 0.42, 0.30), uWarm);`), COUNT);
   fish.frustumCulled = false;
   const outline = Array.from({ length: SCHOOL }, (_, i) => heart(i / SCHOOL));
   /** 떼가 하트를 이루는 정도와 그 자리 */
@@ -399,6 +400,7 @@ void main() {
     area.onUpdate((dt, time) => {
       form.now += Math.max(-dt * 0.45, Math.min(dt * 0.45, form.goal - form.now));
       const pull = smoothstep(0, 1, form.now);
+      uWarm.value = pull;
       for (let i = 0; i < COUNT; i++) {
         place(i, time, at);
         place(i, time + 0.12, next);
@@ -452,7 +454,7 @@ void main() {
         if (k === 0 && visit.ray > 0) {
           // 유리에 배를 대고 웃는 얼굴을 보여 준다.
           const pull = smoothstep(0, 1, visit.ray);
-          at.lerp(next.set(TX + 0.18 * Math.sin(time * 0.9), 3.12 + 0.08 * Math.sin(time * 1.3), -4.25), pull);
+          at.lerp(next.set(TX + 0.18 * Math.sin(time * 0.9), 3.0 + 0.08 * Math.sin(time * 1.3), -4.3), pull);
           turn.slerp(hello.setFromEuler(euler.set(-1.18, 0.12 * Math.sin(time * 0.7), 0)), pull);
         }
         matrix.compose(at, turn, size.setScalar(k === 0 ? 0.92 : 0.7));
@@ -535,7 +537,7 @@ void main() {
     lit = 1;
     area.dim(1);
   };
-  const upward = { eye: [TX + 0.1, 0.95, -1.05], look: [TX, 1.95, -3.6] } as const;
+  const upward = { eye: [TX + 0.1, 0.98, -0.85], look: [TX, 1.78, -3.6] } as const;
   area.lamp(TX, 2.1, -2.2, { color: '#a9dcff', power: 3.2, reach: 4.5 });
   area.doing({
     id: 'aquarium/tunnel',
@@ -608,15 +610,16 @@ void main() {
       tune(
         new MeshStandardMaterial({ color, roughness: 0.08, transparent: true, opacity, envMapIntensity: 1.1 }),
         (shader) => {
+          shader.uniforms.uEven = uEven;
           shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vPool;').replace('#include <begin_vertex>', '#include <begin_vertex>\n  vPool = position.xz;');
           shader.fragmentShader = shader.fragmentShader
-            .replace('#include <common>', '#include <common>\nvarying vec2 vPool;\nuniform sampler2D uNoise;\nuniform float uTime;')
+            .replace('#include <common>', `#include <common>\nvarying vec2 vPool;${caustic}`)
             .replace(
               '#include <normal_fragment_maps>',
               `vec2 ripple = texture2D(uNoise, vPool * 0.35 + uTime * vec2(0.02, 0.013)).rg + texture2D(uNoise, vPool * 0.8 - uTime * vec2(0.03, 0.02)).gr - 1.0;
   normal = normalize(normal + vec3(ripple * 0.2, 0.0));`,
             )
-            .replace('#include <emissivemap_fragment>', 'float web = min(texture2D(uNoise, vPool * 0.42 + uTime * 0.02).g, texture2D(uNoise, vPool.yx * 0.47 - uTime * 0.017).g);\n  totalEmissiveRadiance += vec3(0.35, 0.6, 0.62) * web * web * web;');
+            .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vec3(0.30, 0.52, 0.54) * net(vPool * 2.6) * uEven;');
         },
         'aquarium-pool',
       ),
@@ -627,7 +630,7 @@ void main() {
   area.put(pool(6.4, 2.3, '#58bfd2', 0.62), 4.8, 0.27, -3.5);
   // 물에 퍼지는 동그라미
   const rings = Array.from({ length: 3 }, () => {
-    const mesh = new Mesh(new RingGeometry(0.86, 1, 28).rotateX(-Math.PI / 2), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uEven, uOn: { value: 0 } }, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `uniform float uOn, uEven; void main() { gl_FragColor = vec4(vec3(0.6, 0.9, 0.95) * uOn * uEven, 1.0); ${outputChunk} }` }));
+    const mesh = new Mesh(new RingGeometry(0.94, 1, 32).rotateX(-Math.PI / 2), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uEven, uOn: { value: 0 } }, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `uniform float uOn, uEven; void main() { gl_FragColor = vec4(vec3(0.6, 0.9, 0.95) * uOn * uEven, 1.0); ${outputChunk} }` }));
     mesh.renderOrder = 10;
     mesh.visible = false;
     area.group.add(mesh);
@@ -646,7 +649,7 @@ void main() {
       one.mesh.visible = one.age < 1.3;
       if (!one.mesh.visible) continue;
       one.mesh.scale.setScalar(one.size * (0.15 + 0.85 * Math.sqrt(one.age / 1.3)));
-      (one.mesh.material as ShaderMaterial).uniforms.uOn.value = 0.55 * (1 - one.age / 1.3);
+      (one.mesh.material as ShaderMaterial).uniforms.uOn.value = 0.3 * (1 - one.age / 1.3);
     }
   });
 
@@ -681,7 +684,7 @@ void main() {
     beach.geometry.setAttribute('color', new BufferAttribute(color, 3));
   }
   area.group.add(beach);
-  const beside = [new Vector3(3.72, 0, -1.5), new Vector3(5.88, 0, -1.5)];
+  const beside = [new Vector3(3.93, 0, -1.62), new Vector3(5.67, 0, -1.62)];
   area.onUpdate((dt, time) => {
     act.side += Math.max(-dt * 0.7, Math.min(dt * 0.7, act.sideGoal - act.side));
     lions.forEach(({ root, body, head, arms, home }, k) => {
@@ -692,7 +695,7 @@ void main() {
       root.position.lerpVectors(home, beside[k], go);
       root.position.y += Math.sin(go * Math.PI) * 1.15 + (act.treat > 0 ? 0.16 * Math.abs(Math.sin(time * 7 + k)) : 0);
       // 무대에서는 객석을, 옆에 오면 둘과 함께 무대 쪽을 본다.
-      root.rotation.y = go * Math.PI * (k === 0 ? 1 : -1) + (1 - go) * (k === 0 ? 0.14 : -0.14) + go * (k === 0 ? -0.16 : 0.16);
+      root.rotation.y = go * Math.PI * (k === 0 ? 1 : -1) + (1 - go) * (k === 0 ? 0.14 : -0.14) + go * (k === 0 ? -0.5 : 0.5);
       root.scale.setScalar(1 - 0.14 * go);
       body.rotation.x = 0.4 * bow + 0.02 * breath;
       body.position.set(0, -0.02 * bow, 0.12 * bow);
@@ -800,7 +803,7 @@ void main() {
   const bucket = area.place(part('bucket'), -4.3, 0, 4.25);
   bucket.visible = false;
   // 집에서 쉬는 자리, 물가로 나온 자리. [x, z]
-  const flock = [[-7.1, 1.7, -6.2, 2.2], [-6.6, 2.5, -6.25, 2.75], [-7.05, 3.3, -6.2, 3.3], [-6.5, 3.9, -6.25, 3.85], [-7, 4.6, -6.3, 1.75], [-6.35, 1.4, -6.35, 4.35], [-6.4, 4.75, -6.15, 4.75]];
+  const flock = [[-7.1, 1.7, -6.2, 2.45], [-6.6, 2.4, -6.3, 2.95], [-7.05, 3.2, -6.2, 3.42], [-6.5, 3.85, -6.3, 3.9], [-7.05, 4.35, -6.75, 2.75], [-6.4, 1.4, -6.8, 3.3], [-6.35, 4.75, -6.15, 4.72]];
   const party = { near: 0, goal: 0, feed: 9, march: 0 };
   {
     const matrix = new Matrix4();
@@ -863,7 +866,7 @@ void main() {
   const post = new Mesh(new CylinderGeometry(0.02, 0.02, 0.4, 6), tune(new MeshStandardMaterial({ color: '#a97f52', roughness: 0.7 }), undefined, 'plain'));
   post.position.set(-6.02, 0.55, 5.06);
   area.group.add(post);
-  area.lamp(-5.3, 2.7, 2.6, { color: '#e8f4ff', power: 6, reach: 5 });
+  area.lamp(-5.1, 2.5, 2.7, { color: '#eaf6ff', power: 13, reach: 6 });
   area.doing({
     id: 'aquarium/penguin',
     label: '펭귄에게 먹이 주기',
@@ -881,7 +884,7 @@ void main() {
         item: 'fish',
         sound: 'click',
         wait: 2.4,
-        view: { eye: [-4.35, 1.95, 0.75], look: [-5.6, 0.75, 3.5] },
+        view: { eye: [-4.7, 1.55, 1.85], look: [-6.2, 0.78, 3.25] },
         run: () => {
           party.goal = 1;
           bucket.visible = true;
@@ -1073,7 +1076,7 @@ void main() {
     swarm.renderOrder = 15;
     area.group.add(inside, swarm, outside);
   }
-  const lamps = [area.lamp(6.3, 1.5, 4.3, { power: 5, reach: 4.5 }), area.lamp(6.2, 1.5, 2.4, { power: 5, reach: 4.5 })];
+  const lamps = [area.lamp(4.5, 1.7, 4.6, { power: 6, reach: 4.5 }), area.lamp(4.5, 1.7, 2.4, { power: 6, reach: 4.5 })];
   const hum = { left: 0, at: 0 };
   let bright = 1;
   area.onUpdate((dt) => {
@@ -1153,12 +1156,12 @@ void main() {
         clip: 'heart-left',
         hearts: true,
         wait: 3,
-        view: { eye: [3.75, 1.25, 3.2], look: [5.95, 1.2, 3.62] },
+        view: { eye: [3.3, 1.3, 3.1], look: [5.95, 1.2, 3.62] },
         run: () => {
           glow.pulseGoal = 0.15;
           glow.liftGoal = 1;
           bright = 1.5;
-          area.dim(0.12);
+          area.dim(0.3);
         },
       },
     ],
@@ -1197,10 +1200,10 @@ void main() {
     stars.forEach(({ holder, x, z, turn }, i) => {
       const up = i < 2 ? sea.hello : 0;
       const goalX = i === 0 ? -0.68 : -0.22;
-      holder.position.set(x + (goalX - x) * up + (1 - up) * 0.05 * Math.sin(time * 0.13 + i * 2), 0.375 + up * 0.72 + up * 0.02 * Math.sin(time * 2 + i), z + (1.52 - z) * up);
+      holder.position.set(x + (goalX - x) * up + (1 - up) * 0.05 * Math.sin(time * 0.13 + i * 2), 0.375 + up * 0.5 + up * 0.02 * Math.sin(time * 2 + i), z + (1.5 - z) * up);
       holder.rotation.set(up * 1.25, turn * (1 - up) + (1 - up) * 0.1 * Math.sin(time * 0.2 + i), up * 0.18 * Math.sin(time * 3 + i * 1.5));
     });
-    conch.position.set(-0.45 + 0.42 * sea.shell, 0.42 + 0.86 * sea.shell, 2.2 - 0.95 * sea.shell);
+    conch.position.set(-0.45 + 0.68 * sea.shell, 0.42 + 0.6 * sea.shell, 2.2 - 1.05 * sea.shell);
     conch.rotation.set(1.2 - 1.5 * sea.shell, 0.4, 0.9 * sea.shell);
     if (sea.wave > 0) {
       sea.drip -= dt;

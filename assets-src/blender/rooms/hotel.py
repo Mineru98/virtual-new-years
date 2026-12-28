@@ -2,9 +2,7 @@
 방 사이는 1 m씩 떨어져 있어서 카메라가 벽 밖으로 조금 나가도 옆방의 벽이 가리지 않는다."""
 import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-import bmesh
-from mathutils import Vector
-from roomkit import Room, V
+from roomkit import Room, V, bmesh, Matrix, Vector
 
 class Lean(Room):
     """방 네 개를 한 파일에 넣으려고 삼각형을 아끼는 Room. 넓은 면만 잘게 나누고, 작은 모서리의 둥글림과 바닥에 닿는 면은 뺀다."""
@@ -24,8 +22,7 @@ class Lean(Room):
         x, y, z = at; w, h, d = size; bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
         for v in bm.verts:
             a, b, c = v.co * 2; lift = 1 - puff * max(abs(a), abs(b)) ** 4; soft = 1 - 0.06 * (a * a * b * b); v.co = Vector((a * w / 2 * soft, b * d / 2 * soft, c * h / 2 * lift))
-        import mathutils
-        bm.transform(mathutils.Matrix.Translation(V(x, y + h / 2, z)) @ mathutils.Matrix.Rotation(turn, 4, 'Z'))
+        bm.transform(Matrix.Translation(V(x, y + h / 2, z)) @ Matrix.Rotation(turn, 4, 'Z'))
         return self._add(bm, dict(color=color, **{'rough': 0.95, 'layer': 'fabric', **look}), angle=80)
 
 r = Lean('hotel', tess=2.4, samples=int(os.environ.get('SAMPLES', 128))); r.grid = 0.72
@@ -265,8 +262,6 @@ for z in (-5.6, -3.2): r.cyl((8.35, 1.07, z), 0.05, 0.12, '#ffb36a', sides=10, g
 r.lathe((8.35, 1.07, -4.4), [(0, 0), (0.12, 0), (0.17, 0.1), (0.155, 0.1), (0, 0.04)], '#9fb7c4', sides=16, rough=0.15); [r.ball((8.35 + cos(k * 2.4) * 0.07, 1.17 + 0.03 * (k < 3), -4.4 + sin(k * 2.4) * 0.07), 0.045, ['#f0a93a', '#d8303a', '#8fbf4d'][k % 3], detail=1, rough=0.4) for k in range(8)]
 # 동그란 서서 마시는 탁자. 두 사람 앞(z=-3.55)
 r.cyl((5.5, 0.012, -3.5), 0.26, 0.03, '#5a5870', metal=0.7, rough=0.3, sides=20); r.cyl((5.5, 0.04, -3.5), 0.03, 0.62, '#5a5870', metal=0.7, rough=0.3, sides=10); r.cyl((5.5, 0.66, -3.5), 0.4, 0.035, '#1c1828', sides=30, rough=0.08, bevel=0.01); r.cyl((5.5, 0.652, -3.5), 0.385, 0.012, NEON, sides=30, glow=0.9)
-# 잔 탑을 쌓는 탁자
-r.cyl((2.0, 0, -4.2), 0.5, 0.72, '#efe4f6', sides=28, layer='fabric', rough=0.95, top=0.46); r.cyl((2.0, 0.72, -4.2), 0.52, 0.03, '#fbf4ff', sides=30, rough=0.12, bevel=0.01)
 # 창가의 낮은 소파
 for x, c in ((2.15, '#8c3b6a'), (8.85, '#2f6f8c')): r.box((x, 0.1, -8.35), (1.5, 0.3, 0.66), c, layer='fabric', rough=0.95, bevel=0.07, segments=2); r.box((x, 0.36, -8.62), (1.5, 0.2, 0.16), c, layer='fabric', rough=0.95, bevel=0.06, segments=2)
 

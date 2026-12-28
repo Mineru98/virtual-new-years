@@ -350,8 +350,8 @@ export default async (area: Area): Promise<void> => {
   let looked = 0;
   const shade = canvases.map(() => 1);
   let painted = 0;
-  const loveView: Frame = { eye: [-4.5, 1.65, -1.35], look: [-6.15, 1.12, 1.15], tall: { eye: [-5.35, 1.6, -1.7], look: [-6.05, 1.1, 1.1] } };
-  const before = (x: number): Frame => ({ eye: [x + 1.05, 1.62, 1.75], look: [x + 0.12, 1.42, -0.8], tall: { eye: [x + 0.42, 1.55, 1.95], look: [x + 0.06, 1.42, -0.8] } });
+  const loveView: Frame = { eye: [-4.9, 1.6, -0.55], look: [-6.15, 1.05, 2.0], tall: { eye: [-5.55, 1.55, -0.72], look: [-6.04, 1.08, 1.95] } };
+  const before = (x: number): Frame => ({ eye: [x + 0.85, 1.62, 1.3], look: [x + 0.1, 1.5, -0.8], tall: { eye: [x + 0.32, 1.5, 1.35], look: [x + 0.04, 1.42, -0.8] } });
   const between = (from: Frame, to: Frame, t: number): Frame => {
     const lerp = (a: Point, b: Point): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
     const a = from.tall ?? from;
@@ -361,11 +361,11 @@ export default async (area: Area): Promise<void> => {
   area.doing({
     id: 'museum/love',
     label: '연인을 그린 그림 보기',
-    at: [-6, 0, 1.1],
+    at: [-6, 0, 1.6],
     reach: 2.2,
     places: [
-      { at: [-5.68, 0, 1.0], heading: N },
-      { at: [-6.38, 0, 1.0], heading: N },
+      { at: [-5.68, 0, 1.95], heading: N },
+      { at: [-6.38, 0, 1.95], heading: N },
     ],
     view: loveView,
     line: '이 벽에는 연인을 그린 그림만 네 점 걸려 있어요.',
@@ -576,7 +576,7 @@ void main() {
     };
     return sheet({ title: '우리 별자리 잇기', onClose: close, body: h('div', { class: 'draw square' }, note, canvas) });
   };
-  const mediaView: Frame = { eye: [-4.9, 1.45, -1.45], look: [-6.25, 1.25, -4.2], tall: { eye: [-5.35, 1.35, -1.35], look: [-6.1, 1.42, -4.2] } };
+  const mediaView: Frame = { eye: [-4.9, 1.45, -1.45], look: [-6.25, 1.25, -4.2], tall: { eye: [-5.5, 1.35, -1.2], look: [-6.1, 1.3, -4.3] } };
   const mediaHigh: Frame = { eye: [-4.6, 0.85, -1.7], look: [-6.3, 1.75, -5.0], tall: { eye: [-5.45, 0.75, -1.4], look: [-6.1, 1.72, -4.6] } };
   area.doing({
     id: 'museum/media',
@@ -584,8 +584,8 @@ void main() {
     at: [MX, 0, MZ],
     reach: 2.6,
     places: [
-      { at: [-5.75, 0, -3.8], heading: 0.12 },
-      { at: [-6.45, 0, -3.8], heading: 0.22 },
+      { at: [-5.75, 0, -4.25], heading: 0.12 },
+      { at: [-6.45, 0, -4.25], heading: 0.22 },
     ],
     view: mediaView,
     line: '벽도 바닥도 모두 그림이에요. 발밑에서 빛이 퍼져요.',
@@ -1181,7 +1181,7 @@ void main() {
       });
     }
   };
-  const crownView: Frame = { eye: [5.35, 1.5, 4.3], look: [6.0, 1.0, 1.5], tall: { eye: [5.45, 1.45, 4.75], look: [5.82, 1.05, 1.5] } };
+  const crownView: Frame = { eye: [5.35, 1.5, 4.3], look: [6.0, 1.0, 1.5], tall: { eye: [5.4, 1.45, 5.0], look: [5.7, 1.05, 1.5] } };
   const crownNear: Frame = { eye: [5.6, 1.4, 3.6], look: [6.12, 1.05, 1.7], tall: { eye: [5.75, 1.38, 3.9], look: [6.05, 1.08, 1.7] } };
   const dressView: Frame = { eye: [6.0, 1.45, 3.6], look: [7.25, 0.95, 0.5], tall: { eye: [7.0, 1.35, 4.3], look: [7.55, 0.98, 0.5] } };
   const facesView: Frame = { eye: [6.45, 1.55, 3.6], look: [5.55, 1.1, 1.2], tall: { eye: [6.3, 1.5, 3.9], look: [5.55, 1.15, 1.15] } };
