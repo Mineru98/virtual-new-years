@@ -1,0 +1,54 @@
+partdown 3
+part "Square flying rafters of one side" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#3c7f6d"
+  made by saw
+  // The second, outer layer of the eave.
+  frame f0_at = place(origin: [148.33 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f0_plan on f0_at { o = rect(78 mm, 92 mm) }
+  f0 = extrude(f0_plan, 824.4 mm)
+  frame f1_at = place(origin: [445.00 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f1_plan on f1_at { o = rect(78 mm, 92 mm) }
+  f1 = extrude(f1_plan, 824.4 mm)
+  frame f2_at = place(origin: [741.67 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f2_plan on f2_at { o = rect(78 mm, 92 mm) }
+  f2 = extrude(f2_plan, 824.4 mm)
+  frame f3_at = place(origin: [1038.33 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f3_plan on f3_at { o = rect(78 mm, 92 mm) }
+  f3 = extrude(f3_plan, 824.4 mm)
+  frame f4_at = place(origin: [1335.00 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f4_plan on f4_at { o = rect(78 mm, 92 mm) }
+  f4 = extrude(f4_plan, 824.4 mm)
+  frame f5_at = place(origin: [1631.67 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f5_plan on f5_at { o = rect(78 mm, 92 mm) }
+  f5 = extrude(f5_plan, 824.4 mm)
+  frame f6_at = place(origin: [1928.33 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f6_plan on f6_at { o = rect(78 mm, 92 mm) }
+  f6 = extrude(f6_plan, 824.4 mm)
+  frame f7_at = place(origin: [2225.00 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f7_plan on f7_at { o = rect(78 mm, 92 mm) }
+  f7 = extrude(f7_plan, 824.4 mm)
+  frame f8_at = place(origin: [2521.67 mm, -3620.00 mm, 4788.35 mm], z: [0.0000000000, -0.9279874714, -0.3726113967], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch f8_plan on f8_at { o = rect(78 mm, 92 mm) }
+  f8 = extrude(f8_plan, 824.4 mm)
+  frame f9_at = place(origin: [2734.73 mm, -3620.00 mm, 4788.35 mm], z: [0.1016914720, -0.9231767707, -0.3706797737], x: [0.9939877242, 0.1094915709, 0.0000000000])
+  sketch f9_plan on f9_at { o = rect(78 mm, 92 mm) }
+  f9 = extrude(f9_plan, 828.7 mm)
+  frame f10_at = place(origin: [2914.54 mm, -3620.00 mm, 4788.35 mm], z: [0.2093141108, -0.9074311162, -0.3643574789], x: [0.9744130880, 0.2247646190, 0.0000000000])
+  sketch f10_plan on f10_at { o = rect(78 mm, 92 mm) }
+  f10 = extrude(f10_plan, 843.0 mm)
+  frame f11_at = place(origin: [3077.59 mm, -3620.00 mm, 4788.35 mm], z: [0.3271695006, -0.8769163029, -0.3521049782], x: [0.9369159163, 0.3495548109, 0.0000000000])
+  sketch f11_plan on f11_at { o = rect(78 mm, 92 mm) }
+  f11 = extrude(f11_plan, 872.4 mm)
+  frame f12_at = place(origin: [3218.84 mm, -3620.00 mm, 4788.35 mm], z: [0.4506562208, -0.8284121707, -0.3326292923], x: [0.8784321511, 0.4778670902, 0.0000000000])
+  sketch f12_plan on f12_at { o = rect(78 mm, 92 mm) }
+  f12 = extrude(f12_plan, 923.5 mm)
+  frame f13_at = place(origin: [3331.04 mm, -3620.00 mm, 4788.35 mm], z: [0.5727312002, -0.7607114524, -0.3054456719], x: [0.7988908411, 0.6014760377, 0.0000000000])
+  sketch f13_plan on f13_at { o = rect(78 mm, 92 mm) }
+  f13 = extrude(f13_plan, 1005.6 mm)
+  frame f14_at = place(origin: [3403.29 mm, -3620.00 mm, 4788.35 mm], z: [0.6852885495, -0.6758269719, -0.2713623186], x: [0.7021744764, 0.7120049190, 0.0000000000])
+  sketch f14_plan on f14_at { o = rect(78 mm, 92 mm) }
+  f14 = extrude(f14_plan, 1131.9 mm)
+  others = mirror(f0 + f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8 + f9 + f10 + f11 + f12 + f13 + f14, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

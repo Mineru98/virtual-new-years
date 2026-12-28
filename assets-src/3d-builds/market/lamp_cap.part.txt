@@ -1,0 +1,33 @@
+partdown 3
+part "Lantern frame" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2f3a3b"
+  made by cast
+
+  // 등의 살과 지붕.
+  sketch ring1 on xy(3420 mm) { outline = polygon([[205 mm, 0 mm], [144.96 mm, 144.96 mm], [0 mm, 205 mm], [-144.96 mm, 144.96 mm], [-205 mm, 0 mm], [-144.96 mm, -144.96 mm], [-0 mm, -205 mm], [144.96 mm, -144.96 mm]]) }
+  sketch ring2 on xy(3450 mm) { outline = polygon([[205 mm, 0 mm], [144.96 mm, 144.96 mm], [0 mm, 205 mm], [-144.96 mm, 144.96 mm], [-205 mm, 0 mm], [-144.96 mm, -144.96 mm], [-0 mm, -205 mm], [144.96 mm, -144.96 mm]]) }
+  sketch ring3 on xy(3550 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  sketch ring4 on xy(3575 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring5 on xy(3600 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring6 on xy(3640 mm) { outline = polygon([[8 mm, 0 mm], [5.66 mm, 5.66 mm], [0 mm, 8 mm], [-5.66 mm, 5.66 mm], [-8 mm, 0 mm], [-5.66 mm, -5.66 mm], [-0 mm, -8 mm], [5.66 mm, -5.66 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+  frame start12 = place(origin: [81.32 mm, 81.32 mm, 3100 mm], z: [0.1264726159, 0.1264726159, 0.9838746642], x: [0.7071067812, -0.7071067812, 0])
+  sketch cross13 on start12 { outline = polygon([[11 mm, 0 mm], [0 mm, 11 mm], [-11 mm, 0 mm], [-0 mm, -11 mm]]) }
+  run14 = extrude(cross13, 335.41 mm)
+  frame start15 = place(origin: [-81.32 mm, 81.32 mm, 3100 mm], z: [-0.1264726159, 0.1264726159, 0.9838746642], x: [0.7071067812, 0.7071067812, 0])
+  sketch cross16 on start15 { outline = polygon([[11 mm, 0 mm], [0 mm, 11 mm], [-11 mm, 0 mm], [-0 mm, -11 mm]]) }
+  run17 = extrude(cross16, 335.41 mm)
+  frame start18 = place(origin: [-81.32 mm, -81.32 mm, 3100 mm], z: [-0.1264726159, -0.1264726159, 0.9838746642], x: [-0.7071067812, 0.7071067812, 0])
+  sketch cross19 on start18 { outline = polygon([[11 mm, 0 mm], [0 mm, 11 mm], [-11 mm, 0 mm], [-0 mm, -11 mm]]) }
+  run20 = extrude(cross19, 335.41 mm)
+  frame start21 = place(origin: [81.32 mm, -81.32 mm, 3100 mm], z: [0.1264726159, -0.1264726159, 0.9838746642], x: [-0.7071067812, -0.7071067812, 0])
+  sketch cross22 on start21 { outline = polygon([[11 mm, 0 mm], [0 mm, 11 mm], [-11 mm, 0 mm], [-0 mm, -11 mm]]) }
+  run23 = extrude(cross22, 335.41 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

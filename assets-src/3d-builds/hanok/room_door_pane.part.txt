@@ -1,0 +1,11 @@
+partdown 3
+part "Paper room door pane" {
+  material "Mulberry paper" (density: 400 kg/m3)
+  color "#ffe0aa"
+  made by cut then glue
+
+  sketch plan1 on xy(285 mm) { outline = rect(610 mm, 12 mm, center: [0 mm, -10 mm]) }
+  block2 = extrude(plan1, 1450 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

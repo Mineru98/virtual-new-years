@@ -1,0 +1,23 @@
+partdown 3
+part "Rock" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#8d8780"
+  made by "weathering"
+
+  // 바위: 둥근 덩어리를 여러 방향으로 깎은 모양.
+  rock = sculpt([
+    ball([0, 0, 58 mm], d: [300 mm, 260 mm, 232 mm]),
+    ball([48 mm, -26 mm, 45 mm], d: [258 mm, 234 mm, 176 mm]),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -16.9 deg, 0.7 deg], at: [442 mm, 5 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -16.3 deg, 44.9 deg], at: [301 mm, 301 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -5.8 deg, 107.8 deg], at: [-124 mm, 386 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -15.9 deg, 150.7 deg], at: [-367 mm, 206 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -9.1 deg, 205.8 deg], at: [-392 mm, -189 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -10.4 deg, 270.9 deg], at: [7 mm, -423 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(600 mm, 600 mm), 600 mm, on: yz, turn: [0, -17.0 deg, 295.1 deg], at: [180 mm, -384 mm, 56 mm]), blend: 13 mm),
+    cut(slab(rect(900 mm, 900 mm), 160 mm, on: xy, turn: [-6.3 deg, 3.7 deg, 0], at: [0, 0, 235 mm]), blend: 21 mm),
+    raise(ball([0, 0, 64 mm], d: 900 mm), by: 9 mm, rough: 78 mm)
+  ], blend: 52 mm, detail: 5.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

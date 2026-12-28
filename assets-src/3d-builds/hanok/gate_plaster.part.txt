@@ -1,0 +1,18 @@
+partdown 3
+part "Gate side plaster" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#efe6d4"
+  made by cast as "Plastering"
+
+  // 문 양옆 흰 벽.
+  sketch plan1 on xy(1100 mm) { outline = rect(80 mm, 1000 mm, center: [-1310 mm, 0 mm]) }
+  block2 = extrude(plan1, 1640 mm)
+  sketch plan3 on xy(1100 mm) { outline = rect(80 mm, 1000 mm, center: [1310 mm, 0 mm]) }
+  block4 = extrude(plan3, 1640 mm)
+  sketch plan5 on xy(1100 mm) { outline = rect(170 mm, 80 mm, center: [-1435 mm, 0 mm]) }
+  block6 = extrude(plan5, 1640 mm)
+  sketch plan7 on xy(1100 mm) { outline = rect(170 mm, 80 mm, center: [1435 mm, 0 mm]) }
+  block8 = extrude(plan7, 1640 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

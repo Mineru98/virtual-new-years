@@ -1,0 +1,14 @@
+partdown 3
+part "Wheel spokes, one side" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f2ec"
+  made by weld then coat
+
+  // Twelve strong spokes that carry the cabins, narrowing outward, and twelve thin pairs between them.
+  sketch main_plan on xz(945 mm) { main = spin(polygon([[-120.00 mm, 700.00 mm], [120.00 mm, 700.00 mm], [74.00 mm, 10870.00 mm], [-74.00 mm, 10870.00 mm]]), count: 12) }
+  main = extrude(main_plan, 110 mm)
+  sketch thin_plan on xz(975 mm) { thin = spin(turn(stroke([[-330.00 mm, 800.00 mm], [0.00 mm, 10800.00 mm]], width: 46 mm) + stroke([[330.00 mm, 800.00 mm], [0.00 mm, 10800.00 mm]], width: 46 mm), 15 deg), count: 12) }
+  thin = extrude(thin_plan, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

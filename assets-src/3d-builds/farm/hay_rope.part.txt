@@ -1,0 +1,14 @@
+partdown 3
+part "Twine" {
+  material "Jute" (density: 700 kg/m3)
+  color "#8a5a34"
+  made by "twisting"
+
+  // 더미를 묶은 끈.
+  sketch plan1 on yz(-207 mm) { outline = polygon([[-212 mm, 0 mm], [212 mm, 0 mm], [212 mm, 300 mm], [180 mm, 337 mm], [-180 mm, 337 mm], [-212 mm, 300 mm]]) }
+  block2 = extrude(plan1, 14 mm)
+  sketch plan3 on yz(193 mm) { outline = polygon([[-212 mm, 0 mm], [212 mm, 0 mm], [212 mm, 300 mm], [180 mm, 337 mm], [-180 mm, 337 mm], [-212 mm, 300 mm]]) }
+  block4 = extrude(plan3, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Board edge" {
+  material "Linen" (density: 600 kg/m3)
+  color "#8b3a2a"
+  made by sew
+
+  // 말판 테.
+  sketch plan1 on xy(11 mm) { whole = rect(600 mm, 600 mm, center: [0 mm, 400 mm])
+    gaps = rect(564 mm, 564 mm, center: [0 mm, 400 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 18.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

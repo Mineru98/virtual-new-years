@@ -1,0 +1,20 @@
+partdown 3
+part "Corner spots" {
+  material "Ink" (density: 1000 kg/m3)
+  color "#c2402f"
+  made by coat
+
+  // 모서리와 가운데의 큰 칸.
+  sketch plan1 on xy(25 mm) { outline = polygon([[252 mm, 175 mm], [246.84 mm, 190.87 mm], [233.34 mm, 200.68 mm], [216.66 mm, 200.68 mm], [203.16 mm, 190.87 mm], [198 mm, 175 mm], [203.16 mm, 159.13 mm], [216.66 mm, 149.32 mm], [233.34 mm, 149.32 mm], [246.84 mm, 159.13 mm]]) }
+  block2 = extrude(plan1, 5.6 mm)
+  sketch plan3 on xy(25 mm) { outline = polygon([[252 mm, 625 mm], [246.84 mm, 640.87 mm], [233.34 mm, 650.68 mm], [216.66 mm, 650.68 mm], [203.16 mm, 640.87 mm], [198 mm, 625 mm], [203.16 mm, 609.13 mm], [216.66 mm, 599.32 mm], [233.34 mm, 599.32 mm], [246.84 mm, 609.13 mm]]) }
+  block4 = extrude(plan3, 5.6 mm)
+  sketch plan5 on xy(25 mm) { outline = polygon([[-198 mm, 625 mm], [-203.16 mm, 640.87 mm], [-216.66 mm, 650.68 mm], [-233.34 mm, 650.68 mm], [-246.84 mm, 640.87 mm], [-252 mm, 625 mm], [-246.84 mm, 609.13 mm], [-233.34 mm, 599.32 mm], [-216.66 mm, 599.32 mm], [-203.16 mm, 609.13 mm]]) }
+  block6 = extrude(plan5, 5.6 mm)
+  sketch plan7 on xy(25 mm) { outline = polygon([[-198 mm, 175 mm], [-203.16 mm, 190.87 mm], [-216.66 mm, 200.68 mm], [-233.34 mm, 200.68 mm], [-246.84 mm, 190.87 mm], [-252 mm, 175 mm], [-246.84 mm, 159.13 mm], [-233.34 mm, 149.32 mm], [-216.66 mm, 149.32 mm], [-203.16 mm, 159.13 mm]]) }
+  block8 = extrude(plan7, 5.6 mm)
+  sketch plan9 on xy(25 mm) { outline = polygon([[27 mm, 400 mm], [21.84 mm, 415.87 mm], [8.34 mm, 425.68 mm], [-8.34 mm, 425.68 mm], [-21.84 mm, 415.87 mm], [-27 mm, 400 mm], [-21.84 mm, 384.13 mm], [-8.34 mm, 374.32 mm], [8.34 mm, 374.32 mm], [21.84 mm, 384.13 mm]]) }
+  block10 = extrude(plan9, 5.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

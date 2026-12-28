@@ -1,0 +1,12 @@
+partdown 3
+part "Curved side stones of the steps" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#c4bbab"
+  made by carve
+
+  sketch side on yz(1180 mm) { cheek = path([-4300 mm, -400 mm], line([-4300 mm, 960 mm]), line([-4480 mm, 960 mm]), arc([-5480 mm, 330 mm], radius: 1700 mm, way: cw), arc([-5760 mm, 150 mm], radius: 260 mm, way: ccw), line([-5760 mm, -400 mm])) }
+  cheek = extrude(side, 270 mm)
+  soft = chamfer(edges(cheek.end) + edges(cheek.start), 20 mm)
+  other = mirror(cheek + soft, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

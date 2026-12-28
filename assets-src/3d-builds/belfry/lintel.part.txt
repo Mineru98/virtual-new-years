@@ -1,0 +1,21 @@
+partdown 3
+part "Lintel beams of one side" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#2f7a66"
+  made by saw then carve
+
+  // The upright tie beam between the columns.
+  sketch tie_plan on xz(2865 mm) { tie = rect(6320 mm, 300 mm, center: [0, 3600 mm]) }
+  tie = extrude(tie_plan, 170 mm)
+  // Carved corner leaves under it.
+  sketch leaf_plan on xz(2915 mm) {
+    leaf_0 = polygon([[-2800.00 mm, 3460.00 mm], [-2800.00 mm, 3080.00 mm], [-2735.00 mm, 3110.00 mm], [-2715.00 mm, 3215.00 mm], [-2620.00 mm, 3250.00 mm], [-2585.00 mm, 3345.00 mm], [-2430.00 mm, 3380.00 mm], [-2390.00 mm, 3460.00 mm]])
+    leaf_1 = polygon([[-1450.00 mm, 3460.00 mm], [-1450.00 mm, 3080.00 mm], [-1515.00 mm, 3110.00 mm], [-1535.00 mm, 3215.00 mm], [-1630.00 mm, 3250.00 mm], [-1665.00 mm, 3345.00 mm], [-1820.00 mm, 3380.00 mm], [-1860.00 mm, 3460.00 mm]])
+    leaf_2 = polygon([[-1150.00 mm, 3460.00 mm], [-1150.00 mm, 3080.00 mm], [-1085.00 mm, 3110.00 mm], [-1065.00 mm, 3215.00 mm], [-970.00 mm, 3250.00 mm], [-935.00 mm, 3345.00 mm], [-780.00 mm, 3380.00 mm], [-740.00 mm, 3460.00 mm]])
+    leaf_3 = polygon([[1150.00 mm, 3460.00 mm], [1150.00 mm, 3080.00 mm], [1085.00 mm, 3110.00 mm], [1065.00 mm, 3215.00 mm], [970.00 mm, 3250.00 mm], [935.00 mm, 3345.00 mm], [780.00 mm, 3380.00 mm], [740.00 mm, 3460.00 mm]])
+    leaf_4 = polygon([[1450.00 mm, 3460.00 mm], [1450.00 mm, 3080.00 mm], [1515.00 mm, 3110.00 mm], [1535.00 mm, 3215.00 mm], [1630.00 mm, 3250.00 mm], [1665.00 mm, 3345.00 mm], [1820.00 mm, 3380.00 mm], [1860.00 mm, 3460.00 mm]])
+    leaf_5 = polygon([[2800.00 mm, 3460.00 mm], [2800.00 mm, 3080.00 mm], [2735.00 mm, 3110.00 mm], [2715.00 mm, 3215.00 mm], [2620.00 mm, 3250.00 mm], [2585.00 mm, 3345.00 mm], [2430.00 mm, 3380.00 mm], [2390.00 mm, 3460.00 mm]])
+  }
+  leaves = extrude(leaf_plan, 70 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

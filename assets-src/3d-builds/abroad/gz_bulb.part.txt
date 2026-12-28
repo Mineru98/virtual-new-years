@@ -1,0 +1,15 @@
+partdown 3
+part "String bulb" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a4"
+  made by mold
+
+  // 전구: 밤에 빛난다.
+  sketch ring1 on xy(4 mm) { outline = polygon([[16 mm, 0 mm], [8 mm, 13.86 mm], [-8 mm, 13.86 mm], [-16 mm, 0 mm], [-8 mm, -13.86 mm], [8 mm, -13.86 mm]]) }
+  sketch ring2 on xy(-36 mm) { outline = polygon([[32 mm, 0 mm], [16 mm, 27.71 mm], [-16 mm, 27.71 mm], [-32 mm, 0 mm], [-16 mm, -27.71 mm], [16 mm, -27.71 mm]]) }
+  sketch ring3 on xy(-74 mm) { outline = polygon([[10 mm, 0 mm], [5 mm, 8.66 mm], [-5 mm, 8.66 mm], [-10 mm, 0 mm], [-5 mm, -8.66 mm], [5 mm, -8.66 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

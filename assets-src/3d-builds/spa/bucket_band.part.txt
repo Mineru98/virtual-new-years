@@ -1,0 +1,16 @@
+partdown 3
+part "Bucket bands" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#b78b45"
+  made by bend
+
+  // 물통 띠.
+  sketch ring1 on xy(25 mm) { outline = polygon([[93.5 mm, 0 mm], [80.97 mm, 46.75 mm], [46.75 mm, 80.97 mm], [0 mm, 93.5 mm], [-46.75 mm, 80.97 mm], [-80.97 mm, 46.75 mm], [-93.5 mm, 0 mm], [-80.97 mm, -46.75 mm], [-46.75 mm, -80.97 mm], [-0 mm, -93.5 mm], [46.75 mm, -80.97 mm], [80.97 mm, -46.75 mm]]) }
+  sketch ring2 on xy(39 mm) { outline = polygon([[95 mm, 0 mm], [82.27 mm, 47.5 mm], [47.5 mm, 82.27 mm], [0 mm, 95 mm], [-47.5 mm, 82.27 mm], [-82.27 mm, 47.5 mm], [-95 mm, 0 mm], [-82.27 mm, -47.5 mm], [-47.5 mm, -82.27 mm], [-0 mm, -95 mm], [47.5 mm, -82.27 mm], [82.27 mm, -47.5 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(100 mm) { outline = polygon([[102.5 mm, 0 mm], [88.77 mm, 51.25 mm], [51.25 mm, 88.77 mm], [0 mm, 102.5 mm], [-51.25 mm, 88.77 mm], [-88.77 mm, 51.25 mm], [-102.5 mm, 0 mm], [-88.77 mm, -51.25 mm], [-51.25 mm, -88.77 mm], [-0 mm, -102.5 mm], [51.25 mm, -88.77 mm], [88.77 mm, -51.25 mm]]) }
+  sketch ring5 on xy(114 mm) { outline = polygon([[104 mm, 0 mm], [90.07 mm, 52 mm], [52 mm, 90.07 mm], [0 mm, 104 mm], [-52 mm, 90.07 mm], [-90.07 mm, 52 mm], [-104 mm, 0 mm], [-90.07 mm, -52 mm], [-52 mm, -90.07 mm], [-0 mm, -104 mm], [52 mm, -90.07 mm], [90.07 mm, -52 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

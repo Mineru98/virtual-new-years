@@ -1,0 +1,43 @@
+partdown 3
+part "Bun irons" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a3b3d"
+  made by cast
+
+  // 붕어빵 틀: 무쇠 판 여섯 칸. 앞줄은 열려 있고 뒷줄은 닫혀 있다.
+  sketch plan1 on xy(840 mm) { outline = rect(780 mm, 560 mm, center: [-450 mm, -80 mm]) }
+  block2 = extrude(plan1, 90 mm)
+  edge3 = chamfer(edges(block2.top), 12 mm)
+  sketch plan4 on xy(925 mm) { outline = rect(230 mm, 210 mm, center: [-710 mm, -220 mm]) }
+  block5 = extrude(plan4, 25 mm)
+  edge6 = chamfer(edges(block5.top), 8 mm)
+  sketch plan7 on xy(925 mm) { outline = rect(230 mm, 210 mm, center: [-710 mm, 60 mm]) }
+  block8 = extrude(plan7, 60 mm)
+  edge9 = chamfer(edges(block8.top), 14 mm)
+  sketch plan10 on xy(955 mm) { outline = rect(20 mm, 200 mm, center: [-710 mm, 200 mm]) }
+  block11 = extrude(plan10, 20 mm)
+  sketch plan12 on xy(945 mm) { outline = rect(230 mm, 20 mm, center: [-710 mm, -98 mm]) }
+  block13 = extrude(plan12, 200 mm)
+  sketch plan14 on xy(925 mm) { outline = rect(230 mm, 210 mm, center: [-450 mm, -220 mm]) }
+  block15 = extrude(plan14, 25 mm)
+  edge16 = chamfer(edges(block15.top), 8 mm)
+  sketch plan17 on xy(925 mm) { outline = rect(230 mm, 210 mm, center: [-450 mm, 60 mm]) }
+  block18 = extrude(plan17, 60 mm)
+  edge19 = chamfer(edges(block18.top), 14 mm)
+  sketch plan20 on xy(955 mm) { outline = rect(20 mm, 200 mm, center: [-450 mm, 200 mm]) }
+  block21 = extrude(plan20, 20 mm)
+  sketch plan22 on xy(945 mm) { outline = rect(230 mm, 20 mm, center: [-450 mm, -98 mm]) }
+  block23 = extrude(plan22, 200 mm)
+  sketch plan24 on xy(925 mm) { outline = rect(230 mm, 210 mm, center: [-190 mm, -220 mm]) }
+  block25 = extrude(plan24, 25 mm)
+  edge26 = chamfer(edges(block25.top), 8 mm)
+  sketch plan27 on xy(925 mm) { outline = rect(230 mm, 210 mm, center: [-190 mm, 60 mm]) }
+  block28 = extrude(plan27, 60 mm)
+  edge29 = chamfer(edges(block28.top), 14 mm)
+  sketch plan30 on xy(955 mm) { outline = rect(20 mm, 200 mm, center: [-190 mm, 200 mm]) }
+  block31 = extrude(plan30, 20 mm)
+  sketch plan32 on xy(945 mm) { outline = rect(230 mm, 20 mm, center: [-190 mm, -98 mm]) }
+  block33 = extrude(plan32, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

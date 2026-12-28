@@ -1,0 +1,14 @@
+partdown 3
+part "Coping stones of one side" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#c4bbab"
+  made by cast
+
+  sketch slab_plan on xy(720 mm) { slabs = repeat(rect(1440 mm, 620 mm, center: [0, -4040 mm]), at: row(from: [-2908 mm, 0], to: [2908 mm, 0], count: 5)) }
+  slabs = extrude(slab_plan, 180 mm)
+  soft = chamfer(edges(slabs.top), 22 mm)
+  sketch corner_plan on xy(720 mm) { stone = rect(710 mm, 710 mm, center: [3995 mm, -3995 mm]) }
+  stone = extrude(corner_plan, 180 mm)
+  soft_too = chamfer(edges(stone.top), 22 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

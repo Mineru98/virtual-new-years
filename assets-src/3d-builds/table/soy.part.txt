@@ -1,0 +1,13 @@
+partdown 3
+part "Soy sauce" {
+  material "Food" (density: 1000 kg/m3)
+  color "#3a1f14"
+  made by cast
+
+  // 초간장.
+  sketch ring1 on xy(14 mm) { outline = polygon([[36 mm, 0 mm], [31.18 mm, 18 mm], [18 mm, 31.18 mm], [0 mm, 36 mm], [-18 mm, 31.18 mm], [-31.18 mm, 18 mm], [-36 mm, 0 mm], [-31.18 mm, -18 mm], [-18 mm, -31.18 mm], [-0 mm, -36 mm], [18 mm, -31.18 mm], [31.18 mm, -18 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[43 mm, 0 mm], [37.24 mm, 21.5 mm], [21.5 mm, 37.24 mm], [0 mm, 43 mm], [-21.5 mm, 37.24 mm], [-37.24 mm, 21.5 mm], [-43 mm, 0 mm], [-37.24 mm, -21.5 mm], [-21.5 mm, -37.24 mm], [-0 mm, -43 mm], [21.5 mm, -37.24 mm], [37.24 mm, -21.5 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

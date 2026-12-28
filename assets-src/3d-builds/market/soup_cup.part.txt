@@ -1,0 +1,18 @@
+partdown 3
+part "Bowl" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#e7e0d2"
+  made by mold
+
+  // 손님 그릇.
+  sketch ring1 on xy(0 mm) { outline = polygon([[35 mm, 0 mm], [28.32 mm, 20.57 mm], [10.82 mm, 33.29 mm], [-10.82 mm, 33.29 mm], [-28.32 mm, 20.57 mm], [-35 mm, 0 mm], [-28.32 mm, -20.57 mm], [-10.82 mm, -33.29 mm], [10.82 mm, -33.29 mm], [28.32 mm, -20.57 mm]]) }
+  sketch ring2 on xy(45 mm) { outline = polygon([[66 mm, 0 mm], [53.4 mm, 38.79 mm], [20.4 mm, 62.77 mm], [-20.4 mm, 62.77 mm], [-53.4 mm, 38.79 mm], [-66 mm, 0 mm], [-53.4 mm, -38.79 mm], [-20.4 mm, -62.77 mm], [20.4 mm, -62.77 mm], [53.4 mm, -38.79 mm]]) }
+  sketch ring3 on xy(55 mm) { outline = polygon([[66 mm, 0 mm], [53.4 mm, 38.79 mm], [20.4 mm, 62.77 mm], [-20.4 mm, 62.77 mm], [-53.4 mm, 38.79 mm], [-66 mm, 0 mm], [-53.4 mm, -38.79 mm], [-20.4 mm, -62.77 mm], [20.4 mm, -62.77 mm], [53.4 mm, -38.79 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(25 mm) { outline = polygon([[40 mm, 0 mm], [32.36 mm, 23.51 mm], [12.36 mm, 38.04 mm], [-12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-40 mm, 0 mm], [-32.36 mm, -23.51 mm], [-12.36 mm, -38.04 mm], [12.36 mm, -38.04 mm], [32.36 mm, -23.51 mm]]) }
+  sketch ring7 on xy(60 mm) { outline = polygon([[60 mm, 0 mm], [48.54 mm, 35.27 mm], [18.54 mm, 57.06 mm], [-18.54 mm, 57.06 mm], [-48.54 mm, 35.27 mm], [-60 mm, 0 mm], [-48.54 mm, -35.27 mm], [-18.54 mm, -57.06 mm], [18.54 mm, -57.06 mm], [48.54 mm, -35.27 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

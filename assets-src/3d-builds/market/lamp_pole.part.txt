@@ -1,0 +1,37 @@
+partdown 3
+part "Lamp pole" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2f3a3b"
+  made by cast
+
+  // 가로등 기둥: 아래가 굵고 고리 장식이 있다.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[160 mm, 0 mm], [129.44 mm, 94.05 mm], [49.44 mm, 152.17 mm], [-49.44 mm, 152.17 mm], [-129.44 mm, 94.05 mm], [-160 mm, 0 mm], [-129.44 mm, -94.05 mm], [-49.44 mm, -152.17 mm], [49.44 mm, -152.17 mm], [129.44 mm, -94.05 mm]]) }
+  sketch ring2 on xy(60 mm) { outline = polygon([[160 mm, 0 mm], [129.44 mm, 94.05 mm], [49.44 mm, 152.17 mm], [-49.44 mm, 152.17 mm], [-129.44 mm, 94.05 mm], [-160 mm, 0 mm], [-129.44 mm, -94.05 mm], [-49.44 mm, -152.17 mm], [49.44 mm, -152.17 mm], [129.44 mm, -94.05 mm]]) }
+  sketch ring3 on xy(100 mm) { outline = polygon([[130 mm, 0 mm], [105.17 mm, 76.41 mm], [40.17 mm, 123.64 mm], [-40.17 mm, 123.64 mm], [-105.17 mm, 76.41 mm], [-130 mm, 0 mm], [-105.17 mm, -76.41 mm], [-40.17 mm, -123.64 mm], [40.17 mm, -123.64 mm], [105.17 mm, -76.41 mm]]) }
+  sketch ring4 on xy(140 mm) { outline = polygon([[95 mm, 0 mm], [76.86 mm, 55.84 mm], [29.36 mm, 90.35 mm], [-29.36 mm, 90.35 mm], [-76.86 mm, 55.84 mm], [-95 mm, 0 mm], [-76.86 mm, -55.84 mm], [-29.36 mm, -90.35 mm], [29.36 mm, -90.35 mm], [76.86 mm, -55.84 mm]]) }
+  sketch ring5 on xy(420 mm) { outline = polygon([[85 mm, 0 mm], [68.77 mm, 49.96 mm], [26.27 mm, 80.84 mm], [-26.27 mm, 80.84 mm], [-68.77 mm, 49.96 mm], [-85 mm, 0 mm], [-68.77 mm, -49.96 mm], [-26.27 mm, -80.84 mm], [26.27 mm, -80.84 mm], [68.77 mm, -49.96 mm]]) }
+  sketch ring6 on xy(450 mm) { outline = polygon([[105 mm, 0 mm], [84.95 mm, 61.72 mm], [32.45 mm, 99.86 mm], [-32.45 mm, 99.86 mm], [-84.95 mm, 61.72 mm], [-105 mm, 0 mm], [-84.95 mm, -61.72 mm], [-32.45 mm, -99.86 mm], [32.45 mm, -99.86 mm], [84.95 mm, -61.72 mm]]) }
+  sketch ring7 on xy(490 mm) { outline = polygon([[105 mm, 0 mm], [84.95 mm, 61.72 mm], [32.45 mm, 99.86 mm], [-32.45 mm, 99.86 mm], [-84.95 mm, 61.72 mm], [-105 mm, 0 mm], [-84.95 mm, -61.72 mm], [-32.45 mm, -99.86 mm], [32.45 mm, -99.86 mm], [84.95 mm, -61.72 mm]]) }
+  sketch ring8 on xy(560 mm) { outline = polygon([[52 mm, 0 mm], [42.07 mm, 30.56 mm], [16.07 mm, 49.45 mm], [-16.07 mm, 49.45 mm], [-42.07 mm, 30.56 mm], [-52 mm, 0 mm], [-42.07 mm, -30.56 mm], [-16.07 mm, -49.45 mm], [16.07 mm, -49.45 mm], [42.07 mm, -30.56 mm]]) }
+  sketch ring9 on xy(2900 mm) { outline = polygon([[40 mm, 0 mm], [32.36 mm, 23.51 mm], [12.36 mm, 38.04 mm], [-12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-40 mm, 0 mm], [-32.36 mm, -23.51 mm], [-12.36 mm, -38.04 mm], [12.36 mm, -38.04 mm], [32.36 mm, -23.51 mm]]) }
+  sketch ring10 on xy(2940 mm) { outline = polygon([[75 mm, 0 mm], [60.68 mm, 44.08 mm], [23.18 mm, 71.33 mm], [-23.18 mm, 71.33 mm], [-60.68 mm, 44.08 mm], [-75 mm, 0 mm], [-60.68 mm, -44.08 mm], [-23.18 mm, -71.33 mm], [23.18 mm, -71.33 mm], [60.68 mm, -44.08 mm]]) }
+  sketch ring11 on xy(2980 mm) { outline = polygon([[75 mm, 0 mm], [60.68 mm, 44.08 mm], [23.18 mm, 71.33 mm], [-23.18 mm, 71.33 mm], [-60.68 mm, 44.08 mm], [-75 mm, 0 mm], [-60.68 mm, -44.08 mm], [-23.18 mm, -71.33 mm], [23.18 mm, -71.33 mm], [60.68 mm, -44.08 mm]]) }
+  sketch ring12 on xy(3020 mm) { outline = polygon([[45 mm, 0 mm], [36.41 mm, 26.45 mm], [13.91 mm, 42.8 mm], [-13.91 mm, 42.8 mm], [-36.41 mm, 26.45 mm], [-45 mm, 0 mm], [-36.41 mm, -26.45 mm], [-13.91 mm, -42.8 mm], [13.91 mm, -42.8 mm], [36.41 mm, -26.45 mm]]) }
+  sketch ring13 on xy(3090 mm) { outline = polygon([[110 mm, 0 mm], [88.99 mm, 64.66 mm], [33.99 mm, 104.62 mm], [-33.99 mm, 104.62 mm], [-88.99 mm, 64.66 mm], [-110 mm, 0 mm], [-88.99 mm, -64.66 mm], [-33.99 mm, -104.62 mm], [33.99 mm, -104.62 mm], [88.99 mm, -64.66 mm]]) }
+  sketch ring14 on xy(3115 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  band15 = loft([ring1, ring2])
+  band16 = loft([ring2, ring3])
+  band17 = loft([ring3, ring4])
+  band18 = loft([ring4, ring5])
+  band19 = loft([ring5, ring6])
+  band20 = loft([ring6, ring7])
+  band21 = loft([ring7, ring8])
+  band22 = loft([ring8, ring9])
+  band23 = loft([ring9, ring10])
+  band24 = loft([ring10, ring11])
+  band25 = loft([ring11, ring12])
+  band26 = loft([ring12, ring13])
+  band27 = loft([ring13, ring14])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

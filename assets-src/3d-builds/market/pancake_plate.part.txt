@@ -1,0 +1,20 @@
+partdown 3
+part "Round griddle" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#323335"
+  made by cast
+
+  // 호떡 굽는 둥근 철판과 받침.
+  sketch ring1 on xy(0 mm) { outline = polygon([[200 mm, 0 mm], [184.78 mm, 76.54 mm], [141.42 mm, 141.42 mm], [76.54 mm, 184.78 mm], [0 mm, 200 mm], [-76.54 mm, 184.78 mm], [-141.42 mm, 141.42 mm], [-184.78 mm, 76.54 mm], [-200 mm, 0 mm], [-184.78 mm, -76.54 mm], [-141.42 mm, -141.42 mm], [-76.54 mm, -184.78 mm], [-0 mm, -200 mm], [76.54 mm, -184.78 mm], [141.42 mm, -141.42 mm], [184.78 mm, -76.54 mm]]) }
+  sketch ring2 on xy(55 mm) { outline = polygon([[200 mm, 0 mm], [184.78 mm, 76.54 mm], [141.42 mm, 141.42 mm], [76.54 mm, 184.78 mm], [0 mm, 200 mm], [-76.54 mm, 184.78 mm], [-141.42 mm, 141.42 mm], [-184.78 mm, 76.54 mm], [-200 mm, 0 mm], [-184.78 mm, -76.54 mm], [-141.42 mm, -141.42 mm], [-76.54 mm, -184.78 mm], [-0 mm, -200 mm], [76.54 mm, -184.78 mm], [141.42 mm, -141.42 mm], [184.78 mm, -76.54 mm]]) }
+  sketch ring3 on xy(60 mm) { outline = polygon([[225 mm, 0 mm], [207.87 mm, 86.1 mm], [159.1 mm, 159.1 mm], [86.1 mm, 207.87 mm], [0 mm, 225 mm], [-86.1 mm, 207.87 mm], [-159.1 mm, 159.1 mm], [-207.87 mm, 86.1 mm], [-225 mm, 0 mm], [-207.87 mm, -86.1 mm], [-159.1 mm, -159.1 mm], [-86.1 mm, -207.87 mm], [-0 mm, -225 mm], [86.1 mm, -207.87 mm], [159.1 mm, -159.1 mm], [207.87 mm, -86.1 mm]]) }
+  sketch ring4 on xy(85 mm) { outline = polygon([[225 mm, 0 mm], [207.87 mm, 86.1 mm], [159.1 mm, 159.1 mm], [86.1 mm, 207.87 mm], [0 mm, 225 mm], [-86.1 mm, 207.87 mm], [-159.1 mm, 159.1 mm], [-207.87 mm, 86.1 mm], [-225 mm, 0 mm], [-207.87 mm, -86.1 mm], [-159.1 mm, -159.1 mm], [-86.1 mm, -207.87 mm], [-0 mm, -225 mm], [86.1 mm, -207.87 mm], [159.1 mm, -159.1 mm], [207.87 mm, -86.1 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch ring8 on xy(73 mm) { outline = polygon([[205 mm, 0 mm], [189.4 mm, 78.45 mm], [144.96 mm, 144.96 mm], [78.45 mm, 189.4 mm], [0 mm, 205 mm], [-78.45 mm, 189.4 mm], [-144.96 mm, 144.96 mm], [-189.4 mm, 78.45 mm], [-205 mm, 0 mm], [-189.4 mm, -78.45 mm], [-144.96 mm, -144.96 mm], [-78.45 mm, -189.4 mm], [-0 mm, -205 mm], [78.45 mm, -189.4 mm], [144.96 mm, -144.96 mm], [189.4 mm, -78.45 mm]]) }
+  sketch ring9 on xy(90 mm) { outline = polygon([[212 mm, 0 mm], [195.86 mm, 81.13 mm], [149.91 mm, 149.91 mm], [81.13 mm, 195.86 mm], [0 mm, 212 mm], [-81.13 mm, 195.86 mm], [-149.91 mm, 149.91 mm], [-195.86 mm, 81.13 mm], [-212 mm, 0 mm], [-195.86 mm, -81.13 mm], [-149.91 mm, -149.91 mm], [-81.13 mm, -195.86 mm], [-0 mm, -212 mm], [81.13 mm, -195.86 mm], [149.91 mm, -149.91 mm], [195.86 mm, -81.13 mm]]) }
+  hollow10 = cut(loft: [ring8, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

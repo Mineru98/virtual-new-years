@@ -1,0 +1,18 @@
+partdown 3
+part "Chestnut grill" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6b6d70"
+  made by weld
+
+  // 군밤 석쇠: 테와 철망, 긴 손잡이.
+  sketch plan1 on xy(445 mm) { whole = polygon([[215 mm, 0 mm], [190.37 mm, 99.92 mm], [122.13 mm, 176.94 mm], [25.92 mm, 213.43 mm], [-76.24 mm, 201.03 mm], [-160.93 mm, 142.57 mm], [-208.75 mm, 51.45 mm], [-208.75 mm, -51.45 mm], [-160.93 mm, -142.57 mm], [-76.24 mm, -201.03 mm], [25.92 mm, -213.43 mm], [122.13 mm, -176.94 mm], [190.37 mm, -99.92 mm]])
+    gaps = polygon([[205 mm, 0 mm], [181.52 mm, 95.27 mm], [116.45 mm, 168.71 mm], [24.71 mm, 203.51 mm], [-72.69 mm, 191.68 mm], [-153.44 mm, 135.94 mm], [-199.04 mm, 49.06 mm], [-199.04 mm, -49.06 mm], [-153.44 mm, -135.94 mm], [-72.69 mm, -191.68 mm], [24.71 mm, -203.51 mm], [116.45 mm, -168.71 mm], [181.52 mm, -95.27 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 28 mm)
+  frame start3 = place(origin: [150 mm, -150 mm, 455 mm], z: [0.7039848817, -0.7039848817, 0.0938646509], x: [0.7071067812, 0.7071067812, -0])
+  sketch cross4 on start3 { outline = polygon([[9 mm, 0 mm], [2.78 mm, 8.56 mm], [-7.28 mm, 5.29 mm], [-7.28 mm, -5.29 mm], [2.78 mm, -8.56 mm]]) }
+  run5 = sweep(cross4, along: [[150 mm, -150 mm, 455 mm], [300 mm, -300 mm, 475 mm], [400 mm, -400 mm, 490 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

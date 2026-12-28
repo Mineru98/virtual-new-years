@@ -1,0 +1,21 @@
+partdown 3
+part "Teacup" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#f1ede4"
+  made by mold then "firing"
+
+  // 찻잔과 손잡이.
+  sketch ring1 on xy(8 mm) { outline = polygon([[18 mm, 0 mm], [15.59 mm, 9 mm], [9 mm, 15.59 mm], [0 mm, 18 mm], [-9 mm, 15.59 mm], [-15.59 mm, 9 mm], [-18 mm, 0 mm], [-15.59 mm, -9 mm], [-9 mm, -15.59 mm], [-0 mm, -18 mm], [9 mm, -15.59 mm], [15.59 mm, -9 mm]]) }
+  sketch ring2 on xy(26 mm) { outline = polygon([[32 mm, 0 mm], [27.71 mm, 16 mm], [16 mm, 27.71 mm], [0 mm, 32 mm], [-16 mm, 27.71 mm], [-27.71 mm, 16 mm], [-32 mm, 0 mm], [-27.71 mm, -16 mm], [-16 mm, -27.71 mm], [-0 mm, -32 mm], [16 mm, -27.71 mm], [27.71 mm, -16 mm]]) }
+  sketch ring3 on xy(52 mm) { outline = polygon([[37 mm, 0 mm], [32.04 mm, 18.5 mm], [18.5 mm, 32.04 mm], [0 mm, 37 mm], [-18.5 mm, 32.04 mm], [-32.04 mm, 18.5 mm], [-37 mm, 0 mm], [-32.04 mm, -18.5 mm], [-18.5 mm, -32.04 mm], [-0 mm, -37 mm], [18.5 mm, -32.04 mm], [32.04 mm, -18.5 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(26 mm) { outline = polygon([[22 mm, 0 mm], [19.05 mm, 11 mm], [11 mm, 19.05 mm], [0 mm, 22 mm], [-11 mm, 19.05 mm], [-19.05 mm, 11 mm], [-22 mm, 0 mm], [-19.05 mm, -11 mm], [-11 mm, -19.05 mm], [-0 mm, -22 mm], [11 mm, -19.05 mm], [19.05 mm, -11 mm]]) }
+  sketch ring7 on xy(55 mm) { outline = polygon([[34.5 mm, 0 mm], [29.88 mm, 17.25 mm], [17.25 mm, 29.88 mm], [0 mm, 34.5 mm], [-17.25 mm, 29.88 mm], [-29.88 mm, 17.25 mm], [-34.5 mm, 0 mm], [-29.88 mm, -17.25 mm], [-17.25 mm, -29.88 mm], [-0 mm, -34.5 mm], [17.25 mm, -29.88 mm], [29.88 mm, -17.25 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+  frame start9 = place(origin: [32 mm, 0 mm, 44 mm], z: [0.9987523389, 0, 0.0499376169], x: [0.0499376169, 0, -0.9987523389])
+  sketch cross10 on start9 { outline = polygon([[3.5 mm, 0 mm], [0 mm, 3.5 mm], [-3.5 mm, 0 mm], [-0 mm, -3.5 mm]]) }
+  run11 = sweep(cross10, along: [[32 mm, 0 mm, 44 mm], [52 mm, 0 mm, 45 mm], [54 mm, 0 mm, 30 mm], [28 mm, 0 mm, 22 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

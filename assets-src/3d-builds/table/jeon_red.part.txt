@@ -1,0 +1,12 @@
+partdown 3
+part "Chili slice" {
+  material "Food" (density: 1000 kg/m3)
+  color "#c23a2a"
+  made by cut
+
+  // 붉은 고추 고명.
+  sketch plan1 on xy(10.5 mm) { outline = polygon([[6.5 mm, 0 mm], [2.01 mm, 6.18 mm], [-5.26 mm, 3.82 mm], [-5.26 mm, -3.82 mm], [2.01 mm, -6.18 mm]]) }
+  block2 = extrude(plan1, 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

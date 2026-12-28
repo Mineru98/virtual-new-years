@@ -1,0 +1,12 @@
+partdown 3
+part "Front tower core" {
+  material "Ice" (density: 917 kg/m3)
+  color "#8fc3dc"
+  made by cast
+
+  // 탑의 속: 여덟 모.
+  sketch plan1 on xy(-400 mm) { outline = polygon([[1201.04 mm, 497.49 mm], [497.49 mm, 1201.04 mm], [-497.49 mm, 1201.04 mm], [-1201.04 mm, 497.49 mm], [-1201.04 mm, -497.49 mm], [-497.49 mm, -1201.04 mm], [497.49 mm, -1201.04 mm], [1201.04 mm, -497.49 mm]]) }
+  block2 = extrude(plan1, 6400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

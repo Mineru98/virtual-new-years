@@ -1,0 +1,15 @@
+partdown 3
+part "Ice merlon" {
+  material "Ice" (density: 917 kg/m3)
+  color "#dff1f9"
+  made by cast then cut
+
+  // 성벽 위의 네모난 얼음.
+  sketch low on xy(-20 mm) { outline = rect(420 mm, 300 mm) }
+  sketch mid on xy(400 mm) { outline = rect(420 mm, 300 mm) }
+  sketch top on xy(450 mm) { outline = rect(330 mm, 210 mm) }
+  body = loft([low, mid])
+  bevel = loft([mid, top])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

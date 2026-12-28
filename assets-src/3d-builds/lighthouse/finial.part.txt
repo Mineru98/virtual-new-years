@@ -1,0 +1,10 @@
+partdown 3
+part "Vent ball and lightning rod" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#6d2620"
+  made by cast
+
+  sketch half on xz { ball = path([0, 13780 mm], line([240 mm, 13780 mm]), line([240 mm, 13850 mm]), line([120 mm, 13880 mm]), arc([80 mm, 14200 mm], through: [205 mm, 14040 mm]), line([60 mm, 14260 mm]), line([26 mm, 14290 mm]), line([12 mm, 15000 mm]), line([0, 15000 mm])) }
+  finial = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Lantern room frame" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#8f2f26"
+  made by cast
+
+  // Sill, twelve uprights, a middle bar and a head ring that hold the glass.
+  sketch sill_plan on xy(11150 mm) { ring = ngon(12, across: 2470 mm, turn: 15 deg) - ngon(12, across: 1900 mm, turn: 15 deg) }
+  sill = extrude(sill_plan, 90 mm)
+  sketch mid_plan on xy(11970 mm) { ring = ngon(12, across: 2290 mm, turn: 15 deg) - ngon(12, across: 2170 mm, turn: 15 deg) }
+  mid = extrude(mid_plan, 45 mm)
+  sketch head_plan on xy(12720 mm) { ring = ngon(12, across: 2420 mm, turn: 15 deg) - ngon(12, across: 1900 mm, turn: 15 deg) }
+  head = extrude(head_plan, 170 mm)
+  sketch m_plan on xy(11200 mm) { m = spin(turn(rect(70 mm, 70 mm, center: [0, -1155 mm]), 15 deg), count: 12) }
+  m = extrude(m_plan, 1560 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

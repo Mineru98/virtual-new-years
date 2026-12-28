@@ -1,0 +1,17 @@
+partdown 3
+part "Bell" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d9ab45"
+  made by spin
+
+  // 방울.
+  sketch ring1 on xy(-18 mm) { outline = polygon([[8 mm, 0 mm], [6.13 mm, 5.14 mm], [1.39 mm, 7.88 mm], [-4 mm, 6.93 mm], [-7.52 mm, 2.74 mm], [-7.52 mm, -2.74 mm], [-4 mm, -6.93 mm], [1.39 mm, -7.88 mm], [6.13 mm, -5.14 mm]]) }
+  sketch ring2 on xy(-8 mm) { outline = polygon([[23 mm, 0 mm], [17.62 mm, 14.78 mm], [3.99 mm, 22.65 mm], [-11.5 mm, 19.92 mm], [-21.61 mm, 7.87 mm], [-21.61 mm, -7.87 mm], [-11.5 mm, -19.92 mm], [3.99 mm, -22.65 mm], [17.62 mm, -14.78 mm]]) }
+  sketch ring3 on xy(6 mm) { outline = polygon([[24 mm, 0 mm], [18.39 mm, 15.43 mm], [4.17 mm, 23.64 mm], [-12 mm, 20.78 mm], [-22.55 mm, 8.21 mm], [-22.55 mm, -8.21 mm], [-12 mm, -20.78 mm], [4.17 mm, -23.64 mm], [18.39 mm, -15.43 mm]]) }
+  sketch ring4 on xy(22 mm) { outline = polygon([[8 mm, 0 mm], [6.13 mm, 5.14 mm], [1.39 mm, 7.88 mm], [-4 mm, 6.93 mm], [-7.52 mm, 2.74 mm], [-7.52 mm, -2.74 mm], [-4 mm, -6.93 mm], [1.39 mm, -7.88 mm], [6.13 mm, -5.14 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

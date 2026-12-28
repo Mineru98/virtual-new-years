@@ -1,0 +1,18 @@
+partdown 3
+part "Cabin door" {
+  material "6061-T6"
+  color "#f6d9b0"
+  made by form then coat
+
+  // A waist-high door in the front, with a sun badge and a pull.
+  frame front_at = place(origin: [0, -660.0 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch leaf_plan on front_at { o = rect(784 mm, 780 mm, center: [0, -1880 mm], corner: 40 mm) }
+  leaf = extrude(leaf_plan, 48 mm)
+  sketch badge_plan on front_at { o = move(ngon(14, across: 300 mm), by: [0, -1860 mm]) - rect(500 mm, 300 mm, center: [0, -2050 mm]) }
+  badge = extrude(badge_plan, 62 mm)
+  sketch wave_plan on front_at { o = rect(420 mm, 34 mm, center: [0, -1932 mm]) + rect(300 mm, 34 mm, center: [0, -1994 mm]) }
+  wave = extrude(wave_plan, 62 mm)
+  sketch pull_plan on front_at { o = rect(30 mm, 150 mm, center: [310 mm, -1650 mm]) }
+  pull = extrude(pull_plan, 90 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

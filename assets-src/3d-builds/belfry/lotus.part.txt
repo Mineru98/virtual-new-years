@@ -1,0 +1,17 @@
+partdown 3
+part "Lotus where the bell is struck" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#a3844c"
+  made by cast
+
+  // Eight petals round a seed head, on a flat disc. It faces -Y.
+  sketch disc_plan on xz(-40 mm) { disc = ngon(20, across: 380 mm) }
+  disc = extrude(disc_plan, 58 mm)
+  sketch petals_plan on xz(10 mm) { petals = spin(polygon([[66 mm, 0], [114.0 mm, 40 mm], [156 mm, 29 mm], [178 mm, 0], [156 mm, -29 mm], [114.0 mm, -40 mm]]), count: 8) }
+  petals = extrude(petals_plan, 22 mm)
+  soft = chamfer(edges(petals.end), 9 mm)
+  sketch head_plan on xz(10 mm) { head = ngon(12, across: 118 mm) }
+  head = extrude(head_plan, 30 mm)
+  soft_too = chamfer(edges(head.end), 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

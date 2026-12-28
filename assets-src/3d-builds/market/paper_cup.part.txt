@@ -1,0 +1,18 @@
+partdown 3
+part "Paper cups" {
+  material "Paper" (density: 700 kg/m3)
+  color "#f3efe6"
+  made by papercraft
+
+  // 종이컵 탑.
+  sketch ring1 on xy(0 mm) { outline = polygon([[26 mm, 0 mm], [19.92 mm, 16.71 mm], [4.51 mm, 25.61 mm], [-13 mm, 22.52 mm], [-24.43 mm, 8.89 mm], [-24.43 mm, -8.89 mm], [-13 mm, -22.52 mm], [4.51 mm, -25.61 mm], [19.92 mm, -16.71 mm]]) }
+  sketch ring2 on xy(75 mm) { outline = polygon([[36 mm, 0 mm], [27.58 mm, 23.14 mm], [6.25 mm, 35.45 mm], [-18 mm, 31.18 mm], [-33.83 mm, 12.31 mm], [-33.83 mm, -12.31 mm], [-18 mm, -31.18 mm], [6.25 mm, -35.45 mm], [27.58 mm, -23.14 mm]]) }
+  sketch ring3 on xy(200 mm) { outline = polygon([[36 mm, 0 mm], [27.58 mm, 23.14 mm], [6.25 mm, 35.45 mm], [-18 mm, 31.18 mm], [-33.83 mm, 12.31 mm], [-33.83 mm, -12.31 mm], [-18 mm, -31.18 mm], [6.25 mm, -35.45 mm], [27.58 mm, -23.14 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(150 mm) { outline = polygon([[26 mm, 0 mm], [19.92 mm, 16.71 mm], [4.51 mm, 25.61 mm], [-13 mm, 22.52 mm], [-24.43 mm, 8.89 mm], [-24.43 mm, -8.89 mm], [-13 mm, -22.52 mm], [4.51 mm, -25.61 mm], [19.92 mm, -16.71 mm]]) }
+  sketch ring7 on xy(210 mm) { outline = polygon([[33 mm, 0 mm], [25.28 mm, 21.21 mm], [5.73 mm, 32.5 mm], [-16.5 mm, 28.58 mm], [-31.01 mm, 11.29 mm], [-31.01 mm, -11.29 mm], [-16.5 mm, -28.58 mm], [5.73 mm, -32.5 mm], [25.28 mm, -21.21 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

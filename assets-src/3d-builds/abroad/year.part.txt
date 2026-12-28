@@ -1,0 +1,12 @@
+partdown 3
+part "Year sign 2027" {
+  material "Ice" (density: 917 kg/m3)
+  color "#f7fdff"
+  made by cast then cut
+
+  // 아치 위에 얼음으로 새긴 숫자 2027.
+  sketch digits on xz(2750.00 mm) { digits = text("2027", height: 560 mm, font: bold, at: [0, 4330 mm], align: center) }
+  relief = extrude(digits, 110 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

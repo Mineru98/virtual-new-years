@@ -1,0 +1,12 @@
+partdown 3
+part "Stone plinth" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a49c92"
+  made by carve
+
+  // 기단: 집을 받치는 돌 단.
+  sketch plan1 on xy(-400 mm) { outline = rect(7700 mm, 4200 mm, center: [0 mm, -150 mm]) }
+  block2 = extrude(plan1, 628 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Fork" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d7dadc"
+  made by stamp
+
+  // 작은 포크.
+  sketch plan1 on xy(0 mm) { outline = rect(6 mm, 80 mm, center: [0 mm, -20 mm]) }
+  block2 = extrude(plan1, 3.5 mm)
+  sketch plan3 on xy(0 mm) { outline = polygon([[-4 mm, 18 mm], [4 mm, 18 mm], [9 mm, 32 mm], [9 mm, 62 mm], [5 mm, 62 mm], [5 mm, 38 mm], [-5 mm, 38 mm], [-5 mm, 62 mm], [-9 mm, 62 mm], [-9 mm, 32 mm]]) }
+  block4 = extrude(plan3, 3.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

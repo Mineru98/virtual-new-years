@@ -1,0 +1,36 @@
+partdown 3
+part "Round tile rows of the side slope" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#4a4f55"
+  made by mold then "firing"
+
+  frame start1 = place(origin: [4480.09 mm, -150 mm, 2660.15 mm], z: [-0.9024881765, 0, 0.4307146286], x: [0, -1, 0])
+  sketch cross2 on start1 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run3 = sweep(cross2, along: [[4480.09 mm, -150 mm, 2660.15 mm], [3765.29 mm, -150 mm, 3001.29 mm], [2780 mm, -150 mm, 3593.36 mm]], bend: 0)
+  frame start4 = place(origin: [4481.54 mm, -450 mm, 2662.61 mm], z: [-0.9029444884, 0, 0.4297571998], x: [0, -1, 0])
+  sketch cross5 on start4 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run6 = sweep(cross5, along: [[4481.54 mm, -450 mm, 2662.61 mm], [3766.13 mm, -450 mm, 3003.11 mm], [2780 mm, -450 mm, 3593.36 mm]], bend: 0)
+  frame start7 = place(origin: [4485.8 mm, -750 mm, 2669.9 mm], z: [-0.904296244, 0, 0.4269054968], x: [0, -1, 0])
+  sketch cross8 on start7 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run9 = sweep(cross8, along: [[4485.8 mm, -750 mm, 2669.9 mm], [3768.6 mm, -750 mm, 3008.48 mm], [2780 mm, -750 mm, 3593.36 mm]], bend: 0)
+  frame start10 = place(origin: [4493.91 mm, -1050 mm, 2684.03 mm], z: [-0.9069267152, 0, 0.4212884204], x: [0, -1, 0])
+  sketch cross11 on start10 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run12 = sweep(cross11, along: [[4493.91 mm, -1050 mm, 2684.03 mm], [3773.3 mm, -1050 mm, 3018.77 mm], [2780 mm, -1050 mm, 3593.36 mm]], bend: 0)
+  frame start13 = place(origin: [4506.73 mm, -1350 mm, 2707.08 mm], z: [-0.9137458733, 0, 0.4062862033], x: [0, -1, 0])
+  sketch cross14 on start13 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run15 = sweep(cross14, along: [[4506.73 mm, -1350 mm, 2707.08 mm], [3898.46 mm, -1350 mm, 2977.54 mm], [3060 mm, -1350 mm, 3420.75 mm]], bend: 0)
+  frame start16 = place(origin: [4525.04 mm, -1650 mm, 2741.48 mm], z: [-0.9227823719, 0, 0.3853215465], x: [0, -1, 0])
+  sketch cross17 on start16 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run18 = sweep(cross17, along: [[4525.04 mm, -1650 mm, 2741.48 mm], [4035.2 mm, -1650 mm, 2946.02 mm], [3360 mm, -1650 mm, 3270.02 mm]], bend: 0)
+  frame start19 = place(origin: [4549.55 mm, -1950 mm, 2790.31 mm], z: [-0.9359202774, 0, 0.3522119169], x: [0, -1, 0])
+  sketch cross20 on start19 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run21 = sweep(cross20, along: [[4549.55 mm, -1950 mm, 2790.31 mm], [4175.54 mm, -1950 mm, 2931.06 mm], [3660 mm, -1950 mm, 3154.68 mm]], bend: 0)
+  frame start22 = place(origin: [4580.89 mm, -2250 mm, 2857.52 mm], z: [-0.9586661198, 0, 0.2845334264], x: [0, -1, 0])
+  sketch cross23 on start22 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run24 = sweep(cross23, along: [[4580.89 mm, -2250 mm, 2857.52 mm], [4319.84 mm, -2250 mm, 2935 mm], [3960 mm, -2250 mm, 3074.74 mm]], bend: 0)
+  frame start25 = place(origin: [4619.7 mm, -2550 mm, 2942.21 mm], z: [-0.993183288, 0, 0.1165631008], x: [0, -1, 0])
+  sketch cross26 on start25 { outline = polygon([[-74 mm, -30 mm], [-45.88 mm, 66 mm], [45.88 mm, 66 mm], [74 mm, -30 mm]]) }
+  run27 = sweep(cross26, along: [[4619.7 mm, -2550 mm, 2942.21 mm], [4468.46 mm, -2550 mm, 2959.96 mm], [4260 mm, -2550 mm, 3030.18 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

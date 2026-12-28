@@ -1,0 +1,13 @@
+partdown 3
+part "Post box door" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#d3423a"
+  made by cast
+
+  // 편지를 꺼내는 문.
+  sketch plan1 on xy(260 mm) { outline = rect(270 mm, 97 mm, center: [0 mm, -168.5 mm]) }
+  block2 = extrude(plan1, 310 mm)
+  edge3 = chamfer(edges(block2.front), 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

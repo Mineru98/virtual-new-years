@@ -1,0 +1,22 @@
+partdown 3
+part "Paving stones" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#b0a797"
+  made by cast
+
+  // Square pavers, and a round sunken basin under the bell that deepens its sound.
+  sketch bed_plan on xy(700 mm) { o = rect(7600 mm, 7600 mm) - ngon(24, across: 1720 mm) }
+  bed = extrude(bed_plan, 180 mm)
+  sketch paver_plan on xy(870 mm) {
+    all = repeat(rect(918 mm, 918 mm), at: grid(center: [0, 0], count: [8, 8], step: [932 mm, 932 mm]))
+    hole = ngon(24, across: 1960 mm)
+    pavers = all - hole
+  }
+  pavers = extrude(paver_plan, 30 mm)
+  sketch rim_plan on xy(860 mm) { rim = ngon(24, across: 1970 mm) - ngon(24, across: 1600 mm) }
+  rim = extrude(rim_plan, 62 mm)
+  soft = chamfer(edges(rim.end), 18 mm)
+  sketch basin_plan on xy(640 mm) { o = ngon(24, across: 1700 mm) }
+  basin = extrude(basin_plan, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

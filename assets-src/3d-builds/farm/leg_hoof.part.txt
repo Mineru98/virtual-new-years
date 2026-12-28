@@ -1,0 +1,15 @@
+partdown 3
+part "Hoof" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#5c4538"
+  made by "growing"
+
+  // 발굽.
+  sketch ring1 on xy(-286 mm) { outline = polygon([[31 mm, 0 mm], [23.75 mm, 19.93 mm], [5.38 mm, 30.53 mm], [-15.5 mm, 26.85 mm], [-29.13 mm, 10.6 mm], [-29.13 mm, -10.6 mm], [-15.5 mm, -26.85 mm], [5.38 mm, -30.53 mm], [23.75 mm, -19.93 mm]]) }
+  sketch ring2 on xy(-330 mm) { outline = polygon([[38 mm, 0 mm], [29.11 mm, 24.43 mm], [6.6 mm, 37.42 mm], [-19 mm, 32.91 mm], [-35.71 mm, 13 mm], [-35.71 mm, -13 mm], [-19 mm, -32.91 mm], [6.6 mm, -37.42 mm], [29.11 mm, -24.43 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch hole4 on xy(-290 mm) { outline = rect(8 mm, 38 mm, center: [0 mm, -31 mm]) }
+  gap5 = cut(hole4, depth: 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Snow on rock" {
+  material "Snow" (density: 300 kg/m3)
+  color "#f3f6fa"
+  made by "snowfall"
+
+  // 바위 위에 소복이 쌓인 눈: 같은 바위 모양을 두껍게 부풀린 뒤 윗부분만 남겼다.
+  snow = sculpt([
+    ball([0, 0, 108 mm], d: [560 mm, 480 mm, 435 mm]),
+    ball([90 mm, -48 mm, 84 mm], d: [482 mm, 432 mm, 330 mm]),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -19.4 deg, -8.4 deg], at: [780 mm, -116 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -5.4 deg, 57.7 deg], at: [410 mm, 650 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -7.4 deg, 118.3 deg], at: [-370 mm, 689 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -11.3 deg, 153.0 deg], at: [-710 mm, 361 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -17.3 deg, 196.2 deg], at: [-753 mm, -219 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -4.3 deg, 248.9 deg], at: [-275 mm, -714 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1120 mm, 1120 mm), 1120 mm, on: yz, turn: [0, -18.4 deg, 305.7 deg], at: [453 mm, -630 mm, 105 mm]), blend: 24 mm),
+    cut(slab(rect(1680 mm, 1680 mm), 300 mm, on: xy, turn: [-7.0 deg, -4.3 deg, 0], at: [0, 0, 441 mm]), blend: 38 mm),
+    raise(ball([0, 0, 120 mm], d: 1680 mm), by: 17 mm, rough: 144 mm),
+    raise(ball([0, 0, 285 mm], d: 1120 mm), by: 37 mm),
+    cut(slab(rect(1680 mm, 1680 mm), 600 mm, on: xy, turn: [13.8 deg, -12.2 deg, 0], at: [0, 0, -78 mm]), blend: 30 mm)
+  ], blend: 96 mm, detail: 10.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

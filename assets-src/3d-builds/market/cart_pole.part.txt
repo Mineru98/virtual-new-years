@@ -1,0 +1,30 @@
+partdown 3
+part "Awning poles" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6d7072"
+  made by cut then weld
+
+  // 차양 기둥과 가로대.
+  sketch plan1 on xy(840 mm) { outline = rect(32 mm, 32 mm, center: [-900 mm, 396 mm]) }
+  block2 = extrude(plan1, 1370 mm)
+  sketch plan3 on xy(840 mm) { outline = rect(32 mm, 32 mm, center: [-900 mm, -434 mm]) }
+  block4 = extrude(plan3, 1230 mm)
+  sketch plan5 on xy(840 mm) { outline = rect(32 mm, 32 mm, center: [900 mm, 396 mm]) }
+  block6 = extrude(plan5, 1370 mm)
+  sketch plan7 on xy(840 mm) { outline = rect(32 mm, 32 mm, center: [900 mm, -434 mm]) }
+  block8 = extrude(plan7, 1230 mm)
+  sketch plan9 on xy(2170 mm) { outline = rect(1860 mm, 28 mm, center: [0 mm, 396 mm]) }
+  block10 = extrude(plan9, 30 mm)
+  sketch plan11 on xy(2030 mm) { outline = rect(1860 mm, 28 mm, center: [0 mm, -434 mm]) }
+  block12 = extrude(plan11, 30 mm)
+  sketch plan13 on xy(2130 mm) { outline = rect(1860 mm, 28 mm, center: [0 mm, -36 mm]) }
+  block14 = extrude(plan13, 28 mm)
+  frame start15 = place(origin: [-900 mm, 400 mm, 2185 mm], z: [0, -0.9967037682, -0.0811270509], x: [1, 0, -0])
+  sketch cross16 on start15 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run17 = sweep(cross16, along: [[-900 mm, 400 mm, 2185 mm], [-900 mm, -30 mm, 2150 mm], [-900 mm, -434 mm, 2045 mm]], bend: 0)
+  frame start18 = place(origin: [900 mm, 400 mm, 2185 mm], z: [0, -0.9967037682, -0.0811270509], x: [1, 0, -0])
+  sketch cross19 on start18 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run20 = sweep(cross19, along: [[900 mm, 400 mm, 2185 mm], [900 mm, -30 mm, 2150 mm], [900 mm, -434 mm, 2045 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

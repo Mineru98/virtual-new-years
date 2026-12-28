@@ -1,0 +1,33 @@
+partdown 3
+part "Sun ring" {
+  material "Mulberry paper" (density: 400 kg/m3)
+  color "#e2452f"
+  made by cut then glue
+
+  // 구멍을 두른 붉은 해와 햇살.
+  sketch plan1 on xz(1.2 mm) { whole = polygon([[165 mm, 0 mm], [156.92 mm, 50.99 mm], [133.49 mm, 96.98 mm], [96.98 mm, 133.49 mm], [50.99 mm, 156.92 mm], [0 mm, 165 mm], [-50.99 mm, 156.92 mm], [-96.98 mm, 133.49 mm], [-133.49 mm, 96.98 mm], [-156.92 mm, 50.99 mm], [-165 mm, 0 mm], [-156.92 mm, -50.99 mm], [-133.49 mm, -96.98 mm], [-96.98 mm, -133.49 mm], [-50.99 mm, -156.92 mm], [-0 mm, -165 mm], [50.99 mm, -156.92 mm], [96.98 mm, -133.49 mm], [133.49 mm, -96.98 mm], [156.92 mm, -50.99 mm]])
+    gaps = polygon([[75 mm, 0 mm], [69.29 mm, 28.7 mm], [53.03 mm, 53.03 mm], [28.7 mm, 69.29 mm], [0 mm, 75 mm], [-28.7 mm, 69.29 mm], [-53.03 mm, 53.03 mm], [-69.29 mm, 28.7 mm], [-75 mm, 0 mm], [-69.29 mm, -28.7 mm], [-53.03 mm, -53.03 mm], [-28.7 mm, -69.29 mm], [-0 mm, -75 mm], [28.7 mm, -69.29 mm], [53.03 mm, -53.03 mm], [69.29 mm, -28.7 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 1.2 mm)
+  sketch plan3 on xz(1.2 mm) { outline = polygon([[185.23 mm, -42.32 mm], [231.54 mm, -45.64 mm], [235.16 mm, -19.95 mm], [189.72 mm, -10.37 mm]]) }
+  block4 = extrude(plan3, 1.2 mm)
+  sketch plan5 on xz(1.2 mm) { outline = polygon([[186.1 mm, 38.3 mm], [254.92 mm, 60.49 mm], [246.74 mm, 88.11 mm], [176.94 mm, 69.23 mm]]) }
+  block6 = extrude(plan5, 1.2 mm)
+  sketch plan7 on xz(1.2 mm) { outline = polygon([[153.46 mm, 112.03 mm], [186.35 mm, 144.8 mm], [169.33 mm, 164.39 mm], [132.29 mm, 136.38 mm]]) }
+  block8 = extrude(plan7, 1.2 mm)
+  sketch plan9 on xz(1.2 mm) { outline = polygon([[93.19 mm, 165.58 mm], [121.59 mm, 232.08 mm], [95.38 mm, 244.02 mm], [63.83 mm, 178.96 mm]]) }
+  block10 = extrude(plan9, 1.2 mm)
+  sketch plan11 on xz(1.2 mm) { outline = polygon([[16.13 mm, 189.31 mm], [12.97 mm, 235.64 mm], [-12.97 mm, 235.64 mm], [-16.13 mm, 189.31 mm]]) }
+  block12 = extrude(plan11, 1.2 mm)
+  sketch plan13 on xz(1.2 mm) { outline = polygon([[-63.83 mm, 178.96 mm], [-95.38 mm, 244.02 mm], [-121.59 mm, 232.08 mm], [-93.19 mm, 165.58 mm]]) }
+  block14 = extrude(plan13, 1.2 mm)
+  sketch plan15 on xz(1.2 mm) { outline = polygon([[-132.29 mm, 136.38 mm], [-169.33 mm, 164.39 mm], [-186.35 mm, 144.8 mm], [-153.46 mm, 112.03 mm]]) }
+  block16 = extrude(plan15, 1.2 mm)
+  sketch plan17 on xz(1.2 mm) { outline = polygon([[-176.94 mm, 69.23 mm], [-246.74 mm, 88.11 mm], [-254.92 mm, 60.49 mm], [-186.1 mm, 38.3 mm]]) }
+  block18 = extrude(plan17, 1.2 mm)
+  sketch plan19 on xz(1.2 mm) { outline = polygon([[-189.72 mm, -10.37 mm], [-235.16 mm, -19.95 mm], [-231.54 mm, -45.64 mm], [-185.23 mm, -42.32 mm]]) }
+  block20 = extrude(plan19, 1.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

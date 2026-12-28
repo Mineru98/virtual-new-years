@@ -1,0 +1,13 @@
+partdown 3
+part "Straw rope" {
+  material "Rice straw" (density: 200 kg/m3)
+  color "#d8bd84"
+  made by "twisting"
+
+  // 새해에 매다는 굵은 짚 줄.
+  frame start1 = place(origin: [-1300 mm, -120 mm, 2980 mm], z: [0.9656157585, 0, -0.2599734734], x: [-0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[58 mm, 0 mm], [36.16 mm, 45.35 mm], [-12.91 mm, 56.55 mm], [-52.26 mm, 25.17 mm], [-52.26 mm, -25.17 mm], [-12.91 mm, -56.55 mm], [36.16 mm, -45.35 mm]]) }
+  run3 = sweep(cross2, along: [[-1300 mm, -120 mm, 2980 mm], [-975 mm, -120 mm, 2892.5 mm], [-650 mm, -120 mm, 2830 mm], [-325 mm, -120 mm, 2792.5 mm], [0 mm, -120 mm, 2780 mm], [325 mm, -120 mm, 2792.5 mm], [650 mm, -120 mm, 2830 mm], [975 mm, -120 mm, 2892.5 mm], [1300 mm, -120 mm, 2980 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Pine nut" {
+  material "Food" (density: 1000 kg/m3)
+  color "#f1dfb0"
+  made by "growing"
+
+  // 잣.
+  sketch plan1 on xy(36 mm) { outline = polygon([[5.5 mm, 0 mm], [1.7 mm, 2.85 mm], [-4.45 mm, 1.76 mm], [-4.45 mm, -1.76 mm], [1.7 mm, -2.85 mm]]) }
+  block2 = extrude(plan1, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

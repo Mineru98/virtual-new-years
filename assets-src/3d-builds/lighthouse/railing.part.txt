@@ -1,0 +1,21 @@
+partdown 3
+part "Gallery railing" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3d474d"
+  made by forge then weld
+
+  sketch rail_plan on xy(11500 mm) { ring = ngon(48, across: 4104 mm) - ngon(48, across: 3976 mm) }
+  rail = extrude(rail_plan, 50 mm)
+  sketch low_plan on xy(10580 mm) { ring = ngon(48, across: 4074 mm) - ngon(48, across: 4006 mm) }
+  low = extrude(low_plan, 34 mm)
+  sketch mid_plan on xy(11330 mm) { ring = ngon(48, across: 4074 mm) - ngon(48, across: 4006 mm) }
+  mid = extrude(mid_plan, 34 mm)
+  sketch posts_plan on xy(10470 mm) { posts = spin(rect(58 mm, 58 mm, center: [0, -2020 mm]), count: 16) }
+  posts = extrude(posts_plan, 1130 mm)
+  sketch bars_plan on xy(10590 mm) {
+    first = spin(turn(rect(22 mm, 22 mm, center: [0, -2020 mm]), 7.5 deg), count: 16)
+    second = spin(turn(rect(22 mm, 22 mm, center: [0, -2020 mm]), 15 deg), count: 16)
+  }
+  bars = extrude(bars_plan, 760 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

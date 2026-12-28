@@ -1,0 +1,28 @@
+partdown 3
+part "Yut marks" {
+  material "Ink" (density: 1000 kg/m3)
+  color "#4a2c1a"
+  made by engrave
+
+  // 등에 새긴 가위표 셋.
+  frame start1 = place(origin: [-34.5 mm, -13.49 mm, 2.35 mm], z: [-0.5335220167, 0.6863070353, 0.4943044719], x: [-0.7895040209, -0.6137453877, 0])
+  sketch cross2 on start1 { outline = polygon([[-1.8 mm, -1.4 mm], [1.8 mm, -1.4 mm], [0 mm, 0.7 mm]]) }
+  run3 = sweep(cross2, along: [[-34.5 mm, -13.49 mm, 2.35 mm], [-41.03 mm, -5.09 mm, 8.4 mm], [-48.97 mm, 5.09 mm, 8.4 mm], [-55.5 mm, 13.49 mm, 2.35 mm]], bend: 0)
+  frame start4 = place(origin: [-55.5 mm, -13.49 mm, 2.35 mm], z: [0.5335220167, 0.6863070353, 0.4943044719], x: [-0.7895040209, 0.6137453877, 0])
+  sketch cross5 on start4 { outline = polygon([[-1.8 mm, -1.4 mm], [1.8 mm, -1.4 mm], [0 mm, 0.7 mm]]) }
+  run6 = sweep(cross5, along: [[-55.5 mm, -13.49 mm, 2.35 mm], [-48.97 mm, -5.09 mm, 8.4 mm], [-41.03 mm, 5.09 mm, 8.4 mm], [-34.5 mm, 13.49 mm, 2.35 mm]], bend: 0)
+  frame start7 = place(origin: [10.5 mm, -13.49 mm, 2.35 mm], z: [-0.5335220167, 0.6863070353, 0.4943044719], x: [-0.7895040209, -0.6137453877, 0])
+  sketch cross8 on start7 { outline = polygon([[-1.8 mm, -1.4 mm], [1.8 mm, -1.4 mm], [0 mm, 0.7 mm]]) }
+  run9 = sweep(cross8, along: [[10.5 mm, -13.49 mm, 2.35 mm], [3.97 mm, -5.09 mm, 8.4 mm], [-3.97 mm, 5.09 mm, 8.4 mm], [-10.5 mm, 13.49 mm, 2.35 mm]], bend: 0)
+  frame start10 = place(origin: [-10.5 mm, -13.49 mm, 2.35 mm], z: [0.5335220167, 0.6863070353, 0.4943044719], x: [-0.7895040209, 0.6137453877, 0])
+  sketch cross11 on start10 { outline = polygon([[-1.8 mm, -1.4 mm], [1.8 mm, -1.4 mm], [0 mm, 0.7 mm]]) }
+  run12 = sweep(cross11, along: [[-10.5 mm, -13.49 mm, 2.35 mm], [-3.97 mm, -5.09 mm, 8.4 mm], [3.97 mm, 5.09 mm, 8.4 mm], [10.5 mm, 13.49 mm, 2.35 mm]], bend: 0)
+  frame start13 = place(origin: [55.5 mm, -13.49 mm, 2.35 mm], z: [-0.5335220167, 0.6863070353, 0.4943044719], x: [-0.7895040209, -0.6137453877, 0])
+  sketch cross14 on start13 { outline = polygon([[-1.8 mm, -1.4 mm], [1.8 mm, -1.4 mm], [0 mm, 0.7 mm]]) }
+  run15 = sweep(cross14, along: [[55.5 mm, -13.49 mm, 2.35 mm], [48.97 mm, -5.09 mm, 8.4 mm], [41.03 mm, 5.09 mm, 8.4 mm], [34.5 mm, 13.49 mm, 2.35 mm]], bend: 0)
+  frame start16 = place(origin: [34.5 mm, -13.49 mm, 2.35 mm], z: [0.5335220167, 0.6863070353, 0.4943044719], x: [-0.7895040209, 0.6137453877, 0])
+  sketch cross17 on start16 { outline = polygon([[-1.8 mm, -1.4 mm], [1.8 mm, -1.4 mm], [0 mm, 0.7 mm]]) }
+  run18 = sweep(cross17, along: [[34.5 mm, -13.49 mm, 2.35 mm], [41.03 mm, -5.09 mm, 8.4 mm], [48.97 mm, 5.09 mm, 8.4 mm], [55.5 mm, 13.49 mm, 2.35 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

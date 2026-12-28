@@ -1,0 +1,14 @@
+partdown 3
+part "Cake sponge" {
+  material "Food" (density: 1000 kg/m3)
+  color "#ecc987"
+  made by cast then cut
+
+  // 카스텔라 층.
+  sketch plan1 on xy(4 mm) { outline = polygon([[0 mm, 0 mm], [41 mm, -71.01 mm], [62.82 mm, -52.71 mm], [77.05 mm, -28.05 mm], [82 mm, 0 mm], [77.05 mm, 28.05 mm], [62.82 mm, 52.71 mm], [41 mm, 71.01 mm], [14.24 mm, 80.75 mm], [-14.24 mm, 80.75 mm], [-41 mm, 71.01 mm], [-62.82 mm, 52.71 mm], [-77.05 mm, 28.05 mm], [-82 mm, 0 mm], [-77.05 mm, -28.05 mm], [-62.82 mm, -52.71 mm], [-41 mm, -71.01 mm]]) }
+  block2 = extrude(plan1, 22 mm)
+  sketch plan3 on xy(34 mm) { outline = polygon([[0 mm, 0 mm], [41 mm, -71.01 mm], [62.82 mm, -52.71 mm], [77.05 mm, -28.05 mm], [82 mm, 0 mm], [77.05 mm, 28.05 mm], [62.82 mm, 52.71 mm], [41 mm, 71.01 mm], [14.24 mm, 80.75 mm], [-14.24 mm, 80.75 mm], [-41 mm, 71.01 mm], [-62.82 mm, 52.71 mm], [-77.05 mm, 28.05 mm], [-82 mm, 0 mm], [-77.05 mm, -28.05 mm], [-62.82 mm, -52.71 mm], [-41 mm, -71.01 mm]]) }
+  block4 = extrude(plan3, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

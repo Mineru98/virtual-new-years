@@ -1,0 +1,19 @@
+partdown 3
+part "Hanging ropes" {
+  material "Hemp" (density: 900 kg/m3)
+  color "#d3bd92"
+  made by "twisting"
+
+  // Two ropes, each with a strand on either side of the log, and three turns round it.
+  sketch turns_plan on yz(-625 mm) { o = move(ngon(14, across: 284 mm) - ngon(14, across: 230 mm), by: [0, -1790 mm]) }
+  turns = extrude(turns_plan, 46 mm)
+  more_turns = repeat(turns, count: 3, by: [52 mm, 0, 0])
+  frame near_at = place(origin: [-550 mm, -124 mm, -1790 mm], z: [0.0000000000, 0.0580027419, 0.9983164237], x: [1, 0, 0])
+  sketch near_plan on near_at { o = ngon(5, across: 34 mm) }
+  near_strand = extrude(near_plan, 1793.0 mm)
+  far_strand = mirror(near_strand, across: xz)
+  sketch knot_plan on xy(-150 mm) { o = move(ngon(6, across: 92 mm), by: [-550 mm, 0]) }
+  knot = extrude(knot_plan, 150 mm)
+  other = mirror(turns + more_turns + near_strand + far_strand + knot, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

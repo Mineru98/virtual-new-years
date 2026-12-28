@@ -1,0 +1,19 @@
+partdown 3
+part "Cabin posts and rails" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f7f3ea"
+  made by bend then weld then coat
+
+  // Four posts, a rounded rail at the waist, and the arch that hangs the cabin from its pin.
+  sketch posts_plan on xy(-2300 mm) { o = repeat(rect(56 mm, 56 mm), at: [[685.0 mm, 615.0 mm], [-685.0 mm, 615.0 mm], [685.0 mm, -615.0 mm], [-685.0 mm, -615.0 mm]]) }
+  posts = extrude(posts_plan, 1850 mm)
+  sketch rail_plan on xy(-1485 mm) { o = rect(1560 mm, 1420 mm, corner: 200 mm) - rect(1428 mm, 1288 mm, corner: 140 mm) }
+  rail = extrude(rail_plan, 46 mm)
+  // The hanger yoke: two plates that rise from the roof to the pin, with a sleeve on the pin.
+  sketch yoke_plan on yz(-40 mm) { o = polygon([[-330.00 mm, -140.00 mm], [330.00 mm, -140.00 mm], [110.00 mm, 60.00 mm], [-110.00 mm, 60.00 mm]]) - polygon([[-190.00 mm, -150.00 mm], [190.00 mm, -150.00 mm], [50.00 mm, -80.00 mm], [-50.00 mm, -80.00 mm]]) }
+  yoke = extrude(yoke_plan, 80 mm)
+  frame sleeve_at = place(origin: [0, 230 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch sleeve_plan on sleeve_at { o = ngon(10, across: 190 mm) }
+  sleeve = extrude(sleeve_plan, 460 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

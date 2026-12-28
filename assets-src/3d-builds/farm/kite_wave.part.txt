@@ -1,0 +1,14 @@
+partdown 3
+part "Waves" {
+  material "Mulberry paper" (density: 400 kg/m3)
+  color "#f3ead8"
+  made by cut then glue
+
+  // 흰 물결 두 줄.
+  sketch plan1 on xz(1.2 mm) { outline = polygon([[-235 mm, -188.6 mm], [-195.83 mm, -169.4 mm], [-156.67 mm, -188.6 mm], [-117.5 mm, -169.4 mm], [-78.33 mm, -188.6 mm], [-39.17 mm, -169.4 mm], [0 mm, -188.6 mm], [39.17 mm, -169.4 mm], [78.33 mm, -188.6 mm], [117.5 mm, -169.4 mm], [156.67 mm, -188.6 mm], [195.83 mm, -169.4 mm], [235 mm, -188.6 mm], [235 mm, -201.6 mm], [195.83 mm, -182.4 mm], [156.67 mm, -201.6 mm], [117.5 mm, -182.4 mm], [78.33 mm, -201.6 mm], [39.17 mm, -182.4 mm], [0 mm, -201.6 mm], [-39.17 mm, -182.4 mm], [-78.33 mm, -201.6 mm], [-117.5 mm, -182.4 mm], [-156.67 mm, -201.6 mm], [-195.83 mm, -182.4 mm], [-235 mm, -201.6 mm]]) }
+  block2 = extrude(plan1, 1.2 mm)
+  sketch plan3 on xz(1.2 mm) { outline = polygon([[-165 mm, -287.8 mm], [-137.5 mm, -270.2 mm], [-110 mm, -287.8 mm], [-82.5 mm, -270.2 mm], [-55 mm, -287.8 mm], [-27.5 mm, -270.2 mm], [0 mm, -287.8 mm], [27.5 mm, -270.2 mm], [55 mm, -287.8 mm], [82.5 mm, -270.2 mm], [110 mm, -287.8 mm], [137.5 mm, -270.2 mm], [165 mm, -287.8 mm], [165 mm, -300.8 mm], [137.5 mm, -283.2 mm], [110 mm, -300.8 mm], [82.5 mm, -283.2 mm], [55 mm, -300.8 mm], [27.5 mm, -283.2 mm], [0 mm, -300.8 mm], [-27.5 mm, -283.2 mm], [-55 mm, -300.8 mm], [-82.5 mm, -283.2 mm], [-110 mm, -300.8 mm], [-137.5 mm, -283.2 mm], [-165 mm, -300.8 mm]]) }
+  block4 = extrude(plan3, 1.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

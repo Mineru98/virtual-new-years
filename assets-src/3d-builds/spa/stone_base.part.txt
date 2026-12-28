@@ -1,0 +1,39 @@
+partdown 3
+part "Stone lantern" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a8a299"
+  made by carve
+
+  // 돌 등롱: 여덟 모 받침, 잘록한 기둥, 불집, 처마가 들린 지붕.
+  sketch ring1 on xy(-350 mm) { outline = polygon([[277.16 mm, 114.81 mm], [114.81 mm, 277.16 mm], [-114.81 mm, 277.16 mm], [-277.16 mm, 114.81 mm], [-277.16 mm, -114.81 mm], [-114.81 mm, -277.16 mm], [114.81 mm, -277.16 mm], [277.16 mm, -114.81 mm]]) }
+  sketch ring2 on xy(60 mm) { outline = polygon([[277.16 mm, 114.81 mm], [114.81 mm, 277.16 mm], [-114.81 mm, 277.16 mm], [-277.16 mm, 114.81 mm], [-277.16 mm, -114.81 mm], [-114.81 mm, -277.16 mm], [114.81 mm, -277.16 mm], [277.16 mm, -114.81 mm]]) }
+  sketch ring3 on xy(100 mm) { outline = polygon([[221.73 mm, 91.84 mm], [91.84 mm, 221.73 mm], [-91.84 mm, 221.73 mm], [-221.73 mm, 91.84 mm], [-221.73 mm, -91.84 mm], [-91.84 mm, -221.73 mm], [91.84 mm, -221.73 mm], [221.73 mm, -91.84 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(90 mm) { outline = polygon([[184.78 mm, 76.54 mm], [76.54 mm, 184.78 mm], [-76.54 mm, 184.78 mm], [-184.78 mm, 76.54 mm], [-184.78 mm, -76.54 mm], [-76.54 mm, -184.78 mm], [76.54 mm, -184.78 mm], [184.78 mm, -76.54 mm]]) }
+  sketch ring7 on xy(130 mm) { outline = polygon([[194.01 mm, 80.36 mm], [80.36 mm, 194.01 mm], [-80.36 mm, 194.01 mm], [-194.01 mm, 80.36 mm], [-194.01 mm, -80.36 mm], [-80.36 mm, -194.01 mm], [80.36 mm, -194.01 mm], [194.01 mm, -80.36 mm]]) }
+  sketch ring8 on xy(200 mm) { outline = polygon([[106.25 mm, 44.01 mm], [44.01 mm, 106.25 mm], [-44.01 mm, 106.25 mm], [-106.25 mm, 44.01 mm], [-106.25 mm, -44.01 mm], [-44.01 mm, -106.25 mm], [44.01 mm, -106.25 mm], [106.25 mm, -44.01 mm]]) }
+  sketch ring9 on xy(360 mm) { outline = polygon([[87.77 mm, 36.35 mm], [36.35 mm, 87.77 mm], [-36.35 mm, 87.77 mm], [-87.77 mm, 36.35 mm], [-87.77 mm, -36.35 mm], [-36.35 mm, -87.77 mm], [36.35 mm, -87.77 mm], [87.77 mm, -36.35 mm]]) }
+  sketch ring10 on xy(520 mm) { outline = polygon([[106.25 mm, 44.01 mm], [44.01 mm, 106.25 mm], [-44.01 mm, 106.25 mm], [-106.25 mm, 44.01 mm], [-106.25 mm, -44.01 mm], [-44.01 mm, -106.25 mm], [44.01 mm, -106.25 mm], [106.25 mm, -44.01 mm]]) }
+  sketch ring11 on xy(590 mm) { outline = polygon([[194.01 mm, 80.36 mm], [80.36 mm, 194.01 mm], [-80.36 mm, 194.01 mm], [-194.01 mm, 80.36 mm], [-194.01 mm, -80.36 mm], [-80.36 mm, -194.01 mm], [80.36 mm, -194.01 mm], [194.01 mm, -80.36 mm]]) }
+  sketch ring12 on xy(630 mm) { outline = polygon([[217.11 mm, 89.93 mm], [89.93 mm, 217.11 mm], [-89.93 mm, 217.11 mm], [-217.11 mm, 89.93 mm], [-217.11 mm, -89.93 mm], [-89.93 mm, -217.11 mm], [89.93 mm, -217.11 mm], [217.11 mm, -89.93 mm]]) }
+  sketch ring13 on xy(670 mm) { outline = polygon([[217.11 mm, 89.93 mm], [89.93 mm, 217.11 mm], [-89.93 mm, 217.11 mm], [-217.11 mm, 89.93 mm], [-217.11 mm, -89.93 mm], [-89.93 mm, -217.11 mm], [89.93 mm, -217.11 mm], [217.11 mm, -89.93 mm]]) }
+  sketch ring14 on xy(690 mm) { outline = polygon([[184.78 mm, 76.54 mm], [76.54 mm, 184.78 mm], [-76.54 mm, 184.78 mm], [-184.78 mm, 76.54 mm], [-184.78 mm, -76.54 mm], [-76.54 mm, -184.78 mm], [76.54 mm, -184.78 mm], [184.78 mm, -76.54 mm]]) }
+  band15 = loft([ring6, ring7])
+  band16 = loft([ring7, ring8])
+  band17 = loft([ring8, ring9])
+  band18 = loft([ring9, ring10])
+  band19 = loft([ring10, ring11])
+  band20 = loft([ring11, ring12])
+  band21 = loft([ring12, ring13])
+  band22 = loft([ring13, ring14])
+  sketch ring23 on xy(680 mm) { outline = polygon([[152.44 mm, 63.14 mm], [63.14 mm, 152.44 mm], [-63.14 mm, 152.44 mm], [-152.44 mm, 63.14 mm], [-152.44 mm, -63.14 mm], [-63.14 mm, -152.44 mm], [63.14 mm, -152.44 mm], [152.44 mm, -63.14 mm]]) }
+  sketch ring24 on xy(940 mm) { outline = polygon([[152.44 mm, 63.14 mm], [63.14 mm, 152.44 mm], [-63.14 mm, 152.44 mm], [-152.44 mm, 63.14 mm], [-152.44 mm, -63.14 mm], [-63.14 mm, -152.44 mm], [63.14 mm, -152.44 mm], [152.44 mm, -63.14 mm]]) }
+  band25 = loft([ring23, ring24])
+  sketch win0 on yz { hole = rect(104 mm, 170 mm, center: [0, 812 mm], corner: [20 mm, 20 mm, 0, 0]) }
+  open0 = cut(win0, depth: 500 mm, both: true)
+  sketch win1 on xz { hole = rect(104 mm, 170 mm, center: [0, 812 mm], corner: [20 mm, 20 mm, 0, 0]) }
+  open1 = cut(win1, depth: 500 mm, both: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

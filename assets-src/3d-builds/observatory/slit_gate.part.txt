@@ -1,0 +1,11 @@
+partdown 3
+part "Lower slit gate" {
+  material "6061-T6"
+  color "#eeeae1"
+  made by form then coat
+
+  // The low door that closes the foot of the slit.
+  sketch gate_plan on yz { o = polygon([[-3545.00 mm, 3000.00 mm], [-3518.58 mm, 3432.03 mm], [-3439.70 mm, 3857.61 mm], [-3337.82 mm, 3832.21 mm], [-3414.36 mm, 3419.23 mm], [-3440.00 mm, 3000.00 mm]]) }
+  gate = extrude(gate_plan, 1280 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

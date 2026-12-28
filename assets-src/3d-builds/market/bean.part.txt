@@ -1,0 +1,15 @@
+partdown 3
+part "Red bean filling" {
+  material "Bread" (density: 350 kg/m3)
+  color "#5a2a26"
+  made by mold
+
+  // 팥소.
+  sketch ring1 on xy(55 mm) { outline = polygon([[78 mm, 0 mm], [55.15 mm, 55.15 mm], [0 mm, 78 mm], [-55.15 mm, 55.15 mm], [-78 mm, 0 mm], [-55.15 mm, -55.15 mm], [-0 mm, -78 mm], [55.15 mm, -55.15 mm]]) }
+  sketch ring2 on xy(85 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  sketch ring3 on xy(95 mm) { outline = polygon([[10 mm, 0 mm], [7.07 mm, 7.07 mm], [0 mm, 10 mm], [-7.07 mm, 7.07 mm], [-10 mm, 0 mm], [-7.07 mm, -7.07 mm], [-0 mm, -10 mm], [7.07 mm, -7.07 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

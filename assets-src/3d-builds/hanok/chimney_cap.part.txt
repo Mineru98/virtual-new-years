@@ -1,0 +1,24 @@
+partdown 3
+part "Chimney cap" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#4a4f55"
+  made by mold then "firing"
+
+  // 굴뚝 위의 작은 지붕과 항아리 모양 연통.
+  sketch low on xy(2020 mm) { outline = rect(840 mm, 840 mm) }
+  sketch rim on xy(2060 mm) { outline = rect(860 mm, 860 mm) }
+  sketch high on xy(2230 mm) { outline = rect(260 mm, 260 mm) }
+  skirt = loft([low, rim])
+  slope = loft([rim, high])
+  sketch ring1 on xy(2200 mm) { outline = polygon([[110 mm, 0 mm], [88.99 mm, 64.66 mm], [33.99 mm, 104.62 mm], [-33.99 mm, 104.62 mm], [-88.99 mm, 64.66 mm], [-110 mm, 0 mm], [-88.99 mm, -64.66 mm], [-33.99 mm, -104.62 mm], [33.99 mm, -104.62 mm], [88.99 mm, -64.66 mm]]) }
+  sketch ring2 on xy(2300 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring3 on xy(2400 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring4 on xy(2480 mm) { outline = polygon([[100 mm, 0 mm], [80.9 mm, 58.78 mm], [30.9 mm, 95.11 mm], [-30.9 mm, 95.11 mm], [-80.9 mm, 58.78 mm], [-100 mm, 0 mm], [-80.9 mm, -58.78 mm], [-30.9 mm, -95.11 mm], [30.9 mm, -95.11 mm], [80.9 mm, -58.78 mm]]) }
+  sketch ring5 on xy(2520 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

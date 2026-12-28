@@ -1,0 +1,12 @@
+partdown 3
+part "Folded fortune paper" {
+  material "Paper" (density: 700 kg/m3)
+  color "#fbf7ec"
+  made by fold
+
+  // 묶어 둔 운세 종이: 길게 접어 줄에 한 번 감아 늘어뜨렸다.
+  sketch plan1 on xz(10 mm) { outline = polygon([[-16 mm, 14 mm], [16 mm, 14 mm], [30 mm, -120 mm], [1 mm, -126 mm], [-4 mm, -42 mm], [-36 mm, -74 mm]]) }
+  block2 = extrude(plan1, 1.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

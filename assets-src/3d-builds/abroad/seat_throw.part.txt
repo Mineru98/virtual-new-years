@@ -1,0 +1,12 @@
+partdown 3
+part "Wool throw" {
+  material "Wool" (density: 250 kg/m3)
+  color "#e9dcc4"
+  made by "weaving"
+
+  // 앉는 자리에 덮은 양털 담요: 앞으로 조금 늘어진다.
+  sketch plan1 on yz(-520 mm) { outline = polygon([[-300 mm, 210 mm], [-288 mm, 210 mm], [-284 mm, 385 mm], [-255 mm, 412 mm], [180 mm, 412 mm], [180 mm, 428 mm], [-262 mm, 428 mm], [-298 mm, 395 mm]]) }
+  block2 = extrude(plan1, 1040 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

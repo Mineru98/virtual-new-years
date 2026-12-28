@@ -1,0 +1,11 @@
+partdown 3
+part "Nose" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#d98f84"
+  made by "growing"
+
+  // 분홍 코.
+  nose = sculpt([slab(polygon([[-19 mm, 9 mm], [19 mm, 9 mm], [0, -11 mm]], corner: 6 mm), 12 mm, on: xz, round: 10 mm)], detail: 1.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

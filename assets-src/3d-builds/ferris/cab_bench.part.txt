@@ -1,0 +1,16 @@
+partdown 3
+part "Cabin bench" {
+  material "Leather" (density: 500 kg/m3)
+  color "#8c4a33"
+  made by sew
+
+  // One bench along the back wall for two, both facing the sea.
+  sketch seat_plan on xy(-1970 mm) { o = rect(1330 mm, 470 mm, center: [0, 375 mm], corner: 60 mm) }
+  seat = extrude(seat_plan, 110 mm)
+  soft = chamfer(edges(seat.top), 30 mm)
+  sketch back_plan on yz { o = polygon([[560.00 mm, -1880.00 mm], [640.00 mm, -1880.00 mm], [652.00 mm, -1500.00 mm], [610.00 mm, -1470.00 mm], [575.00 mm, -1500.00 mm]]) }
+  back = extrude(back_plan, 1290 mm, both: true)
+  sketch box_plan on xy(-2305 mm) { o = rect(1300 mm, 390 mm, center: [0, 435 mm]) }
+  box = extrude(box_plan, 340 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

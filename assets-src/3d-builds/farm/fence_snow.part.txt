@@ -1,0 +1,16 @@
+partdown 3
+part "Snow on rail" {
+  material "Snow" (density: 300 kg/m3)
+  color "#f3f6fa"
+  made by "snowfall"
+
+  // 맨 위 가로대에 얹힌 눈.
+  frame start1 = place(origin: [-950 mm, -50 mm, 846 mm], z: [0.9998790343, 0, 0.0155536739], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-26 mm, -10 mm], [26 mm, -10 mm], [18 mm, 24 mm], [-18 mm, 24 mm]]) }
+  run3 = sweep(cross2, along: [[-950 mm, -50 mm, 846 mm], [-500 mm, -50 mm, 853 mm], [50 mm, -50 mm, 850 mm]], bend: 0)
+  frame start4 = place(origin: [350 mm, -50 mm, 842 mm], z: [0.9999986111, 0, 0.0016666644], x: [0, 1, 0])
+  sketch cross5 on start4 { outline = polygon([[-26 mm, -10 mm], [26 mm, -10 mm], [18 mm, 22 mm], [-18 mm, 22 mm]]) }
+  run6 = extrude(cross5, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Ember bed" {
+  material "Charcoal" (density: 400 kg/m3)
+  color "#ff7a2c"
+  made by "burning"
+
+  // 빨갛게 달아오른 숯 바닥.
+  sketch ring1 on xy(322 mm) { outline = polygon([[226 mm, 0 mm], [195.72 mm, 113 mm], [113 mm, 195.72 mm], [0 mm, 226 mm], [-113 mm, 195.72 mm], [-195.72 mm, 113 mm], [-226 mm, 0 mm], [-195.72 mm, -113 mm], [-113 mm, -195.72 mm], [-0 mm, -226 mm], [113 mm, -195.72 mm], [195.72 mm, -113 mm]]) }
+  sketch ring2 on xy(335 mm) { outline = polygon([[222 mm, 0 mm], [192.26 mm, 111 mm], [111 mm, 192.26 mm], [0 mm, 222 mm], [-111 mm, 192.26 mm], [-192.26 mm, 111 mm], [-222 mm, 0 mm], [-192.26 mm, -111 mm], [-111 mm, -192.26 mm], [-0 mm, -222 mm], [111 mm, -192.26 mm], [192.26 mm, -111 mm]]) }
+  sketch ring3 on xy(352 mm) { outline = polygon([[100 mm, 0 mm], [86.6 mm, 50 mm], [50 mm, 86.6 mm], [0 mm, 100 mm], [-50 mm, 86.6 mm], [-86.6 mm, 50 mm], [-100 mm, 0 mm], [-86.6 mm, -50 mm], [-50 mm, -86.6 mm], [-0 mm, -100 mm], [50 mm, -86.6 mm], [86.6 mm, -50 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Gable wall" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#e9e0d0"
+  made by cast as "Plastering"
+
+  // 합각벽: 회를 바른 세모 벽.
+  sketch plan1 on yz(1500 mm) { outline = polygon([[-697.5 mm, 3125.33 mm], [-558 mm, 3226.18 mm], [-418.5 mm, 3334.33 mm], [-279 mm, 3448.56 mm], [-139.5 mm, 3568.88 mm], [-0 mm, 3695.29 mm], [139.5 mm, 3568.88 mm], [279 mm, 3448.56 mm], [418.5 mm, 3334.33 mm], [558 mm, 3226.18 mm], [697.5 mm, 3125.33 mm]]) }
+  block2 = extrude(plan1, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

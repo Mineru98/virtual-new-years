@@ -1,0 +1,12 @@
+partdown 3
+part "Door lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a6"
+  made by mold as "Pressed glass"
+
+  sketch cap_plan on xz { half = polygon([[0, 3570 mm], [20 mm, 3570 mm], [170 mm, 3460 mm], [170 mm, 3430 mm], [0, 3430 mm]]) }
+  cap = revolve(cap_plan, axis: y)
+  sketch bulb_plan on xz { half = polygon([[0, 3440 mm], [75 mm, 3440 mm], [105 mm, 3370 mm], [75 mm, 3290 mm], [0, 3260 mm]]) }
+  bulb = revolve(bulb_plan, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

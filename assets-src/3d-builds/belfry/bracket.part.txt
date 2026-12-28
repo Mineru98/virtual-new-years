@@ -1,0 +1,39 @@
+partdown 3
+part "Eave bracket set" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#2f7a66"
+  made by saw then carve
+
+  // The bearing block, tapering down to the plate.
+  sketch d0 on xy { o = rect(230 mm, 230 mm) }
+  sketch d1 on xy(50 mm) { o = rect(320 mm, 320 mm) }
+  dish = loft([d0, d1])
+  sketch d2 on xy(50 mm) { o = rect(320 mm, 320 mm) }
+  block = extrude(d2, 62 mm)
+  // Three arms that reach out one above the other, each with an upturned tip.
+  sketch reach_0_plan on yz { o = polygon([[40.00 mm, 110.00 mm], [40.00 mm, 228.00 mm], [-250.00 mm, 228.00 mm], [-320.00 mm, 214.00 mm], [-465.00 mm, 278.00 mm], [-420.00 mm, 198.00 mm], [-310.00 mm, 126.00 mm], [-210.00 mm, 110.00 mm]]) }
+  reach_0 = extrude(reach_0_plan, 92 mm, both: true)
+  sketch reach_1_plan on yz { o = polygon([[40.00 mm, 290.00 mm], [40.00 mm, 408.00 mm], [-465.00 mm, 408.00 mm], [-535.00 mm, 394.00 mm], [-680.00 mm, 458.00 mm], [-635.00 mm, 378.00 mm], [-525.00 mm, 306.00 mm], [-425.00 mm, 290.00 mm]]) }
+  reach_1 = extrude(reach_1_plan, 92 mm, both: true)
+  sketch reach_2_plan on yz { o = polygon([[40.00 mm, 470.00 mm], [40.00 mm, 588.00 mm], [-680.00 mm, 588.00 mm], [-750.00 mm, 574.00 mm], [-895.00 mm, 638.00 mm], [-850.00 mm, 558.00 mm], [-740.00 mm, 486.00 mm], [-640.00 mm, 470.00 mm]]) }
+  reach_2 = extrude(reach_2_plan, 92 mm, both: true)
+  // Arms that spread along the wall, with small bearing blocks on their ends.
+  sketch spread_0_plan on xz(-42 mm) { o = polygon([[-310.00 mm, 172.00 mm], [-268.00 mm, 126.00 mm], [-200.00 mm, 110.00 mm], [200.00 mm, 110.00 mm], [268.00 mm, 126.00 mm], [310.00 mm, 172.00 mm], [310.00 mm, 228.00 mm], [-310.00 mm, 228.00 mm]]) }
+  spread_0 = extrude(spread_0_plan, 84 mm)
+  sketch rest_0_plan on xy(222 mm) { o = repeat(rect(120 mm, 120 mm), at: [[-248.0 mm, 0 mm], [248.0 mm, 0 mm]]) }
+  rest_0 = extrude(rest_0_plan, 70 mm)
+  sketch spread_1_plan on xz(-42 mm) { o = polygon([[-395.00 mm, 352.00 mm], [-353.00 mm, 306.00 mm], [-285.00 mm, 290.00 mm], [285.00 mm, 290.00 mm], [353.00 mm, 306.00 mm], [395.00 mm, 352.00 mm], [395.00 mm, 408.00 mm], [-395.00 mm, 408.00 mm]]) }
+  spread_1 = extrude(spread_1_plan, 84 mm)
+  sketch rest_1_plan on xy(402 mm) { o = repeat(rect(120 mm, 120 mm), at: [[-333.0 mm, 0 mm], [333.0 mm, 0 mm]]) }
+  rest_1 = extrude(rest_1_plan, 70 mm)
+  sketch spread_2_plan on xz(173 mm) { o = polygon([[-300.00 mm, 352.00 mm], [-258.00 mm, 306.00 mm], [-190.00 mm, 290.00 mm], [190.00 mm, 290.00 mm], [258.00 mm, 306.00 mm], [300.00 mm, 352.00 mm], [300.00 mm, 408.00 mm], [-300.00 mm, 408.00 mm]]) }
+  spread_2 = extrude(spread_2_plan, 84 mm)
+  sketch rest_2_plan on xy(402 mm) { o = repeat(rect(120 mm, 120 mm), at: [[-238.0 mm, -215 mm], [238.0 mm, -215 mm]]) }
+  rest_2 = extrude(rest_2_plan, 70 mm)
+  sketch spread_3_plan on xz(388 mm) { o = polygon([[-320.00 mm, 532.00 mm], [-278.00 mm, 486.00 mm], [-210.00 mm, 470.00 mm], [210.00 mm, 470.00 mm], [278.00 mm, 486.00 mm], [320.00 mm, 532.00 mm], [320.00 mm, 588.00 mm], [-320.00 mm, 588.00 mm]]) }
+  spread_3 = extrude(spread_3_plan, 84 mm)
+  sketch rest_3_plan on xy(582 mm) { o = repeat(rect(120 mm, 120 mm), at: [[-258.0 mm, -430 mm], [258.0 mm, -430 mm]]) }
+  rest_3 = extrude(rest_3_plan, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

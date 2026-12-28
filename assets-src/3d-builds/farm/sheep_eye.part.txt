@@ -1,0 +1,17 @@
+partdown 3
+part "Eye" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#1d1512"
+  made by "growing"
+
+  // 검고 반짝이는 눈.
+  sketch ring1 on xy(-6 mm) { outline = polygon([[4 mm, 0 mm], [3.06 mm, 2.57 mm], [0.69 mm, 3.94 mm], [-2 mm, 3.46 mm], [-3.76 mm, 1.37 mm], [-3.76 mm, -1.37 mm], [-2 mm, -3.46 mm], [0.69 mm, -3.94 mm], [3.06 mm, -2.57 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[14.5 mm, 0 mm], [11.11 mm, 9.32 mm], [2.52 mm, 14.28 mm], [-7.25 mm, 12.56 mm], [-13.63 mm, 4.96 mm], [-13.63 mm, -4.96 mm], [-7.25 mm, -12.56 mm], [2.52 mm, -14.28 mm], [11.11 mm, -9.32 mm]]) }
+  sketch ring3 on xy(7 mm) { outline = polygon([[12.5 mm, 0 mm], [9.58 mm, 8.03 mm], [2.17 mm, 12.31 mm], [-6.25 mm, 10.83 mm], [-11.75 mm, 4.28 mm], [-11.75 mm, -4.28 mm], [-6.25 mm, -10.83 mm], [2.17 mm, -12.31 mm], [9.58 mm, -8.03 mm]]) }
+  sketch ring4 on xy(10.5 mm) { outline = polygon([[4 mm, 0 mm], [3.06 mm, 2.57 mm], [0.69 mm, 3.94 mm], [-2 mm, 3.46 mm], [-3.76 mm, 1.37 mm], [-3.76 mm, -1.37 mm], [-2 mm, -3.46 mm], [0.69 mm, -3.94 mm], [3.06 mm, -2.57 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

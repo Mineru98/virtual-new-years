@@ -1,0 +1,13 @@
+partdown 3
+part "Beef" {
+  material "Food" (density: 1000 kg/m3)
+  color "#7a4a34"
+  made by cut
+
+  // 볶은 고기 고명.
+  sketch plan1 on xy(-3 mm) { outline = rect(18 mm, 12 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 9 mm)
+  edge3 = chamfer(edges(block2.top), 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Water tub" {
+  material "Cedar" (density: 380 kg/m3)
+  color "#9c7450"
+  made by saw then glue
+
+  // 나무 물통.
+  sketch ring1 on xy(-30 mm) { outline = polygon([[155 mm, 0 mm], [134.23 mm, 77.5 mm], [77.5 mm, 134.23 mm], [0 mm, 155 mm], [-77.5 mm, 134.23 mm], [-134.23 mm, 77.5 mm], [-155 mm, 0 mm], [-134.23 mm, -77.5 mm], [-77.5 mm, -134.23 mm], [-0 mm, -155 mm], [77.5 mm, -134.23 mm], [134.23 mm, -77.5 mm]]) }
+  sketch ring2 on xy(240 mm) { outline = polygon([[185 mm, 0 mm], [160.21 mm, 92.5 mm], [92.5 mm, 160.21 mm], [0 mm, 185 mm], [-92.5 mm, 160.21 mm], [-160.21 mm, 92.5 mm], [-185 mm, 0 mm], [-160.21 mm, -92.5 mm], [-92.5 mm, -160.21 mm], [-0 mm, -185 mm], [92.5 mm, -160.21 mm], [160.21 mm, -92.5 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(100 mm) { outline = polygon([[150 mm, 0 mm], [129.9 mm, 75 mm], [75 mm, 129.9 mm], [0 mm, 150 mm], [-75 mm, 129.9 mm], [-129.9 mm, 75 mm], [-150 mm, 0 mm], [-129.9 mm, -75 mm], [-75 mm, -129.9 mm], [-0 mm, -150 mm], [75 mm, -129.9 mm], [129.9 mm, -75 mm]]) }
+  sketch ring5 on xy(250 mm) { outline = polygon([[168 mm, 0 mm], [145.49 mm, 84 mm], [84 mm, 145.49 mm], [0 mm, 168 mm], [-84 mm, 145.49 mm], [-145.49 mm, 84 mm], [-168 mm, 0 mm], [-145.49 mm, -84 mm], [-84 mm, -145.49 mm], [-0 mm, -168 mm], [84 mm, -145.49 mm], [145.49 mm, -84 mm]]) }
+  hollow6 = cut(loft: [ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,34 @@
+partdown 3
+part "Crate slats" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw then "planing"
+
+  // 나무 상자: 널 사이가 벌어져 있다.
+  sketch plan1 on xy(15 mm) { outline = rect(540 mm, 16 mm, center: [0 mm, -190 mm]) }
+  block2 = extrude(plan1, 75 mm)
+  sketch plan3 on xy(15 mm) { outline = rect(540 mm, 16 mm, center: [0 mm, 190 mm]) }
+  block4 = extrude(plan3, 75 mm)
+  sketch plan5 on xy(15 mm) { outline = rect(16 mm, 363 mm, center: [-270 mm, 0 mm]) }
+  block6 = extrude(plan5, 75 mm)
+  sketch plan7 on xy(15 mm) { outline = rect(16 mm, 363 mm, center: [270 mm, 0 mm]) }
+  block8 = extrude(plan7, 75 mm)
+  sketch plan9 on xy(105 mm) { outline = rect(540 mm, 16 mm, center: [0 mm, -190 mm]) }
+  block10 = extrude(plan9, 75 mm)
+  sketch plan11 on xy(105 mm) { outline = rect(540 mm, 16 mm, center: [0 mm, 190 mm]) }
+  block12 = extrude(plan11, 75 mm)
+  sketch plan13 on xy(105 mm) { outline = rect(16 mm, 363 mm, center: [-270 mm, 0 mm]) }
+  block14 = extrude(plan13, 75 mm)
+  sketch plan15 on xy(105 mm) { outline = rect(16 mm, 363 mm, center: [270 mm, 0 mm]) }
+  block16 = extrude(plan15, 75 mm)
+  sketch plan17 on xy(195 mm) { outline = rect(540 mm, 16 mm, center: [0 mm, -190 mm]) }
+  block18 = extrude(plan17, 75 mm)
+  sketch plan19 on xy(195 mm) { outline = rect(540 mm, 16 mm, center: [0 mm, 190 mm]) }
+  block20 = extrude(plan19, 75 mm)
+  sketch plan21 on xy(195 mm) { outline = rect(16 mm, 363 mm, center: [-270 mm, 0 mm]) }
+  block22 = extrude(plan21, 75 mm)
+  sketch plan23 on xy(195 mm) { outline = rect(16 mm, 363 mm, center: [270 mm, 0 mm]) }
+  block24 = extrude(plan23, 75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Scoop below the mouth" {
+  material "Ripstop nylon" (density: 1150 kg/m3)
+  color "#1f2f52"
+  made by sew
+
+  // The fire-proof skirt round the mouth.
+  sketch a on xy(2960 mm) { o = ngon(24, across: 1960 mm) }
+  sketch b on xy(3560 mm) { o = ngon(24, across: 2310 mm) }
+  sketch c on xy(2960 mm) { o = ngon(24, across: 1930 mm) }
+  sketch d on xy(3560 mm) { o = ngon(24, across: 2280 mm) }
+  cone = loft([a, b])
+  mouth = cut(loft: [c, d])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

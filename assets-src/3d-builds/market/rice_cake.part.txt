@@ -1,0 +1,12 @@
+partdown 3
+part "Rice cake" {
+  material "Rice cake" (density: 1100 kg/m3)
+  color "#e0562f"
+  made by mold
+
+  // 떡: 짧은 가래떡.
+  sketch plan1 on yz(-45 mm) { outline = polygon([[15.5 mm, 0 mm], [7.75 mm, 13.42 mm], [-7.75 mm, 13.42 mm], [-15.5 mm, 0 mm], [-7.75 mm, -13.42 mm], [7.75 mm, -13.42 mm]]) }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

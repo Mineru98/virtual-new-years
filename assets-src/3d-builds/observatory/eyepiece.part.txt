@@ -1,0 +1,20 @@
+partdown 3
+part "Star diagonal and eyepiece" {
+  material "6061-T6"
+  color "#26282c"
+  made by turn
+  // The bent end piece that people look into from above.
+  frame t0_at = place(origin: [0, 830.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t0 on t0_at { o = ngon(10, across: 60.00 mm) }
+  frame t1_at = place(origin: [0, 765.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t1 on t1_at { o = ngon(10, across: 60.00 mm) }
+  t_0 = loft([t0, t1])
+  sketch block_plan on yz(-34 mm) { o = polygon([[800 mm, -34 mm], [872 mm, -34 mm], [872 mm, 10 mm], [846 mm, 38 mm], [800 mm, 38 mm]]) }
+  block = extrude(block_plan, 68 mm)
+  sketch eye0 on xy(30 mm) { o = move(ngon(10, across: 48 mm), by: [0, 836 mm]) }
+  sketch eye1 on xy(100 mm) { o = move(ngon(10, across: 48 mm), by: [0, 836 mm]) }
+  sketch eye2 on xy(128 mm) { o = move(ngon(10, across: 64 mm), by: [0, 836 mm]) }
+  neck = loft([eye0, eye1])
+  cup = loft([eye1, eye2])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

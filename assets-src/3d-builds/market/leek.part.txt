@@ -1,0 +1,12 @@
+partdown 3
+part "Green onion" {
+  material "Bread" (density: 350 kg/m3)
+  color "#5f9a45"
+  made by cut
+
+  // 송송 썬 파.
+  sketch plan1 on xy(0 mm) { outline = polygon([[11 mm, 0 mm], [3.4 mm, 10.46 mm], [-8.9 mm, 6.47 mm], [-8.9 mm, -6.47 mm], [3.4 mm, -10.46 mm]]) }
+  block2 = extrude(plan1, 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Mid ring, one side" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f2ec"
+  made by bend then coat
+
+  // The ring that steadies the spokes.
+  sketch mid_plan on xz(960 mm) { o = ngon(48, across: 12400 mm) - ngon(48, across: 12220 mm) }
+  mid = extrude(mid_plan, 80 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

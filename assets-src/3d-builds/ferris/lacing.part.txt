@@ -1,0 +1,11 @@
+partdown 3
+part "Wheel ring lacing, one side" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f2ec"
+  made by saw then weld
+
+  // The zigzag of flat bars between the two rings.
+  sketch zig_plan on xz(960 mm) { zig = spin(stroke([[-1031.92 mm, 11794.95 mm], [0.00 mm, 10800.00 mm], [1031.92 mm, 11794.95 mm]], width: 84 mm), count: 36) }
+  zig = extrude(zig_plan, 80 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

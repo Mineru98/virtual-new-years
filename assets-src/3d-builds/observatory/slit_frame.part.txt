@@ -1,0 +1,14 @@
+partdown 3
+part "Slit frame" {
+  material "6061-T6"
+  color "#d3cec3"
+  made by form then weld
+
+  // Two raised curbs beside the slit and one across its top end.
+  sketch curb_plan on yz(620 mm) { o = polygon([[-3594.45 mm, 3062.74 mm], [-3575.31 mm, 3375.78 mm], [-3419.05 mm, 4110.92 mm], [-3113.36 mm, 4797.50 mm], [-2671.61 mm, 5405.52 mm], [-2113.09 mm, 5908.42 mm], [-1462.22 mm, 6284.20 mm], [-747.44 mm, 6516.44 mm], [-0.00 mm, 6595.00 mm], [562.38 mm, 6550.74 mm], [808.70 mm, 6502.86 mm], [762.58 mm, 6303.11 mm], [530.31 mm, 6348.26 mm], [-0.00 mm, 6390.00 mm], [-704.82 mm, 6315.92 mm], [-1378.84 mm, 6096.92 mm], [-1992.59 mm, 5742.57 mm], [-2519.26 mm, 5268.35 mm], [-2935.83 mm, 4695.00 mm], [-3224.08 mm, 4047.57 mm], [-3371.43 mm, 3354.35 mm], [-3389.48 mm, 3059.16 mm]]) }
+  curb = extrude(curb_plan, 90 mm)
+  other = mirror(curb, across: yz)
+  sketch end_plan on yz { o = polygon([[500.33 mm, 6560.01 mm], [808.70 mm, 6502.86 mm], [762.58 mm, 6303.11 mm], [471.80 mm, 6357.01 mm]]) }
+  end = extrude(end_plan, 1300 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Leg" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#e2b48f"
+  made by "growing"
+
+  // 가느다란 다리.
+  sketch ring1 on xy(-60 mm) { outline = polygon([[34 mm, 0 mm], [26.05 mm, 21.85 mm], [5.9 mm, 33.48 mm], [-17 mm, 29.44 mm], [-31.95 mm, 11.63 mm], [-31.95 mm, -11.63 mm], [-17 mm, -29.44 mm], [5.9 mm, -33.48 mm], [26.05 mm, -21.85 mm]]) }
+  sketch ring2 on xy(-150 mm) { outline = polygon([[29 mm, 0 mm], [22.22 mm, 18.64 mm], [5.04 mm, 28.56 mm], [-14.5 mm, 25.11 mm], [-27.25 mm, 9.92 mm], [-27.25 mm, -9.92 mm], [-14.5 mm, -25.11 mm], [5.04 mm, -28.56 mm], [22.22 mm, -18.64 mm]]) }
+  sketch ring3 on xy(-190 mm) { outline = polygon([[32 mm, 0 mm], [24.51 mm, 20.57 mm], [5.56 mm, 31.51 mm], [-16 mm, 27.71 mm], [-30.07 mm, 10.94 mm], [-30.07 mm, -10.94 mm], [-16 mm, -27.71 mm], [5.56 mm, -31.51 mm], [24.51 mm, -20.57 mm]]) }
+  sketch ring4 on xy(-250 mm) { outline = polygon([[26 mm, 0 mm], [19.92 mm, 16.71 mm], [4.51 mm, 25.61 mm], [-13 mm, 22.52 mm], [-24.43 mm, 8.89 mm], [-24.43 mm, -8.89 mm], [-13 mm, -22.52 mm], [4.51 mm, -25.61 mm], [19.92 mm, -16.71 mm]]) }
+  sketch ring5 on xy(-288 mm) { outline = polygon([[31 mm, 0 mm], [23.75 mm, 19.93 mm], [5.38 mm, 30.53 mm], [-15.5 mm, 26.85 mm], [-29.13 mm, 10.6 mm], [-29.13 mm, -10.6 mm], [-15.5 mm, -26.85 mm], [5.38 mm, -30.53 mm], [23.75 mm, -19.93 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

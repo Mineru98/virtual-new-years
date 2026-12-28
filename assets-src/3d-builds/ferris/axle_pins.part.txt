@@ -1,0 +1,14 @@
+partdown 3
+part "Cabin pins and cross ties" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e9e5dc"
+  made by saw then weld
+
+  // A round pin across the two rings for each cabin, and square ties between them on the outer ring.
+  sketch pins_plan on xz(-1090 mm) { pins = spin(move(ngon(8, across: 110 mm), by: [0, 11200 mm]), count: 12) }
+  pins = extrude(pins_plan, 2180 mm)
+  sketch ties_plan on xz(-1000 mm) { ties = spin(turn(rect(110 mm, 110 mm, center: [0, 11925 mm]), 15 deg), count: 12) }
+  ties = extrude(ties_plan, 2000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

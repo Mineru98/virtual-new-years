@@ -1,0 +1,42 @@
+partdown 3
+part "Clock metal" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3ab57"
+  made by spin
+
+  // 놋 테와 종, 다리, 손잡이.
+  sketch plan1 on xz(20 mm) { whole = polygon([[90 mm, 0 mm], [83.15 mm, 34.44 mm], [63.64 mm, 63.64 mm], [34.44 mm, 83.15 mm], [0 mm, 90 mm], [-34.44 mm, 83.15 mm], [-63.64 mm, 63.64 mm], [-83.15 mm, 34.44 mm], [-90 mm, 0 mm], [-83.15 mm, -34.44 mm], [-63.64 mm, -63.64 mm], [-34.44 mm, -83.15 mm], [-0 mm, -90 mm], [34.44 mm, -83.15 mm], [63.64 mm, -63.64 mm], [83.15 mm, -34.44 mm]])
+    gaps = polygon([[75.5 mm, 0 mm], [69.75 mm, 28.89 mm], [53.39 mm, 53.39 mm], [28.89 mm, 69.75 mm], [0 mm, 75.5 mm], [-28.89 mm, 69.75 mm], [-53.39 mm, 53.39 mm], [-69.75 mm, 28.89 mm], [-75.5 mm, 0 mm], [-69.75 mm, -28.89 mm], [-53.39 mm, -53.39 mm], [-28.89 mm, -69.75 mm], [-0 mm, -75.5 mm], [28.89 mm, -69.75 mm], [53.39 mm, -53.39 mm], [69.75 mm, -28.89 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 14 mm)
+  frame bell3 = place(origin: [-53.51 mm, 0 mm, 67.32 mm], z: [-0.6222441256, 0, 0.7828232548], x: [0.7828232548, -0, 0.6222441256])
+  frame bell3f0 = place(origin: [-58.49 mm, 0 mm, 73.59 mm], z: [-0.6222441256, 0, 0.7828232548], x: [0.7828232548, -0, 0.6222441256])
+  sketch bell3s0 on bell3f0 { outline = polygon([[34 mm, 0 mm], [24.04 mm, 24.04 mm], [0 mm, 34 mm], [-24.04 mm, 24.04 mm], [-34 mm, 0 mm], [-24.04 mm, -24.04 mm], [-0 mm, -34 mm], [24.04 mm, -24.04 mm]]) }
+  frame bell3f1 = place(origin: [-69.69 mm, 0 mm, 87.68 mm], z: [-0.6222441256, 0, 0.7828232548], x: [0.7828232548, -0, 0.6222441256])
+  sketch bell3s1 on bell3f1 { outline = polygon([[28 mm, 0 mm], [19.8 mm, 19.8 mm], [0 mm, 28 mm], [-19.8 mm, 19.8 mm], [-28 mm, 0 mm], [-19.8 mm, -19.8 mm], [-0 mm, -28 mm], [19.8 mm, -19.8 mm]]) }
+  frame bell3f2 = place(origin: [-75.91 mm, 0 mm, 95.5 mm], z: [-0.6222441256, 0, 0.7828232548], x: [0.7828232548, -0, 0.6222441256])
+  sketch bell3s2 on bell3f2 { outline = polygon([[8 mm, 0 mm], [5.66 mm, 5.66 mm], [0 mm, 8 mm], [-5.66 mm, 5.66 mm], [-8 mm, 0 mm], [-5.66 mm, -5.66 mm], [-0 mm, -8 mm], [5.66 mm, -5.66 mm]]) }
+  bell3b0 = loft([bell3s0, bell3s1])
+  bell3b1 = loft([bell3s1, bell3s2])
+  frame start4 = place(origin: [-45 mm, 0 mm, -65 mm], z: [-0.4179056082, 0, -0.9084904527], x: [-0.9084904527, 0, 0.4179056082])
+  sketch cross5 on start4 { outline = polygon([[7 mm, 0 mm], [2.16 mm, 6.66 mm], [-5.66 mm, 4.11 mm], [-5.66 mm, -4.11 mm], [2.16 mm, -6.66 mm]]) }
+  run6 = extrude(cross5, 55.04 mm)
+  frame bell7 = place(origin: [53.51 mm, 0 mm, 67.32 mm], z: [0.6222441256, 0, 0.7828232548], x: [0.7828232548, 0, -0.6222441256])
+  frame bell7f0 = place(origin: [58.49 mm, 0 mm, 73.59 mm], z: [0.6222441256, 0, 0.7828232548], x: [0.7828232548, 0, -0.6222441256])
+  sketch bell7s0 on bell7f0 { outline = polygon([[34 mm, 0 mm], [24.04 mm, 24.04 mm], [0 mm, 34 mm], [-24.04 mm, 24.04 mm], [-34 mm, 0 mm], [-24.04 mm, -24.04 mm], [-0 mm, -34 mm], [24.04 mm, -24.04 mm]]) }
+  frame bell7f1 = place(origin: [69.69 mm, 0 mm, 87.68 mm], z: [0.6222441256, 0, 0.7828232548], x: [0.7828232548, 0, -0.6222441256])
+  sketch bell7s1 on bell7f1 { outline = polygon([[28 mm, 0 mm], [19.8 mm, 19.8 mm], [0 mm, 28 mm], [-19.8 mm, 19.8 mm], [-28 mm, 0 mm], [-19.8 mm, -19.8 mm], [-0 mm, -28 mm], [19.8 mm, -19.8 mm]]) }
+  frame bell7f2 = place(origin: [75.91 mm, 0 mm, 95.5 mm], z: [0.6222441256, 0, 0.7828232548], x: [0.7828232548, 0, -0.6222441256])
+  sketch bell7s2 on bell7f2 { outline = polygon([[8 mm, 0 mm], [5.66 mm, 5.66 mm], [0 mm, 8 mm], [-5.66 mm, 5.66 mm], [-8 mm, 0 mm], [-5.66 mm, -5.66 mm], [-0 mm, -8 mm], [5.66 mm, -5.66 mm]]) }
+  bell7b0 = loft([bell7s0, bell7s1])
+  bell7b1 = loft([bell7s1, bell7s2])
+  frame start8 = place(origin: [45 mm, 0 mm, -65 mm], z: [0.4179056082, 0, -0.9084904527], x: [-0.9084904527, 0, -0.4179056082])
+  sketch cross9 on start8 { outline = polygon([[7 mm, 0 mm], [2.16 mm, 6.66 mm], [-5.66 mm, 4.11 mm], [-5.66 mm, -4.11 mm], [2.16 mm, -6.66 mm]]) }
+  run10 = extrude(cross9, 55.04 mm)
+  frame start11 = place(origin: [-30 mm, 0 mm, 80 mm], z: [0.064382278, 0, 0.997925309], x: [0.997925309, 0, -0.064382278])
+  sketch cross12 on start11 { outline = polygon([[5 mm, 0 mm], [0 mm, 5 mm], [-5 mm, 0 mm], [-0 mm, -5 mm]]) }
+  run13 = sweep(cross12, along: [[-30 mm, 0 mm, 80 mm], [-26 mm, 0 mm, 142 mm], [26 mm, 0 mm, 142 mm], [30 mm, 0 mm, 80 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

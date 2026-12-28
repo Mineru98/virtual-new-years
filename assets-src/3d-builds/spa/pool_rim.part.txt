@@ -1,0 +1,16 @@
+partdown 3
+part "Pool rim" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#7f7c75"
+  made by carve
+
+  // 물가 돌턱: 바위 사이로 물이 새어 보이지 않게 안쪽을 두른다. 안쪽 물 자리는 2.6 x 1.8.
+  sketch plan1 on xy(-350 mm) { whole = rect(3040 mm, 2170 mm, center: [0, -35 mm])
+    gaps = rect(2600 mm, 1800 mm)
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 555 mm)
+  soft = chamfer(edges(block2.top), 28 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

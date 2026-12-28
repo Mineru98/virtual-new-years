@@ -1,0 +1,13 @@
+partdown 3
+part "Gable planks" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#8f3527"
+  made by saw
+
+  // The upright triangle at each end of the roof, in planks.
+  sketch wall_plan on yz(2350 mm) { wall = polygon([[-2420.00 mm, 5413.30 mm], [-2420.00 mm, 5437.13 mm], [-1800.00 mm, 5769.62 mm], [-900.00 mm, 6300.97 mm], [0.00 mm, 6890.00 mm], [900.00 mm, 6300.97 mm], [1800.00 mm, 5769.62 mm], [2420.00 mm, 5437.13 mm], [2420.00 mm, 5413.30 mm]]) }
+  wall = extrude(wall_plan, 40 mm)
+  sketch line_plan on yz(2390 mm) { battens = repeat(rect(34 mm, 1600 mm, center: [0, 6150 mm]), at: row(from: [-1500 mm, 0], to: [1500 mm, 0], count: 11)) & polygon([[-2300.00 mm, 5433.30 mm], [-2300.00 mm, 5469.34 mm], [-1800.00 mm, 5739.62 mm], [-900.00 mm, 6270.97 mm], [0.00 mm, 6860.00 mm], [900.00 mm, 6270.97 mm], [1800.00 mm, 5739.62 mm], [2300.00 mm, 5469.34 mm], [2300.00 mm, 5433.30 mm]]) }
+  battens = extrude(line_plan, 26 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

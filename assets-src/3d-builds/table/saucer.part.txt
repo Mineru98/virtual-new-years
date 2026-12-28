@@ -1,0 +1,15 @@
+partdown 3
+part "Saucer" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#f1ede4"
+  made by mold then "firing"
+
+  // 찻잔 받침.
+  sketch ring1 on xy(0 mm) { outline = polygon([[30 mm, 0 mm], [27.03 mm, 13.02 mm], [18.7 mm, 23.45 mm], [6.68 mm, 29.25 mm], [-6.68 mm, 29.25 mm], [-18.7 mm, 23.45 mm], [-27.03 mm, 13.02 mm], [-30 mm, 0 mm], [-27.03 mm, -13.02 mm], [-18.7 mm, -23.45 mm], [-6.68 mm, -29.25 mm], [6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm], [27.03 mm, -13.02 mm]]) }
+  sketch ring2 on xy(8 mm) { outline = polygon([[58 mm, 0 mm], [52.26 mm, 25.17 mm], [36.16 mm, 45.35 mm], [12.91 mm, 56.55 mm], [-12.91 mm, 56.55 mm], [-36.16 mm, 45.35 mm], [-52.26 mm, 25.17 mm], [-58 mm, 0 mm], [-52.26 mm, -25.17 mm], [-36.16 mm, -45.35 mm], [-12.91 mm, -56.55 mm], [12.91 mm, -56.55 mm], [36.16 mm, -45.35 mm], [52.26 mm, -25.17 mm]]) }
+  sketch ring3 on xy(11 mm) { outline = polygon([[60 mm, 0 mm], [54.06 mm, 26.03 mm], [37.41 mm, 46.91 mm], [13.35 mm, 58.5 mm], [-13.35 mm, 58.5 mm], [-37.41 mm, 46.91 mm], [-54.06 mm, 26.03 mm], [-60 mm, 0 mm], [-54.06 mm, -26.03 mm], [-37.41 mm, -46.91 mm], [-13.35 mm, -58.5 mm], [13.35 mm, -58.5 mm], [37.41 mm, -46.91 mm], [54.06 mm, -26.03 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

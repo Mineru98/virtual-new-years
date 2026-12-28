@@ -1,0 +1,12 @@
+partdown 3
+part "Blank name board" {
+  material "Pine" (density: 520 kg/m3)
+  color "#3f2c1e"
+  made by saw then "planing"
+
+  // 현판: 글자 없는 빈 판. 글자는 게임에서 그린다.
+  sketch plan1 on xy(-190 mm) { outline = rect(1480 mm, 60 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 380 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

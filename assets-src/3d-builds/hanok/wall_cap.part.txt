@@ -1,0 +1,12 @@
+partdown 3
+part "Wall tile bed" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#3a3e44"
+  made by mold
+
+  // 담 위 지붕의 바닥.
+  sketch plan1 on yz(-2000 mm) { outline = polygon([[-400 mm, 1375 mm], [400 mm, 1375 mm], [410 mm, 1415 mm], [0 mm, 1610 mm], [-410 mm, 1415 mm]]) }
+  block2 = extrude(plan1, 4000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

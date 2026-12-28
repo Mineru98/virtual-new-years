@@ -1,0 +1,16 @@
+partdown 3
+part "Leg footing" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#b9b2a6"
+  made by cast
+
+  // A stepped block that reaches 400 mm into the ground, with the leg's base plate and bolts.
+  sketch a_plan on xy(-400 mm) { o = rect(1700 mm, 1300 mm) }
+  block = extrude(a_plan, 700 mm)
+  soft = chamfer(edges(block.top, block.sides), 60 mm)
+  sketch plate_plan on xy(300 mm) { o = rect(1000 mm, 760 mm) }
+  plate = extrude(plate_plan, 40 mm)
+  sketch bolts_plan on xy(330 mm) { o = repeat(ngon(6, across: 80 mm), at: grid(center: [0, 0], count: [2, 2], step: [840 mm, 600 mm])) }
+  bolts = extrude(bolts_plan, 70 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

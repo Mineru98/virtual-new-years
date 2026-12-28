@@ -1,0 +1,12 @@
+partdown 3
+part "Table clock" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b9483c"
+  made by stamp then coat
+
+  // 작은 탁상시계: 붉은 몸, 종 둘, 다리 둘.
+  sketch plan1 on xz(-35 mm) { outline = polygon([[85 mm, 0 mm], [78.53 mm, 32.53 mm], [60.1 mm, 60.1 mm], [32.53 mm, 78.53 mm], [0 mm, 85 mm], [-32.53 mm, 78.53 mm], [-60.1 mm, 60.1 mm], [-78.53 mm, 32.53 mm], [-85 mm, 0 mm], [-78.53 mm, -32.53 mm], [-60.1 mm, -60.1 mm], [-32.53 mm, -78.53 mm], [-0 mm, -85 mm], [32.53 mm, -78.53 mm], [60.1 mm, -60.1 mm], [78.53 mm, -32.53 mm]]) }
+  block2 = extrude(plan1, 58 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

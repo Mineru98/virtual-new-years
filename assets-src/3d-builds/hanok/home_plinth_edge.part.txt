@@ -1,0 +1,52 @@
+partdown 3
+part "Edge stones" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#aaa196"
+  made by carve
+
+  // 장대석: 가장자리를 두른 긴 돌.
+  sketch plan1 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [-3160 mm, -2190 mm]) }
+  block2 = extrude(plan1, 640 mm)
+  edge3 = chamfer(edges(block2.top), 22 mm)
+  sketch plan4 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [-3160 mm, 1890 mm]) }
+  block5 = extrude(plan4, 640 mm)
+  edge6 = chamfer(edges(block5.top), 22 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [-1580 mm, -2190 mm]) }
+  block8 = extrude(plan7, 640 mm)
+  edge9 = chamfer(edges(block8.top), 22 mm)
+  sketch plan10 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [-1580 mm, 1890 mm]) }
+  block11 = extrude(plan10, 640 mm)
+  edge12 = chamfer(edges(block11.top), 22 mm)
+  sketch plan13 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [0 mm, -2190 mm]) }
+  block14 = extrude(plan13, 640 mm)
+  edge15 = chamfer(edges(block14.top), 22 mm)
+  sketch plan16 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [0 mm, 1890 mm]) }
+  block17 = extrude(plan16, 640 mm)
+  edge18 = chamfer(edges(block17.top), 22 mm)
+  sketch plan19 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [1580 mm, -2190 mm]) }
+  block20 = extrude(plan19, 640 mm)
+  edge21 = chamfer(edges(block20.top), 22 mm)
+  sketch plan22 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [1580 mm, 1890 mm]) }
+  block23 = extrude(plan22, 640 mm)
+  edge24 = chamfer(edges(block23.top), 22 mm)
+  sketch plan25 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [3160 mm, -2190 mm]) }
+  block26 = extrude(plan25, 640 mm)
+  edge27 = chamfer(edges(block26.top), 22 mm)
+  sketch plan28 on xy(-400 mm) { outline = rect(1564 mm, 320 mm, center: [3160 mm, 1890 mm]) }
+  block29 = extrude(plan28, 640 mm)
+  edge30 = chamfer(edges(block29.top), 22 mm)
+  sketch plan31 on xy(-400 mm) { outline = rect(320 mm, 1864 mm, center: [-3790 mm, -1090 mm]) }
+  block32 = extrude(plan31, 640 mm)
+  edge33 = chamfer(edges(block32.top), 22 mm)
+  sketch plan34 on xy(-400 mm) { outline = rect(320 mm, 1864 mm, center: [3790 mm, -1090 mm]) }
+  block35 = extrude(plan34, 640 mm)
+  edge36 = chamfer(edges(block35.top), 22 mm)
+  sketch plan37 on xy(-400 mm) { outline = rect(320 mm, 1864 mm, center: [-3790 mm, 790 mm]) }
+  block38 = extrude(plan37, 640 mm)
+  edge39 = chamfer(edges(block38.top), 22 mm)
+  sketch plan40 on xy(-400 mm) { outline = rect(320 mm, 1864 mm, center: [3790 mm, 790 mm]) }
+  block41 = extrude(plan40, 640 mm)
+  edge42 = chamfer(edges(block41.top), 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

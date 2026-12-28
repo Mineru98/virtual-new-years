@@ -1,0 +1,16 @@
+partdown 3
+part "Wall rails" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7b5030"
+  made by saw then "planing"
+
+  // 중방: 돌벽 위의 가로 나무.
+  sketch plan1 on xy(1180 mm) { outline = rect(160 mm, 3900 mm, center: [-4400 mm, 650 mm]) }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xy(1180 mm) { outline = rect(160 mm, 3900 mm, center: [4400 mm, 650 mm]) }
+  block4 = extrude(plan3, 120 mm)
+  sketch plan5 on xy(1180 mm) { outline = rect(8800 mm, 160 mm, center: [0 mm, 2600 mm]) }
+  block6 = extrude(plan5, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

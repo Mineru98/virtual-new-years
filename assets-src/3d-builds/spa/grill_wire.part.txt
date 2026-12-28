@@ -1,0 +1,28 @@
+partdown 3
+part "Grill wires" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6b6d70"
+  made by weld
+
+  // 석쇠 철사: 한 방향을 만들고 돌려서 겹친다.
+  sketch plan1 on xy(446 mm) { outline = rect(193.99 mm, 5 mm, center: [0 mm, -184 mm]) }
+  block2 = extrude(plan1, 4 mm)
+  sketch plan3 on xy(446 mm) { outline = rect(311.26 mm, 5 mm, center: [0 mm, -138 mm]) }
+  block4 = extrude(plan3, 4 mm)
+  sketch plan5 on xy(446 mm) { outline = rect(373.1 mm, 5 mm, center: [0 mm, -92 mm]) }
+  block6 = extrude(plan5, 4 mm)
+  sketch plan7 on xy(446 mm) { outline = rect(405.7 mm, 5 mm, center: [0 mm, -46 mm]) }
+  block8 = extrude(plan7, 4 mm)
+  sketch plan9 on xy(446 mm) { outline = rect(416 mm, 5 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 4 mm)
+  sketch plan11 on xy(446 mm) { outline = rect(405.7 mm, 5 mm, center: [0 mm, 46 mm]) }
+  block12 = extrude(plan11, 4 mm)
+  sketch plan13 on xy(446 mm) { outline = rect(373.1 mm, 5 mm, center: [0 mm, 92 mm]) }
+  block14 = extrude(plan13, 4 mm)
+  sketch plan15 on xy(446 mm) { outline = rect(311.26 mm, 5 mm, center: [0 mm, 138 mm]) }
+  block16 = extrude(plan15, 4 mm)
+  sketch plan17 on xy(446 mm) { outline = rect(193.99 mm, 5 mm, center: [0 mm, 184 mm]) }
+  block18 = extrude(plan17, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Cabin roof" {
+  material "6061-T6"
+  color "#f3a45f"
+  made by spin then coat
+
+  // A soft round-cornered dome with a small lip.
+  sketch r0 on xy(-490 mm) { o = rect(1700 mm, 1560 mm, corner: 270 mm) }
+  sketch r1 on xy(-420 mm) { o = rect(1700 mm, 1560 mm, corner: 270 mm) }
+  sketch r2 on xy(-280 mm) { o = rect(1340 mm, 1200 mm, corner: 250 mm) }
+  sketch r3 on xy(-180 mm) { o = rect(840 mm, 740 mm, corner: 200 mm) }
+  sketch r4 on xy(-135 mm) { o = rect(420 mm, 420 mm, corner: 100 mm) }
+  lip = loft([r0, r1])
+  low = loft([r1, r2])
+  mid = loft([r2, r3])
+  top = loft([r3, r4])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

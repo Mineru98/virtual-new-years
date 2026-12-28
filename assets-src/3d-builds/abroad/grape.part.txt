@@ -1,0 +1,15 @@
+partdown 3
+part "Grape" {
+  material "Fruit" (density: 1000 kg/m3)
+  color "#8fae4a"
+  made by "growing"
+
+  // 포도알: 접시마다 열두 알. 새해 자정에 하나씩 먹는다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[11.2 mm, 0 mm], [5.6 mm, 9.7 mm], [-5.6 mm, 9.7 mm], [-11.2 mm, 0 mm], [-5.6 mm, -9.7 mm], [5.6 mm, -9.7 mm]]) }
+  sketch ring2 on xy(12 mm) { outline = polygon([[15.6 mm, 0 mm], [7.8 mm, 13.51 mm], [-7.8 mm, 13.51 mm], [-15.6 mm, 0 mm], [-7.8 mm, -13.51 mm], [7.8 mm, -13.51 mm]]) }
+  sketch ring3 on xy(26.5 mm) { outline = polygon([[8.5 mm, 0 mm], [4.25 mm, 7.36 mm], [-4.25 mm, 7.36 mm], [-8.5 mm, 0 mm], [-4.25 mm, -7.36 mm], [4.25 mm, -7.36 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

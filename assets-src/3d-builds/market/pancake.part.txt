@@ -1,0 +1,15 @@
+partdown 3
+part "Sweet pancake" {
+  material "Bread" (density: 350 kg/m3)
+  color "#cf9145"
+  made by fold then "frying"
+
+  // 호떡: 둥글납작한 빵.
+  sketch ring1 on xy(0 mm) { outline = polygon([[46 mm, 0 mm], [35.24 mm, 29.57 mm], [7.99 mm, 45.3 mm], [-23 mm, 39.84 mm], [-43.23 mm, 15.73 mm], [-43.23 mm, -15.73 mm], [-23 mm, -39.84 mm], [7.99 mm, -45.3 mm], [35.24 mm, -29.57 mm]]) }
+  sketch ring2 on xy(8 mm) { outline = polygon([[55 mm, 0 mm], [42.13 mm, 35.35 mm], [9.55 mm, 54.16 mm], [-27.5 mm, 47.63 mm], [-51.68 mm, 18.81 mm], [-51.68 mm, -18.81 mm], [-27.5 mm, -47.63 mm], [9.55 mm, -54.16 mm], [42.13 mm, -35.35 mm]]) }
+  sketch ring3 on xy(19 mm) { outline = polygon([[40 mm, 0 mm], [30.64 mm, 25.71 mm], [6.95 mm, 39.39 mm], [-20 mm, 34.64 mm], [-37.59 mm, 13.68 mm], [-37.59 mm, -13.68 mm], [-20 mm, -34.64 mm], [6.95 mm, -39.39 mm], [30.64 mm, -25.71 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

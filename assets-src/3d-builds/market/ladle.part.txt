@@ -1,0 +1,21 @@
+partdown 3
+part "Ladle" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ccce"
+  made by forge
+
+  // 국자.
+  sketch ring1 on xy(0 mm) { outline = polygon([[12 mm, 0 mm], [8.49 mm, 8.49 mm], [0 mm, 12 mm], [-8.49 mm, 8.49 mm], [-12 mm, 0 mm], [-8.49 mm, -8.49 mm], [-0 mm, -12 mm], [8.49 mm, -8.49 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[38 mm, 0 mm], [26.87 mm, 26.87 mm], [0 mm, 38 mm], [-26.87 mm, 26.87 mm], [-38 mm, 0 mm], [-26.87 mm, -26.87 mm], [-0 mm, -38 mm], [26.87 mm, -26.87 mm]]) }
+  sketch ring3 on xy(40 mm) { outline = polygon([[42 mm, 0 mm], [29.7 mm, 29.7 mm], [0 mm, 42 mm], [-29.7 mm, 29.7 mm], [-42 mm, 0 mm], [-29.7 mm, -29.7 mm], [-0 mm, -42 mm], [29.7 mm, -29.7 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(15 mm) { outline = polygon([[18 mm, 0 mm], [12.73 mm, 12.73 mm], [0 mm, 18 mm], [-12.73 mm, 12.73 mm], [-18 mm, 0 mm], [-12.73 mm, -12.73 mm], [-0 mm, -18 mm], [12.73 mm, -12.73 mm]]) }
+  sketch ring7 on xy(45 mm) { outline = polygon([[37 mm, 0 mm], [26.16 mm, 26.16 mm], [0 mm, 37 mm], [-26.16 mm, 26.16 mm], [-37 mm, 0 mm], [-26.16 mm, -26.16 mm], [-0 mm, -37 mm], [26.16 mm, -26.16 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+  frame start9 = place(origin: [36 mm, 0 mm, 36 mm], z: [0.4211113065, 0, 0.9070089677], x: [0, 1, 0])
+  sketch cross10 on start9 { outline = polygon([[6 mm, 0 mm], [0 mm, 6 mm], [-6 mm, 0 mm], [-0 mm, -6 mm]]) }
+  run11 = sweep(cross10, along: [[36 mm, 0 mm, 36 mm], [75 mm, 0 mm, 120 mm], [130 mm, 0 mm, 270 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

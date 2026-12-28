@@ -1,0 +1,15 @@
+partdown 3
+part "Zucchini pancake" {
+  material "Food" (density: 1000 kg/m3)
+  color "#ecc766"
+  made by fold then "frying"
+
+  // 애호박전: 달걀옷 속에 초록 호박이 비친다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[30 mm, 0 mm], [22.98 mm, 19.28 mm], [5.21 mm, 29.54 mm], [-15 mm, 25.98 mm], [-28.19 mm, 10.26 mm], [-28.19 mm, -10.26 mm], [-15 mm, -25.98 mm], [5.21 mm, -29.54 mm], [22.98 mm, -19.28 mm]]) }
+  sketch ring2 on xy(5 mm) { outline = polygon([[32 mm, 0 mm], [24.51 mm, 20.57 mm], [5.56 mm, 31.51 mm], [-16 mm, 27.71 mm], [-30.07 mm, 10.94 mm], [-30.07 mm, -10.94 mm], [-16 mm, -27.71 mm], [5.56 mm, -31.51 mm], [24.51 mm, -20.57 mm]]) }
+  sketch ring3 on xy(10 mm) { outline = polygon([[27 mm, 0 mm], [20.68 mm, 17.36 mm], [4.69 mm, 26.59 mm], [-13.5 mm, 23.38 mm], [-25.37 mm, 9.23 mm], [-25.37 mm, -9.23 mm], [-13.5 mm, -23.38 mm], [4.69 mm, -26.59 mm], [20.68 mm, -17.36 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

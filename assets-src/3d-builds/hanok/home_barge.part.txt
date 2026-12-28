@@ -1,0 +1,13 @@
+partdown 3
+part "Barge board" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6f4a2f"
+  made by saw then "planing"
+
+  // 박공판: 지붕 옆 끝을 따라 붙인 널.
+  frame start1 = place(origin: [3180 mm, -0 mm, 4330 mm], z: [0, -0.7174498798, -0.6966101276], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-30 mm, -120 mm], [30 mm, -120 mm], [30 mm, 120 mm], [-30 mm, 120 mm]]) }
+  run3 = sweep(cross2, along: [[3180 mm, -0 mm, 4330 mm], [3180 mm, -372.5 mm, 3968.32 mm], [3180 mm, -745 mm, 3651.16 mm], [3180 mm, -1117.5 mm, 3379.17 mm], [3180 mm, -1490 mm, 3165.56 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

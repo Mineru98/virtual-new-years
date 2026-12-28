@@ -1,0 +1,13 @@
+partdown 3
+part "Gable edge boards" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#2f7a66"
+  made by saw
+
+  // The broad boards that follow the roof's curve at the gable, and a hanging leaf at the peak.
+  sketch board_plan on yz(2560 mm) { board = polygon([[-2700.00 mm, 5315.94 mm], [-1800.00 mm, 5789.62 mm], [-900.00 mm, 6320.97 mm], [0.00 mm, 6910.00 mm], [900.00 mm, 6320.97 mm], [1800.00 mm, 5789.62 mm], [2700.00 mm, 5315.94 mm], [2700.00 mm, 5065.94 mm], [1800.00 mm, 5539.62 mm], [900.00 mm, 6070.97 mm], [0.00 mm, 6620.00 mm], [-900.00 mm, 6070.97 mm], [-1800.00 mm, 5539.62 mm], [-2700.00 mm, 5065.94 mm]]) }
+  board = extrude(board_plan, 50 mm)
+  sketch leaf_plan on yz(2600 mm) { leaf = polygon([[-150 mm, 6710.0 mm], [-190 mm, 6530.0 mm], [-90 mm, 6430.0 mm], [0, 6260.0 mm], [90 mm, 6430.0 mm], [190 mm, 6530.0 mm], [150 mm, 6710.0 mm]]) }
+  leaf = extrude(leaf_plan, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

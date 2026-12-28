@@ -1,0 +1,13 @@
+partdown 3
+part "Tile bed under the gable" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#3a3e44"
+  made by mold
+
+  let top_net = [[[3950 mm, -2090 mm, 3825.35 mm], [3950 mm, -1045 mm, 3797.04 mm], [3950 mm, 0 mm, 3791.45 mm], [3950 mm, 1045 mm, 3797.04 mm], [3950 mm, 2090 mm, 3825.35 mm]],
+    [[3700 mm, -1840 mm, 3950.46 mm], [3700 mm, -920 mm, 3939.11 mm], [3700 mm, 0 mm, 3936.86 mm], [3700 mm, 920 mm, 3939.11 mm], [3700 mm, 1840 mm, 3950.46 mm]],
+    [[3450 mm, -1590 mm, 4090.96 mm], [3450 mm, -795 mm, 4088.91 mm], [3450 mm, 0 mm, 4088.5 mm], [3450 mm, 795 mm, 4088.91 mm], [3450 mm, 1590 mm, 4090.96 mm]]]
+  top = skin(top_net, thick: 80 mm, side: inside)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

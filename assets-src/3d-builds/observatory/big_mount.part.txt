@@ -1,0 +1,34 @@
+partdown 3
+part "Pier and rings of the large telescope" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3f5470"
+  made by weld then coat
+  // The pier it stands on, the cradle, and two dark rings.
+  sketch p0 on xy(500 mm) { o = ngon(12, across: 900 mm) }
+  sketch p1 on xy(2300 mm) { o = ngon(12, across: 520 mm) }
+  pier = loft([p0, p1])
+  sketch cradle_plan on yz { o = polygon([[-380 mm, 2280 mm], [430 mm, 2280 mm], [520 mm, 2900 mm], [-250 mm, 3050 mm]]) }
+  cradle = extrude(cradle_plan, 760 mm, both: true)
+  frame a0_at = place(origin: [0.00 mm, -234.57 mm, 3121.57 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch a0 on a0_at { o = ngon(20, across: 644 mm) }
+  frame a1_at = place(origin: [0.00 mm, -288.10 mm, 3181.02 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch a1 on a1_at { o = ngon(20, across: 644 mm) }
+  a_0 = loft([a0, a1])
+  frame b0_at = place(origin: [0.00 mm, -903.70 mm, 3864.72 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch b0 on b0_at { o = ngon(20, across: 644 mm) }
+  frame b1_at = place(origin: [0.00 mm, -957.23 mm, 3924.17 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch b1 on b1_at { o = ngon(20, across: 644 mm) }
+  b_0 = loft([b0, b1])
+  frame c0_at = place(origin: [0.00 mm, -1536.02 mm, 4566.99 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch c0 on c0_at { o = ngon(20, across: 744 mm) }
+  frame c1_at = place(origin: [0.00 mm, -1572.83 mm, 4607.86 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch c1 on c1_at { o = ngon(20, across: 744 mm) }
+  c_0 = loft([c0, c1])
+  frame l0_at = place(origin: [0.00 mm, -1572.83 mm, 4607.86 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch l0 on l0_at { o = ngon(20, across: 660 mm) }
+  frame l1_at = place(origin: [0.00 mm, -1574.16 mm, 4609.35 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch l1 on l1_at { o = ngon(20, across: 660 mm) }
+  l_0 = loft([l0, l1])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

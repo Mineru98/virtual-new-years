@@ -1,0 +1,11 @@
+partdown 3
+part "Dome rib" {
+  material "6061-T6"
+  color "#dcd8cf"
+  made by form then weld
+
+  // A slim raised seam that runs up the dome.
+  sketch rib_plan on yz { o = polygon([[-3526.00 mm, 3000.00 mm], [-3448.95 mm, 3733.10 mm], [-3221.16 mm, 4434.15 mm], [-2852.59 mm, 5072.53 mm], [-2359.35 mm, 5620.33 mm], [-1763.00 mm, 6053.61 mm], [-1147.95 mm, 6333.90 mm], [-1126.47 mm, 6271.49 mm], [-1730.00 mm, 5996.45 mm], [-2315.19 mm, 5571.28 mm], [-2799.20 mm, 5033.74 mm], [-3160.87 mm, 4407.31 mm], [-3384.39 mm, 3719.37 mm], [-3460.00 mm, 3000.00 mm]]) }
+  rib = extrude(rib_plan, 50 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

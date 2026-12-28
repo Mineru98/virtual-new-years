@@ -1,0 +1,10 @@
+partdown 3
+part "Plaster panel behind the brackets" {
+  material "Lime plaster" (density: 1700 kg/m3)
+  color "#d8c49c"
+  made by "plastering"
+
+  sketch wall_plan on xz(2880 mm) { wall = rect(5860 mm, 760 mm, center: [0, 4270 mm]) }
+  wall = extrude(wall_plan, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Cabin panels" {
+  material "6061-T6"
+  color "#ef8a5a"
+  made by form then coat
+
+  // The waist-high body, open at the front for the door.
+  sketch wall_plan on xy(-2310 mm) { o = rect(1544 mm, 1404 mm, corner: 192 mm) - rect(1456 mm, 1316 mm, corner: 150 mm) - rect(800 mm, 300 mm, center: [0, -710.0 mm]) }
+  wall = extrude(wall_plan, 830 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

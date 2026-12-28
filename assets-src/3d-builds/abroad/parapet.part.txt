@@ -1,0 +1,13 @@
+partdown 3
+part "Parapet ledge" {
+  material "Ice" (density: 917 kg/m3)
+  color "#e6f5fb"
+  made by cast
+
+  // 흉벽 아래의 턱.
+  sketch plan1 on xy(5080 mm) { outline = rect(5420 mm, 5720 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 180 mm)
+  edge3 = chamfer(edges(block2.top), 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

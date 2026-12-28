@@ -1,0 +1,11 @@
+partdown 3
+part "Hay bale" {
+  material "Hay" (density: 120 kg/m3)
+  color "#cfae62"
+  made by "baling"
+
+  // 건초 더미: 네모나게 묶은 마른풀.
+  bale = sculpt([slab(rect(820 mm, 400 mm, corner: 40 mm), 330 mm, on: xy, round: 70 mm, at: [0, 0, 165 mm]), raise(ball([0, 0, 165 mm], d: 2 m), by: 14 mm, rough: 90 mm), cut([limb([[-200 mm, -260 mm, 165 mm], [-200 mm, 0, 400 mm], [-200 mm, 260 mm, 165 mm]], d: 22 mm), limb([[200 mm, -260 mm, 165 mm], [200 mm, 0, 400 mm], [200 mm, 260 mm, 165 mm]], d: 22 mm)], on_surface: 0, blend: 26 mm)], blend: 30 mm, detail: 11 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

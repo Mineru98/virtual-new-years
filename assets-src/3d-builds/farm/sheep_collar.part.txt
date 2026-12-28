@@ -1,0 +1,13 @@
+partdown 3
+part "Red collar" {
+  material "Wool felt" (density: 250 kg/m3)
+  color "#c23a33"
+  made by cut then sew
+
+  // 새해 목걸이: 붉은 띠와 작은 방울.
+  frame start1 = place(origin: [130 mm, -302 mm, 604 mm], z: [-0.2399813124, 0.6145908359, 0.7514566349], x: [0, -0.7740770968, 0.6330913427])
+  sketch cross2 on start1 { outline = polygon([[-17 mm, -6 mm], [17 mm, -6 mm], [13 mm, 7 mm], [-13 mm, 7 mm]]) }
+  run3 = sweep(cross2, along: [[130 mm, -302 mm, 604 mm], [117.13 mm, -269.04 mm, 644.3 mm], [81.05 mm, -242.61 mm, 676.62 mm], [28.93 mm, -227.94 mm, 694.55 mm], [-28.93 mm, -227.94 mm, 694.55 mm], [-81.05 mm, -242.61 mm, 676.62 mm], [-117.13 mm, -269.04 mm, 644.3 mm], [-130 mm, -302 mm, 604 mm], [-117.13 mm, -334.96 mm, 563.7 mm], [-81.05 mm, -361.39 mm, 531.38 mm], [-28.93 mm, -376.06 mm, 513.45 mm], [28.93 mm, -376.06 mm, 513.45 mm], [81.05 mm, -361.39 mm, 531.38 mm], [117.13 mm, -334.96 mm, 563.7 mm], [130 mm, -302 mm, 604 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,33 @@
+partdown 3
+part "Round post box" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#c8322b"
+  made by cast
+
+  // 느린 우체통: 둥근 붉은 몸통과 챙이 있는 둥근 지붕.
+  sketch ring1 on xy(100 mm) { outline = polygon([[205 mm, 0 mm], [192.64 mm, 70.11 mm], [157.04 mm, 131.77 mm], [102.5 mm, 177.54 mm], [35.6 mm, 201.89 mm], [-35.6 mm, 201.89 mm], [-102.5 mm, 177.54 mm], [-157.04 mm, 131.77 mm], [-192.64 mm, 70.11 mm], [-205 mm, 0 mm], [-192.64 mm, -70.11 mm], [-157.04 mm, -131.77 mm], [-102.5 mm, -177.54 mm], [-35.6 mm, -201.89 mm], [35.6 mm, -201.89 mm], [102.5 mm, -177.54 mm], [157.04 mm, -131.77 mm], [192.64 mm, -70.11 mm]]) }
+  sketch ring2 on xy(980 mm) { outline = polygon([[205 mm, 0 mm], [192.64 mm, 70.11 mm], [157.04 mm, 131.77 mm], [102.5 mm, 177.54 mm], [35.6 mm, 201.89 mm], [-35.6 mm, 201.89 mm], [-102.5 mm, 177.54 mm], [-157.04 mm, 131.77 mm], [-192.64 mm, 70.11 mm], [-205 mm, 0 mm], [-192.64 mm, -70.11 mm], [-157.04 mm, -131.77 mm], [-102.5 mm, -177.54 mm], [-35.6 mm, -201.89 mm], [35.6 mm, -201.89 mm], [102.5 mm, -177.54 mm], [157.04 mm, -131.77 mm], [192.64 mm, -70.11 mm]]) }
+  sketch ring3 on xy(1000 mm) { outline = polygon([[245 mm, 0 mm], [230.22 mm, 83.79 mm], [187.68 mm, 157.48 mm], [122.5 mm, 212.18 mm], [42.54 mm, 241.28 mm], [-42.54 mm, 241.28 mm], [-122.5 mm, 212.18 mm], [-187.68 mm, 157.48 mm], [-230.22 mm, 83.79 mm], [-245 mm, 0 mm], [-230.22 mm, -83.79 mm], [-187.68 mm, -157.48 mm], [-122.5 mm, -212.18 mm], [-42.54 mm, -241.28 mm], [42.54 mm, -241.28 mm], [122.5 mm, -212.18 mm], [187.68 mm, -157.48 mm], [230.22 mm, -83.79 mm]]) }
+  sketch ring4 on xy(1050 mm) { outline = polygon([[245 mm, 0 mm], [230.22 mm, 83.79 mm], [187.68 mm, 157.48 mm], [122.5 mm, 212.18 mm], [42.54 mm, 241.28 mm], [-42.54 mm, 241.28 mm], [-122.5 mm, 212.18 mm], [-187.68 mm, 157.48 mm], [-230.22 mm, 83.79 mm], [-245 mm, 0 mm], [-230.22 mm, -83.79 mm], [-187.68 mm, -157.48 mm], [-122.5 mm, -212.18 mm], [-42.54 mm, -241.28 mm], [42.54 mm, -241.28 mm], [122.5 mm, -212.18 mm], [187.68 mm, -157.48 mm], [230.22 mm, -83.79 mm]]) }
+  sketch ring5 on xy(1090 mm) { outline = polygon([[210 mm, 0 mm], [197.34 mm, 71.82 mm], [160.87 mm, 134.99 mm], [105 mm, 181.87 mm], [36.47 mm, 206.81 mm], [-36.47 mm, 206.81 mm], [-105 mm, 181.87 mm], [-160.87 mm, 134.99 mm], [-197.34 mm, 71.82 mm], [-210 mm, 0 mm], [-197.34 mm, -71.82 mm], [-160.87 mm, -134.99 mm], [-105 mm, -181.87 mm], [-36.47 mm, -206.81 mm], [36.47 mm, -206.81 mm], [105 mm, -181.87 mm], [160.87 mm, -134.99 mm], [197.34 mm, -71.82 mm]]) }
+  sketch ring6 on xy(1180 mm) { outline = polygon([[150 mm, 0 mm], [140.95 mm, 51.3 mm], [114.91 mm, 96.42 mm], [75 mm, 129.9 mm], [26.05 mm, 147.72 mm], [-26.05 mm, 147.72 mm], [-75 mm, 129.9 mm], [-114.91 mm, 96.42 mm], [-140.95 mm, 51.3 mm], [-150 mm, 0 mm], [-140.95 mm, -51.3 mm], [-114.91 mm, -96.42 mm], [-75 mm, -129.9 mm], [-26.05 mm, -147.72 mm], [26.05 mm, -147.72 mm], [75 mm, -129.9 mm], [114.91 mm, -96.42 mm], [140.95 mm, -51.3 mm]]) }
+  sketch ring7 on xy(1235 mm) { outline = polygon([[70 mm, 0 mm], [65.78 mm, 23.94 mm], [53.62 mm, 45 mm], [35 mm, 60.62 mm], [12.16 mm, 68.94 mm], [-12.16 mm, 68.94 mm], [-35 mm, 60.62 mm], [-53.62 mm, 45 mm], [-65.78 mm, 23.94 mm], [-70 mm, 0 mm], [-65.78 mm, -23.94 mm], [-53.62 mm, -45 mm], [-35 mm, -60.62 mm], [-12.16 mm, -68.94 mm], [12.16 mm, -68.94 mm], [35 mm, -60.62 mm], [53.62 mm, -45 mm], [65.78 mm, -23.94 mm]]) }
+  sketch ring8 on xy(1250 mm) { outline = polygon([[20 mm, 0 mm], [18.79 mm, 6.84 mm], [15.32 mm, 12.86 mm], [10 mm, 17.32 mm], [3.47 mm, 19.7 mm], [-3.47 mm, 19.7 mm], [-10 mm, 17.32 mm], [-15.32 mm, 12.86 mm], [-18.79 mm, 6.84 mm], [-20 mm, 0 mm], [-18.79 mm, -6.84 mm], [-15.32 mm, -12.86 mm], [-10 mm, -17.32 mm], [-3.47 mm, -19.7 mm], [3.47 mm, -19.7 mm], [10 mm, -17.32 mm], [15.32 mm, -12.86 mm], [18.79 mm, -6.84 mm]]) }
+  band9 = loft([ring1, ring2])
+  band10 = loft([ring2, ring3])
+  band11 = loft([ring3, ring4])
+  band12 = loft([ring4, ring5])
+  band13 = loft([ring5, ring6])
+  band14 = loft([ring6, ring7])
+  band15 = loft([ring7, ring8])
+  sketch ring16 on xy(1240 mm) { outline = polygon([[28 mm, 0 mm], [19.8 mm, 19.8 mm], [0 mm, 28 mm], [-19.8 mm, 19.8 mm], [-28 mm, 0 mm], [-19.8 mm, -19.8 mm], [-0 mm, -28 mm], [19.8 mm, -19.8 mm]]) }
+  sketch ring17 on xy(1275 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring18 on xy(1300 mm) { outline = polygon([[12 mm, 0 mm], [8.49 mm, 8.49 mm], [0 mm, 12 mm], [-8.49 mm, 8.49 mm], [-12 mm, 0 mm], [-8.49 mm, -8.49 mm], [-0 mm, -12 mm], [8.49 mm, -8.49 mm]]) }
+  band19 = loft([ring16, ring17])
+  band20 = loft([ring17, ring18])
+  sketch ring21 on xy(160 mm) { outline = polygon([[215 mm, 0 mm], [202.03 mm, 73.53 mm], [164.7 mm, 138.2 mm], [107.5 mm, 186.2 mm], [37.33 mm, 211.73 mm], [-37.33 mm, 211.73 mm], [-107.5 mm, 186.2 mm], [-164.7 mm, 138.2 mm], [-202.03 mm, 73.53 mm], [-215 mm, 0 mm], [-202.03 mm, -73.53 mm], [-164.7 mm, -138.2 mm], [-107.5 mm, -186.2 mm], [-37.33 mm, -211.73 mm], [37.33 mm, -211.73 mm], [107.5 mm, -186.2 mm], [164.7 mm, -138.2 mm], [202.03 mm, -73.53 mm]]) }
+  sketch ring22 on xy(200 mm) { outline = polygon([[215 mm, 0 mm], [202.03 mm, 73.53 mm], [164.7 mm, 138.2 mm], [107.5 mm, 186.2 mm], [37.33 mm, 211.73 mm], [-37.33 mm, 211.73 mm], [-107.5 mm, 186.2 mm], [-164.7 mm, 138.2 mm], [-202.03 mm, 73.53 mm], [-215 mm, 0 mm], [-202.03 mm, -73.53 mm], [-164.7 mm, -138.2 mm], [-107.5 mm, -186.2 mm], [-37.33 mm, -211.73 mm], [37.33 mm, -211.73 mm], [107.5 mm, -186.2 mm], [164.7 mm, -138.2 mm], [202.03 mm, -73.53 mm]]) }
+  band23 = loft([ring21, ring22])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

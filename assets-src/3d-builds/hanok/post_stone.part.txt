@@ -1,0 +1,15 @@
+partdown 3
+part "Post stone" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a9a196"
+  made by carve
+
+  // 기둥 밑돌.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[200 mm, 0 mm], [141.42 mm, 141.42 mm], [0 mm, 200 mm], [-141.42 mm, 141.42 mm], [-200 mm, 0 mm], [-141.42 mm, -141.42 mm], [-0 mm, -200 mm], [141.42 mm, -141.42 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[190 mm, 0 mm], [134.35 mm, 134.35 mm], [0 mm, 190 mm], [-134.35 mm, 134.35 mm], [-190 mm, 0 mm], [-134.35 mm, -134.35 mm], [-0 mm, -190 mm], [134.35 mm, -134.35 mm]]) }
+  sketch ring3 on xy(160 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Leather corner straps and step holes" {
+  material "Leather" (density: 900 kg/m3)
+  color "#6d3f28"
+  made by cut then sew
+
+  // Two straps down the front and the back, and two on each side.
+  sketch front_plan on xz(690.0 mm) { o = repeat(rect(74 mm, 1030 mm, center: [0, 575.0 mm]), at: [[-520 mm, 0], [520 mm, 0]]) }
+  front = extrude(front_plan, 74 mm)
+  back = mirror(front, across: xz)
+  sketch side_plan on yz(890.0 mm) { o = repeat(rect(74 mm, 1030 mm, center: [0, 575.0 mm]), at: [[-330 mm, 0], [330 mm, 0]]) }
+  side = extrude(side_plan, 74 mm)
+  other = mirror(side, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

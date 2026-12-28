@@ -1,0 +1,25 @@
+partdown 3
+part "Rack lines" {
+  material "Hemp" (density: 700 kg/m3)
+  color "#c8b48a"
+  made by "twisting"
+
+  // 종이를 묶는 줄.
+  frame start1 = place(origin: [-690 mm, 0 mm, 620 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross2 on start1 { outline = polygon([[8 mm, 0 mm], [-4 mm, 6.93 mm], [-4 mm, -6.93 mm]]) }
+  run3 = extrude(cross2, 1080 mm)
+  frame start4 = place(origin: [-690 mm, 0 mm, 795 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross5 on start4 { outline = polygon([[8 mm, 0 mm], [-4 mm, 6.93 mm], [-4 mm, -6.93 mm]]) }
+  run6 = extrude(cross5, 1080 mm)
+  frame start7 = place(origin: [-690 mm, 0 mm, 970 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross8 on start7 { outline = polygon([[8 mm, 0 mm], [-4 mm, 6.93 mm], [-4 mm, -6.93 mm]]) }
+  run9 = extrude(cross8, 1080 mm)
+  frame start10 = place(origin: [-690 mm, 0 mm, 1145 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross11 on start10 { outline = polygon([[8 mm, 0 mm], [-4 mm, 6.93 mm], [-4 mm, -6.93 mm]]) }
+  run12 = extrude(cross11, 1080 mm)
+  frame start13 = place(origin: [-690 mm, 0 mm, 1320 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross14 on start13 { outline = polygon([[8 mm, 0 mm], [-4 mm, 6.93 mm], [-4 mm, -6.93 mm]]) }
+  run15 = extrude(cross14, 1080 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

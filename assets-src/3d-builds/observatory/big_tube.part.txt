@@ -1,0 +1,22 @@
+partdown 3
+part "Large telescope in the dome" {
+  material "6061-T6"
+  color "#e9edf0"
+  made by form then coat
+  // The long tube that looks out through the slit.
+  frame t0_at = place(origin: [0.00 mm, 802.59 mm, 1969.70 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch t0 on t0_at { o = ngon(20, across: 500 mm) }
+  frame t1_at = place(origin: [0.00 mm, 702.22 mm, 2081.17 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch t1 on t1_at { o = ngon(20, across: 600 mm) }
+  frame t2_at = place(origin: [0.00 mm, -1171.35 mm, 4161.98 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch t2 on t2_at { o = ngon(20, across: 600 mm) }
+  t_0 = loft([t0, t1])
+  t_1 = loft([t1, t2])
+  frame h0_at = place(origin: [0.00 mm, -1171.35 mm, 4161.98 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch h0 on h0_at { o = ngon(20, across: 720 mm) }
+  frame h1_at = place(origin: [0.00 mm, -1539.37 mm, 4570.70 mm], z: [0.0000000000, -0.6691306064, 0.7431448255], x: [1, 0, 0])
+  sketch h1 on h1_at { o = ngon(20, across: 720 mm) }
+  h_0 = loft([h0, h1])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

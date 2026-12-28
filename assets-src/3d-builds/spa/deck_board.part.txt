@@ -1,0 +1,23 @@
+partdown 3
+part "Deck boards" {
+  material "Cedar" (density: 380 kg/m3)
+  color "#a9794f"
+  made by saw then "planing"
+
+  // 나무 데크: 둘이 앉아 발을 담그는 자리. 앞 모서리를 둥글렸다.
+  sketch plan1 on xy(375 mm) { outline = rect(2760 mm, 150 mm, center: [0 mm, 975 mm]) }
+  block2 = extrude(plan1, 45 mm)
+  edge3 = fillet(edges(block2.top), 12 mm)
+  sketch plan4 on xy(380 mm) { outline = rect(2760 mm, 140 mm, center: [0 mm, 1128 mm]) }
+  block5 = extrude(plan4, 40 mm)
+  sketch plan6 on xy(380 mm) { outline = rect(2760 mm, 140 mm, center: [0 mm, 1276 mm]) }
+  block7 = extrude(plan6, 40 mm)
+  sketch plan8 on xy(380 mm) { outline = rect(2760 mm, 140 mm, center: [0 mm, 1424 mm]) }
+  block9 = extrude(plan8, 40 mm)
+  sketch plan10 on xy(380 mm) { outline = rect(2760 mm, 140 mm, center: [0 mm, 1572 mm]) }
+  block11 = extrude(plan10, 40 mm)
+  sketch plan12 on xy(380 mm) { outline = rect(2760 mm, 140 mm, center: [0 mm, 1720 mm]) }
+  block13 = extrude(plan12, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

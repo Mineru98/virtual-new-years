@@ -1,0 +1,13 @@
+partdown 3
+part "Coffered ceiling" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#2f7a66"
+  made by router
+
+  // A panel with crossing ribs, and a painted flower boss in each square.
+  sketch panel_plan on xy(4330 mm) { o = rect(5860 mm, 5860 mm) }
+  panel = extrude(panel_plan, 30 mm)
+  sketch ribs_plan on xy(4235 mm) { ribs = repeat(rect(90 mm, 5860 mm), at: row(from: [-1710.0 mm, 0], to: [1710.0 mm, 0], count: 4)) + repeat(rect(5860 mm, 90 mm), at: row(from: [0, -1710.0 mm], to: [0, 1710.0 mm], count: 4)) }
+  ribs = extrude(ribs_plan, 110 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

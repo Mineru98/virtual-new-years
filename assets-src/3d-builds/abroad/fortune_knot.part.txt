@@ -1,0 +1,12 @@
+partdown 3
+part "Paper knot" {
+  material "Paper" (density: 700 kg/m3)
+  color "#ffffff"
+  made by fold
+
+  // 매듭.
+  sketch plan1 on yz(-20 mm) { outline = polygon([[-17 mm, -18 mm], [17 mm, -18 mm], [0 mm, 20 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

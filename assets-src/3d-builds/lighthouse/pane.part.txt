@@ -1,0 +1,10 @@
+partdown 3
+part "Window glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd9a0"
+  made by "float glass"
+
+  sketch pane_plan on xz(-165 mm) { pane = path([-295 mm, 0], line([295 mm, 0]), line([295 mm, 800 mm]), arc([-295 mm, 800 mm], through: [0, 1095 mm])) }
+  pane = extrude(pane_plan, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

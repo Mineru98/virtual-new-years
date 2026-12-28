@@ -1,0 +1,12 @@
+partdown 3
+part "Zucchini slice" {
+  material "Food" (density: 1000 kg/m3)
+  color "#9dbb62"
+  made by cut
+
+  // 호박 조각.
+  sketch plan1 on xy(8.5 mm) { outline = polygon([[19 mm, 0 mm], [13.44 mm, 13.44 mm], [0 mm, 19 mm], [-13.44 mm, 13.44 mm], [-19 mm, 0 mm], [-13.44 mm, -13.44 mm], [-0 mm, -19 mm], [13.44 mm, -13.44 mm]]) }
+  block2 = extrude(plan1, 2.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

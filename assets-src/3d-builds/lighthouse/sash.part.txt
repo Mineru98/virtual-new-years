@@ -1,0 +1,14 @@
+partdown 3
+part "Window bars" {
+  material "Oak" (density: 700 kg/m3)
+  color "#7d4a32"
+  made by router
+
+  sketch bars_plan on xz(-150 mm) {
+    upright = rect(36 mm, 1060 mm, center: [0, 545 mm])
+    low = rect(590 mm, 36 mm, center: [0, 420 mm])
+    high = rect(590 mm, 36 mm, center: [0, 800 mm])
+  }
+  bars = extrude(bars_plan, 36 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

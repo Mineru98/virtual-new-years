@@ -1,0 +1,19 @@
+partdown 3
+part "Ice core" {
+  material "Ice" (density: 917 kg/m3)
+  color "#8fc3dc"
+  made by cast
+
+  // 얼음 성의 속: 블록 사이 줄눈으로 비쳐 보이는 짙은 얼음. 가운데 아치로 지나간다.
+  sketch plan1 on xz(-2700 mm) { whole = polygon([[-2550 mm, -400 mm], [2550 mm, -400 mm], [2550 mm, 5100 mm], [-2550 mm, 5100 mm]])
+    gaps = polygon([[-1350 mm, -400 mm], [-1350 mm, 2350 mm], [-1283.93 mm, 2767.17 mm], [-1092.17 mm, 3143.51 mm], [-793.51 mm, 3442.17 mm], [-417.17 mm, 3633.93 mm], [-0 mm, 3700 mm], [417.17 mm, 3633.93 mm], [793.51 mm, 3442.17 mm], [1092.17 mm, 3143.51 mm], [1283.93 mm, 2767.17 mm], [1350 mm, 2350 mm], [1350 mm, -400 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 5400 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(2200 mm, 4000 mm, center: [-3600 mm, 0 mm]) }
+  block4 = extrude(plan3, 3950 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(2200 mm, 4000 mm, center: [3600 mm, 0 mm]) }
+  block6 = extrude(plan5, 3950 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

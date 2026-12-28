@@ -1,0 +1,67 @@
+partdown 3
+part "Rafters" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a5f3c"
+  made by saw then "planing"
+
+  // 서까래: 처마 밑으로 둥근 나무가 나란히 나온다. 귀에서는 부챗살처럼 벌어진다.
+  frame start1 = place(origin: [150 mm, -2500 mm, 3445.95 mm], z: [0, -0.9041805899, -0.427150396], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run3 = extrude(cross2, 1327.19 mm)
+  frame start4 = place(origin: [450 mm, -2500 mm, 3446.17 mm], z: [0, -0.9042745026, -0.4269515475], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run6 = extrude(cross5, 1327.34 mm)
+  frame start7 = place(origin: [750 mm, -2500 mm, 3446.83 mm], z: [0, -0.9045558515, -0.4263551472], x: [1, 0, -0])
+  sketch cross8 on start7 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run9 = extrude(cross8, 1327.79 mm)
+  frame start10 = place(origin: [1050 mm, -2500 mm, 3448.07 mm], z: [0, -0.9050927927, -0.4252141068], x: [1, 0, -0])
+  sketch cross11 on start10 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run12 = extrude(cross11, 1328.65 mm)
+  frame start13 = place(origin: [1350 mm, -2500 mm, 3450.04 mm], z: [0, -0.9059371174, -0.4234122569], x: [1, 0, -0])
+  sketch cross14 on start13 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run15 = extrude(cross14, 1330 mm)
+  frame start16 = place(origin: [1650 mm, -2500 mm, 3452.85 mm], z: [0, -0.90714022, -0.4208284939], x: [1, 0, -0])
+  sketch cross17 on start16 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run18 = extrude(cross17, 1331.94 mm)
+  frame start19 = place(origin: [1950 mm, -2500 mm, 3456.6 mm], z: [0, -0.9087462091, -0.4173491673], x: [1, 0, -0])
+  sketch cross20 on start19 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run21 = extrude(cross20, 1334.54 mm)
+  frame start22 = place(origin: [2250 mm, -2500 mm, 3461.41 mm], z: [0, -0.9107822371, -0.4128870506], x: [1, 0, -0])
+  sketch cross23 on start22 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run24 = extrude(cross23, 1337.87 mm)
+  frame start25 = place(origin: [2550 mm, -2500 mm, 3467.36 mm], z: [0, -0.9132810217, -0.407330057], x: [1, 0, -0])
+  sketch cross26 on start25 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run27 = extrude(cross26, 1342.01 mm)
+  frame start28 = place(origin: [2850 mm, -2500 mm, 3474.55 mm], z: [0, -0.9162639622, -0.4005750261], x: [1, 0, -0])
+  sketch cross29 on start28 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run30 = extrude(cross29, 1347.01 mm)
+  frame start31 = place(origin: [3150 mm, -2500 mm, 3483.05 mm], z: [0, -0.9197487476, -0.3925076322], x: [1, 0, -0])
+  sketch cross32 on start31 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run33 = extrude(cross32, 1352.97 mm)
+  frame start34 = place(origin: [3450 mm, -2500 mm, 3492.96 mm], z: [0, -0.9237369103, -0.3830275716], x: [1, 0, -0])
+  sketch cross35 on start34 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run36 = extrude(cross35, 1359.95 mm)
+  frame start37 = place(origin: [3750 mm, -2500 mm, 3504.34 mm], z: [0, -0.928226942, -0.3720144408], x: [1, 0, -0])
+  sketch cross38 on start37 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run39 = extrude(cross38, 1368.04 mm)
+  frame start40 = place(origin: [4050 mm, -2500 mm, 3517.28 mm], z: [0, -0.9332038805, -0.3593473494], x: [1, 0, -0])
+  sketch cross41 on start40 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run42 = extrude(cross41, 1377.33 mm)
+  frame start43 = place(origin: [4237.5 mm, -2400 mm, 3465.94 mm], z: [0.0550038053, -0.9571345398, -0.2843730897], x: [0.9983528413, 0.0573725041, -0])
+  sketch cross44 on start43 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run45 = extrude(cross44, 1463.54 mm)
+  frame start46 = place(origin: [4287.5 mm, -2400 mm, 3465.94 mm], z: [0.2067713201, -0.9447418241, -0.2543786685], x: [0.9768764726, 0.2138044836, -0])
+  sketch cross47 on start46 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run48 = extrude(cross47, 1501.66 mm)
+  frame start49 = place(origin: [4337.5 mm, -2400 mm, 3465.94 mm], z: [0.3433077307, -0.9136241255, -0.2177860402], x: [0.9360936137, 0.3517509721, -0])
+  sketch cross50 on start49 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run51 = extrude(cross50, 1574.39 mm)
+  frame start52 = place(origin: [4387.5 mm, -2400 mm, 3465.94 mm], z: [0.4592895426, -0.8703074861, -0.1778144978], x: [0.8844012833, 0.4667272974, -0])
+  sketch cross53 on start52 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run54 = extrude(cross53, 1677.59 mm)
+  frame start55 = place(origin: [4437.5 mm, -2400 mm, 3465.94 mm], z: [0.5538411862, -0.8212626141, -0.1370680821], x: [0.8290878529, 0.5591183526, -0])
+  sketch cross56 on start55 { outline = polygon([[0 mm, -65 mm], [61.82 mm, -20.09 mm], [38.21 mm, 52.59 mm], [-38.21 mm, 52.59 mm], [-61.82 mm, -20.09 mm]]) }
+  run57 = extrude(cross56, 1806.47 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Tub bands" {
+  material "Iron" (density: 7800 kg/m3)
+  color "#5a5d60"
+  made by bend
+
+  // 물통 띠.
+  sketch ring1 on xy(30 mm) { outline = polygon([[164.17 mm, 0 mm], [142.17 mm, 82.08 mm], [82.08 mm, 142.17 mm], [0 mm, 164.17 mm], [-82.08 mm, 142.17 mm], [-142.17 mm, 82.08 mm], [-164.17 mm, 0 mm], [-142.17 mm, -82.08 mm], [-82.08 mm, -142.17 mm], [-0 mm, -164.17 mm], [82.08 mm, -142.17 mm], [142.17 mm, -82.08 mm]]) }
+  sketch ring2 on xy(52 mm) { outline = polygon([[166.17 mm, 0 mm], [143.9 mm, 83.08 mm], [83.08 mm, 143.9 mm], [0 mm, 166.17 mm], [-83.08 mm, 143.9 mm], [-143.9 mm, 83.08 mm], [-166.17 mm, 0 mm], [-143.9 mm, -83.08 mm], [-83.08 mm, -143.9 mm], [-0 mm, -166.17 mm], [83.08 mm, -143.9 mm], [143.9 mm, -83.08 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(180 mm) { outline = polygon([[180.83 mm, 0 mm], [156.61 mm, 90.42 mm], [90.42 mm, 156.61 mm], [0 mm, 180.83 mm], [-90.42 mm, 156.61 mm], [-156.61 mm, 90.42 mm], [-180.83 mm, 0 mm], [-156.61 mm, -90.42 mm], [-90.42 mm, -156.61 mm], [-0 mm, -180.83 mm], [90.42 mm, -156.61 mm], [156.61 mm, -90.42 mm]]) }
+  sketch ring5 on xy(202 mm) { outline = polygon([[182.83 mm, 0 mm], [158.34 mm, 91.42 mm], [91.42 mm, 158.34 mm], [0 mm, 182.83 mm], [-91.42 mm, 158.34 mm], [-158.34 mm, 91.42 mm], [-182.83 mm, 0 mm], [-158.34 mm, -91.42 mm], [-91.42 mm, -158.34 mm], [-0 mm, -182.83 mm], [91.42 mm, -158.34 mm], [158.34 mm, -91.42 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

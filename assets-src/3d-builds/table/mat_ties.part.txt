@@ -1,0 +1,26 @@
+partdown 3
+part "Straw ties" {
+  material "Rice straw" (density: 200 kg/m3)
+  color "#b08d4e"
+  made by "weaving"
+
+  // 멍석을 가로로 엮은 줄.
+  sketch plan1 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, -620 mm]) }
+  block2 = extrude(plan1, 12.5 mm)
+  sketch plan3 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, -440 mm]) }
+  block4 = extrude(plan3, 12.5 mm)
+  sketch plan5 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, 440 mm]) }
+  block6 = extrude(plan5, 12.5 mm)
+  sketch plan7 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, 620 mm]) }
+  block8 = extrude(plan7, 12.5 mm)
+  sketch plan9 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, -260 mm]) }
+  block10 = extrude(plan9, 12.5 mm)
+  sketch plan11 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, -80 mm]) }
+  block12 = extrude(plan11, 12.5 mm)
+  sketch plan13 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, 100 mm]) }
+  block14 = extrude(plan13, 12.5 mm)
+  sketch plan15 on xy(10 mm) { outline = rect(1520 mm, 12 mm, center: [0 mm, 270 mm]) }
+  block16 = extrude(plan15, 12.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

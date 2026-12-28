@@ -1,0 +1,16 @@
+partdown 3
+part "Tent curtains" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#d9693f"
+  made by cut then sew
+
+  // 뒤와 양옆의 천. 옆은 반쯤 걷혀 있고 주름이 있다.
+  sketch plan1 on xy(120 mm) { outline = polygon([[-1220 mm, 643 mm], [-1067.5 mm, 677 mm], [-915 mm, 643 mm], [-762.5 mm, 677 mm], [-610 mm, 643 mm], [-457.5 mm, 677 mm], [-305 mm, 643 mm], [-152.5 mm, 677 mm], [0 mm, 643 mm], [152.5 mm, 677 mm], [305 mm, 643 mm], [457.5 mm, 677 mm], [610 mm, 643 mm], [762.5 mm, 677 mm], [915 mm, 643 mm], [1067.5 mm, 677 mm], [1220 mm, 643 mm], [1220 mm, 655 mm], [1067.5 mm, 689 mm], [915 mm, 655 mm], [762.5 mm, 689 mm], [610 mm, 655 mm], [457.5 mm, 689 mm], [305 mm, 655 mm], [152.5 mm, 689 mm], [0 mm, 655 mm], [-152.5 mm, 689 mm], [-305 mm, 655 mm], [-457.5 mm, 689 mm], [-610 mm, 655 mm], [-762.5 mm, 689 mm], [-915 mm, 655 mm], [-1067.5 mm, 689 mm], [-1220 mm, 655 mm]]) }
+  block2 = extrude(plan1, 1860 mm)
+  sketch plan3 on xy(120 mm) { outline = polygon([[-1195 mm, 640 mm], [-1223 mm, 548.33 mm], [-1195 mm, 456.67 mm], [-1223 mm, 365 mm], [-1195 mm, 273.33 mm], [-1223 mm, 181.67 mm], [-1195 mm, 90 mm], [-1207 mm, 90 mm], [-1235 mm, 181.67 mm], [-1207 mm, 273.33 mm], [-1235 mm, 365 mm], [-1207 mm, 456.67 mm], [-1235 mm, 548.33 mm], [-1207 mm, 640 mm]]) }
+  block4 = extrude(plan3, 1920 mm)
+  sketch plan5 on xy(120 mm) { outline = polygon([[1195 mm, 640 mm], [1223 mm, 548.33 mm], [1195 mm, 456.67 mm], [1223 mm, 365 mm], [1195 mm, 273.33 mm], [1223 mm, 181.67 mm], [1195 mm, 90 mm], [1207 mm, 90 mm], [1235 mm, 181.67 mm], [1207 mm, 273.33 mm], [1235 mm, 365 mm], [1207 mm, 456.67 mm], [1235 mm, 548.33 mm], [1207 mm, 640 mm]]) }
+  block6 = extrude(plan5, 1920 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

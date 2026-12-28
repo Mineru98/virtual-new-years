@@ -1,0 +1,11 @@
+partdown 3
+part "Outer purlin" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#c4562f"
+  made by saw
+
+  // The beam on the brackets' tips that carries the rafters.
+  sketch purlin_plan on yz { o = polygon([[-3465 mm, 4548 mm], [-3295 mm, 4548 mm], [-3295 mm, 4760 mm], [-3465 mm, 4730 mm]]) }
+  purlin = extrude(purlin_plan, 6940 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

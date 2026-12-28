@@ -1,0 +1,13 @@
+partdown 3
+part "Stall counter" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c2c6c8"
+  made by bend then weld
+
+  // 스테인리스 상판과 손님 쪽 나무 선반.
+  sketch plan1 on xy(780 mm) { outline = rect(2240 mm, 820 mm, center: [0 mm, -10 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  edge3 = chamfer(edges(block2.top), 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Pool floor" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#5d6663"
+  made by carve
+
+  // 탕 바닥: 물 아래 어두운 돌. 물은 게임에서 그린다(높이 0.18).
+  sketch plan1 on xy(-350 mm) { outline = rect(2840 mm, 2070 mm, center: [0 mm, 15 mm]) }
+  block2 = extrude(plan1, 380 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

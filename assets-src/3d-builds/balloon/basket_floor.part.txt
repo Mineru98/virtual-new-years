@@ -1,0 +1,12 @@
+partdown 3
+part "Basket floor and skids" {
+  material "Plywood" (density: 650 kg/m3)
+  color "#8d6b45"
+  made by cnc_router
+
+  sketch floor_plan on xy(45 mm) { o = polygon([[902.00 mm, 512.00 mm], [887.54 mm, 584.71 mm], [846.35 mm, 646.35 mm], [784.71 mm, 687.54 mm], [712.00 mm, 702.00 mm], [-712.00 mm, 702.00 mm], [-784.71 mm, 687.54 mm], [-846.35 mm, 646.35 mm], [-887.54 mm, 584.71 mm], [-902.00 mm, 512.00 mm], [-902.00 mm, -512.00 mm], [-887.54 mm, -584.71 mm], [-846.35 mm, -646.35 mm], [-784.71 mm, -687.54 mm], [-712.00 mm, -702.00 mm], [712.00 mm, -702.00 mm], [784.71 mm, -687.54 mm], [846.35 mm, -646.35 mm], [887.54 mm, -584.71 mm], [902.00 mm, -512.00 mm]]) }
+  floor = extrude(floor_plan, 35 mm)
+  sketch skids_plan on xy { o = repeat(rect(110 mm, 1380 mm), at: row(from: [-620 mm, 0], to: [620 mm, 0], count: 3)) }
+  skids = extrude(skids_plan, 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

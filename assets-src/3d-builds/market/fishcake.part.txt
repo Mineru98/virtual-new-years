@@ -1,0 +1,12 @@
+partdown 3
+part "Fishcake skewer" {
+  material "Bread" (density: 350 kg/m3)
+  color "#d9ab6a"
+  made by fold
+
+  // 어묵 꼬치: 납작한 어묵을 물결로 접어 대나무 꼬치에 꿰었다.
+  sketch plan1 on xz(-29 mm) { outline = stroke([[33 mm, 20 mm], [-33 mm, 43 mm], [33 mm, 66 mm], [-33 mm, 89 mm], [33 mm, 112 mm], [-33 mm, 135 mm], [33 mm, 158 mm], [-33 mm, 181 mm]], width: 14 mm) }
+  block2 = extrude(plan1, 58 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

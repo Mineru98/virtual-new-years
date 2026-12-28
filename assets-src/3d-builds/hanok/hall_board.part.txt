@@ -1,0 +1,44 @@
+partdown 3
+part "Hall boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a67648"
+  made by saw then "planing"
+
+  // 대청 널.
+  sketch plan1 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, -1092 mm]) }
+  block2 = extrude(plan1, 46 mm)
+  sketch plan3 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, -850 mm]) }
+  block4 = extrude(plan3, 46 mm)
+  sketch plan5 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, -608 mm]) }
+  block6 = extrude(plan5, 46 mm)
+  sketch plan7 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, -366 mm]) }
+  block8 = extrude(plan7, 46 mm)
+  sketch plan9 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, -124 mm]) }
+  block10 = extrude(plan9, 46 mm)
+  sketch plan11 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 118 mm]) }
+  block12 = extrude(plan11, 46 mm)
+  sketch plan13 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 360 mm]) }
+  block14 = extrude(plan13, 46 mm)
+  sketch plan15 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 602 mm]) }
+  block16 = extrude(plan15, 46 mm)
+  sketch plan17 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 844 mm]) }
+  block18 = extrude(plan17, 46 mm)
+  sketch plan19 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 1086 mm]) }
+  block20 = extrude(plan19, 46 mm)
+  sketch plan21 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 1328 mm]) }
+  block22 = extrude(plan21, 46 mm)
+  sketch plan23 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 1570 mm]) }
+  block24 = extrude(plan23, 46 mm)
+  sketch plan25 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 1812 mm]) }
+  block26 = extrude(plan25, 46 mm)
+  sketch plan27 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 2054 mm]) }
+  block28 = extrude(plan27, 46 mm)
+  sketch plan29 on xy(450 mm) { outline = rect(2840 mm, 236 mm, center: [0 mm, 2296 mm]) }
+  block30 = extrude(plan29, 46 mm)
+  sketch plan31 on xy(450 mm) { outline = rect(2840 mm, 130 mm, center: [0 mm, 2485 mm]) }
+  block32 = extrude(plan31, 46 mm)
+  sketch plan33 on xy(450 mm) { outline = rect(2840 mm, 155 mm, center: [0 mm, -1292.5 mm]) }
+  block34 = extrude(plan33, 72 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

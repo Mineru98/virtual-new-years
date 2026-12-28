@@ -1,0 +1,11 @@
+partdown 3
+part "Glass sliding door pane" {
+  material "Mulberry paper" (density: 400 kg/m3)
+  color "#ffdca0"
+  made by cut then glue
+
+  sketch plan1 on xy(390 mm) { outline = rect(620 mm, 12 mm, center: [0 mm, -10 mm]) }
+  block2 = extrude(plan1, 1580 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

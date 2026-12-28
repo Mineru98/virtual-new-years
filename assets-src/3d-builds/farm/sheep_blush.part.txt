@@ -1,0 +1,12 @@
+partdown 3
+part "Blush" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#f0a58c"
+  made by "growing"
+
+  // 발그레한 볼.
+  sketch plan1 on xy(0 mm) { outline = polygon([[16.5 mm, 0 mm], [11.67 mm, 11.67 mm], [0 mm, 16.5 mm], [-11.67 mm, 11.67 mm], [-16.5 mm, 0 mm], [-11.67 mm, -11.67 mm], [-0 mm, -16.5 mm], [11.67 mm, -11.67 mm]]) }
+  block2 = extrude(plan1, 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

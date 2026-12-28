@@ -1,0 +1,17 @@
+partdown 3
+part "Brass spoon" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c79a4e"
+  made by forge
+
+  // 놋숟가락.
+  sketch ring1 on xy(0 mm) { outline = polygon([[12 mm, 65 mm], [8.49 mm, 76.46 mm], [0 mm, 81.2 mm], [-8.49 mm, 76.46 mm], [-12 mm, 65 mm], [-8.49 mm, 53.54 mm], [-0 mm, 48.8 mm], [8.49 mm, 53.54 mm]]) }
+  sketch ring2 on xy(5 mm) { outline = polygon([[21 mm, 65 mm], [14.85 mm, 85.05 mm], [0 mm, 93.35 mm], [-14.85 mm, 85.05 mm], [-21 mm, 65 mm], [-14.85 mm, 44.95 mm], [-0 mm, 36.65 mm], [14.85 mm, 44.95 mm]]) }
+  sketch ring3 on xy(7.5 mm) { outline = polygon([[22 mm, 65 mm], [15.56 mm, 86 mm], [0 mm, 94.7 mm], [-15.56 mm, 86 mm], [-22 mm, 65 mm], [-15.56 mm, 44 mm], [-0 mm, 35.3 mm], [15.56 mm, 44 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch plan6 on xy(2 mm) { outline = rect(6.4 mm, 145 mm, center: [0 mm, -27.5 mm]) }
+  block7 = extrude(plan6, 4.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

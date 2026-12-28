@@ -1,0 +1,50 @@
+partdown 3
+part "Deck railing" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f1ede4"
+  made by weld then coat
+
+  // Open in the middle, over the steps.
+  sketch front_l_top_plan on xy(1400 mm) { o = rect(1580 mm, 90 mm, center: [-1750.00 mm, -5990.00 mm]) }
+  front_l_top = extrude(front_l_top_plan, 50 mm)
+  sketch front_l_posts_plan on xy(390 mm) { o = repeat(rect(64 mm, 64 mm), at: row(from: [-2540.00 mm, -5990.00 mm], to: [-960.00 mm, -5990.00 mm], count: 3)) }
+  front_l_posts = extrude(front_l_posts_plan, 1020 mm)
+  sketch front_l_w0_plan on xy(650 mm) { o = rect(1580 mm, 20 mm, center: [-1750.00 mm, -5990.00 mm]) }
+  front_l_w0 = extrude(front_l_w0_plan, 20 mm)
+  sketch front_l_w1_plan on xy(890 mm) { o = rect(1580 mm, 20 mm, center: [-1750.00 mm, -5990.00 mm]) }
+  front_l_w1 = extrude(front_l_w1_plan, 20 mm)
+  sketch front_l_w2_plan on xy(1130 mm) { o = rect(1580 mm, 20 mm, center: [-1750.00 mm, -5990.00 mm]) }
+  front_l_w2 = extrude(front_l_w2_plan, 20 mm)
+  sketch front_r_top_plan on xy(1400 mm) { o = rect(1580 mm, 90 mm, center: [1750.00 mm, -5990.00 mm]) }
+  front_r_top = extrude(front_r_top_plan, 50 mm)
+  sketch front_r_posts_plan on xy(390 mm) { o = repeat(rect(64 mm, 64 mm), at: row(from: [960.00 mm, -5990.00 mm], to: [2540.00 mm, -5990.00 mm], count: 3)) }
+  front_r_posts = extrude(front_r_posts_plan, 1020 mm)
+  sketch front_r_w0_plan on xy(650 mm) { o = rect(1580 mm, 20 mm, center: [1750.00 mm, -5990.00 mm]) }
+  front_r_w0 = extrude(front_r_w0_plan, 20 mm)
+  sketch front_r_w1_plan on xy(890 mm) { o = rect(1580 mm, 20 mm, center: [1750.00 mm, -5990.00 mm]) }
+  front_r_w1 = extrude(front_r_w1_plan, 20 mm)
+  sketch front_r_w2_plan on xy(1130 mm) { o = rect(1580 mm, 20 mm, center: [1750.00 mm, -5990.00 mm]) }
+  front_r_w2 = extrude(front_r_w2_plan, 20 mm)
+  sketch side_l_top_plan on xy(1400 mm) { o = rect(90 mm, 2990 mm, center: [-2540.00 mm, -4495.00 mm]) }
+  side_l_top = extrude(side_l_top_plan, 50 mm)
+  sketch side_l_posts_plan on xy(390 mm) { o = repeat(rect(64 mm, 64 mm), at: row(from: [-2540.00 mm, -5990.00 mm], to: [-2540.00 mm, -3000.00 mm], count: 4)) }
+  side_l_posts = extrude(side_l_posts_plan, 1020 mm)
+  sketch side_l_w0_plan on xy(650 mm) { o = rect(20 mm, 2990 mm, center: [-2540.00 mm, -4495.00 mm]) }
+  side_l_w0 = extrude(side_l_w0_plan, 20 mm)
+  sketch side_l_w1_plan on xy(890 mm) { o = rect(20 mm, 2990 mm, center: [-2540.00 mm, -4495.00 mm]) }
+  side_l_w1 = extrude(side_l_w1_plan, 20 mm)
+  sketch side_l_w2_plan on xy(1130 mm) { o = rect(20 mm, 2990 mm, center: [-2540.00 mm, -4495.00 mm]) }
+  side_l_w2 = extrude(side_l_w2_plan, 20 mm)
+  sketch side_r_top_plan on xy(1400 mm) { o = rect(90 mm, 2990 mm, center: [2540.00 mm, -4495.00 mm]) }
+  side_r_top = extrude(side_r_top_plan, 50 mm)
+  sketch side_r_posts_plan on xy(390 mm) { o = repeat(rect(64 mm, 64 mm), at: row(from: [2540.00 mm, -5990.00 mm], to: [2540.00 mm, -3000.00 mm], count: 4)) }
+  side_r_posts = extrude(side_r_posts_plan, 1020 mm)
+  sketch side_r_w0_plan on xy(650 mm) { o = rect(20 mm, 2990 mm, center: [2540.00 mm, -4495.00 mm]) }
+  side_r_w0 = extrude(side_r_w0_plan, 20 mm)
+  sketch side_r_w1_plan on xy(890 mm) { o = rect(20 mm, 2990 mm, center: [2540.00 mm, -4495.00 mm]) }
+  side_r_w1 = extrude(side_r_w1_plan, 20 mm)
+  sketch side_r_w2_plan on xy(1130 mm) { o = rect(20 mm, 2990 mm, center: [2540.00 mm, -4495.00 mm]) }
+  side_r_w2 = extrude(side_r_w2_plan, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

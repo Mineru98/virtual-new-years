@@ -1,0 +1,13 @@
+partdown 3
+part "Boards over the round rafters" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#8f3b2a"
+  made by saw
+
+  sketch side on yz { o = polygon([[-2700.00 mm, 5159.94 mm], [-3342.50 mm, 4857.07 mm], [-3985.00 mm, 4583.59 mm], [-3985.00 mm, 4567.59 mm], [-3342.50 mm, 4841.07 mm], [-2700.00 mm, 5143.94 mm]]) }
+  board = extrude(side, 9400 mm, both: true)
+  // Mitred at the hips.
+  sketch miter on xy(8000 mm) { o = polygon([[0, 0], [4550 mm, -4550 mm], [-4550 mm, -4550 mm]]) }
+  trimmed = cut(miter, outside: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

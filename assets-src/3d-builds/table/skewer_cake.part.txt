@@ -1,0 +1,12 @@
+partdown 3
+part "Folded fishcake" {
+  material "Food" (density: 1000 kg/m3)
+  color "#dcae6e"
+  made by fold
+
+  // 어묵 꼬치: 납작한 어묵을 물결로 접어 꿰었다.
+  sketch plan1 on xz(-27 mm) { outline = stroke([[24 mm, 119 mm], [31 mm, 123 mm], [33 mm, 131 mm], [30 mm, 138 mm], [22 mm, 142 mm], [-24 mm, 143 mm], [-31 mm, 147 mm], [-33 mm, 155 mm], [-30 mm, 162 mm], [-22 mm, 166 mm], [24 mm, 167 mm], [31 mm, 171 mm], [33 mm, 179 mm], [30 mm, 186 mm], [22 mm, 190 mm], [-24 mm, 191 mm], [-31 mm, 195 mm], [-33 mm, 203 mm], [-30 mm, 210 mm], [-22 mm, 214 mm], [24 mm, 215 mm], [31 mm, 219 mm], [33 mm, 227 mm], [30 mm, 234 mm], [22 mm, 238 mm], [-24 mm, 239 mm], [-31 mm, 243 mm], [-33 mm, 251 mm], [-30 mm, 258 mm], [-22 mm, 262 mm], [24 mm, 263 mm], [31 mm, 267 mm], [33 mm, 275 mm], [30 mm, 282 mm], [22 mm, 286 mm]], width: 12 mm) }
+  block2 = extrude(plan1, 54 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

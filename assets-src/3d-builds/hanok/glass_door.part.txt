@@ -1,0 +1,17 @@
+partdown 3
+part "Glass sliding door" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7a5233"
+  made by saw then "planing"
+
+  // 문짝: 나무 틀에 살을 짜 넣었다. 창호지나 유리는 따로 있다.
+  sketch plan1 on xz(0 mm) { whole = rect(720 mm, 2020 mm, center: [0 mm, 1010 mm])
+    gaps = rect(289 mm, 457 mm, center: [-155.5 mm, 628.5 mm]) + rect(289 mm, 446 mm, center: [-155.5 mm, 1102 mm]) + rect(289 mm, 383.6 mm, center: [-155.5 mm, 1538.8 mm]) + rect(289 mm, 207.4 mm, center: [-155.5 mm, 1856.3 mm]) + rect(289 mm, 457 mm, center: [155.5 mm, 628.5 mm]) + rect(289 mm, 446 mm, center: [155.5 mm, 1102 mm]) + rect(289 mm, 383.6 mm, center: [155.5 mm, 1538.8 mm]) + rect(289 mm, 207.4 mm, center: [155.5 mm, 1856.3 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 45 mm)
+  sketch plan3 on xz(45 mm) { outline = polygon([[-270 mm, 90 mm], [270 mm, 90 mm], [270 mm, 350 mm], [-270 mm, 350 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

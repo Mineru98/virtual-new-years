@@ -1,0 +1,19 @@
+partdown 3
+part "Square rice cake pan" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9cdd0"
+  made by stamp then weld
+
+  sketch plan1 on xy(0 mm) { outline = rect(600 mm, 460 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 90 mm)
+  sketch hole3 on xy(90 mm) { outline = rect(576 mm, 436 mm, center: [0 mm, 0 mm]) }
+  gap4 = cut(hole3, depth: 60 mm)
+  sketch plan5 on xy(78 mm) { whole = rect(640 mm, 500 mm)
+    gaps = rect(576 mm, 436 mm)
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 12 mm)
+  // 떡볶이 네모 판.
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

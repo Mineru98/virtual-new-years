@@ -1,0 +1,15 @@
+partdown 3
+part "Cream dollop" {
+  material "Food" (density: 1000 kg/m3)
+  color "#fffaf0"
+  made by cast
+
+  // 짜 올린 크림.
+  sketch ring1 on xy(0 mm) { outline = polygon([[13 mm, 0 mm], [8.11 mm, 10.16 mm], [-2.89 mm, 12.67 mm], [-11.71 mm, 5.64 mm], [-11.71 mm, -5.64 mm], [-2.89 mm, -12.67 mm], [8.11 mm, -10.16 mm]]) }
+  sketch ring2 on xy(7 mm) { outline = polygon([[12 mm, 0 mm], [7.48 mm, 9.38 mm], [-2.67 mm, 11.7 mm], [-10.81 mm, 5.21 mm], [-10.81 mm, -5.21 mm], [-2.67 mm, -11.7 mm], [7.48 mm, -9.38 mm]]) }
+  sketch ring3 on xy(18 mm) { outline = polygon([[2 mm, 0 mm], [1.25 mm, 1.56 mm], [-0.45 mm, 1.95 mm], [-1.8 mm, 0.87 mm], [-1.8 mm, -0.87 mm], [-0.45 mm, -1.95 mm], [1.25 mm, -1.56 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Broth" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c79a55"
+  made by cast
+
+  // 국물 표면.
+  sketch plan1 on xy(100 mm) { outline = rect(836 mm, 476 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,45 @@
+partdown 3
+part "Door studs and ring" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#b08a4a"
+  made by forge
+
+  // 문 장식: 둥근 못머리와 문고리 받침.
+  sketch plan1 on xz(34 mm) { outline = polygon([[132 mm, 300 mm], [119 mm, 322.52 mm], [93 mm, 322.52 mm], [80 mm, 300 mm], [93 mm, 277.48 mm], [119 mm, 277.48 mm]]) }
+  block2 = extrude(plan1, 14 mm)
+  sketch plan3 on xz(34 mm) { outline = polygon([[344 mm, 300 mm], [331 mm, 322.52 mm], [305 mm, 322.52 mm], [292 mm, 300 mm], [305 mm, 277.48 mm], [331 mm, 277.48 mm]]) }
+  block4 = extrude(plan3, 14 mm)
+  sketch plan5 on xz(34 mm) { outline = polygon([[556 mm, 300 mm], [543 mm, 322.52 mm], [517 mm, 322.52 mm], [504 mm, 300 mm], [517 mm, 277.48 mm], [543 mm, 277.48 mm]]) }
+  block6 = extrude(plan5, 14 mm)
+  sketch plan7 on xz(34 mm) { outline = polygon([[768 mm, 300 mm], [755 mm, 322.52 mm], [729 mm, 322.52 mm], [716 mm, 300 mm], [729 mm, 277.48 mm], [755 mm, 277.48 mm]]) }
+  block8 = extrude(plan7, 14 mm)
+  sketch plan9 on xz(34 mm) { outline = polygon([[980 mm, 300 mm], [967 mm, 322.52 mm], [941 mm, 322.52 mm], [928 mm, 300 mm], [941 mm, 277.48 mm], [967 mm, 277.48 mm]]) }
+  block10 = extrude(plan9, 14 mm)
+  sketch plan11 on xz(34 mm) { outline = polygon([[132 mm, 1030 mm], [119 mm, 1052.52 mm], [93 mm, 1052.52 mm], [80 mm, 1030 mm], [93 mm, 1007.48 mm], [119 mm, 1007.48 mm]]) }
+  block12 = extrude(plan11, 14 mm)
+  sketch plan13 on xz(34 mm) { outline = polygon([[344 mm, 1030 mm], [331 mm, 1052.52 mm], [305 mm, 1052.52 mm], [292 mm, 1030 mm], [305 mm, 1007.48 mm], [331 mm, 1007.48 mm]]) }
+  block14 = extrude(plan13, 14 mm)
+  sketch plan15 on xz(34 mm) { outline = polygon([[556 mm, 1030 mm], [543 mm, 1052.52 mm], [517 mm, 1052.52 mm], [504 mm, 1030 mm], [517 mm, 1007.48 mm], [543 mm, 1007.48 mm]]) }
+  block16 = extrude(plan15, 14 mm)
+  sketch plan17 on xz(34 mm) { outline = polygon([[768 mm, 1030 mm], [755 mm, 1052.52 mm], [729 mm, 1052.52 mm], [716 mm, 1030 mm], [729 mm, 1007.48 mm], [755 mm, 1007.48 mm]]) }
+  block18 = extrude(plan17, 14 mm)
+  sketch plan19 on xz(34 mm) { outline = polygon([[980 mm, 1030 mm], [967 mm, 1052.52 mm], [941 mm, 1052.52 mm], [928 mm, 1030 mm], [941 mm, 1007.48 mm], [967 mm, 1007.48 mm]]) }
+  block20 = extrude(plan19, 14 mm)
+  sketch plan21 on xz(34 mm) { outline = polygon([[132 mm, 1770 mm], [119 mm, 1792.52 mm], [93 mm, 1792.52 mm], [80 mm, 1770 mm], [93 mm, 1747.48 mm], [119 mm, 1747.48 mm]]) }
+  block22 = extrude(plan21, 14 mm)
+  sketch plan23 on xz(34 mm) { outline = polygon([[344 mm, 1770 mm], [331 mm, 1792.52 mm], [305 mm, 1792.52 mm], [292 mm, 1770 mm], [305 mm, 1747.48 mm], [331 mm, 1747.48 mm]]) }
+  block24 = extrude(plan23, 14 mm)
+  sketch plan25 on xz(34 mm) { outline = polygon([[556 mm, 1770 mm], [543 mm, 1792.52 mm], [517 mm, 1792.52 mm], [504 mm, 1770 mm], [517 mm, 1747.48 mm], [543 mm, 1747.48 mm]]) }
+  block26 = extrude(plan25, 14 mm)
+  sketch plan27 on xz(34 mm) { outline = polygon([[768 mm, 1770 mm], [755 mm, 1792.52 mm], [729 mm, 1792.52 mm], [716 mm, 1770 mm], [729 mm, 1747.48 mm], [755 mm, 1747.48 mm]]) }
+  block28 = extrude(plan27, 14 mm)
+  sketch plan29 on xz(34 mm) { outline = polygon([[980 mm, 1770 mm], [967 mm, 1792.52 mm], [941 mm, 1792.52 mm], [928 mm, 1770 mm], [941 mm, 1747.48 mm], [967 mm, 1747.48 mm]]) }
+  block30 = extrude(plan29, 14 mm)
+  sketch plan31 on xz(34 mm) { outline = polygon([[985 mm, 1280 mm], [968.77 mm, 1329.96 mm], [926.27 mm, 1360.84 mm], [873.73 mm, 1360.84 mm], [831.23 mm, 1329.96 mm], [815 mm, 1280 mm], [831.23 mm, 1230.04 mm], [873.73 mm, 1199.16 mm], [926.27 mm, 1199.16 mm], [968.77 mm, 1230.04 mm]]) }
+  block32 = extrude(plan31, 12 mm)
+  frame start33 = place(origin: [900 mm, -55 mm, 1270 mm], z: [-0.9009215789, 0, -0.433981922], x: [-0.433981922, 0, 0.9009215789])
+  sketch cross34 on start33 { outline = polygon([[9 mm, 0 mm], [0 mm, 9 mm], [-9 mm, 0 mm], [-0 mm, -9 mm]]) }
+  run35 = sweep(cross34, along: [[900 mm, -55 mm, 1270 mm], [860.91 mm, -55 mm, 1251.17 mm], [851.25 mm, -55 mm, 1208.87 mm], [878.31 mm, -55 mm, 1174.95 mm], [921.69 mm, -55 mm, 1174.95 mm], [948.75 mm, -55 mm, 1208.87 mm], [939.09 mm, -55 mm, 1251.17 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

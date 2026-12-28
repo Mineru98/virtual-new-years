@@ -1,0 +1,12 @@
+partdown 3
+part "Painted flowers of the ceiling" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#e0a24a"
+  made by router
+
+  sketch f_plan on xy(4336 mm) { f = repeat(ngon(8, across: 700 mm), at: grid(center: [0, 0], count: [5, 5], step: [1140.0 mm, 1140.0 mm])) }
+  f = extrude(f_plan, 24 mm, down: true)
+  sketch g_plan on xy(4312 mm) { g = repeat(ngon(6, across: 320 mm), at: grid(center: [0, 0], count: [5, 5], step: [1140.0 mm, 1140.0 mm])) }
+  g = extrude(g_plan, 16 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

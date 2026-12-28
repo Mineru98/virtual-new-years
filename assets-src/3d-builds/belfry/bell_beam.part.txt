@@ -1,0 +1,13 @@
+partdown 3
+part "Bell beam" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#8f3527"
+  made by saw
+
+  // The heavy beam that carries the bell and the ropes, and two cross beams.
+  sketch beam_plan on yz { beam = polygon([[-150 mm, 3790 mm], [-110 mm, 3740 mm], [110 mm, 3740 mm], [150 mm, 3790 mm], [150 mm, 4060 mm], [110 mm, 4110 mm], [-110 mm, 4110 mm], [-150 mm, 4060 mm]]) }
+  beam = extrude(beam_plan, 6000 mm, both: true)
+  sketch cross_plan on xz { cross = repeat(rect(240 mm, 260 mm, center: [0, 4020 mm]), at: [[-1300 mm, 0], [1300 mm, 0]]) }
+  cross = extrude(cross_plan, 5960 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

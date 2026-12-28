@@ -1,0 +1,12 @@
+partdown 3
+part "Charcoal" {
+  material "Charcoal" (density: 400 kg/m3)
+  color "#4a4441"
+  made by saw
+
+  // 숯 덩이: 가장자리에 재가 앉았다.
+  sketch plan1 on yz(-45 mm) { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

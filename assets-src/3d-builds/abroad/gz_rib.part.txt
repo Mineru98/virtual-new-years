@@ -1,0 +1,13 @@
+partdown 3
+part "Dome rib" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d9b566"
+  made by bend
+
+  // 돔을 따라 내려오는 금빛 살.
+  frame start1 = place(origin: [2912 mm, 0 mm, 3372 mm], z: [-0.5692099788, 0, 0.8221921916], x: [0, -1, 0])
+  sketch cross2 on start1 { outline = polygon([[-28 mm, -20 mm], [28 mm, -20 mm], [16 mm, 22 mm], [-16 mm, 22 mm]]) }
+  run3 = sweep(cross2, along: [[2912 mm, 0 mm, 3372 mm], [2732 mm, 0 mm, 3632 mm], [2312 mm, 0 mm, 3952 mm], [1662 mm, 0 mm, 4232 mm], [862 mm, 0 mm, 4422 mm], [232 mm, 0 mm, 4482 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

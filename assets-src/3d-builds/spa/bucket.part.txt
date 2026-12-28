@@ -1,0 +1,16 @@
+partdown 3
+part "Wooden bucket" {
+  material "Cedar" (density: 380 kg/m3)
+  color "#c39a6b"
+  made by saw then glue
+
+  // 나무 물통: 놋쇠 띠를 둘렀다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[88 mm, 0 mm], [76.21 mm, 44 mm], [44 mm, 76.21 mm], [0 mm, 88 mm], [-44 mm, 76.21 mm], [-76.21 mm, 44 mm], [-88 mm, 0 mm], [-76.21 mm, -44 mm], [-44 mm, -76.21 mm], [-0 mm, -88 mm], [44 mm, -76.21 mm], [76.21 mm, -44 mm]]) }
+  sketch ring2 on xy(135 mm) { outline = polygon([[105 mm, 0 mm], [90.93 mm, 52.5 mm], [52.5 mm, 90.93 mm], [0 mm, 105 mm], [-52.5 mm, 90.93 mm], [-90.93 mm, 52.5 mm], [-105 mm, 0 mm], [-90.93 mm, -52.5 mm], [-52.5 mm, -90.93 mm], [-0 mm, -105 mm], [52.5 mm, -90.93 mm], [90.93 mm, -52.5 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(20 mm) { outline = polygon([[78 mm, 0 mm], [67.55 mm, 39 mm], [39 mm, 67.55 mm], [0 mm, 78 mm], [-39 mm, 67.55 mm], [-67.55 mm, 39 mm], [-78 mm, 0 mm], [-67.55 mm, -39 mm], [-39 mm, -67.55 mm], [-0 mm, -78 mm], [39 mm, -67.55 mm], [67.55 mm, -39 mm]]) }
+  sketch ring5 on xy(140 mm) { outline = polygon([[94 mm, 0 mm], [81.41 mm, 47 mm], [47 mm, 81.41 mm], [0 mm, 94 mm], [-47 mm, 81.41 mm], [-81.41 mm, 47 mm], [-94 mm, 0 mm], [-81.41 mm, -47 mm], [-47 mm, -81.41 mm], [-0 mm, -94 mm], [47 mm, -81.41 mm], [81.41 mm, -47 mm]]) }
+  hollow6 = cut(loft: [ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

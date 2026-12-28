@@ -1,0 +1,12 @@
+partdown 3
+part "Wall eave tile" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#5b6168"
+  made by mold
+
+  // 담 처마의 둥근 막새.
+  sketch plan1 on xz(0 mm) { outline = polygon([[66 mm, 0 mm], [33 mm, 57.16 mm], [-33 mm, 57.16 mm], [-66 mm, 0 mm], [-33 mm, -57.16 mm], [33 mm, -57.16 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

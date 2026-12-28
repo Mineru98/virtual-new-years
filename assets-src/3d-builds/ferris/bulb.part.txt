@@ -1,0 +1,11 @@
+partdown 3
+part "Festoon bulb" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe1a0"
+  made by mold as "Blown glass"
+
+  // One small faceted cap lamp, flat at the back, facing -Y.
+  sketch foot on xz { o = ngon(6, across: 120 mm) }
+  lamp = loft([foot], to: [0, -75 mm, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

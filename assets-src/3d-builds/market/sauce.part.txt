@@ -1,0 +1,12 @@
+partdown 3
+part "Red sauce" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#b52d18"
+  made by cast
+
+  // 떡볶이 양념.
+  sketch plan1 on xy(30 mm) { outline = rect(578 mm, 438 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 26 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Name board rim" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a8783f"
+  made by saw then "planing"
+
+  // 현판 테두리.
+  sketch plan1 on xz(-20 mm) { whole = rect(1580 mm, 480 mm)
+    gaps = rect(1440 mm, 340 mm)
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

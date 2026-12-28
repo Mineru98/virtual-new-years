@@ -1,0 +1,10 @@
+partdown 3
+part "Lamp pedestal" {
+  material "360 brass"
+  color "#6f5b36"
+  made by cast then turn
+
+  sketch half on xz { foot = polygon([[0, 10480 mm], [420 mm, 10480 mm], [420 mm, 10560 mm], [250 mm, 10640 mm], [200 mm, 11080 mm], [330 mm, 11180 mm], [330 mm, 11235 mm], [0, 11235 mm]]) }
+  foot = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

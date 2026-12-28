@@ -1,0 +1,12 @@
+partdown 3
+part "Slit shutters" {
+  material "6061-T6"
+  color "#eeeae1"
+  made by form then weld then coat
+
+  // Two curved doors that have slid apart to either side of the slit.
+  sketch leaf_plan on yz(715 mm) { o = polygon([[-3570.33 mm, 3375.26 mm], [-3414.29 mm, 4109.37 mm], [-3109.03 mm, 4795.00 mm], [-2667.89 mm, 5402.18 mm], [-2110.15 mm, 5904.37 mm], [-1460.18 mm, 6279.63 mm], [-746.40 mm, 6511.55 mm], [-0.00 mm, 6590.00 mm], [561.60 mm, 6545.80 mm], [554.56 mm, 6501.36 mm], [-0.00 mm, 6545.00 mm], [-737.05 mm, 6467.53 mm], [-1441.88 mm, 6238.52 mm], [-2083.70 mm, 5867.97 mm], [-2634.45 mm, 5372.07 mm], [-3070.06 mm, 4772.50 mm], [-3371.50 mm, 4095.47 mm], [-3525.58 mm, 3370.55 mm]]) }
+  leaf = extrude(leaf_plan, 420 mm)
+  other = mirror(leaf, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

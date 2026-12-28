@@ -1,0 +1,11 @@
+partdown 3
+part "Dome turning rail" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#4a5058"
+  made by bend then weld
+
+  // The dark ring that the dome turns on, with its rollers.
+  sketch ring_plan on xy(2900 mm) { o = ngon(48, across: 6780 mm) - ngon(48, across: 6300 mm) }
+  ring = extrude(ring_plan, 100 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

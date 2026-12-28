@@ -1,0 +1,17 @@
+partdown 3
+part "Petal rows of the bell bands" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#a3844c"
+  made by cast
+
+  // Upright petals round the shoulder, and round the mouth.
+  frame up_at = place(origin: [0, -580.2 mm, -508 mm], z: [0, -0.983, 0.184], x: [1, 0, 0])
+  sketch up_sec on up_at { o = polygon([[-62 mm, 0], [62 mm, 0], [62 mm, 62 mm], [0, 108 mm], [-62 mm, 62 mm]]) }
+  up = extrude(up_sec, 26 mm, both: true)
+  ups = spin(up, count: 24, about: z)
+  frame down_at = place(origin: [0, -755.4 mm, -2042 mm], z: [0, -1, 0.0], x: [1, 0, 0])
+  sketch down_sec on down_at { o = polygon([[-64 mm, 0], [-64 mm, -72 mm], [0, -126 mm], [64 mm, -72 mm], [64 mm, 0]]) }
+  down = extrude(down_sec, 26 mm, both: true)
+  downs = spin(down, count: 30, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

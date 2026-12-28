@@ -1,0 +1,18 @@
+partdown 3
+part "Platform base and steps" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#cfcac0"
+  made by cast
+
+  sketch base_plan on xy(-400 mm) { o = rect(7640 mm, 3140 mm) }
+  block = extrude(base_plan, 575 mm)
+  sketch rim_plan on xy(120 mm) { o = rect(7860 mm, 3360 mm) - rect(7600 mm, 3100 mm) }
+  rim = extrude(rim_plan, 66 mm)
+  // One low step along the seaward edge in the middle, and one at the back.
+  sketch steps_plan on yz {
+    front = polygon([[-1610.00 mm, -400.00 mm], [-1610.00 mm, 125.00 mm], [-2030.00 mm, 125.00 mm], [-2030.00 mm, -400.00 mm]])
+    back = polygon([[1610.00 mm, -400.00 mm], [1610.00 mm, 125.00 mm], [2030.00 mm, 125.00 mm], [2030.00 mm, -400.00 mm]])
+  }
+  steps = extrude(steps_plan, 2400 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Cabin floor" {
+  material "6061-T6"
+  color "#efe9dd"
+  made by bend then weld
+
+  sketch pan0 on xy(-2430 mm) { o = rect(1260 mm, 1120 mm, corner: 120 mm) }
+  sketch pan1 on xy(-2340 mm) { o = rect(1560 mm, 1420 mm, corner: 200 mm) }
+  pan = loft([pan0, pan1])
+  sketch rim_plan on xy(-2340 mm) { o = rect(1560 mm, 1420 mm, corner: 200 mm) }
+  rim = extrude(rim_plan, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

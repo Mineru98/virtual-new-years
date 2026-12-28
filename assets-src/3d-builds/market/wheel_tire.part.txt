@@ -1,0 +1,15 @@
+partdown 3
+part "Iron band" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3b3d40"
+  made by forge
+
+  // 바퀴 테를 두른 쇠띠.
+  sketch plan1 on yz(-25 mm) { whole = polygon([[312 mm, 0 mm], [288.25 mm, 119.4 mm], [220.62 mm, 220.62 mm], [119.4 mm, 288.25 mm], [0 mm, 312 mm], [-119.4 mm, 288.25 mm], [-220.62 mm, 220.62 mm], [-288.25 mm, 119.4 mm], [-312 mm, 0 mm], [-288.25 mm, -119.4 mm], [-220.62 mm, -220.62 mm], [-119.4 mm, -288.25 mm], [-0 mm, -312 mm], [119.4 mm, -288.25 mm], [220.62 mm, -220.62 mm], [288.25 mm, -119.4 mm]])
+    gaps = polygon([[299.5 mm, 0 mm], [276.7 mm, 114.61 mm], [211.78 mm, 211.78 mm], [114.61 mm, 276.7 mm], [0 mm, 299.5 mm], [-114.61 mm, 276.7 mm], [-211.78 mm, 211.78 mm], [-276.7 mm, 114.61 mm], [-299.5 mm, 0 mm], [-276.7 mm, -114.61 mm], [-211.78 mm, -211.78 mm], [-114.61 mm, -276.7 mm], [-0 mm, -299.5 mm], [114.61 mm, -276.7 mm], [211.78 mm, -211.78 mm], [276.7 mm, -114.61 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

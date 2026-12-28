@@ -1,0 +1,28 @@
+partdown 3
+part "Porch boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a67648"
+  made by saw then "planing"
+
+  // 마루 널: 긴 널을 앞뒤로 나란히 깔았다.
+  sketch plan1 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -2609 mm]) }
+  block2 = extrude(plan1, 46 mm)
+  sketch plan3 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -2431 mm]) }
+  block4 = extrude(plan3, 46 mm)
+  sketch plan5 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -2253 mm]) }
+  block6 = extrude(plan5, 46 mm)
+  sketch plan7 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -2075 mm]) }
+  block8 = extrude(plan7, 46 mm)
+  sketch plan9 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -1897 mm]) }
+  block10 = extrude(plan9, 46 mm)
+  sketch plan11 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -1719 mm]) }
+  block12 = extrude(plan11, 46 mm)
+  sketch plan13 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -1541 mm]) }
+  block14 = extrude(plan13, 46 mm)
+  sketch plan15 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -1363 mm]) }
+  block16 = extrude(plan15, 46 mm)
+  sketch plan17 on xy(450 mm) { outline = rect(9200 mm, 172 mm, center: [0 mm, -1185 mm]) }
+  block18 = extrude(plan17, 46 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

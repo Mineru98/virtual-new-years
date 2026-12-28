@@ -1,0 +1,13 @@
+partdown 3
+part "Wool cap" {
+  material "Wool" (density: 120 kg/m3)
+  color "#f1e6d0"
+  made by "growing"
+
+  // 이마의 털 모자.
+  cap = sculpt([
+    ball([[0, -78 mm, 142 mm], [-48 mm, -62 mm, 130 mm], [48 mm, -62 mm, 130 mm], [-26 mm, -112 mm, 128 mm], [26 mm, -112 mm, 128 mm], [-30 mm, -28 mm, 148 mm], [30 mm, -28 mm, 148 mm], [0, 6 mm, 135 mm], [-62 mm, -18 mm, 108 mm], [62 mm, -18 mm, 108 mm], [-60 mm, 16 mm, 65 mm], [60 mm, 16 mm, 65 mm], [0, 24 mm, 85 mm]], d: 74 mm, blend: 10 mm)
+  ], blend: 12 mm, detail: 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

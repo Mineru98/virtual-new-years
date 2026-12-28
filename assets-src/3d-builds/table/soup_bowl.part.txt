@@ -1,0 +1,24 @@
+partdown 3
+part "Rice cake soup bowl" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#f2efe8"
+  made by mold then "firing"
+
+  // 떡국 그릇: 굽이 있는 흰 사기그릇.
+  sketch ring1 on xy(0 mm) { outline = polygon([[42 mm, 0 mm], [39.47 mm, 14.36 mm], [32.17 mm, 27 mm], [21 mm, 36.37 mm], [7.29 mm, 41.36 mm], [-7.29 mm, 41.36 mm], [-21 mm, 36.37 mm], [-32.17 mm, 27 mm], [-39.47 mm, 14.36 mm], [-42 mm, 0 mm], [-39.47 mm, -14.36 mm], [-32.17 mm, -27 mm], [-21 mm, -36.37 mm], [-7.29 mm, -41.36 mm], [7.29 mm, -41.36 mm], [21 mm, -36.37 mm], [32.17 mm, -27 mm], [39.47 mm, -14.36 mm]]) }
+  sketch ring2 on xy(10 mm) { outline = polygon([[44 mm, 0 mm], [41.35 mm, 15.05 mm], [33.71 mm, 28.28 mm], [22 mm, 38.11 mm], [7.64 mm, 43.33 mm], [-7.64 mm, 43.33 mm], [-22 mm, 38.11 mm], [-33.71 mm, 28.28 mm], [-41.35 mm, 15.05 mm], [-44 mm, 0 mm], [-41.35 mm, -15.05 mm], [-33.71 mm, -28.28 mm], [-22 mm, -38.11 mm], [-7.64 mm, -43.33 mm], [7.64 mm, -43.33 mm], [22 mm, -38.11 mm], [33.71 mm, -28.28 mm], [41.35 mm, -15.05 mm]]) }
+  sketch ring3 on xy(36 mm) { outline = polygon([[80 mm, 0 mm], [75.18 mm, 27.36 mm], [61.28 mm, 51.42 mm], [40 mm, 69.28 mm], [13.89 mm, 78.78 mm], [-13.89 mm, 78.78 mm], [-40 mm, 69.28 mm], [-61.28 mm, 51.42 mm], [-75.18 mm, 27.36 mm], [-80 mm, 0 mm], [-75.18 mm, -27.36 mm], [-61.28 mm, -51.42 mm], [-40 mm, -69.28 mm], [-13.89 mm, -78.78 mm], [13.89 mm, -78.78 mm], [40 mm, -69.28 mm], [61.28 mm, -51.42 mm], [75.18 mm, -27.36 mm]]) }
+  sketch ring4 on xy(70 mm) { outline = polygon([[97 mm, 0 mm], [91.15 mm, 33.18 mm], [74.31 mm, 62.35 mm], [48.5 mm, 84 mm], [16.84 mm, 95.53 mm], [-16.84 mm, 95.53 mm], [-48.5 mm, 84 mm], [-74.31 mm, 62.35 mm], [-91.15 mm, 33.18 mm], [-97 mm, 0 mm], [-91.15 mm, -33.18 mm], [-74.31 mm, -62.35 mm], [-48.5 mm, -84 mm], [-16.84 mm, -95.53 mm], [16.84 mm, -95.53 mm], [48.5 mm, -84 mm], [74.31 mm, -62.35 mm], [91.15 mm, -33.18 mm]]) }
+  sketch ring5 on xy(76 mm) { outline = polygon([[100 mm, 0 mm], [93.97 mm, 34.2 mm], [76.6 mm, 64.28 mm], [50 mm, 86.6 mm], [17.36 mm, 98.48 mm], [-17.36 mm, 98.48 mm], [-50 mm, 86.6 mm], [-76.6 mm, 64.28 mm], [-93.97 mm, 34.2 mm], [-100 mm, 0 mm], [-93.97 mm, -34.2 mm], [-76.6 mm, -64.28 mm], [-50 mm, -86.6 mm], [-17.36 mm, -98.48 mm], [17.36 mm, -98.48 mm], [50 mm, -86.6 mm], [76.6 mm, -64.28 mm], [93.97 mm, -34.2 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch ring10 on xy(30 mm) { outline = polygon([[50 mm, 0 mm], [46.98 mm, 17.1 mm], [38.3 mm, 32.14 mm], [25 mm, 43.3 mm], [8.68 mm, 49.24 mm], [-8.68 mm, 49.24 mm], [-25 mm, 43.3 mm], [-38.3 mm, 32.14 mm], [-46.98 mm, 17.1 mm], [-50 mm, 0 mm], [-46.98 mm, -17.1 mm], [-38.3 mm, -32.14 mm], [-25 mm, -43.3 mm], [-8.68 mm, -49.24 mm], [8.68 mm, -49.24 mm], [25 mm, -43.3 mm], [38.3 mm, -32.14 mm], [46.98 mm, -17.1 mm]]) }
+  sketch ring11 on xy(58 mm) { outline = polygon([[88 mm, 0 mm], [82.69 mm, 30.1 mm], [67.41 mm, 56.57 mm], [44 mm, 76.21 mm], [15.28 mm, 86.66 mm], [-15.28 mm, 86.66 mm], [-44 mm, 76.21 mm], [-67.41 mm, 56.57 mm], [-82.69 mm, 30.1 mm], [-88 mm, 0 mm], [-82.69 mm, -30.1 mm], [-67.41 mm, -56.57 mm], [-44 mm, -76.21 mm], [-15.28 mm, -86.66 mm], [15.28 mm, -86.66 mm], [44 mm, -76.21 mm], [67.41 mm, -56.57 mm], [82.69 mm, -30.1 mm]]) }
+  sketch ring12 on xy(78 mm) { outline = polygon([[94 mm, 0 mm], [88.33 mm, 32.15 mm], [72.01 mm, 60.42 mm], [47 mm, 81.41 mm], [16.32 mm, 92.57 mm], [-16.32 mm, 92.57 mm], [-47 mm, 81.41 mm], [-72.01 mm, 60.42 mm], [-88.33 mm, 32.15 mm], [-94 mm, 0 mm], [-88.33 mm, -32.15 mm], [-72.01 mm, -60.42 mm], [-47 mm, -81.41 mm], [-16.32 mm, -92.57 mm], [16.32 mm, -92.57 mm], [47 mm, -81.41 mm], [72.01 mm, -60.42 mm], [88.33 mm, -32.15 mm]]) }
+  hollow13 = cut(loft: [ring10, ring11])
+  hollow14 = cut(loft: [ring11, ring12])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

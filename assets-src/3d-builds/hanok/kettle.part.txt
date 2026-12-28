@@ -1,0 +1,27 @@
+partdown 3
+part "Kettle" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#b07a3e"
+  made by spin
+
+  // 놋 주전자: 둥근 몸, 뚜껑 꼭지, 주둥이.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [80.9 mm, 58.78 mm], [30.9 mm, 95.11 mm], [-30.9 mm, 95.11 mm], [-80.9 mm, 58.78 mm], [-100 mm, 0 mm], [-80.9 mm, -58.78 mm], [-30.9 mm, -95.11 mm], [30.9 mm, -95.11 mm], [80.9 mm, -58.78 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[135 mm, 0 mm], [109.22 mm, 79.35 mm], [41.72 mm, 128.39 mm], [-41.72 mm, 128.39 mm], [-109.22 mm, 79.35 mm], [-135 mm, 0 mm], [-109.22 mm, -79.35 mm], [-41.72 mm, -128.39 mm], [41.72 mm, -128.39 mm], [109.22 mm, -79.35 mm]]) }
+  sketch ring3 on xy(120 mm) { outline = polygon([[125 mm, 0 mm], [101.13 mm, 73.47 mm], [38.63 mm, 118.88 mm], [-38.63 mm, 118.88 mm], [-101.13 mm, 73.47 mm], [-125 mm, 0 mm], [-101.13 mm, -73.47 mm], [-38.63 mm, -118.88 mm], [38.63 mm, -118.88 mm], [101.13 mm, -73.47 mm]]) }
+  sketch ring4 on xy(170 mm) { outline = polygon([[60 mm, 0 mm], [48.54 mm, 35.27 mm], [18.54 mm, 57.06 mm], [-18.54 mm, 57.06 mm], [-48.54 mm, 35.27 mm], [-60 mm, 0 mm], [-48.54 mm, -35.27 mm], [-18.54 mm, -57.06 mm], [18.54 mm, -57.06 mm], [48.54 mm, -35.27 mm]]) }
+  sketch ring5 on xy(180 mm) { outline = polygon([[20 mm, 0 mm], [16.18 mm, 11.76 mm], [6.18 mm, 19.02 mm], [-6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-20 mm, 0 mm], [-16.18 mm, -11.76 mm], [-6.18 mm, -19.02 mm], [6.18 mm, -19.02 mm], [16.18 mm, -11.76 mm]]) }
+  sketch ring6 on xy(205 mm) { outline = polygon([[22 mm, 0 mm], [17.8 mm, 12.93 mm], [6.8 mm, 20.92 mm], [-6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-22 mm, 0 mm], [-17.8 mm, -12.93 mm], [-6.8 mm, -20.92 mm], [6.8 mm, -20.92 mm], [17.8 mm, -12.93 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+  frame start12 = place(origin: [110 mm, 0 mm, 60 mm], z: [0.8, 0, 0.6], x: [0, 1, 0])
+  sketch cross13 on start12 { outline = polygon([[20 mm, 0 mm], [6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-16.18 mm, -11.76 mm], [6.18 mm, -19.02 mm]]) }
+  run14 = sweep(cross13, along: [[110 mm, 0 mm, 60 mm], [190 mm, 0 mm, 120 mm], [210 mm, 0 mm, 160 mm]], bend: 0)
+  frame start15 = place(origin: [-90 mm, 0 mm, 140 mm], z: [0.1520571843, 0, 0.9883716977], x: [0.9883716977, 0, -0.1520571843])
+  sketch cross16 on start15 { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  run17 = sweep(cross16, along: [[-90 mm, 0 mm, 140 mm], [-70 mm, 0 mm, 270 mm], [70 mm, 0 mm, 270 mm], [90 mm, 0 mm, 140 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

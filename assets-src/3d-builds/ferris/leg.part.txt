@@ -1,0 +1,25 @@
+partdown 3
+part "One splayed leg pair" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f1efe9"
+  made by weld then coat
+
+  // Two tapered legs that meet under the hub, braced by cross ties. This is the seaward side.
+  sketch frame_plan on xz(1890 mm) {
+    left_leg = polygon([[-6150.00 mm, -100.00 mm], [-5650.00 mm, -100.00 mm], [-130.00 mm, 14200.00 mm], [-390.00 mm, 14200.00 mm]])
+    right_leg = polygon([[6150.00 mm, -100.00 mm], [5650.00 mm, -100.00 mm], [130.00 mm, 14200.00 mm], [390.00 mm, 14200.00 mm]])
+  }
+  legs = extrude(frame_plan, 320 mm)
+  soft = chamfer(edges(legs.start) + edges(legs.end), 60 mm)
+  sketch ties_plan on xz(1970 mm) {
+    low = rect(8000 mm, 220 mm, center: [0, 5200 mm])
+    mid = rect(4600 mm, 200 mm, center: [0, 8900 mm])
+    high = rect(2100 mm, 180 mm, center: [0, 11600 mm])
+    brace_a = stroke([[-3720 mm, 5250 mm], [1950 mm, 8850 mm]], width: 130 mm)
+    brace_b = stroke([[3720 mm, 5250 mm], [-1950 mm, 8850 mm]], width: 130 mm)
+    brace_c = stroke([[-2050 mm, 8950 mm], [900 mm, 11560 mm]], width: 110 mm)
+    brace_d = stroke([[2050 mm, 8950 mm], [-900 mm, 11560 mm]], width: 110 mm)
+  }
+  ties = extrude(ties_plan, 160 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

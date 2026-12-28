@@ -1,0 +1,16 @@
+partdown 3
+part "Ice seat" {
+  material "Ice" (density: 917 kg/m3)
+  color "#c4e2ef"
+  made by cast then cut
+
+  // 얼음 의자: 둘이 앉는 얼음 덩어리 둘. 모서리를 둥글렸다.
+  sketch plan1 on xy(-120 mm) { outline = rect(612 mm, 540 mm, center: [-314 mm, 0 mm]) }
+  block2 = extrude(plan1, 520 mm)
+  edge3 = chamfer(edges(block2.top), 35 mm)
+  sketch plan4 on xy(-120 mm) { outline = rect(612 mm, 540 mm, center: [314 mm, 0 mm]) }
+  block5 = extrude(plan4, 520 mm)
+  edge6 = chamfer(edges(block5.top), 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

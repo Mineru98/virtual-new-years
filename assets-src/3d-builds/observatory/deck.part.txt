@@ -1,0 +1,11 @@
+partdown 3
+part "Wooden deck" {
+  material "Larch decking" (density: 590 kg/m3)
+  color "#a98d6c"
+  made by saw
+
+  // Planks in front of the door, wide enough for two people and the telescope beside them.
+  sketch planks_plan on xy(400 mm) { o = repeat(rect(5200 mm, 142 mm), at: row(from: [0, -5975 mm], to: [0, -2825 mm], count: 22)) - ngon(48, across: 6800 mm) }
+  planks = extrude(planks_plan, 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

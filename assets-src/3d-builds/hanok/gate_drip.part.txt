@@ -1,0 +1,12 @@
+partdown 3
+part "Curved drip tile" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#4d5259"
+  made by mold then "firing"
+
+  // 암막새: 줄 사이에서 아래로 휘어 내린 처마 끝.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-90 mm, 0 mm], [-90 mm, -55 mm], [-45 mm, -100 mm], [45 mm, -100 mm], [90 mm, -55 mm], [90 mm, 0 mm]]) }
+  block2 = extrude(plan1, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

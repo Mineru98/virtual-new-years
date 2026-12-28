@@ -1,0 +1,14 @@
+partdown 3
+part "Paper bags" {
+  material "Paper" (density: 700 kg/m3)
+  color "#d8b98c"
+  made by fold
+
+  // 빵 봉투 묶음.
+  sketch plan1 on xy(0 mm) { outline = rect(140 mm, 100 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 130 mm)
+  sketch plan3 on xy(128 mm) { outline = rect(140 mm, 85 mm, center: [10 mm, 12.5 mm]) }
+  block4 = extrude(plan3, 42 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Column base stone" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#aaa297"
+  made by carve
+
+  // 주춧돌: 기둥 밑을 받치는 돌.
+  sketch foot on xy(-20 mm) { outline = rect(400 mm, 400 mm, corner: 0) }
+  sketch head on xy(120 mm) { outline = rect(290 mm, 290 mm) }
+  stone = loft([foot, head])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

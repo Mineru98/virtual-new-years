@@ -1,0 +1,19 @@
+partdown 3
+part "Reel grip" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7a4d30"
+  made by turn
+
+  // 손잡이: 가운데가 볼록하다.
+  sketch turn0 on yz(100 mm) { outline = polygon([[10 mm, 0 mm], [7.07 mm, 7.07 mm], [0 mm, 10 mm], [-7.07 mm, 7.07 mm], [-10 mm, 0 mm], [-7.07 mm, -7.07 mm], [-0 mm, -10 mm], [7.07 mm, -7.07 mm]]) }
+  sketch turn1 on yz(120 mm) { outline = polygon([[14.5 mm, 0 mm], [10.25 mm, 10.25 mm], [0 mm, 14.5 mm], [-10.25 mm, 10.25 mm], [-14.5 mm, 0 mm], [-10.25 mm, -10.25 mm], [-0 mm, -14.5 mm], [10.25 mm, -10.25 mm]]) }
+  sketch turn2 on yz(175 mm) { outline = polygon([[16 mm, 0 mm], [11.31 mm, 11.31 mm], [0 mm, 16 mm], [-11.31 mm, 11.31 mm], [-16 mm, 0 mm], [-11.31 mm, -11.31 mm], [-0 mm, -16 mm], [11.31 mm, -11.31 mm]]) }
+  sketch turn3 on yz(215 mm) { outline = polygon([[13 mm, 0 mm], [9.19 mm, 9.19 mm], [0 mm, 13 mm], [-9.19 mm, 9.19 mm], [-13 mm, 0 mm], [-9.19 mm, -9.19 mm], [-0 mm, -13 mm], [9.19 mm, -9.19 mm]]) }
+  sketch turn4 on yz(225 mm) { outline = polygon([[8 mm, 0 mm], [5.66 mm, 5.66 mm], [0 mm, 8 mm], [-5.66 mm, 5.66 mm], [-8 mm, 0 mm], [-5.66 mm, -5.66 mm], [-0 mm, -8 mm], [5.66 mm, -5.66 mm]]) }
+  body0 = loft([turn0, turn1])
+  body1 = loft([turn1, turn2])
+  body2 = loft([turn2, turn3])
+  body3 = loft([turn3, turn4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

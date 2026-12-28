@@ -1,0 +1,23 @@
+partdown 3
+part "Drawer cabinet" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a3442f"
+  made by saw then "planing" then coat
+
+  // 운세 서랍장: 붉은 칠 상자와 다리.
+  sketch plan1 on xy(420 mm) { outline = rect(520 mm, 340 mm, center: [920 mm, 0 mm]) }
+  block2 = extrude(plan1, 600 mm)
+  sketch plan3 on xy(1020 mm) { outline = rect(560 mm, 380 mm, center: [920 mm, 0 mm]) }
+  block4 = extrude(plan3, 35 mm)
+  edge5 = chamfer(edges(block4.top), 8 mm)
+  sketch plan6 on xy(-300 mm) { outline = rect(50 mm, 50 mm, center: [700 mm, -130 mm]) }
+  block7 = extrude(plan6, 730 mm)
+  sketch plan8 on xy(-300 mm) { outline = rect(50 mm, 50 mm, center: [700 mm, 130 mm]) }
+  block9 = extrude(plan8, 730 mm)
+  sketch plan10 on xy(-300 mm) { outline = rect(50 mm, 50 mm, center: [1140 mm, -130 mm]) }
+  block11 = extrude(plan10, 730 mm)
+  sketch plan12 on xy(-300 mm) { outline = rect(50 mm, 50 mm, center: [1140 mm, 130 mm]) }
+  block13 = extrude(plan12, 730 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

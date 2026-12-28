@@ -1,0 +1,54 @@
+partdown 3
+part "Brass fittings of the telescope" {
+  material "360 brass"
+  color "#b8934a"
+  made by turn
+  // Rings, the dew cap's bands, the tail piece and the eyepiece, and the axis pin.
+  frame a0_at = place(origin: [0, -700.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch a0 on a0_at { o = ngon(18, across: 140.00 mm) }
+  frame a1_at = place(origin: [0, -735.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch a1 on a1_at { o = ngon(18, across: 140.00 mm) }
+  a_0 = loft([a0, a1])
+  frame b0_at = place(origin: [0, -1010.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch b0 on b0_at { o = ngon(18, across: 180.00 mm) }
+  frame b1_at = place(origin: [0, -1040.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch b1 on b1_at { o = ngon(18, across: 180.00 mm) }
+  b_0 = loft([b0, b1])
+  frame c0_at = place(origin: [0, 600.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch c0 on c0_at { o = ngon(18, across: 96.00 mm) }
+  frame c1_at = place(origin: [0, 560.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch c1 on c1_at { o = ngon(18, across: 144.00 mm) }
+  c_0 = loft([c0, c1])
+  frame c2_0_at = place(origin: [0, 560.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch c2_0 on c2_0_at { o = ngon(18, across: 144.00 mm) }
+  frame c2_1_at = place(origin: [0, 520.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch c2_1 on c2_1_at { o = ngon(18, across: 144.00 mm) }
+  c2__0 = loft([c2_0, c2_1])
+  frame d0_at = place(origin: [0, 770.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch d0 on d0_at { o = ngon(14, across: 66.00 mm) }
+  frame d1_at = place(origin: [0, 600.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch d1 on d1_at { o = ngon(14, across: 66.00 mm) }
+  d_0 = loft([d0, d1])
+  frame e0_at = place(origin: [0, -120.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch e0 on e0_at { o = ngon(18, across: 148.00 mm) }
+  frame e1_at = place(origin: [0, -165.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch e1 on e1_at { o = ngon(18, across: 148.00 mm) }
+  e_0 = loft([e0, e1])
+  frame f0_at = place(origin: [0, 165.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch f0 on f0_at { o = ngon(18, across: 148.00 mm) }
+  frame f1_at = place(origin: [0, 120.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch f1 on f1_at { o = ngon(18, across: 148.00 mm) }
+  f_0 = loft([f0, f1])
+  frame pin_at = place(origin: [-100 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch pin_plan on pin_at { o = ngon(10, across: 60 mm) }
+  pin = extrude(pin_plan, 200 mm)
+  // The focus knobs.
+  frame knob_at = place(origin: [-95 mm, 660 mm, -30 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch knob_plan on knob_at { o = ngon(8, across: 20 mm) }
+  shaft = extrude(knob_plan, 190 mm)
+  frame wheel_at = place(origin: [-105 mm, 660 mm, -30 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch wheel_plan on wheel_at { o = ngon(10, across: 52 mm) }
+  wheel = extrude(wheel_plan, 26 mm)
+  wheel_too = mirror(wheel, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

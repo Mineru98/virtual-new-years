@@ -1,0 +1,19 @@
+partdown 3
+part "Table stand" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a253"
+  made by turn
+
+  // 스탠딩 테이블의 놋 기둥과 받침.
+  sketch ring1 on xy(-20 mm) { outline = polygon([[240 mm, 0 mm], [207.85 mm, 120 mm], [120 mm, 207.85 mm], [0 mm, 240 mm], [-120 mm, 207.85 mm], [-207.85 mm, 120 mm], [-240 mm, 0 mm], [-207.85 mm, -120 mm], [-120 mm, -207.85 mm], [-0 mm, -240 mm], [120 mm, -207.85 mm], [207.85 mm, -120 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[240 mm, 0 mm], [207.85 mm, 120 mm], [120 mm, 207.85 mm], [0 mm, 240 mm], [-120 mm, 207.85 mm], [-207.85 mm, 120 mm], [-240 mm, 0 mm], [-207.85 mm, -120 mm], [-120 mm, -207.85 mm], [-0 mm, -240 mm], [120 mm, -207.85 mm], [207.85 mm, -120 mm]]) }
+  sketch ring3 on xy(50 mm) { outline = polygon([[80 mm, 0 mm], [69.28 mm, 40 mm], [40 mm, 69.28 mm], [0 mm, 80 mm], [-40 mm, 69.28 mm], [-69.28 mm, 40 mm], [-80 mm, 0 mm], [-69.28 mm, -40 mm], [-40 mm, -69.28 mm], [-0 mm, -80 mm], [40 mm, -69.28 mm], [69.28 mm, -40 mm]]) }
+  sketch ring4 on xy(100 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  sketch ring5 on xy(800 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

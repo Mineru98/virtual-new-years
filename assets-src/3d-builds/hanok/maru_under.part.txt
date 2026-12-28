@@ -1,0 +1,22 @@
+partdown 3
+part "Under the porch" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#4a3a2e"
+  made by cast
+
+  // 마루 밑 어두운 벽과 짧은 받침.
+  sketch plan1 on xy(180 mm) { outline = rect(8700 mm, 70 mm, center: [0 mm, -1315 mm]) }
+  block2 = extrude(plan1, 290 mm)
+  sketch plan3 on xy(420 mm) { outline = rect(9160 mm, 1540 mm, center: [0 mm, -1970 mm]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on xy(420 mm) { outline = rect(2920 mm, 3850 mm, center: [0 mm, 625 mm]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on xy(180 mm) { outline = rect(140 mm, 140 mm, center: [-3000 mm, -2730 mm]) }
+  block8 = extrude(plan7, 180 mm)
+  sketch plan9 on xy(180 mm) { outline = rect(140 mm, 140 mm, center: [0 mm, -2730 mm]) }
+  block10 = extrude(plan9, 180 mm)
+  sketch plan11 on xy(180 mm) { outline = rect(140 mm, 140 mm, center: [3000 mm, -2730 mm]) }
+  block12 = extrude(plan11, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Cap tile rows" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#53585f"
+  made by mold
+
+  // 굴뚝 지붕의 기왓골.
+  frame start1 = place(origin: [450 mm, -270 mm, 2055 mm], z: [-0.8698977825, 0, 0.4932320427], x: [0, -1, 0])
+  sketch cross2 on start1 { outline = polygon([[-45 mm, -30 mm], [-30 mm, 35 mm], [30 mm, 35 mm], [45 mm, -30 mm]]) }
+  run3 = extrude(cross2, 206.92 mm)
+  frame start4 = place(origin: [450 mm, -90 mm, 2055 mm], z: [-0.8698977825, 0, 0.4932320427], x: [0, -1, 0])
+  sketch cross5 on start4 { outline = polygon([[-45 mm, -30 mm], [-30 mm, 35 mm], [30 mm, 35 mm], [45 mm, -30 mm]]) }
+  run6 = extrude(cross5, 367.86 mm)
+  frame start7 = place(origin: [450 mm, 90 mm, 2055 mm], z: [-0.8698977825, 0, 0.4932320427], x: [0, -1, 0])
+  sketch cross8 on start7 { outline = polygon([[-45 mm, -30 mm], [-30 mm, 35 mm], [30 mm, 35 mm], [45 mm, -30 mm]]) }
+  run9 = extrude(cross8, 367.86 mm)
+  frame start10 = place(origin: [450 mm, 270 mm, 2055 mm], z: [-0.8698977825, 0, 0.4932320427], x: [0, -1, 0])
+  sketch cross11 on start10 { outline = polygon([[-45 mm, -30 mm], [-30 mm, 35 mm], [30 mm, 35 mm], [45 mm, -30 mm]]) }
+  run12 = extrude(cross11, 206.92 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

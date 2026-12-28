@@ -1,0 +1,26 @@
+partdown 3
+part "Lantern roof" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#9d978e"
+  made by carve
+
+  // 등롱 지붕과 꼭지.
+  sketch ring1 on xy(925 mm) { outline = polygon([[184.78 mm, 76.54 mm], [76.54 mm, 184.78 mm], [-76.54 mm, 184.78 mm], [-184.78 mm, 76.54 mm], [-184.78 mm, -76.54 mm], [-76.54 mm, -184.78 mm], [76.54 mm, -184.78 mm], [184.78 mm, -76.54 mm]]) }
+  sketch ring2 on xy(955 mm) { outline = polygon([[291.02 mm, 120.55 mm], [120.55 mm, 291.02 mm], [-120.55 mm, 291.02 mm], [-291.02 mm, 120.55 mm], [-291.02 mm, -120.55 mm], [-120.55 mm, -291.02 mm], [120.55 mm, -291.02 mm], [291.02 mm, -120.55 mm]]) }
+  sketch ring3 on xy(985 mm) { outline = polygon([[300.26 mm, 124.37 mm], [124.37 mm, 300.26 mm], [-124.37 mm, 300.26 mm], [-300.26 mm, 124.37 mm], [-300.26 mm, -124.37 mm], [-124.37 mm, -300.26 mm], [124.37 mm, -300.26 mm], [300.26 mm, -124.37 mm]]) }
+  sketch ring4 on xy(1060 mm) { outline = polygon([[184.78 mm, 76.54 mm], [76.54 mm, 184.78 mm], [-76.54 mm, 184.78 mm], [-184.78 mm, 76.54 mm], [-184.78 mm, -76.54 mm], [-76.54 mm, -184.78 mm], [76.54 mm, -184.78 mm], [184.78 mm, -76.54 mm]]) }
+  sketch ring5 on xy(1125 mm) { outline = polygon([[78.53 mm, 32.53 mm], [32.53 mm, 78.53 mm], [-32.53 mm, 78.53 mm], [-78.53 mm, 32.53 mm], [-78.53 mm, -32.53 mm], [-32.53 mm, -78.53 mm], [32.53 mm, -78.53 mm], [78.53 mm, -32.53 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch ring10 on xy(1110 mm) { outline = polygon([[55 mm, 0 mm], [38.89 mm, 38.89 mm], [0 mm, 55 mm], [-38.89 mm, 38.89 mm], [-55 mm, 0 mm], [-38.89 mm, -38.89 mm], [-0 mm, -55 mm], [38.89 mm, -38.89 mm]]) }
+  sketch ring11 on xy(1150 mm) { outline = polygon([[70 mm, 0 mm], [49.5 mm, 49.5 mm], [0 mm, 70 mm], [-49.5 mm, 49.5 mm], [-70 mm, 0 mm], [-49.5 mm, -49.5 mm], [-0 mm, -70 mm], [49.5 mm, -49.5 mm]]) }
+  sketch ring12 on xy(1200 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  sketch ring13 on xy(1250 mm) { outline = polygon([[12 mm, 0 mm], [8.49 mm, 8.49 mm], [0 mm, 12 mm], [-8.49 mm, 8.49 mm], [-12 mm, 0 mm], [-8.49 mm, -8.49 mm], [-0 mm, -12 mm], [8.49 mm, -8.49 mm]]) }
+  band14 = loft([ring10, ring11])
+  band15 = loft([ring11, ring12])
+  band16 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

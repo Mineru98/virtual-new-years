@@ -1,0 +1,18 @@
+partdown 3
+part "Burner flame" {
+  material "Fire" (density: 1 kg/m3)
+  color "#ffb45a"
+  made by "burning"
+
+  // A soft drop of fire over the burner, narrow at the foot and drawn to a point.
+  sketch f0 on xy(2430 mm) { o = ngon(10, across: 150 mm) }
+  sketch f1 on xy(2610 mm) { o = ngon(10, across: 260 mm) }
+  sketch f2 on xy(2840 mm) { o = ngon(10, across: 270 mm) }
+  sketch f3 on xy(3180 mm) { o = ngon(10, across: 150 mm) }
+  sketch f4 on xy(3520 mm) { o = ngon(10, across: 20 mm) }
+  a = loft([f0, f1])
+  b = loft([f1, f2])
+  c = loft([f2, f3])
+  d = loft([f3, f4])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

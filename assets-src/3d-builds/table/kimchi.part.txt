@@ -1,0 +1,13 @@
+partdown 3
+part "Kimchi" {
+  material "Food" (density: 1000 kg/m3)
+  color "#c8402a"
+  made by cut
+
+  // 썬 배추김치: 붉은 잎과 흰 줄기.
+  sketch plan1 on xy(0 mm) { outline = rect(28 mm, 22 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 12 mm)
+  edge3 = chamfer(edges(block2.top), 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

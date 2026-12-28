@@ -1,0 +1,14 @@
+partdown 3
+part "Lantern hook" {
+  material "Iron" (density: 7800 kg/m3)
+  color "#4a4038"
+  made by forge
+
+  // 등을 거는 쇠.
+  sketch plan1 on xy(-30 mm) { outline = rect(24 mm, 380 mm, center: [0 mm, 170 mm]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xy(-200 mm) { outline = rect(16 mm, 16 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

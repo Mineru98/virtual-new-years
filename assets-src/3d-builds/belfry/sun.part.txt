@@ -1,0 +1,17 @@
+partdown 3
+part "Sunrise relief" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#8d7142"
+  made by cast
+
+  // A low relief on the front and the back: a round sun rising over three waves. It faces -Y.
+  sketch sun_plan on xz(-40 mm) { sun = ngon(18, across: 190 mm, center: [0, 70 mm]) - rect(400 mm, 200 mm, center: [0, -80 mm]) }
+  sun = extrude(sun_plan, 56 mm)
+  sketch wave_plan on xz(-70 mm) {
+    wave_0 = stroke([[-240.00 mm, -30.00 mm], [-180.00 mm, -4.00 mm], [-120.00 mm, -30.00 mm], [-60.00 mm, -4.00 mm], [0.00 mm, -30.00 mm], [60.00 mm, -4.00 mm], [120.00 mm, -30.00 mm], [180.00 mm, -4.00 mm], [240.00 mm, -30.00 mm]], width: 17 mm)
+    wave_1 = stroke([[-180.00 mm, -52.00 mm], [-120.00 mm, -78.00 mm], [-60.00 mm, -52.00 mm], [0.00 mm, -78.00 mm], [60.00 mm, -52.00 mm], [120.00 mm, -78.00 mm], [180.00 mm, -52.00 mm]], width: 17 mm)
+    wave_2 = stroke([[-120.00 mm, -126.00 mm], [-60.00 mm, -100.00 mm], [0.00 mm, -126.00 mm], [60.00 mm, -100.00 mm], [120.00 mm, -126.00 mm]], width: 17 mm)
+  }
+  waves = extrude(wave_plan, 82 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

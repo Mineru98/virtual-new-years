@@ -1,0 +1,22 @@
+partdown 3
+part "Mat border" {
+  material "Rice straw" (density: 200 kg/m3)
+  color "#a98345"
+  made by "braiding"
+
+  // 멍석 테두리: 땋은 새끼.
+  frame start1 = place(origin: [-800 mm, -775 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-28 mm, 0 mm], [28 mm, 0 mm], [22 mm, 24 mm], [0 mm, 33 mm], [-22 mm, 24 mm]]) }
+  run3 = extrude(cross2, 1600 mm)
+  frame start4 = place(origin: [800 mm, 775 mm, 0 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch cross5 on start4 { outline = polygon([[-28 mm, 0 mm], [28 mm, 0 mm], [22 mm, 24 mm], [0 mm, 33 mm], [-22 mm, 24 mm]]) }
+  run6 = extrude(cross5, 1600 mm)
+  frame start7 = place(origin: [775 mm, -800 mm, 0 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross8 on start7 { outline = polygon([[-28 mm, 0 mm], [28 mm, 0 mm], [22 mm, 24 mm], [0 mm, 33 mm], [-22 mm, 24 mm]]) }
+  run9 = extrude(cross8, 1600 mm)
+  frame start10 = place(origin: [-775 mm, 800 mm, 0 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross11 on start10 { outline = polygon([[-28 mm, 0 mm], [28 mm, 0 mm], [22 mm, 24 mm], [0 mm, 33 mm], [-22 mm, 24 mm]]) }
+  run12 = extrude(cross11, 1600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Back tower roof" {
+  material "Ice" (density: 917 kg/m3)
+  color "#e6f5fb"
+  made by cast then cut
+
+  // 탑 위의 턱과 뾰족한 얼음 지붕.
+  sketch ring1 on xy(4400 mm) { outline = polygon([[1177.95 mm, 487.92 mm], [487.92 mm, 1177.95 mm], [-487.92 mm, 1177.95 mm], [-1177.95 mm, 487.92 mm], [-1177.95 mm, -487.92 mm], [-487.92 mm, -1177.95 mm], [487.92 mm, -1177.95 mm], [1177.95 mm, -487.92 mm]]) }
+  sketch ring2 on xy(4560 mm) { outline = polygon([[1351.17 mm, 559.67 mm], [559.67 mm, 1351.17 mm], [-559.67 mm, 1351.17 mm], [-1351.17 mm, 559.67 mm], [-1351.17 mm, -559.67 mm], [-559.67 mm, -1351.17 mm], [559.67 mm, -1351.17 mm], [1351.17 mm, -559.67 mm]]) }
+  sketch ring3 on xy(4720 mm) { outline = polygon([[1351.17 mm, 559.67 mm], [559.67 mm, 1351.17 mm], [-559.67 mm, 1351.17 mm], [-1351.17 mm, 559.67 mm], [-1351.17 mm, -559.67 mm], [-559.67 mm, -1351.17 mm], [559.67 mm, -1351.17 mm], [1351.17 mm, -559.67 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(4700 mm) { outline = polygon([[1177.95 mm, 487.92 mm], [487.92 mm, 1177.95 mm], [-487.92 mm, 1177.95 mm], [-1177.95 mm, 487.92 mm], [-1177.95 mm, -487.92 mm], [-487.92 mm, -1177.95 mm], [487.92 mm, -1177.95 mm], [1177.95 mm, -487.92 mm]]) }
+  sketch ring7 on xy(5256 mm) { outline = polygon([[716.01 mm, 296.58 mm], [296.58 mm, 716.01 mm], [-296.58 mm, 716.01 mm], [-716.01 mm, 296.58 mm], [-716.01 mm, -296.58 mm], [-296.58 mm, -716.01 mm], [296.58 mm, -716.01 mm], [716.01 mm, -296.58 mm]]) }
+  sketch ring8 on xy(6200 mm) { outline = polygon([[92.39 mm, 38.27 mm], [38.27 mm, 92.39 mm], [-38.27 mm, 92.39 mm], [-92.39 mm, 38.27 mm], [-92.39 mm, -38.27 mm], [-38.27 mm, -92.39 mm], [38.27 mm, -92.39 mm], [92.39 mm, -38.27 mm]]) }
+  sketch ring9 on xy(6300 mm) { outline = polygon([[18.48 mm, 7.65 mm], [7.65 mm, 18.48 mm], [-7.65 mm, 18.48 mm], [-18.48 mm, 7.65 mm], [-18.48 mm, -7.65 mm], [-7.65 mm, -18.48 mm], [7.65 mm, -18.48 mm], [18.48 mm, -7.65 mm]]) }
+  band10 = loft([ring6, ring7])
+  band11 = loft([ring7, ring8])
+  band12 = loft([ring8, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

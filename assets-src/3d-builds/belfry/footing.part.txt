@@ -1,0 +1,14 @@
+partdown 3
+part "Stone footing courses" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a59c8e"
+  made by cast
+
+  // The base course reaches 400 mm into the ground.
+  sketch low_plan on xy(-400 mm) { o = rect(8720 mm, 8720 mm) }
+  low = extrude(low_plan, 530 mm)
+  soft = chamfer(edges(low.top, low.sides), 40 mm)
+  sketch core_plan on xy(100 mm) { o = rect(8380 mm, 8380 mm) }
+  core = extrude(core_plan, 640 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

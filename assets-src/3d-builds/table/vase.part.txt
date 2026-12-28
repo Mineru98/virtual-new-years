@@ -1,0 +1,17 @@
+partdown 3
+part "Small vase" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#8fb0a6"
+  made by mold then "firing"
+
+  // 작은 꽃병.
+  sketch ring1 on xy(0 mm) { outline = polygon([[22 mm, 0 mm], [16.85 mm, 14.14 mm], [3.82 mm, 21.67 mm], [-11 mm, 19.05 mm], [-20.67 mm, 7.52 mm], [-20.67 mm, -7.52 mm], [-11 mm, -19.05 mm], [3.82 mm, -21.67 mm], [16.85 mm, -14.14 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[30 mm, 0 mm], [22.98 mm, 19.28 mm], [5.21 mm, 29.54 mm], [-15 mm, 25.98 mm], [-28.19 mm, 10.26 mm], [-28.19 mm, -10.26 mm], [-15 mm, -25.98 mm], [5.21 mm, -29.54 mm], [22.98 mm, -19.28 mm]]) }
+  sketch ring3 on xy(55 mm) { outline = polygon([[12 mm, 0 mm], [9.19 mm, 7.71 mm], [2.08 mm, 11.82 mm], [-6 mm, 10.39 mm], [-11.28 mm, 4.1 mm], [-11.28 mm, -4.1 mm], [-6 mm, -10.39 mm], [2.08 mm, -11.82 mm], [9.19 mm, -7.71 mm]]) }
+  sketch ring4 on xy(66 mm) { outline = polygon([[15 mm, 0 mm], [11.49 mm, 9.64 mm], [2.6 mm, 14.77 mm], [-7.5 mm, 12.99 mm], [-14.1 mm, 5.13 mm], [-14.1 mm, -5.13 mm], [-7.5 mm, -12.99 mm], [2.6 mm, -14.77 mm], [11.49 mm, -9.64 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

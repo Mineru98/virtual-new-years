@@ -1,0 +1,13 @@
+partdown 3
+part "Dark roof beam" {
+  material "Pine" (density: 520 kg/m3)
+  color "#2e2b2c"
+  made by saw then "planing" then coat
+
+  // 맨 위의 검은 지붕대.
+  frame start1 = place(origin: [-2100 mm, 0 mm, 4240 mm], z: [0.9900022248, 0, -0.1410517456], x: [-0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-170 mm, -80 mm], [170 mm, -80 mm], [210 mm, 30 mm], [0 mm, 130 mm], [-210 mm, 30 mm]]) }
+  run3 = sweep(cross2, along: [[-2100 mm, 0 mm, 4240 mm], [-1575 mm, 0 mm, 4165.2 mm], [-1050 mm, 0 mm, 4118.42 mm], [-525 mm, 0 mm, 4095.38 mm], [0 mm, 0 mm, 4090 mm], [525 mm, 0 mm, 4095.38 mm], [1050 mm, 0 mm, 4118.42 mm], [1575 mm, 0 mm, 4165.2 mm], [2100 mm, 0 mm, 4240 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

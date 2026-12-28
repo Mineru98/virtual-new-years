@@ -1,0 +1,30 @@
+partdown 3
+part "Tent roof red stripes" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c8443a"
+  made by cut then sew
+
+  // 차양 천과 물결 모양 앞자락. 한 줄씩 색이 번갈아 나온다.
+  sketch plan1 on yz(-1260 mm) { outline = polygon([[800 mm, 1860 mm], [620 mm, 1995 mm], [330 mm, 2150 mm], [30 mm, 2255 mm], [-270 mm, 2150 mm], [-560 mm, 1995 mm], [-800 mm, 1850 mm], [-800 mm, 1836 mm], [-560 mm, 1981 mm], [-270 mm, 2136 mm], [30 mm, 2241 mm], [330 mm, 2136 mm], [620 mm, 1981 mm], [800 mm, 1846 mm]]) }
+  block2 = extrude(plan1, 280 mm)
+  sketch plan3 on xz(788 mm) { outline = polygon([[-1260 mm, 1850 mm], [-980 mm, 1850 mm], [-980 mm, 1746 mm], [-993.86 mm, 1704.35 mm], [-1032.71 mm, 1670.94 mm], [-1088.85 mm, 1652.41 mm], [-1151.15 mm, 1652.41 mm], [-1207.29 mm, 1670.94 mm], [-1246.14 mm, 1704.35 mm], [-1260 mm, 1746 mm]]) }
+  block4 = extrude(plan3, 14 mm)
+  sketch plan5 on yz(-700 mm) { outline = polygon([[800 mm, 1860 mm], [620 mm, 1995 mm], [330 mm, 2150 mm], [30 mm, 2255 mm], [-270 mm, 2150 mm], [-560 mm, 1995 mm], [-800 mm, 1850 mm], [-800 mm, 1836 mm], [-560 mm, 1981 mm], [-270 mm, 2136 mm], [30 mm, 2241 mm], [330 mm, 2136 mm], [620 mm, 1981 mm], [800 mm, 1846 mm]]) }
+  block6 = extrude(plan5, 280 mm)
+  sketch plan7 on xz(788 mm) { outline = polygon([[-700 mm, 1850 mm], [-420 mm, 1850 mm], [-420 mm, 1746 mm], [-433.86 mm, 1704.35 mm], [-472.71 mm, 1670.94 mm], [-528.85 mm, 1652.41 mm], [-591.15 mm, 1652.41 mm], [-647.29 mm, 1670.94 mm], [-686.14 mm, 1704.35 mm], [-700 mm, 1746 mm]]) }
+  block8 = extrude(plan7, 14 mm)
+  sketch plan9 on yz(-140 mm) { outline = polygon([[800 mm, 1860 mm], [620 mm, 1995 mm], [330 mm, 2150 mm], [30 mm, 2255 mm], [-270 mm, 2150 mm], [-560 mm, 1995 mm], [-800 mm, 1850 mm], [-800 mm, 1836 mm], [-560 mm, 1981 mm], [-270 mm, 2136 mm], [30 mm, 2241 mm], [330 mm, 2136 mm], [620 mm, 1981 mm], [800 mm, 1846 mm]]) }
+  block10 = extrude(plan9, 280 mm)
+  sketch plan11 on xz(788 mm) { outline = polygon([[-140 mm, 1850 mm], [140 mm, 1850 mm], [140 mm, 1746 mm], [126.14 mm, 1704.35 mm], [87.29 mm, 1670.94 mm], [31.15 mm, 1652.41 mm], [-31.15 mm, 1652.41 mm], [-87.29 mm, 1670.94 mm], [-126.14 mm, 1704.35 mm], [-140 mm, 1746 mm]]) }
+  block12 = extrude(plan11, 14 mm)
+  sketch plan13 on yz(420 mm) { outline = polygon([[800 mm, 1860 mm], [620 mm, 1995 mm], [330 mm, 2150 mm], [30 mm, 2255 mm], [-270 mm, 2150 mm], [-560 mm, 1995 mm], [-800 mm, 1850 mm], [-800 mm, 1836 mm], [-560 mm, 1981 mm], [-270 mm, 2136 mm], [30 mm, 2241 mm], [330 mm, 2136 mm], [620 mm, 1981 mm], [800 mm, 1846 mm]]) }
+  block14 = extrude(plan13, 280 mm)
+  sketch plan15 on xz(788 mm) { outline = polygon([[420 mm, 1850 mm], [700 mm, 1850 mm], [700 mm, 1746 mm], [686.14 mm, 1704.35 mm], [647.29 mm, 1670.94 mm], [591.15 mm, 1652.41 mm], [528.85 mm, 1652.41 mm], [472.71 mm, 1670.94 mm], [433.86 mm, 1704.35 mm], [420 mm, 1746 mm]]) }
+  block16 = extrude(plan15, 14 mm)
+  sketch plan17 on yz(980 mm) { outline = polygon([[800 mm, 1860 mm], [620 mm, 1995 mm], [330 mm, 2150 mm], [30 mm, 2255 mm], [-270 mm, 2150 mm], [-560 mm, 1995 mm], [-800 mm, 1850 mm], [-800 mm, 1836 mm], [-560 mm, 1981 mm], [-270 mm, 2136 mm], [30 mm, 2241 mm], [330 mm, 2136 mm], [620 mm, 1981 mm], [800 mm, 1846 mm]]) }
+  block18 = extrude(plan17, 280 mm)
+  sketch plan19 on xz(788 mm) { outline = polygon([[980 mm, 1850 mm], [1260 mm, 1850 mm], [1260 mm, 1746 mm], [1246.14 mm, 1704.35 mm], [1207.29 mm, 1670.94 mm], [1151.15 mm, 1652.41 mm], [1088.85 mm, 1652.41 mm], [1032.71 mm, 1670.94 mm], [993.86 mm, 1704.35 mm], [980 mm, 1746 mm]]) }
+  block20 = extrude(plan19, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Eave end tiles of one side" {
+  material "Fired clay" (density: 2000 kg/m3)
+  color "#53565a"
+  made by mold as "Fired roof tile"
+
+  // A round end tile on each row, and a curved drip tile between each two.
+  sketch disc_plan on xz(4425 mm) { discs = repeat(ngon(8, across: 158 mm, turn: 22.5 deg), at: row(from: [-4301.67 mm, 4604.0 mm], to: [4301.67 mm, 4604.0 mm], count: 30)) }
+  discs = extrude(disc_plan, 60 mm)
+  sketch drip_plan on xz(4430 mm) { drips = repeat(polygon([[-68 mm, -4 mm], [-54 mm, -66 mm], [0, -100 mm], [54 mm, -66 mm], [68 mm, -4 mm], [0, -18 mm]]), at: row(from: [-4153.33 mm, 4600.0 mm], to: [4153.33 mm, 4600.0 mm], count: 29)) }
+  drips = extrude(drip_plan, 34 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

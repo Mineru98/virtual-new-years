@@ -1,0 +1,14 @@
+partdown 3
+part "Dew cap" {
+  material "6061-T6"
+  color "#2f4766"
+  made by form then coat
+  // The wider hood round the front lens.
+  frame t0_at = place(origin: [0, -735.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t0 on t0_at { o = ngon(18, across: 168.00 mm) }
+  frame t1_at = place(origin: [0, -1010.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t1 on t1_at { o = ngon(18, across: 168.00 mm) }
+  t_0 = loft([t0, t1])
+  frame mouth_at = place(origin: [0, -1041 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

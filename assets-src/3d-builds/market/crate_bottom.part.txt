@@ -1,0 +1,12 @@
+partdown 3
+part "Crate bottom" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8f6a45"
+  made by saw then "planing"
+
+  // 상자 바닥과 속.
+  sketch plan1 on xy(10 mm) { outline = rect(516 mm, 356 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 218 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Yut board" {
+  material "Linen" (density: 600 kg/m3)
+  color "#efe3c6"
+  made by cut then sew
+
+  // 말판: 한지 색 네모 판. 칸은 바깥 스물, 대각선 여덟, 가운데 하나, 모두 스물아홉.
+  sketch plan1 on xy(9 mm) { outline = rect(580 mm, 580 mm, center: [0 mm, 400 mm]) }
+  block2 = extrude(plan1, 18 mm)
+  edge3 = chamfer(edges(block2.top), 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

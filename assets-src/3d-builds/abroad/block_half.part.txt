@@ -1,0 +1,13 @@
+partdown 3
+part "Ice block" {
+  material "Ice" (density: 917 kg/m3)
+  color "#cfe8f3"
+  made by cast then cut
+
+  // 얼음 블록: 모서리를 비스듬히 깎았다.
+  sketch back on xz(-5 mm) { outline = rect(488.00 mm, 488.00 mm) }
+  sketch face on xz(75.00 mm) { outline = rect(413.00 mm, 413.00 mm) }
+  body = loft([back, face])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

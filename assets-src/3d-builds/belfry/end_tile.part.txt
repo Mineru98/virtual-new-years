@@ -1,0 +1,12 @@
+partdown 3
+part "Ridge end tile" {
+  material "Fired clay" (density: 2000 kg/m3)
+  color "#53565a"
+  made by mold as "Fired roof tile"
+
+  // The upright face tile that closes a sloping ridge. It stands on its foot, facing -Y.
+  sketch face_plan on xz { face = path([-105 mm, -60 mm], line([105 mm, -60 mm]), line([118 mm, 170 mm]), arc([-118 mm, 170 mm], through: [0, 300 mm])) }
+  face = extrude(face_plan, 60 mm)
+  soft = chamfer(edges(face.end), 24 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Plate" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#eef0ea"
+  made by mold then "firing"
+
+  // 전 접시.
+  sketch ring1 on xy(0 mm) { outline = polygon([[75 mm, 0 mm], [69.29 mm, 28.7 mm], [53.03 mm, 53.03 mm], [28.7 mm, 69.29 mm], [0 mm, 75 mm], [-28.7 mm, 69.29 mm], [-53.03 mm, 53.03 mm], [-69.29 mm, 28.7 mm], [-75 mm, 0 mm], [-69.29 mm, -28.7 mm], [-53.03 mm, -53.03 mm], [-28.7 mm, -69.29 mm], [-0 mm, -75 mm], [28.7 mm, -69.29 mm], [53.03 mm, -53.03 mm], [69.29 mm, -28.7 mm]]) }
+  sketch ring2 on xy(14 mm) { outline = polygon([[105 mm, 0 mm], [97.01 mm, 40.18 mm], [74.25 mm, 74.25 mm], [40.18 mm, 97.01 mm], [0 mm, 105 mm], [-40.18 mm, 97.01 mm], [-74.25 mm, 74.25 mm], [-97.01 mm, 40.18 mm], [-105 mm, 0 mm], [-97.01 mm, -40.18 mm], [-74.25 mm, -74.25 mm], [-40.18 mm, -97.01 mm], [-0 mm, -105 mm], [40.18 mm, -97.01 mm], [74.25 mm, -74.25 mm], [97.01 mm, -40.18 mm]]) }
+  sketch ring3 on xy(18 mm) { outline = polygon([[108 mm, 0 mm], [99.78 mm, 41.33 mm], [76.37 mm, 76.37 mm], [41.33 mm, 99.78 mm], [0 mm, 108 mm], [-41.33 mm, 99.78 mm], [-76.37 mm, 76.37 mm], [-99.78 mm, 41.33 mm], [-108 mm, 0 mm], [-99.78 mm, -41.33 mm], [-76.37 mm, -76.37 mm], [-41.33 mm, -99.78 mm], [-0 mm, -108 mm], [41.33 mm, -99.78 mm], [76.37 mm, -76.37 mm], [99.78 mm, -41.33 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(7 mm) { outline = polygon([[78 mm, 0 mm], [72.06 mm, 29.85 mm], [55.15 mm, 55.15 mm], [29.85 mm, 72.06 mm], [0 mm, 78 mm], [-29.85 mm, 72.06 mm], [-55.15 mm, 55.15 mm], [-72.06 mm, 29.85 mm], [-78 mm, 0 mm], [-72.06 mm, -29.85 mm], [-55.15 mm, -55.15 mm], [-29.85 mm, -72.06 mm], [-0 mm, -78 mm], [29.85 mm, -72.06 mm], [55.15 mm, -55.15 mm], [72.06 mm, -29.85 mm]]) }
+  sketch ring7 on xy(20 mm) { outline = polygon([[103 mm, 0 mm], [95.16 mm, 39.42 mm], [72.83 mm, 72.83 mm], [39.42 mm, 95.16 mm], [0 mm, 103 mm], [-39.42 mm, 95.16 mm], [-72.83 mm, 72.83 mm], [-95.16 mm, 39.42 mm], [-103 mm, 0 mm], [-95.16 mm, -39.42 mm], [-72.83 mm, -72.83 mm], [-39.42 mm, -95.16 mm], [-0 mm, -103 mm], [39.42 mm, -95.16 mm], [72.83 mm, -72.83 mm], [95.16 mm, -39.42 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

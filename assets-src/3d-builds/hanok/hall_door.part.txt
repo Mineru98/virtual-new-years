@@ -1,0 +1,17 @@
+partdown 3
+part "Paper hall door" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7a5233"
+  made by saw then "planing"
+
+  // 문짝: 나무 틀에 살을 짜 넣었다. 창호지나 유리는 따로 있다.
+  sketch plan1 on xz(0 mm) { whole = rect(900 mm, 2020 mm, center: [0 mm, 1010 mm])
+    gaps = rect(178.5 mm, 181 mm, center: [-300.75 mm, 450.5 mm]) + rect(178.5 mm, 490 mm, center: [-300.75 mm, 808 mm]) + rect(178.5 mm, 170 mm, center: [-300.75 mm, 1160 mm]) + rect(178.5 mm, 490 mm, center: [-300.75 mm, 1512 mm]) + rect(178.5 mm, 181 mm, center: [-300.75 mm, 1869.5 mm]) + rect(178.5 mm, 181 mm, center: [-100.25 mm, 450.5 mm]) + rect(178.5 mm, 490 mm, center: [-100.25 mm, 808 mm]) + rect(178.5 mm, 170 mm, center: [-100.25 mm, 1160 mm]) + rect(178.5 mm, 490 mm, center: [-100.25 mm, 1512 mm]) + rect(178.5 mm, 181 mm, center: [-100.25 mm, 1869.5 mm]) + rect(178.5 mm, 181 mm, center: [100.25 mm, 450.5 mm]) + rect(178.5 mm, 490 mm, center: [100.25 mm, 808 mm]) + rect(178.5 mm, 170 mm, center: [100.25 mm, 1160 mm]) + rect(178.5 mm, 490 mm, center: [100.25 mm, 1512 mm]) + rect(178.5 mm, 181 mm, center: [100.25 mm, 1869.5 mm]) + rect(178.5 mm, 181 mm, center: [300.75 mm, 450.5 mm]) + rect(178.5 mm, 490 mm, center: [300.75 mm, 808 mm]) + rect(178.5 mm, 170 mm, center: [300.75 mm, 1160 mm]) + rect(178.5 mm, 490 mm, center: [300.75 mm, 1512 mm]) + rect(178.5 mm, 181 mm, center: [300.75 mm, 1869.5 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 45 mm)
+  sketch plan3 on xz(45 mm) { outline = polygon([[-360 mm, 90 mm], [360 mm, 90 mm], [360 mm, 310 mm], [-360 mm, 310 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

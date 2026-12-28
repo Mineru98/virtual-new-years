@@ -1,0 +1,12 @@
+partdown 3
+part "Entrance door" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#2d4566"
+  made by bend then coat
+
+  // A deep blue door with two panels and a round window, in a plain frame. It faces -Y.
+  sketch frame_plan on xz(3180 mm) { o = rect(1420 mm, 2330 mm, center: [0, 1605 mm]) - rect(1120 mm, 2180 mm, center: [0, 1530 mm]) }
+  frame = extrude(frame_plan, 250 mm)
+  soft = chamfer(edges(frame.end), 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

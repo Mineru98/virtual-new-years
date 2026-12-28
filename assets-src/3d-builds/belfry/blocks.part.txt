@@ -1,0 +1,12 @@
+partdown 3
+part "Facing stones of one side" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#b4aa9a"
+  made by cast
+
+  // Seven dressed stones along one side of the platform, with open joints.
+  sketch row_plan on xz(4180 mm) { stones = repeat(rect(1172 mm, 588 mm, center: [0, 425 mm]), at: row(from: [-3564 mm, 0], to: [3564 mm, 0], count: 7)) }
+  row = extrude(row_plan, 70 mm)
+  soft = chamfer(edges(row.end), 16 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Post box base" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a3b3e"
+  made by cast
+
+  // 우체통 받침.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[235 mm, 0 mm], [220.83 mm, 80.37 mm], [180.02 mm, 151.06 mm], [117.5 mm, 203.52 mm], [40.81 mm, 231.43 mm], [-40.81 mm, 231.43 mm], [-117.5 mm, 203.52 mm], [-180.02 mm, 151.06 mm], [-220.83 mm, 80.37 mm], [-235 mm, 0 mm], [-220.83 mm, -80.37 mm], [-180.02 mm, -151.06 mm], [-117.5 mm, -203.52 mm], [-40.81 mm, -231.43 mm], [40.81 mm, -231.43 mm], [117.5 mm, -203.52 mm], [180.02 mm, -151.06 mm], [220.83 mm, -80.37 mm]]) }
+  sketch ring2 on xy(80 mm) { outline = polygon([[235 mm, 0 mm], [220.83 mm, 80.37 mm], [180.02 mm, 151.06 mm], [117.5 mm, 203.52 mm], [40.81 mm, 231.43 mm], [-40.81 mm, 231.43 mm], [-117.5 mm, 203.52 mm], [-180.02 mm, 151.06 mm], [-220.83 mm, 80.37 mm], [-235 mm, 0 mm], [-220.83 mm, -80.37 mm], [-180.02 mm, -151.06 mm], [-117.5 mm, -203.52 mm], [-40.81 mm, -231.43 mm], [40.81 mm, -231.43 mm], [117.5 mm, -203.52 mm], [180.02 mm, -151.06 mm], [220.83 mm, -80.37 mm]]) }
+  sketch ring3 on xy(115 mm) { outline = polygon([[215 mm, 0 mm], [202.03 mm, 73.53 mm], [164.7 mm, 138.2 mm], [107.5 mm, 186.2 mm], [37.33 mm, 211.73 mm], [-37.33 mm, 211.73 mm], [-107.5 mm, 186.2 mm], [-164.7 mm, 138.2 mm], [-202.03 mm, 73.53 mm], [-215 mm, 0 mm], [-202.03 mm, -73.53 mm], [-164.7 mm, -138.2 mm], [-107.5 mm, -186.2 mm], [-37.33 mm, -211.73 mm], [37.33 mm, -211.73 mm], [107.5 mm, -186.2 mm], [164.7 mm, -138.2 mm], [202.03 mm, -73.53 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

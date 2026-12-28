@@ -1,0 +1,14 @@
+partdown 3
+part "Telescope tube" {
+  material "6061-T6"
+  color "#f3efe4"
+  made by form then coat
+  // The long white tube. The axis lies in the origin and the front looks toward -Y.
+  frame t0_at = place(origin: [0, 560.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t0 on t0_at { o = ngon(18, across: 132.00 mm) }
+  frame t1_at = place(origin: [0, -760.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t1 on t1_at { o = ngon(18, across: 132.00 mm) }
+  t_0 = loft([t0, t1])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

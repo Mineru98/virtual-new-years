@@ -1,0 +1,30 @@
+partdown 3
+part "Tent poles" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#74777a"
+  made by cut then weld
+
+  // 포장마차 뼈대.
+  sketch plan1 on xy(-250 mm) { outline = rect(36 mm, 36 mm, center: [-1160 mm, -552 mm]) }
+  block2 = extrude(plan1, 2230 mm)
+  sketch plan3 on xy(-250 mm) { outline = rect(36 mm, 36 mm, center: [-1160 mm, 618 mm]) }
+  block4 = extrude(plan3, 2230 mm)
+  frame start5 = place(origin: [-1160 mm, 620 mm, 1960 mm], z: [0, -0.9150861861, 0.4032583193], x: [1, 0, -0])
+  sketch cross6 on start5 { outline = polygon([[-15 mm, -15 mm], [15 mm, -15 mm], [15 mm, 15 mm], [-15 mm, 15 mm]]) }
+  run7 = sweep(cross6, along: [[-1160 mm, 620 mm, 1960 mm], [-1160 mm, 30 mm, 2220 mm], [-1160 mm, -555 mm, 1960 mm]], bend: 0)
+  sketch plan8 on xy(-250 mm) { outline = rect(36 mm, 36 mm, center: [1160 mm, -552 mm]) }
+  block9 = extrude(plan8, 2230 mm)
+  sketch plan10 on xy(-250 mm) { outline = rect(36 mm, 36 mm, center: [1160 mm, 618 mm]) }
+  block11 = extrude(plan10, 2230 mm)
+  frame start12 = place(origin: [1160 mm, 620 mm, 1960 mm], z: [0, -0.9150861861, 0.4032583193], x: [1, 0, -0])
+  sketch cross13 on start12 { outline = polygon([[-15 mm, -15 mm], [15 mm, -15 mm], [15 mm, 15 mm], [-15 mm, 15 mm]]) }
+  run14 = sweep(cross13, along: [[1160 mm, 620 mm, 1960 mm], [1160 mm, 30 mm, 2220 mm], [1160 mm, -555 mm, 1960 mm]], bend: 0)
+  sketch plan15 on xy(1950 mm) { outline = rect(2360 mm, 30 mm, center: [0 mm, -552 mm]) }
+  block16 = extrude(plan15, 30 mm)
+  sketch plan17 on xy(1950 mm) { outline = rect(2360 mm, 30 mm, center: [0 mm, 618 mm]) }
+  block18 = extrude(plan17, 30 mm)
+  sketch plan19 on xy(2200 mm) { outline = rect(2360 mm, 30 mm, center: [0 mm, 30 mm]) }
+  block20 = extrude(plan19, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

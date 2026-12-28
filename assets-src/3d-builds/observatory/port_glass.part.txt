@@ -1,0 +1,10 @@
+partdown 3
+part "Round door window" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd394"
+  made by "float glass"
+
+  sketch o_plan on xz(3268 mm) { o = move(ngon(16, across: 440 mm), by: [0, 2010 mm]) }
+  pane = extrude(o_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

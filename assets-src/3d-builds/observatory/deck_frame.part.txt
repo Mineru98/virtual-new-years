@@ -1,0 +1,20 @@
+partdown 3
+part "Deck beams and steps" {
+  material "Larch decking" (density: 590 kg/m3)
+  color "#7f6a52"
+  made by saw
+
+  sketch rim_plan on xy(250 mm) { o = rect(5120 mm, 100 mm, center: [0, -5980 mm]) + rect(100 mm, 3100 mm, center: [-2510 mm, -4480 mm]) + rect(100 mm, 3100 mm, center: [2510 mm, -4480 mm]) }
+  rim = extrude(rim_plan, 145 mm)
+  sketch legs_plan on xy(-400 mm) { o = repeat(rect(130 mm, 130 mm), at: [[-2440 mm, -5900 mm], [0, -5900 mm], [2440 mm, -5900 mm], [-2440 mm, -4100 mm], [2440 mm, -4100 mm]]) }
+  legs = extrude(legs_plan, 790 mm)
+  // Two broad steps down to the ground.
+  sketch steps_plan on xy { o = rect(1800 mm, 340 mm, center: [0, -6200 mm]) }
+  high = extrude(steps_plan, 50 mm, from: 250 mm)
+  sketch low_plan on xy { o = rect(1800 mm, 340 mm, center: [0, -6520 mm]) }
+  low = extrude(low_plan, 50 mm, from: 100 mm)
+  sketch sides_plan on yz(820 mm) { o = polygon([[-6040 mm, -400 mm], [-6040 mm, 380 mm], [-6090 mm, 255 mm], [-6340 mm, 255 mm], [-6400 mm, 105 mm], [-6660 mm, 105 mm], [-6660 mm, -400 mm]]) }
+  side = extrude(sides_plan, 60 mm)
+  other = mirror(side, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

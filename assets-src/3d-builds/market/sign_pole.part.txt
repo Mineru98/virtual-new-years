@@ -1,0 +1,18 @@
+partdown 3
+part "Sign pole" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7b5030"
+  made by saw then "planing"
+
+  // 표지판 기둥.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[62 mm, 0 mm], [43.84 mm, 43.84 mm], [0 mm, 62 mm], [-43.84 mm, 43.84 mm], [-62 mm, 0 mm], [-43.84 mm, -43.84 mm], [-0 mm, -62 mm], [43.84 mm, -43.84 mm]]) }
+  sketch ring2 on xy(2180 mm) { outline = polygon([[52 mm, 0 mm], [36.77 mm, 36.77 mm], [0 mm, 52 mm], [-36.77 mm, 36.77 mm], [-52 mm, 0 mm], [-36.77 mm, -36.77 mm], [-0 mm, -52 mm], [36.77 mm, -36.77 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(2160 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring5 on xy(2200 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring6 on xy(2300 mm) { outline = polygon([[12 mm, 0 mm], [8.49 mm, 8.49 mm], [0 mm, 12 mm], [-8.49 mm, 8.49 mm], [-12 mm, 0 mm], [-8.49 mm, -8.49 mm], [-0 mm, -12 mm], [8.49 mm, -8.49 mm]]) }
+  band7 = loft([ring4, ring5])
+  band8 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

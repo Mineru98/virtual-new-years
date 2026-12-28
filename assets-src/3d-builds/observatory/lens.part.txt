@@ -1,0 +1,14 @@
+partdown 3
+part "Front lens" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#7f93b8"
+  made by grind
+  // The coated lens, seen a little inside the hood.
+  frame t0_at = place(origin: [0, -1000.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t0 on t0_at { o = ngon(18, across: 156.00 mm) }
+  frame t1_at = place(origin: [0, -1042.00 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch t1 on t1_at { o = ngon(18, across: 156.00 mm) }
+  t_0 = loft([t0, t1])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

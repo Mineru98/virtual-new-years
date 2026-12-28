@@ -1,0 +1,13 @@
+partdown 3
+part "Window frame" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#d9d2c4"
+  made by cast
+
+  // The surround, facing -Y, with a sill and one upright bar.
+  sketch ring_plan on xz(-130 mm) { o = rect(680 mm, 1020 mm) - rect(520 mm, 860 mm) + rect(36 mm, 1000 mm) + rect(660 mm, 36 mm, center: [0, 130 mm]) }
+  ring = extrude(ring_plan, 160 mm)
+  sketch sill_plan on xz(-130 mm) { o = rect(780 mm, 70 mm, center: [0, -530 mm]) }
+  sill = extrude(sill_plan, 220 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

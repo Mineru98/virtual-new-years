@@ -1,0 +1,26 @@
+partdown 3
+part "Lantern roof" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#b8392c"
+  made by form then solder then coat
+  // A twelve-sided bell roof, one straight slice on another.
+  sketch r0 on xy(12880 mm) { o = ngon(12, across: 2960 mm, turn: 15 deg) }
+  sketch r1 on xy(12950 mm) { o = ngon(12, across: 2960 mm, turn: 15 deg) }
+  sketch r2 on xy(13180 mm) { o = ngon(12, across: 2380 mm, turn: 15 deg) }
+  sketch r3 on xy(13430 mm) { o = ngon(12, across: 1660 mm, turn: 15 deg) }
+  sketch r4 on xy(13640 mm) { o = ngon(12, across: 980 mm, turn: 15 deg) }
+  sketch r5 on xy(13780 mm) { o = ngon(12, across: 560 mm, turn: 15 deg) }
+  sketch r6 on xy(13830 mm) { o = ngon(12, across: 440 mm, turn: 15 deg) }
+  s0 = loft([r0, r1])
+  s1 = loft([r1, r2])
+  s2 = loft([r2, r3])
+  s3 = loft([r3, r4])
+  s4 = loft([r4, r5])
+  s5 = loft([r5, r6])
+  // A rib along each corner.
+  frame corner = place(origin: [0, 0, 0], z: [0.9659258, 0.2588190, 0], x: [-0.2588190, 0.9659258, 0])
+  sketch rib_plan on corner { rib = polygon([[-1558.21 mm, 12964.00 mm], [-1257.98 mm, 13194.00 mm], [-885.28 mm, 13444.00 mm], [-533.29 mm, 13654.00 mm], [-315.88 mm, 13794.00 mm], [-253.76 mm, 13844.00 mm], [-137.76 mm, 13770.00 mm], [-199.88 mm, 13720.00 mm], [-417.29 mm, 13580.00 mm], [-769.28 mm, 13370.00 mm], [-1141.98 mm, 13120.00 mm], [-1442.21 mm, 12890.00 mm]]) }
+  rib = extrude(rib_plan, 44 mm, both: true)
+  first = spin(rib, count: 12, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

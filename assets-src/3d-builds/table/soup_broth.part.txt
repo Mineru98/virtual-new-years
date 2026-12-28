@@ -1,0 +1,13 @@
+partdown 3
+part "Clear broth" {
+  material "Food" (density: 1000 kg/m3)
+  color "#eadfc2"
+  made by cast
+
+  // 뽀얀 국물.
+  sketch ring1 on xy(50 mm) { outline = polygon([[82 mm, 0 mm], [77.05 mm, 28.05 mm], [62.82 mm, 52.71 mm], [41 mm, 71.01 mm], [14.24 mm, 80.75 mm], [-14.24 mm, 80.75 mm], [-41 mm, 71.01 mm], [-62.82 mm, 52.71 mm], [-77.05 mm, 28.05 mm], [-82 mm, 0 mm], [-77.05 mm, -28.05 mm], [-62.82 mm, -52.71 mm], [-41 mm, -71.01 mm], [-14.24 mm, -80.75 mm], [14.24 mm, -80.75 mm], [41 mm, -71.01 mm], [62.82 mm, -52.71 mm], [77.05 mm, -28.05 mm]]) }
+  sketch ring2 on xy(60.5 mm) { outline = polygon([[88.5 mm, 0 mm], [83.16 mm, 30.27 mm], [67.79 mm, 56.89 mm], [44.25 mm, 76.64 mm], [15.37 mm, 87.16 mm], [-15.37 mm, 87.16 mm], [-44.25 mm, 76.64 mm], [-67.79 mm, 56.89 mm], [-83.16 mm, 30.27 mm], [-88.5 mm, 0 mm], [-83.16 mm, -30.27 mm], [-67.79 mm, -56.89 mm], [-44.25 mm, -76.64 mm], [-15.37 mm, -87.16 mm], [15.37 mm, -87.16 mm], [44.25 mm, -76.64 mm], [67.79 mm, -56.89 mm], [83.16 mm, -30.27 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

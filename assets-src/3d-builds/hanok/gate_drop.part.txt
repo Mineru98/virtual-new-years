@@ -1,0 +1,13 @@
+partdown 3
+part "Gable ridge" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#54595f"
+  made by mold then "firing"
+
+  // 내림마루: 용마루 끝에서 흘러내린다.
+  frame start1 = place(origin: [2000 mm, -50 mm, 3764.42 mm], z: [0, -0.7429197934, -0.6693804453], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-105 mm, -31.2 mm], [-105 mm, 31.2 mm], [-79.8 mm, 46.8 mm], [-79.8 mm, 145.6 mm], [-105 mm, 161.2 mm], [-65.1 mm, 239.2 mm], [65.1 mm, 239.2 mm], [105 mm, 161.2 mm], [79.8 mm, 145.6 mm], [79.8 mm, 46.8 mm], [105 mm, 31.2 mm], [105 mm, -31.2 mm]]) }
+  run3 = sweep(cross2, along: [[2000 mm, -50 mm, 3764.42 mm], [2000 mm, -356 mm, 3488.71 mm], [2000 mm, -662 mm, 3246.56 mm], [2000 mm, -968 mm, 3062.33 mm], [2000 mm, -1274 mm, 2946.35 mm], [2000 mm, -1580 mm, 2913.64 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Sheep face" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#eec6a4"
+  made by "growing"
+
+  // 양의 얼굴: 옅은 살구색, 동그란 이마에서 주둥이로 이어지고 귀가 옆으로 늘어진다. 원점은 목.
+  face = sculpt([
+    ball([0, -65 mm, 55 mm], d: [170 mm, 180 mm, 175 mm]),
+    limb([[0, -90 mm, 45 mm], [0, -165 mm, 12 mm], [0, -188 mm, 4 mm]], d: [[140 mm, 130 mm, 130 mm], [98 mm, 90 mm, 84 mm], [84 mm, 70 mm, 72 mm]], blend: 30 mm),
+    limb([[0, 30 mm, 0], [0, -40 mm, 35 mm]], d: [130 mm, 130 mm], blend: 30 mm),
+    group([slab(spline([[0, 24 mm], [40 mm, 30 mm], [92 mm, 12 mm], [104 mm, -6 mm], [80 mm, -22 mm], [30 mm, -22 mm]]), 20 mm, on: xz, round: 16 mm), cut(ball([55 mm, -16 mm, 2 mm], d: [76 mm, 18 mm, 26 mm]), blend: 6 mm)], at: [62 mm, -45 mm, 88 mm], turn: [-12 deg, 22 deg, 0], pair: true, blend: 14 mm),
+    cut(limb([[0, -222 mm, 22 mm], [0, -226 mm, 2 mm], [0, -216 mm, -10 mm]], d: 4 mm), on_surface: 0, blend: 4 mm),
+    cut(limb([[0, -218 mm, -8 mm], [20 mm, -208 mm, -14 mm], [34 mm, -190 mm, -8 mm]], d: 4 mm, pair: true), on_surface: 0, blend: 4 mm)
+  ], blend: 24 mm, detail: 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

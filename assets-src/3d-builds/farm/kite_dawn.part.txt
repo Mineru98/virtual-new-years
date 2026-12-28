@@ -1,0 +1,17 @@
+partdown 3
+part "Rosy sky" {
+  material "Mulberry paper" (density: 400 kg/m3)
+  color "#e88f86"
+  made by cut then glue
+
+  // 분홍 노을.
+  sketch plan on xz(-1 mm) {
+    whole = polygon([[-300 mm, 340 mm], [-100 mm, 375 mm], [100 mm, 375 mm], [300 mm, 340 mm], [330 mm, 120 mm], [450 mm, 20 mm], [300 mm, -160 mm], [100 mm, -440 mm], [0 mm, -525 mm], [-100 mm, -440 mm], [-300 mm, -160 mm], [-450 mm, 20 mm], [-330 mm, 120 mm]])
+    strip = rect(2 m, 170.0 mm, center: [0, 135.0 mm])
+    gap = polygon([[75 mm, 0 mm], [69.29 mm, 28.7 mm], [53.03 mm, 53.03 mm], [28.7 mm, 69.29 mm], [0 mm, 75 mm], [-28.7 mm, 69.29 mm], [-53.03 mm, 53.03 mm], [-69.29 mm, 28.7 mm], [-75 mm, 0 mm], [-69.29 mm, -28.7 mm], [-53.03 mm, -53.03 mm], [-28.7 mm, -69.29 mm], [-0 mm, -75 mm], [28.7 mm, -69.29 mm], [53.03 mm, -53.03 mm], [69.29 mm, -28.7 mm]])
+    outline = (whole & strip) - gap
+  }
+  sheet = extrude(plan, 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

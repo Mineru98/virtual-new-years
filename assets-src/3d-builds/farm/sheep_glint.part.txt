@@ -1,0 +1,12 @@
+partdown 3
+part "Eye glint" {
+  material "Skin" (density: 1000 kg/m3)
+  color "#ffffff"
+  made by "growing"
+
+  // 눈의 반짝임.
+  sketch plan1 on xy(7.5 mm) { outline = polygon([[4 mm, 0 mm], [1.24 mm, 3.8 mm], [-3.24 mm, 2.35 mm], [-3.24 mm, -2.35 mm], [1.24 mm, -3.8 mm]]) }
+  block2 = extrude(plan1, 4.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

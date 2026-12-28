@@ -1,0 +1,24 @@
+partdown 3
+part "Dark sleeves" {
+  material "Pine" (density: 520 kg/m3)
+  color "#2e2b2c"
+  made by saw then "planing" then coat
+
+  // 기둥 아래의 검은 띠와 돌받침, 쐐기.
+  sketch ring1 on xy(100 mm) { outline = polygon([[-1424 mm, 0 mm], [-1448.12 mm, 90 mm], [-1514 mm, 155.88 mm], [-1604 mm, 180 mm], [-1694 mm, 155.88 mm], [-1759.88 mm, 90 mm], [-1784 mm, 0 mm], [-1759.88 mm, -90 mm], [-1694 mm, -155.88 mm], [-1604 mm, -180 mm], [-1514 mm, -155.88 mm], [-1448.12 mm, -90 mm]]) }
+  sketch ring2 on xy(460 mm) { outline = polygon([[-1432 mm, 0 mm], [-1455.04 mm, 86 mm], [-1518 mm, 148.96 mm], [-1604 mm, 172 mm], [-1690 mm, 148.96 mm], [-1752.96 mm, 86 mm], [-1776 mm, 0 mm], [-1752.96 mm, -86 mm], [-1690 mm, -148.96 mm], [-1604 mm, -172 mm], [-1518 mm, -148.96 mm], [-1455.04 mm, -86 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(100 mm) { outline = polygon([[1784 mm, 0 mm], [1759.88 mm, 90 mm], [1694 mm, 155.88 mm], [1604 mm, 180 mm], [1514 mm, 155.88 mm], [1448.12 mm, 90 mm], [1424 mm, 0 mm], [1448.12 mm, -90 mm], [1514 mm, -155.88 mm], [1604 mm, -180 mm], [1694 mm, -155.88 mm], [1759.88 mm, -90 mm]]) }
+  sketch ring5 on xy(460 mm) { outline = polygon([[1776 mm, 0 mm], [1752.96 mm, 86 mm], [1690 mm, 148.96 mm], [1604 mm, 172 mm], [1518 mm, 148.96 mm], [1455.04 mm, 86 mm], [1432 mm, 0 mm], [1455.04 mm, -86 mm], [1518 mm, -148.96 mm], [1604 mm, -172 mm], [1690 mm, -148.96 mm], [1752.96 mm, -86 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch plan7 on xy(3255 mm) { outline = rect(70 mm, 90 mm, center: [-1742 mm, 0 mm]) }
+  block8 = extrude(plan7, 50 mm)
+  sketch plan9 on xy(3255 mm) { outline = rect(70 mm, 90 mm, center: [-1342 mm, 0 mm]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on xy(3255 mm) { outline = rect(70 mm, 90 mm, center: [1342 mm, 0 mm]) }
+  block12 = extrude(plan11, 50 mm)
+  sketch plan13 on xy(3255 mm) { outline = rect(70 mm, 90 mm, center: [1742 mm, 0 mm]) }
+  block14 = extrude(plan13, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

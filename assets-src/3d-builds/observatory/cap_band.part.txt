@@ -1,0 +1,11 @@
+partdown 3
+part "Cap band and rail" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#d9d2c4"
+  made by cast
+
+  sketch cap_plan on xy(2690 mm) { o = ngon(48, across: 6860 mm) - ngon(48, across: 6300 mm) }
+  cap = extrude(cap_plan, 210 mm)
+  soft = chamfer(edges(cap.start, cap.sides), 45 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

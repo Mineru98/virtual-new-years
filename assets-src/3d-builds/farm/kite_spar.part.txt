@@ -1,0 +1,25 @@
+partdown 3
+part "Bamboo spars" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d2b076"
+  made by cut
+
+  // 뒤에 댄 대나무 살.
+  frame start1 = place(origin: [0 mm, 4 mm, 370 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-4 mm, -3 mm], [4 mm, -3 mm], [0 mm, 4 mm]]) }
+  run3 = extrude(cross2, 880 mm)
+  frame start4 = place(origin: [-440 mm, 4 mm, 20 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross5 on start4 { outline = polygon([[-4 mm, -3 mm], [4 mm, -3 mm], [0 mm, 4 mm]]) }
+  run6 = extrude(cross5, 880 mm)
+  frame start7 = place(origin: [-290 mm, 6 mm, 330 mm], z: [0.6809437453, 0, -0.7323357261], x: [-0.7323357261, 0, -0.6809437453])
+  sketch cross8 on start7 { outline = polygon([[-4 mm, -3 mm], [4 mm, -3 mm], [0 mm, 4 mm]]) }
+  run9 = extrude(cross8, 778.33 mm)
+  frame start10 = place(origin: [290 mm, 8 mm, 330 mm], z: [-0.6809437453, 0, -0.7323357261], x: [-0.7323357261, 0, 0.6809437453])
+  sketch cross11 on start10 { outline = polygon([[-4 mm, -3 mm], [4 mm, -3 mm], [0 mm, 4 mm]]) }
+  run12 = extrude(cross11, 778.33 mm)
+  frame start13 = place(origin: [-300 mm, 4 mm, 335 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch cross14 on start13 { outline = polygon([[-4 mm, -3 mm], [4 mm, -3 mm], [0 mm, 4 mm]]) }
+  run15 = extrude(cross14, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Post stones" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a49c92"
+  made by carve
+
+  // 기둥 받침돌.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[-1306 mm, 0 mm], [-1363.29 mm, 176.34 mm], [-1513.29 mm, 285.32 mm], [-1698.71 mm, 285.32 mm], [-1848.71 mm, 176.34 mm], [-1906 mm, 0 mm], [-1848.71 mm, -176.34 mm], [-1698.71 mm, -285.32 mm], [-1513.29 mm, -285.32 mm], [-1363.29 mm, -176.34 mm]]) }
+  sketch ring2 on xy(70 mm) { outline = polygon([[-1306 mm, 0 mm], [-1363.29 mm, 176.34 mm], [-1513.29 mm, 285.32 mm], [-1698.71 mm, 285.32 mm], [-1848.71 mm, 176.34 mm], [-1906 mm, 0 mm], [-1848.71 mm, -176.34 mm], [-1698.71 mm, -285.32 mm], [-1513.29 mm, -285.32 mm], [-1363.29 mm, -176.34 mm]]) }
+  sketch ring3 on xy(120 mm) { outline = polygon([[-1356 mm, 0 mm], [-1403.75 mm, 146.95 mm], [-1528.75 mm, 237.76 mm], [-1683.25 mm, 237.76 mm], [-1808.25 mm, 146.95 mm], [-1856 mm, 0 mm], [-1808.25 mm, -146.95 mm], [-1683.25 mm, -237.76 mm], [-1528.75 mm, -237.76 mm], [-1403.75 mm, -146.95 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(-400 mm) { outline = polygon([[1906 mm, 0 mm], [1848.71 mm, 176.34 mm], [1698.71 mm, 285.32 mm], [1513.29 mm, 285.32 mm], [1363.29 mm, 176.34 mm], [1306 mm, 0 mm], [1363.29 mm, -176.34 mm], [1513.29 mm, -285.32 mm], [1698.71 mm, -285.32 mm], [1848.71 mm, -176.34 mm]]) }
+  sketch ring7 on xy(70 mm) { outline = polygon([[1906 mm, 0 mm], [1848.71 mm, 176.34 mm], [1698.71 mm, 285.32 mm], [1513.29 mm, 285.32 mm], [1363.29 mm, 176.34 mm], [1306 mm, 0 mm], [1363.29 mm, -176.34 mm], [1513.29 mm, -285.32 mm], [1698.71 mm, -285.32 mm], [1848.71 mm, -176.34 mm]]) }
+  sketch ring8 on xy(120 mm) { outline = polygon([[1856 mm, 0 mm], [1808.25 mm, 146.95 mm], [1683.25 mm, 237.76 mm], [1528.75 mm, 237.76 mm], [1403.75 mm, 146.95 mm], [1356 mm, 0 mm], [1403.75 mm, -146.95 mm], [1528.75 mm, -237.76 mm], [1683.25 mm, -237.76 mm], [1808.25 mm, -146.95 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

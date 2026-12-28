@@ -1,0 +1,13 @@
+partdown 3
+part "Bulb holder" {
+  material "PLA"
+  color "#2f3236"
+  made by injection_mold
+
+  // 전구 소켓.
+  sketch ring1 on xy(-50 mm) { outline = polygon([[22 mm, 0 mm], [6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-17.8 mm, -12.93 mm], [6.8 mm, -20.92 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[22 mm, 0 mm], [6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-17.8 mm, -12.93 mm], [6.8 mm, -20.92 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

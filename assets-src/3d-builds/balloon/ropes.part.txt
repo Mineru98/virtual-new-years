@@ -1,0 +1,12 @@
+partdown 3
+part "Rope handles inside" {
+  material "Hemp" (density: 900 kg/m3)
+  color "#dcc79a"
+  made by "splicing"
+  handle_0 = tube(along: [[-530 mm, -640 mm, 900 mm], [-490 mm, -590 mm, 800 mm], [-350 mm, -590 mm, 800 mm], [-310 mm, -640 mm, 900 mm]], d: 26 mm, bend: 0)
+  handle_1 = tube(along: [[310 mm, -640 mm, 900 mm], [350 mm, -590 mm, 800 mm], [490 mm, -590 mm, 800 mm], [530 mm, -640 mm, 900 mm]], d: 26 mm, bend: 0)
+  handle_2 = tube(along: [[-530 mm, 640 mm, 900 mm], [-490 mm, 590 mm, 800 mm], [-350 mm, 590 mm, 800 mm], [-310 mm, 640 mm, 900 mm]], d: 26 mm, bend: 0)
+  handle_3 = tube(along: [[310 mm, 640 mm, 900 mm], [350 mm, 590 mm, 800 mm], [490 mm, 590 mm, 800 mm], [530 mm, 640 mm, 900 mm]], d: 26 mm, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Board lines" {
+  material "Ink" (density: 1000 kg/m3)
+  color "#7d5a3c"
+  made by coat
+
+  // 말판의 길.
+  frame start1 = place(origin: [225 mm, 175 mm, 25 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-2.8 mm, 0 mm], [2.8 mm, 0 mm], [2.8 mm, 3.5 mm], [-2.8 mm, 3.5 mm]]) }
+  run3 = extrude(cross2, 450 mm)
+  frame start4 = place(origin: [225 mm, 625 mm, 25 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch cross5 on start4 { outline = polygon([[-2.8 mm, 0 mm], [2.8 mm, 0 mm], [2.8 mm, 3.5 mm], [-2.8 mm, 3.5 mm]]) }
+  run6 = extrude(cross5, 450 mm)
+  frame start7 = place(origin: [-225 mm, 625 mm, 25 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross8 on start7 { outline = polygon([[-2.8 mm, 0 mm], [2.8 mm, 0 mm], [2.8 mm, 3.5 mm], [-2.8 mm, 3.5 mm]]) }
+  run9 = extrude(cross8, 450 mm)
+  frame start10 = place(origin: [-225 mm, 175 mm, 25 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch cross11 on start10 { outline = polygon([[-2.8 mm, 0 mm], [2.8 mm, 0 mm], [2.8 mm, 3.5 mm], [-2.8 mm, 3.5 mm]]) }
+  run12 = extrude(cross11, 450 mm)
+  frame start13 = place(origin: [225 mm, 175 mm, 25 mm], z: [-0.7071067812, 0.7071067812, 0], x: [-0.7071067812, -0.7071067812, 0])
+  sketch cross14 on start13 { outline = polygon([[-2.8 mm, 0 mm], [2.8 mm, 0 mm], [2.8 mm, 3.5 mm], [-2.8 mm, 3.5 mm]]) }
+  run15 = extrude(cross14, 636.4 mm)
+  frame start16 = place(origin: [225 mm, 625 mm, 25 mm], z: [-0.7071067812, -0.7071067812, 0], x: [0.7071067812, -0.7071067812, 0])
+  sketch cross17 on start16 { outline = polygon([[-2.8 mm, 0 mm], [2.8 mm, 0 mm], [2.8 mm, 3.5 mm], [-2.8 mm, 3.5 mm]]) }
+  run18 = extrude(cross17, 636.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

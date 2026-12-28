@@ -1,0 +1,15 @@
+partdown 3
+part "Bamboo stick" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#e2c58c"
+  made by cut
+
+  // 대나무 꼬치: 손잡이가 아래.
+  sketch ring1 on xy(0 mm) { outline = polygon([[4.2 mm, 0 mm], [2.1 mm, 3.64 mm], [-2.1 mm, 3.64 mm], [-4.2 mm, 0 mm], [-2.1 mm, -3.64 mm], [2.1 mm, -3.64 mm]]) }
+  sketch ring2 on xy(290 mm) { outline = polygon([[4.2 mm, 0 mm], [2.1 mm, 3.64 mm], [-2.1 mm, 3.64 mm], [-4.2 mm, 0 mm], [-2.1 mm, -3.64 mm], [2.1 mm, -3.64 mm]]) }
+  sketch ring3 on xy(302 mm) { outline = polygon([[1.5 mm, 0 mm], [0.75 mm, 1.3 mm], [-0.75 mm, 1.3 mm], [-1.5 mm, 0 mm], [-0.75 mm, -1.3 mm], [0.75 mm, -1.3 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

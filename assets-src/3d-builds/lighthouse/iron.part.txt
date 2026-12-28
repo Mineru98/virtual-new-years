@@ -1,0 +1,13 @@
+partdown 3
+part "Door ironwork and lamp arm" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#33383c"
+  made by forge
+
+  sketch straps_plan on xz(1660 mm) { straps = repeat(slot(from: [-540 mm, 0], to: [300 mm, 0], width: 70 mm, end_width: 34 mm), at: [[0, 1300 mm], [0, 2350 mm]]) }
+  straps = extrude(straps_plan, 18 mm)
+  pull = tube(along: [[430 mm, -1658 mm, 1820 mm], [430 mm, -1738 mm, 1820 mm], [430 mm, -1738 mm, 2060 mm], [430 mm, -1658 mm, 2060 mm]], d: 30 mm, bend: 0)
+  // The arm and cap of the lamp over the door.
+  arm = tube(along: [[0, -1658 mm, 3640 mm], [0, -2198 mm, 3640 mm], [0, -2198 mm, 3560 mm]], d: 36 mm, bend: 0)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Boarding platform" {
+  material "Larch decking" (density: 590 kg/m3)
+  color "#a98d6c"
+  made by saw
+
+  // Twenty-two planks with fine gaps.
+  sketch planks_plan on xy(190 mm) { planks = repeat(rect(7800 mm, 141 mm), at: row(from: [0, -1575 mm], to: [0, 1575 mm], count: 22)) }
+  planks = extrude(planks_plan, 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

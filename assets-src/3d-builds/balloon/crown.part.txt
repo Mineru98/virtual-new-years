@@ -1,0 +1,11 @@
+partdown 3
+part "Crown cap of the balloon" {
+  material "Ripstop nylon" (density: 1150 kg/m3)
+  color "#27395f"
+  made by sew
+
+  // The parachute vent that closes the top. Its rim tucks the cloth panels' ends inside.
+  sketch half on xz { cap = polygon([[0.00 mm, 18010.00 mm], [500.00 mm, 17996.00 mm], [1000.00 mm, 17966.00 mm], [1480.00 mm, 17904.00 mm], [1700.00 mm, 17850.00 mm], [1690.00 mm, 17755.00 mm], [0.00 mm, 17940.00 mm]]) }
+  cap = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

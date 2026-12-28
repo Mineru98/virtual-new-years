@@ -1,0 +1,18 @@
+partdown 3
+part "Small dish" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#e9ece8"
+  made by mold then "firing"
+
+  // 김치 보시기와 간장 종지.
+  sketch ring1 on xy(0 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  sketch ring2 on xy(22 mm) { outline = polygon([[52 mm, 0 mm], [45.03 mm, 26 mm], [26 mm, 45.03 mm], [0 mm, 52 mm], [-26 mm, 45.03 mm], [-45.03 mm, 26 mm], [-52 mm, 0 mm], [-45.03 mm, -26 mm], [-26 mm, -45.03 mm], [-0 mm, -52 mm], [26 mm, -45.03 mm], [45.03 mm, -26 mm]]) }
+  sketch ring3 on xy(30 mm) { outline = polygon([[56 mm, 0 mm], [48.5 mm, 28 mm], [28 mm, 48.5 mm], [0 mm, 56 mm], [-28 mm, 48.5 mm], [-48.5 mm, 28 mm], [-56 mm, 0 mm], [-48.5 mm, -28 mm], [-28 mm, -48.5 mm], [-0 mm, -56 mm], [28 mm, -48.5 mm], [48.5 mm, -28 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(12 mm) { outline = polygon([[34 mm, 0 mm], [29.44 mm, 17 mm], [17 mm, 29.44 mm], [0 mm, 34 mm], [-17 mm, 29.44 mm], [-29.44 mm, 17 mm], [-34 mm, 0 mm], [-29.44 mm, -17 mm], [-17 mm, -29.44 mm], [-0 mm, -34 mm], [17 mm, -29.44 mm], [29.44 mm, -17 mm]]) }
+  sketch ring7 on xy(32 mm) { outline = polygon([[51 mm, 0 mm], [44.17 mm, 25.5 mm], [25.5 mm, 44.17 mm], [0 mm, 51 mm], [-25.5 mm, 44.17 mm], [-44.17 mm, 25.5 mm], [-51 mm, 0 mm], [-44.17 mm, -25.5 mm], [-25.5 mm, -44.17 mm], [-0 mm, -51 mm], [25.5 mm, -44.17 mm], [44.17 mm, -25.5 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Gate stones" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a49c92"
+  made by carve
+
+  // 문 아래 돌: 기둥 줄마다 하나씩. 길 가운데는 평평해서 걸어 지나간다.
+  sketch plan1 on xy(-400 mm) { outline = rect(570 mm, 1700 mm, center: [-1335 mm, 0 mm]) }
+  block2 = extrude(plan1, 540 mm)
+  edge3 = chamfer(edges(block2.top), 25 mm)
+  sketch plan4 on xy(-400 mm) { outline = rect(570 mm, 1700 mm, center: [1335 mm, 0 mm]) }
+  block5 = extrude(plan4, 540 mm)
+  edge6 = chamfer(edges(block5.top), 25 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(2120 mm, 1100 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 435 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Door surround" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#cfc5b3"
+  made by cast
+
+  sketch ring_plan on xz(1578 mm) {
+    outer = path([-740 mm, 890 mm], line([740 mm, 890 mm]), line([740 mm, 2550 mm]), arc([-740 mm, 2550 mm], through: [0, 3290 mm]))
+    inner = path([-545 mm, 880 mm], line([545 mm, 880 mm]), line([545 mm, 2550 mm]), arc([-545 mm, 2550 mm], through: [0, 3095 mm]))
+    ring = outer - inner
+  }
+  ring = extrude(ring_plan, 330 mm)
+  // The key stone on top of the arch.
+  sketch key_plan on xz(1578 mm) { key = polygon([[-95 mm, 3060 mm], [95 mm, 3060 mm], [140 mm, 3400 mm], [-140 mm, 3400 mm]]) }
+  key = extrude(key_plan, 380 mm)
+  soft = chamfer(edges(ring.end), 24 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

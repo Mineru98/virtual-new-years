@@ -1,0 +1,18 @@
+partdown 3
+part "Cinnamon punch cup" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#e6e8e2"
+  made by mold then "firing"
+
+  // 수정과 잔.
+  sketch ring1 on xy(0 mm) { outline = polygon([[24 mm, 0 mm], [20.78 mm, 12 mm], [12 mm, 20.78 mm], [0 mm, 24 mm], [-12 mm, 20.78 mm], [-20.78 mm, 12 mm], [-24 mm, 0 mm], [-20.78 mm, -12 mm], [-12 mm, -20.78 mm], [-0 mm, -24 mm], [12 mm, -20.78 mm], [20.78 mm, -12 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[34 mm, 0 mm], [29.44 mm, 17 mm], [17 mm, 29.44 mm], [0 mm, 34 mm], [-17 mm, 29.44 mm], [-29.44 mm, 17 mm], [-34 mm, 0 mm], [-29.44 mm, -17 mm], [-17 mm, -29.44 mm], [-0 mm, -34 mm], [17 mm, -29.44 mm], [29.44 mm, -17 mm]]) }
+  sketch ring3 on xy(46 mm) { outline = polygon([[36 mm, 0 mm], [31.18 mm, 18 mm], [18 mm, 31.18 mm], [0 mm, 36 mm], [-18 mm, 31.18 mm], [-31.18 mm, 18 mm], [-36 mm, 0 mm], [-31.18 mm, -18 mm], [-18 mm, -31.18 mm], [-0 mm, -36 mm], [18 mm, -31.18 mm], [31.18 mm, -18 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(24 mm) { outline = polygon([[26 mm, 0 mm], [22.52 mm, 13 mm], [13 mm, 22.52 mm], [0 mm, 26 mm], [-13 mm, 22.52 mm], [-22.52 mm, 13 mm], [-26 mm, 0 mm], [-22.52 mm, -13 mm], [-13 mm, -22.52 mm], [-0 mm, -26 mm], [13 mm, -22.52 mm], [22.52 mm, -13 mm]]) }
+  sketch ring7 on xy(50 mm) { outline = polygon([[33.5 mm, 0 mm], [29.01 mm, 16.75 mm], [16.75 mm, 29.01 mm], [0 mm, 33.5 mm], [-16.75 mm, 29.01 mm], [-29.01 mm, 16.75 mm], [-33.5 mm, 0 mm], [-29.01 mm, -16.75 mm], [-16.75 mm, -29.01 mm], [-0 mm, -33.5 mm], [16.75 mm, -29.01 mm], [29.01 mm, -16.75 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

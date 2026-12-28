@@ -1,0 +1,13 @@
+partdown 3
+part "Corner beam" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7d5334"
+  made by saw then "planing"
+
+  // 추녀: 귀를 받치는 굵은 나무.
+  frame start1 = place(origin: [3080 mm, -1350 mm, 3209.6 mm], z: [0.6800796912, -0.6800796912, -0.2738306541], x: [0.7071067812, 0.7071067812, -0])
+  sketch cross2 on start1 { outline = polygon([[-80 mm, -120 mm], [80 mm, -120 mm], [80 mm, 120 mm], [-80 mm, 120 mm]]) }
+  run3 = sweep(cross2, along: [[3080 mm, -1350 mm, 3209.6 mm], [3847.5 mm, -2117.5 mm, 2900.57 mm], [4490 mm, -2760 mm, 2819.99 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

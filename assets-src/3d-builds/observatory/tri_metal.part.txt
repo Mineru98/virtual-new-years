@@ -1,0 +1,28 @@
+partdown 3
+part "Tripod head and mount" {
+  material "360 brass"
+  color "#b8934a"
+  made by cast then turn
+
+  // The round head on the legs, the turning column, and the fork that holds the tube's axis.
+  sketch head_plan on xy(1090 mm) { o = ngon(12, across: 270 mm) }
+  head = extrude(head_plan, 70 mm)
+  soft = chamfer(edges(head.top), 16 mm)
+  sketch column_plan on xy(1150 mm) { o = ngon(10, across: 110 mm) }
+  column = extrude(column_plan, 90 mm)
+  sketch yoke_plan on xz(-45 mm) { o = polygon([[-150 mm, 1215 mm], [150 mm, 1215 mm], [150 mm, 1440 mm], [118 mm, 1460 mm], [96 mm, 1440 mm], [96 mm, 1262 mm], [-96 mm, 1262 mm], [-96 mm, 1440 mm], [-118 mm, 1460 mm], [-150 mm, 1440 mm]]) }
+  yoke = extrude(yoke_plan, 90 mm)
+  frame left_at = place(origin: [-190 mm, 0, 1400 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch left_plan on left_at { o = ngon(10, across: 86 mm) }
+  left_knob = extrude(left_plan, 44 mm)
+  right_knob = mirror(left_knob, across: yz)
+  sketch tray_plan on xy(545 mm) { o = ngon(12, across: 250 mm) }
+  tray = extrude(tray_plan, 16 mm)
+  sketch shoe_0_plan on xy { o = move(ngon(6, across: 90 mm), by: [0.00 mm, 562.00 mm]) }
+  shoe_0 = extrude(shoe_0_plan, 46 mm)
+  sketch shoe_1_plan on xy { o = move(ngon(6, across: 90 mm), by: [-486.71 mm, -281.00 mm]) }
+  shoe_1 = extrude(shoe_1_plan, 46 mm)
+  sketch shoe_2_plan on xy { o = move(ngon(6, across: 90 mm), by: [486.71 mm, -281.00 mm]) }
+  shoe_2 = extrude(shoe_2_plan, 46 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

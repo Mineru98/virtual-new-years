@@ -1,0 +1,13 @@
+partdown 3
+part "Lantern room wall" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#f3efe6"
+  made by cast
+
+  sketch wall_plan on xy(10470 mm) { o = ngon(12, across: 2360 mm, turn: 15 deg) }
+  wall = extrude(wall_plan, 690 mm)
+  sketch panel_plan on wall.front { panel = rect(420 mm, 400 mm, center: [0, 10800 mm]) }
+  panel = cut(panel_plan, depth: 30 mm)
+  panels = spin(panel, count: 12, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

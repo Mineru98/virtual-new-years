@@ -1,0 +1,15 @@
+partdown 3
+part "Window frame" {
+  material "Ice" (density: 917 kg/m3)
+  color "#f0fafe"
+  made by cast then cut
+
+  // 창틀.
+  sketch plan1 on xz(50 mm) { whole = polygon([[-246.5 mm, -504 mm], [246.5 mm, -504 mm], [246.5 mm, 216 mm], [174 mm, 384 mm], [0 mm, 504 mm], [-174 mm, 384 mm], [-246.5 mm, 216 mm]])
+    gaps = polygon([[-170 mm, -420 mm], [170 mm, -420 mm], [170 mm, 180 mm], [120 mm, 320 mm], [0 mm, 420 mm], [-120 mm, 320 mm], [-170 mm, 180 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

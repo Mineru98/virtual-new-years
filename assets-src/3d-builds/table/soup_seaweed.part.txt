@@ -1,0 +1,12 @@
+partdown 3
+part "Seaweed strip" {
+  material "Food" (density: 1000 kg/m3)
+  color "#1f2a24"
+  made by cut
+
+  // 김 가루.
+  sketch plan1 on xy(-1 mm) { outline = rect(26 mm, 5 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

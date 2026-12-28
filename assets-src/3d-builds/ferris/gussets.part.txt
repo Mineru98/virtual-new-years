@@ -1,0 +1,11 @@
+partdown 3
+part "Cabin pin plates, one side" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#ef8a5a"
+  made by laser then coat
+
+  // The plates on the rings that hold the cabin pins.
+  sketch gusset_plan on xz(938 mm) { g = spin(polygon([[-330.00 mm, 10870.00 mm], [330.00 mm, 10870.00 mm], [210.00 mm, 11360.00 mm], [170.00 mm, 11940.00 mm], [-170.00 mm, 11940.00 mm], [-210.00 mm, 11360.00 mm]]), count: 12) }
+  gusset = extrude(gusset_plan, 124 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

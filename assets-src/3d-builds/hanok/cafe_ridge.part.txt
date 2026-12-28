@@ -1,0 +1,13 @@
+partdown 3
+part "Main ridge" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#54595f"
+  made by mold then "firing"
+
+  // 용마루: 기와를 켜켜이 쌓은 띠. 양 끝이 들린다.
+  frame start1 = place(origin: [-4010 mm, 0 mm, 5350 mm], z: [0.9975412601, 0, -0.0700816269], x: [-0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-150 mm, -55.2 mm], [-150 mm, 46 mm], [-120 mm, 64.4 mm], [-114 mm, 257.6 mm], [-147 mm, 276 mm], [-147 mm, 331.2 mm], [-90 mm, 358.8 mm], [-63 mm, 441.6 mm], [63 mm, 441.6 mm], [90 mm, 358.8 mm], [147 mm, 331.2 mm], [147 mm, 276 mm], [114 mm, 257.6 mm], [120 mm, 64.4 mm], [150 mm, 46 mm], [150 mm, -55.2 mm]]) }
+  run3 = sweep(cross2, along: [[-4010 mm, 0 mm, 5350 mm], [-3007.5 mm, 0 mm, 5279.57 mm], [-2005 mm, 0 mm, 5240.92 mm], [-1002.5 mm, 0 mm, 5217.73 mm], [0 mm, 0 mm, 5210 mm], [1002.5 mm, 0 mm, 5217.73 mm], [2005 mm, 0 mm, 5240.92 mm], [3007.5 mm, 0 mm, 5279.57 mm], [4010 mm, 0 mm, 5350 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

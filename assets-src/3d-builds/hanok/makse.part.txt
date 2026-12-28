@@ -1,0 +1,13 @@
+partdown 3
+part "Round eave tile" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#5b6168"
+  made by mold then "firing"
+
+  // 수막새: 수키와 줄 끝의 둥근 마구리.
+  sketch disc on xz { outline = polygon([[81.3 mm, 33.68 mm], [33.68 mm, 81.3 mm], [-33.68 mm, 81.3 mm], [-81.3 mm, 33.68 mm], [-81.3 mm, -33.68 mm], [-33.68 mm, -81.3 mm], [33.68 mm, -81.3 mm], [81.3 mm, -33.68 mm]]) }
+  sketch face on xz(40 mm) { outline = polygon([[51.74 mm, 21.43 mm], [21.43 mm, 51.74 mm], [-21.43 mm, 51.74 mm], [-51.74 mm, 21.43 mm], [-51.74 mm, -21.43 mm], [-21.43 mm, -51.74 mm], [21.43 mm, -51.74 mm], [51.74 mm, -21.43 mm]]) }
+  tile = loft([disc, face])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

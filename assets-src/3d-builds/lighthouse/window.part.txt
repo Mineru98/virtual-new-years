@@ -1,0 +1,17 @@
+partdown 3
+part "Arched window frame" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#e4dccb"
+  made by cast
+
+  // A stone surround with a sill, and a wooden cross inside. The outside is -Y.
+  sketch ring_plan on xz(-120 mm) {
+    outer = path([-400 mm, -60 mm], line([400 mm, -60 mm]), line([400 mm, 800 mm]), arc([-400 mm, 800 mm], through: [0, 1200 mm]))
+    inner = path([-290 mm, 0], line([290 mm, 0]), line([290 mm, 800 mm]), arc([-290 mm, 800 mm], through: [0, 1090 mm]))
+    ring = outer - inner
+  }
+  ring = extrude(ring_plan, 190 mm)
+  sketch sill_plan on yz { sill = polygon([[60 mm, -160 mm], [-120 mm, -160 mm], [-150 mm, -130 mm], [-150 mm, -60 mm], [60 mm, -30 mm]]) }
+  sill = extrude(sill_plan, 940 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

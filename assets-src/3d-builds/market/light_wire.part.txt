@@ -1,0 +1,13 @@
+partdown 3
+part "Light wire" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2d2e31"
+  made by mold
+
+  // 늘어진 전선.
+  frame start1 = place(origin: [-2500 mm, 0 mm, 2880 mm], z: [0.9131475939, 0, -0.4076290859], x: [-0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-7 mm, -6 mm], [7 mm, -6 mm], [0 mm, 8 mm]]) }
+  run3 = sweep(cross2, along: [[-2500 mm, 0 mm, 2880 mm], [-2000 mm, 0 mm, 2656.8 mm], [-1500 mm, 0 mm, 2483.2 mm], [-1000 mm, 0 mm, 2359.2 mm], [-500 mm, 0 mm, 2284.8 mm], [0 mm, 0 mm, 2260 mm], [500 mm, 0 mm, 2284.8 mm], [1000 mm, 0 mm, 2359.2 mm], [1500 mm, 0 mm, 2483.2 mm], [2000 mm, 0 mm, 2656.8 mm], [2500 mm, 0 mm, 2880 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Tower window" {
+  material "Ice" (density: 917 kg/m3)
+  color "#cfeaff"
+  made by cast
+
+  // 탑의 작은 창: 밤에 은은히 빛난다.
+  sketch plan1 on xz(60 mm) { outline = polygon([[-170 mm, -420 mm], [170 mm, -420 mm], [170 mm, 180 mm], [120 mm, 320 mm], [0 mm, 420 mm], [-120 mm, 320 mm], [-170 mm, 180 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Step stone" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#b0a89c"
+  made by carve
+
+  // 댓돌: 신을 벗고 오르는 돌.
+  sketch plan1 on xy(-10 mm) { outline = rect(1000 mm, 340 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  edge3 = fillet(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Zigzag paper" {
+  material "Paper" (density: 700 kg/m3)
+  color "#fbf8f0"
+  made by cut then fold
+
+  // 줄에 매단 번개 모양으로 접은 흰 종이.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-16 mm, 0 mm], [81 mm, 0 mm], [81 mm, -115 mm], [-16 mm, -115 mm]]) }
+  block2 = extrude(plan1, 5 mm)
+  sketch plan3 on xz(5 mm) { outline = polygon([[-81 mm, -100 mm], [16 mm, -100 mm], [16 mm, -215 mm], [-81 mm, -215 mm]]) }
+  block4 = extrude(plan3, 5 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[-16 mm, -200 mm], [81 mm, -200 mm], [81 mm, -315 mm], [-16 mm, -315 mm]]) }
+  block6 = extrude(plan5, 5 mm)
+  sketch plan7 on xz(5 mm) { outline = polygon([[-81 mm, -300 mm], [16 mm, -300 mm], [16 mm, -415 mm], [-81 mm, -415 mm]]) }
+  block8 = extrude(plan7, 5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

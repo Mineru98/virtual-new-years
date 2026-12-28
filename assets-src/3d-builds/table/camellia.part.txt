@@ -1,0 +1,15 @@
+partdown 3
+part "Camellia" {
+  material "Food" (density: 1000 kg/m3)
+  color "#cf3b3f"
+  made by "growing"
+
+  // 겨울 동백 한 송이와 잎.
+  sketch ring1 on xy(75 mm) { outline = polygon([[8 mm, 0 mm], [4.99 mm, 6.25 mm], [-1.78 mm, 7.8 mm], [-7.21 mm, 3.47 mm], [-7.21 mm, -3.47 mm], [-1.78 mm, -7.8 mm], [4.99 mm, -6.25 mm]]) }
+  sketch ring2 on xy(88 mm) { outline = polygon([[24 mm, 0 mm], [14.96 mm, 18.76 mm], [-5.34 mm, 23.4 mm], [-21.62 mm, 10.41 mm], [-21.62 mm, -10.41 mm], [-5.34 mm, -23.4 mm], [14.96 mm, -18.76 mm]]) }
+  sketch ring3 on xy(100 mm) { outline = polygon([[18 mm, 0 mm], [11.22 mm, 14.07 mm], [-4.01 mm, 17.55 mm], [-16.22 mm, 7.81 mm], [-16.22 mm, -7.81 mm], [-4.01 mm, -17.55 mm], [11.22 mm, -14.07 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

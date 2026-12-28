@@ -1,0 +1,40 @@
+partdown 3
+part "Dome shell" {
+  material "6061-T6"
+  color "#f6f3ec"
+  made by form then weld then coat
+  // A white half ball in flat-sided bands, hollow, open along one slit from the front edge to just past the top.
+  sketch o0 on xy(3000.00 mm) { o = ngon(48, across: 7000.00 mm) }
+  sketch o1 on xy(3727.69 mm) { o = ngon(48, across: 6847.03 mm) }
+  sketch o2 on xy(4423.58 mm) { o = ngon(48, across: 6394.82 mm) }
+  sketch o3 on xy(5057.25 mm) { o = ngon(48, across: 5663.12 mm) }
+  sketch o4 on xy(5601.01 mm) { o = ngon(48, across: 4683.91 mm) }
+  sketch o5 on xy(6031.09 mm) { o = ngon(48, across: 3500.00 mm) }
+  sketch o6 on xy(6309.32 mm) { o = ngon(48, across: 2278.98 mm) }
+  sketch o7 on xy(6465.94 mm) { o = ngon(48, across: 974.21 mm) }
+  sketch i0 on xy(3000.00 mm) { o = ngon(48, across: 6820.00 mm) }
+  sketch i1 on xy(3708.98 mm) { o = ngon(48, across: 6670.97 mm) }
+  sketch i2 on xy(4386.97 mm) { o = ngon(48, across: 6230.38 mm) }
+  sketch i3 on xy(5004.35 mm) { o = ngon(48, across: 5517.50 mm) }
+  sketch i4 on xy(5534.12 mm) { o = ngon(48, across: 4563.47 mm) }
+  sketch i5 on xy(5953.15 mm) { o = ngon(48, across: 3410.00 mm) }
+  sketch i6 on xy(6224.22 mm) { o = ngon(48, across: 2220.37 mm) }
+  sketch i7 on xy(6376.81 mm) { o = ngon(48, across: 949.16 mm) }
+  band_0 = loft([o0, o1])
+  band_1 = loft([o1, o2])
+  band_2 = loft([o2, o3])
+  band_3 = loft([o3, o4])
+  band_4 = loft([o4, o5])
+  band_5 = loft([o5, o6])
+  band_6 = loft([o6, o7])
+  room_0 = cut(loft: [i0, i1])
+  room_1 = cut(loft: [i1, i2])
+  room_2 = cut(loft: [i2, i3])
+  room_3 = cut(loft: [i3, i4])
+  room_4 = cut(loft: [i4, i5])
+  room_5 = cut(loft: [i5, i6])
+  room_6 = cut(loft: [i6, i7])
+  sketch slit_plan on xy(9000 mm) { o = rect(1240 mm, 4600 mm, center: [0, -1700 mm]) }
+  slit = cut(slit_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

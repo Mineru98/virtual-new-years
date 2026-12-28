@@ -1,0 +1,21 @@
+partdown 3
+part "Leather-wrapped burner posts" {
+  material "Leather" (density: 900 kg/m3)
+  color "#7a4a30"
+  made by sew
+  // Four padded poles that lean in from the corners to the burner frame.
+  frame post_0_at = place(origin: [-790.00 mm, -590.00 mm, 1110.00 mm], z: [0.2876687962, 0.2077607973, 0.9349235877], x: [0.9577299534, -0.0624041237, -0.2808185565])
+  sketch post_0_plan on post_0_at { o = ngon(8, across: 58 mm) }
+  post_0 = extrude(post_0_plan, 1251.4 mm)
+  frame post_1_at = place(origin: [790.00 mm, -590.00 mm, 1110.00 mm], z: [-0.2876687962, 0.2077607973, 0.9349235877], x: [0.9577299534, 0.0624041237, 0.2808185565])
+  sketch post_1_plan on post_1_at { o = ngon(8, across: 58 mm) }
+  post_1 = extrude(post_1_plan, 1251.4 mm)
+  frame post_2_at = place(origin: [790.00 mm, 590.00 mm, 1110.00 mm], z: [-0.2876687962, -0.2077607973, 0.9349235877], x: [0.9577299534, -0.0624041237, 0.2808185565])
+  sketch post_2_plan on post_2_at { o = ngon(8, across: 58 mm) }
+  post_2 = extrude(post_2_plan, 1251.4 mm)
+  frame post_3_at = place(origin: [-790.00 mm, 590.00 mm, 1110.00 mm], z: [0.2876687962, -0.2077607973, 0.9349235877], x: [0.9577299534, 0.0624041237, -0.2808185565])
+  sketch post_3_plan on post_3_at { o = ngon(8, across: 58 mm) }
+  post_3 = extrude(post_3_plan, 1251.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Gallery deck" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#ece6da"
+  made by cast
+
+  // A cove that spreads out from the tower and carries the walkway.
+  sketch half on xz { deck = path([0, 9600 mm], line([1247 mm, 9600 mm]), line([1320 mm, 9650 mm]), line([1320 mm, 9760 mm]), arc([1880 mm, 10300 mm], radius: 700 mm, way: cw), line([2130 mm, 10300 mm]), line([2170 mm, 10340 mm]), line([2170 mm, 10440 mm]), line([2130 mm, 10480 mm]), line([0, 10480 mm])) }
+  deck = revolve(half, axis: y)
+  // Sixteen brackets under it.
+  sketch bracket_plan on yz { bracket = polygon([[-1200 mm, 9700 mm], [-1370 mm, 9700 mm], [-1460 mm, 9960 mm], [-1740 mm, 10190 mm], [-2030 mm, 10230 mm], [-2030 mm, 10310 mm], [-1200 mm, 10310 mm]]) }
+  bracket = extrude(bracket_plan, 130 mm, both: true)
+  brackets = spin(bracket, count: 16, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

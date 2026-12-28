@@ -1,0 +1,26 @@
+partdown 3
+part "Round wall" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#f3efe6"
+  made by cast
+
+  // A plain white drum with a cap band, and openings for the door in front and four small windows.
+  sketch o_plan on xy(450 mm) { o = ngon(48, across: 6680 mm) - ngon(48, across: 6280 mm) }
+  drum = extrude(o_plan, 2450 mm)
+  frame door_at = place(origin: [0.00 mm, -3600.00 mm, 1540 mm], z: [0.0000000000, -1.0000000000, 0.0000000000], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch door_plan on door_at { o = rect(1200 mm, 2220 mm) }
+  door = cut(door_plan, depth: 700 mm)
+  frame win_0_at = place(origin: [2675.32 mm, -2408.87 mm, 1900 mm], z: [0.7431448255, -0.6691306064, 0.0000000000], x: [0.6691306064, 0.7431448255, 0.0000000000])
+  sketch win_0_plan on win_0_at { o = rect(560 mm, 900 mm) }
+  win_0 = cut(win_0_plan, depth: 700 mm)
+  frame win_1_at = place(origin: [3580.28 mm, 376.30 mm, 1900 mm], z: [0.9945218954, 0.1045284633, 0.0000000000], x: [-0.1045284633, 0.9945218954, 0.0000000000])
+  sketch win_1_plan on win_1_at { o = rect(560 mm, 900 mm) }
+  win_1 = cut(win_1_plan, depth: 700 mm)
+  frame win_2_at = place(origin: [-2675.32 mm, -2408.87 mm, 1900 mm], z: [-0.7431448255, -0.6691306064, 0.0000000000], x: [0.6691306064, -0.7431448255, 0.0000000000])
+  sketch win_2_plan on win_2_at { o = rect(560 mm, 900 mm) }
+  win_2 = cut(win_2_plan, depth: 700 mm)
+  frame win_3_at = place(origin: [-3580.28 mm, 376.30 mm, 1900 mm], z: [-0.9945218954, 0.1045284633, 0.0000000000], x: [-0.1045284633, -0.9945218954, 0.0000000000])
+  sketch win_3_plan on win_3_at { o = rect(560 mm, 900 mm) }
+  win_3 = cut(win_3_plan, depth: 700 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

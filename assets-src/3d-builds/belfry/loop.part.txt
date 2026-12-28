@@ -1,0 +1,20 @@
+partdown 3
+part "Hanging loop" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#7f683e"
+  made by cast
+
+  // The thick loop on the crown, with a lotus collar under it and the short sound pipe behind.
+  frame arc_at = place(origin: [0.00 mm, -150.00 mm, -350.00 mm], z: [0.0000000000, -0.0786526621, 0.9969020808], x: [1, 0, 0])
+  sketch section on arc_at { o = ngon(8, across: 74 mm) }
+  loop = sweep(section, along: [[0.00 mm, -150.00 mm, -350.00 mm], [0.00 mm, -164.45 mm, -166.85 mm], [0.00 mm, -175.00 mm, -107.00 mm], [0.00 mm, -164.45 mm, -47.15 mm], [0.00 mm, -134.06 mm, 5.49 mm], [0.00 mm, -87.50 mm, 44.55 mm], [0.00 mm, -30.39 mm, 65.34 mm], [0.00 mm, 30.39 mm, 65.34 mm], [0.00 mm, 87.50 mm, 44.55 mm], [0.00 mm, 134.06 mm, 5.49 mm], [0.00 mm, 164.45 mm, -47.15 mm], [0.00 mm, 175.00 mm, -107.00 mm], [0.00 mm, 164.45 mm, -166.85 mm], [0.00 mm, 150.00 mm, -350.00 mm]], bend: 0)
+  sketch collar0 on xy(-345 mm) { o = ngon(16, across: 620 mm) }
+  sketch collar1 on xy(-290 mm) { o = ngon(16, across: 480 mm) }
+  collar = loft([collar0, collar1])
+  sketch pipe0 on xy(-330 mm) { o = move(ngon(10, across: 120 mm), by: [0, 250 mm]) }
+  sketch pipe1 on xy(-90 mm) { o = move(ngon(10, across: 104 mm), by: [0, 250 mm]) }
+  pipe = loft([pipe0, pipe1])
+  sketch lip_plan on xy(-112 mm) { o = move(ngon(10, across: 136 mm), by: [0, 250 mm]) }
+  lip = extrude(lip_plan, 36 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

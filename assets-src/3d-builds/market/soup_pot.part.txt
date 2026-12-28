@@ -1,0 +1,23 @@
+partdown 3
+part "Square fishcake pot" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9cdd0"
+  made by stamp then weld
+
+  sketch plan1 on xy(0 mm) { outline = rect(860 mm, 500 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 200 mm)
+  sketch hole3 on xy(200 mm) { outline = rect(836 mm, 476 mm, center: [0 mm, 0 mm]) }
+  gap4 = cut(hole3, depth: 170 mm)
+  sketch plan5 on xy(188 mm) { whole = rect(900 mm, 540 mm)
+    gaps = rect(836 mm, 476 mm)
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 12 mm)
+  // 어묵 네모 냄비: 칸막이가 있고 국물이 찬다. 김은 게임에서 난다.
+  sketch plan7 on xy(30 mm) { outline = rect(16 mm, 480 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 160 mm)
+  sketch plan9 on xy(30 mm) { outline = rect(840 mm, 12 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

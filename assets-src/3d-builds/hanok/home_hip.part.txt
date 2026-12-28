@@ -1,0 +1,13 @@
+partdown 3
+part "Corner ridge" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#54595f"
+  made by mold then "firing"
+
+  // 추녀마루: 귀를 따라 내려가 끝이 살짝 들린다.
+  frame start1 = place(origin: [3080 mm, -1350 mm, 3389.6 mm], z: [0.6672947567, -0.6672947567, -0.3308102408], x: [0.7071067812, 0.7071067812, -0])
+  sketch cross2 on start1 { outline = polygon([[-110 mm, -33.6 mm], [-110 mm, 33.6 mm], [-83.6 mm, 50.4 mm], [-83.6 mm, 156.8 mm], [-110 mm, 173.6 mm], [-68.2 mm, 257.6 mm], [68.2 mm, 257.6 mm], [110 mm, 173.6 mm], [83.6 mm, 156.8 mm], [83.6 mm, 50.4 mm], [110 mm, 33.6 mm], [110 mm, -33.6 mm]]) }
+  run3 = sweep(cross2, along: [[3080 mm, -1350 mm, 3389.6 mm], [3374 mm, -1644 mm, 3243.85 mm], [3668 mm, -1938 mm, 3132.09 mm], [3962 mm, -2232 mm, 3054.32 mm], [4256 mm, -2526 mm, 3010.54 mm], [4550 mm, -2820 mm, 3050.75 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

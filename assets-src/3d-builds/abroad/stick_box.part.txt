@@ -1,0 +1,16 @@
+partdown 3
+part "Fortune stick box" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a5d3a"
+  made by saw then "planing"
+
+  // 흔들어 막대를 뽑는 여섯 모 통.
+  sketch ring1 on xy(0 mm) { outline = polygon([[55 mm, 0 mm], [27.5 mm, 47.63 mm], [-27.5 mm, 47.63 mm], [-55 mm, 0 mm], [-27.5 mm, -47.63 mm], [27.5 mm, -47.63 mm]]) }
+  sketch ring2 on xy(170 mm) { outline = polygon([[55 mm, 0 mm], [27.5 mm, 47.63 mm], [-27.5 mm, 47.63 mm], [-55 mm, 0 mm], [-27.5 mm, -47.63 mm], [27.5 mm, -47.63 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(150 mm) { outline = polygon([[61 mm, 0 mm], [30.5 mm, 52.83 mm], [-30.5 mm, 52.83 mm], [-61 mm, 0 mm], [-30.5 mm, -52.83 mm], [30.5 mm, -52.83 mm]]) }
+  sketch ring5 on xy(172 mm) { outline = polygon([[61 mm, 0 mm], [30.5 mm, 52.83 mm], [-30.5 mm, 52.83 mm], [-61 mm, 0 mm], [-30.5 mm, -52.83 mm], [30.5 mm, -52.83 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

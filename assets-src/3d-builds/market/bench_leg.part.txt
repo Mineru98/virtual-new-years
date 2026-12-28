@@ -1,0 +1,21 @@
+partdown 3
+part "Bench leg" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#34383b"
+  made by cast
+
+  // 벤치 쇠다리와 팔걸이.
+  frame start1 = place(origin: [0 mm, -240 mm, -100 mm], z: [0, 0.1788854382, 0.9838699101], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-18 mm, -20 mm], [18 mm, -20 mm], [18 mm, 20 mm], [-18 mm, 20 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, -240 mm, -100 mm], [0 mm, -200 mm, 120 mm], [0 mm, -200 mm, 375 mm]], bend: 0)
+  frame start4 = place(origin: [0 mm, 280 mm, -100 mm], z: [0, -0.3047757271, 0.9524241472], x: [-1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[-18 mm, -20 mm], [18 mm, -20 mm], [18 mm, 20 mm], [-18 mm, 20 mm]]) }
+  run6 = sweep(cross5, along: [[0 mm, 280 mm, -100 mm], [0 mm, 200 mm, 150 mm], [0 mm, 210 mm, 400 mm], [0 mm, 290 mm, 840 mm]], bend: 0)
+  sketch plan7 on xy(352 mm) { outline = rect(36 mm, 460 mm, center: [0 mm, -10 mm]) }
+  block8 = extrude(plan7, 38 mm)
+  frame start9 = place(origin: [0 mm, -200 mm, 360 mm], z: [0, -0.242535625, 0.9701425001], x: [-1, 0, 0])
+  sketch cross10 on start9 { outline = polygon([[-18 mm, -20 mm], [18 mm, -20 mm], [18 mm, 20 mm], [-18 mm, 20 mm]]) }
+  run11 = sweep(cross10, along: [[0 mm, -200 mm, 360 mm], [0 mm, -235 mm, 500 mm], [0 mm, -200 mm, 600 mm], [0 mm, 235 mm, 600 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

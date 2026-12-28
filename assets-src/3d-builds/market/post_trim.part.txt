@@ -1,0 +1,16 @@
+partdown 3
+part "Post box trim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#e9d9b4"
+  made by cast
+
+  // 글자 없는 안내판, 덮개, 문고리.
+  sketch plan1 on xy(890 mm) { outline = rect(250 mm, 78 mm, center: [0 mm, -199 mm]) }
+  block2 = extrude(plan1, 25 mm)
+  sketch plan3 on xy(620 mm) { outline = rect(200 mm, 52 mm, center: [0 mm, -196 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on xz(200 mm) { outline = polygon([[118 mm, 420 mm], [109 mm, 435.59 mm], [91 mm, 435.59 mm], [82 mm, 420 mm], [91 mm, 404.41 mm], [109 mm, 404.41 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Ridge end ornament" {
+  material "Fired clay" (density: 2000 kg/m3)
+  color "#4a4d50"
+  made by mold as "Fired roof tile"
+
+  // A plain fin that curls up at each end of the main ridge.
+  sketch side on xz { fin = path([2180 mm, 7010.0 mm], line([2700 mm, 7010.0 mm]), arc([2760 mm, 7810.0 mm], radius: 700 mm, way: ccw), arc([2600 mm, 7710.0 mm], radius: 200 mm, way: ccw), arc([2180 mm, 7420.0 mm], radius: 520 mm, way: cw)) }
+  fin = extrude(side, 230 mm, both: true)
+  soft = chamfer(edges(fin.start) + edges(fin.end), 45 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

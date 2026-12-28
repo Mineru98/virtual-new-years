@@ -1,0 +1,11 @@
+partdown 3
+part "Round footing" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#b7afa2"
+  made by cast
+
+  sketch o_plan on xy(-400 mm) { o = ngon(48, across: 7300 mm) }
+  drum = extrude(o_plan, 910 mm)
+  soft = chamfer(edges(drum.top, drum.sides), 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

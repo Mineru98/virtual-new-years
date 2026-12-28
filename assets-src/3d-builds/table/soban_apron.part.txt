@@ -1,0 +1,46 @@
+partdown 3
+part "Table apron" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5d301c"
+  made by saw then "planing"
+
+  // 운각: 상판 아래를 두른 물결 모양 널.
+  frame spot1 = place(origin: [342.9 mm, 91.88 mm, 0 mm], z: [0.9659258263, 0.2588190451, 0], x: [-0.2588190451, 0.9659258263, 0])
+  sketch cross2 on spot1 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf3 = extrude(cross2, 12 mm)
+  frame spot4 = place(origin: [251.02 mm, 251.02 mm, 0 mm], z: [0.7071067812, 0.7071067812, 0], x: [-0.7071067812, 0.7071067812, 0])
+  sketch cross5 on spot4 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf6 = extrude(cross5, 12 mm)
+  frame spot7 = place(origin: [91.88 mm, 342.9 mm, 0 mm], z: [0.2588190451, 0.9659258263, 0], x: [-0.9659258263, 0.2588190451, 0])
+  sketch cross8 on spot7 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf9 = extrude(cross8, 12 mm)
+  frame spot10 = place(origin: [-91.88 mm, 342.9 mm, 0 mm], z: [-0.2588190451, 0.9659258263, 0], x: [-0.9659258263, -0.2588190451, 0])
+  sketch cross11 on spot10 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf12 = extrude(cross11, 12 mm)
+  frame spot13 = place(origin: [-251.02 mm, 251.02 mm, 0 mm], z: [-0.7071067812, 0.7071067812, 0], x: [-0.7071067812, -0.7071067812, 0])
+  sketch cross14 on spot13 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf15 = extrude(cross14, 12 mm)
+  frame spot16 = place(origin: [-342.9 mm, 91.88 mm, 0 mm], z: [-0.9659258263, 0.2588190451, 0], x: [-0.2588190451, -0.9659258263, 0])
+  sketch cross17 on spot16 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf18 = extrude(cross17, 12 mm)
+  frame spot19 = place(origin: [-342.9 mm, -91.88 mm, 0 mm], z: [-0.9659258263, -0.2588190451, 0], x: [0.2588190451, -0.9659258263, 0])
+  sketch cross20 on spot19 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf21 = extrude(cross20, 12 mm)
+  frame spot22 = place(origin: [-251.02 mm, -251.02 mm, 0 mm], z: [-0.7071067812, -0.7071067812, 0], x: [0.7071067812, -0.7071067812, 0])
+  sketch cross23 on spot22 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf24 = extrude(cross23, 12 mm)
+  frame spot25 = place(origin: [-91.88 mm, -342.9 mm, 0 mm], z: [-0.2588190451, -0.9659258263, 0], x: [0.9659258263, -0.2588190451, 0])
+  sketch cross26 on spot25 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf27 = extrude(cross26, 12 mm)
+  frame spot28 = place(origin: [91.88 mm, -342.9 mm, 0 mm], z: [0.2588190451, -0.9659258263, 0], x: [0.9659258263, 0.2588190451, 0])
+  sketch cross29 on spot28 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf30 = extrude(cross29, 12 mm)
+  frame spot31 = place(origin: [251.02 mm, -251.02 mm, 0 mm], z: [0.7071067812, -0.7071067812, 0], x: [0.7071067812, 0.7071067812, 0])
+  sketch cross32 on spot31 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf33 = extrude(cross32, 12 mm)
+  frame spot34 = place(origin: [342.9 mm, -91.88 mm, 0 mm], z: [0.9659258263, -0.2588190451, 0], x: [0.2588190451, 0.9659258263, 0])
+  sketch cross35 on spot34 { outline = polygon([[-97.8 mm, 274 mm], [-97.8 mm, 235 mm], [-53.79 mm, 248 mm], [0 mm, 222 mm], [53.79 mm, 248 mm], [97.8 mm, 235 mm], [97.8 mm, 274 mm]]) }
+  leaf36 = extrude(cross35, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

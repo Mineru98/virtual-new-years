@@ -1,0 +1,14 @@
+partdown 3
+part "Wheel ring truss, one side" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f2ec"
+  made by bend then weld then coat
+
+  // An outer and an inner ring.
+  sketch rings_plan on xz(925 mm) {
+    outer = ngon(96, across: 24000 mm) - ngon(96, across: 23700 mm)
+    inner = ngon(96, across: 21760 mm) - ngon(96, across: 21550 mm)
+  }
+  rings = extrude(rings_plan, 150 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

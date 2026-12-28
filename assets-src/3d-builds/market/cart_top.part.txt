@@ -1,0 +1,13 @@
+partdown 3
+part "Cart counter" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw then "planing"
+
+  // 수레 상판: 손님 쪽으로 조금 나온다.
+  sketch plan1 on xy(800 mm) { outline = rect(1960 mm, 980 mm, center: [0 mm, -30 mm]) }
+  block2 = extrude(plan1, 45 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

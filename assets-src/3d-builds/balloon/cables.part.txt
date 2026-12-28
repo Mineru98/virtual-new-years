@@ -1,0 +1,33 @@
+partdown 3
+part "Flying wires" {
+  material "304 stainless"
+  color "#4a4d52"
+  made by "wire rope"
+  // Eight wires from the burner frame up to the balloon mouth.
+  frame cable_0_at = place(origin: [430.00 mm, 330.00 mm, 2290.00 mm], z: [0.4288741231, 0.0699318351, 0.9006533878], x: [0.9033642602, -0.0332002889, -0.4275871306])
+  sketch cable_0_plan on cable_0_at { o = ngon(4, across: 16 mm) }
+  cable_0 = extrude(cable_0_plan, 1410.1 mm)
+  frame cable_1_at = place(origin: [430.00 mm, 330.00 mm, 2290.00 mm], z: [-0.0009570120, 0.4852188358, 0.8743922263], x: [0.0017245872, -0.8743905256, 0.4852197796])
+  sketch cable_1_plan on cable_1_at { o = ngon(4, across: 16 mm) }
+  cable_1 = extrude(cable_1_plan, 1452.4 mm)
+  frame cable_2_at = place(origin: [-430.00 mm, 330.00 mm, 2290.00 mm], z: [0.0009570120, 0.4852188358, 0.8743922263], x: [-0.0017245872, -0.8743905256, 0.4852197796])
+  sketch cable_2_plan on cable_2_at { o = ngon(4, across: 16 mm) }
+  cable_2 = extrude(cable_2_plan, 1452.4 mm)
+  frame cable_3_at = place(origin: [-430.00 mm, 330.00 mm, 2290.00 mm], z: [-0.4288741231, 0.0699318351, 0.9006533878], x: [0.9033642602, 0.0332002889, 0.4275871306])
+  sketch cable_3_plan on cable_3_at { o = ngon(4, across: 16 mm) }
+  cable_3 = extrude(cable_3_plan, 1410.1 mm)
+  frame cable_4_at = place(origin: [-430.00 mm, -330.00 mm, 2290.00 mm], z: [-0.4288741231, -0.0699318351, 0.9006533878], x: [0.9033642602, -0.0332002889, 0.4275871306])
+  sketch cable_4_plan on cable_4_at { o = ngon(4, across: 16 mm) }
+  cable_4 = extrude(cable_4_plan, 1410.1 mm)
+  frame cable_5_at = place(origin: [-430.00 mm, -330.00 mm, 2290.00 mm], z: [0.0009570120, -0.4852188358, 0.8743922263], x: [-0.0017245872, 0.8743905256, 0.4852197796])
+  sketch cable_5_plan on cable_5_at { o = ngon(4, across: 16 mm) }
+  cable_5 = extrude(cable_5_plan, 1452.4 mm)
+  frame cable_6_at = place(origin: [430.00 mm, -330.00 mm, 2290.00 mm], z: [-0.0009570120, -0.4852188358, 0.8743922263], x: [0.0017245872, 0.8743905256, 0.4852197796])
+  sketch cable_6_plan on cable_6_at { o = ngon(4, across: 16 mm) }
+  cable_6 = extrude(cable_6_plan, 1452.4 mm)
+  frame cable_7_at = place(origin: [430.00 mm, -330.00 mm, 2290.00 mm], z: [0.4288741231, -0.0699318351, 0.9006533878], x: [0.9033642602, 0.0332002889, -0.4275871306])
+  sketch cable_7_plan on cable_7_at { o = ngon(4, across: 16 mm) }
+  cable_7 = extrude(cable_7_plan, 1410.1 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

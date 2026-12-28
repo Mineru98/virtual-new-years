@@ -1,0 +1,26 @@
+partdown 3
+part "Chimney" {
+  material "Brick" (density: 1900 kg/m3)
+  color "#9a5b43"
+  made by mold then "stacking"
+
+  // 굴뚝: 전돌을 쌓고 위에 작은 기와지붕을 얹었다. 연기는 게임에서 나온다.
+  sketch plan1 on xy(-400 mm) { outline = rect(680 mm, 680 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 700 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+  sketch plan4 on xy(250 mm) { outline = rect(520 mm, 520 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 1700 mm)
+  sketch plan6 on xy(620 mm) { outline = rect(550 mm, 550 mm, center: [0 mm, 0 mm]) }
+  block7 = extrude(plan6, 50 mm)
+  sketch plan8 on xy(1020 mm) { outline = rect(550 mm, 550 mm, center: [0 mm, 0 mm]) }
+  block9 = extrude(plan8, 50 mm)
+  sketch plan10 on xy(1420 mm) { outline = rect(550 mm, 550 mm, center: [0 mm, 0 mm]) }
+  block11 = extrude(plan10, 50 mm)
+  sketch plan12 on xy(1800 mm) { outline = rect(550 mm, 550 mm, center: [0 mm, 0 mm]) }
+  block13 = extrude(plan12, 50 mm)
+  sketch plan14 on xy(1930 mm) { outline = rect(660 mm, 660 mm, center: [0 mm, 0 mm]) }
+  block15 = extrude(plan14, 90 mm)
+  edge16 = chamfer(edges(block15.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

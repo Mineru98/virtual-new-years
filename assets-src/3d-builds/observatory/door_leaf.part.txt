@@ -1,0 +1,16 @@
+partdown 3
+part "Door leaf" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#2d4566"
+  made by bend then coat
+
+  sketch leaf_plan on xz(3200 mm) { o = rect(1130 mm, 2185 mm, center: [0, 1530 mm]) }
+  leaf = extrude(leaf_plan, 70 mm)
+  sketch panels_plan on leaf.front { o = rect(800 mm, 720 mm, center: [0, 1010 mm]) }
+  panels = cut(panels_plan, depth: 24 mm)
+  sketch port_plan on leaf.front { o = move(ngon(16, across: 560 mm), by: [0, 2010 mm]) - move(ngon(16, across: 430 mm), by: [0, 2010 mm]) }
+  port = extrude(port_plan, 30 mm)
+  sketch pull_plan on leaf.front { o = rect(44 mm, 360 mm, center: [430 mm, 1530 mm]) }
+  pull = extrude(pull_plan, 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

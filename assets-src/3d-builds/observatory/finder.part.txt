@@ -1,0 +1,23 @@
+partdown 3
+part "Finder scope" {
+  material "6061-T6"
+  color "#f3efe4"
+  made by turn
+  // A small second telescope on top for aiming.
+  frame g0_at = place(origin: [0, 560 mm, 118 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch g0 on g0_at { o = ngon(10, across: 30 mm) }
+  frame g1_at = place(origin: [0, 300 mm, 118 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch g1 on g1_at { o = ngon(10, across: 30 mm) }
+  frame g2_at = place(origin: [0, 200 mm, 118 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch g2 on g2_at { o = ngon(10, across: 44 mm) }
+  frame g3_at = place(origin: [0, 160 mm, 118 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch g3 on g3_at { o = ngon(10, across: 44 mm) }
+  g_a = loft([g0, g1])
+  g_b = loft([g1, g2])
+  g_c = loft([g2, g3])
+  sketch feet_plan on xz(-250 mm) { o = rect(16 mm, 60 mm, center: [0, 80 mm]) }
+  foot = extrude(feet_plan, 20 mm)
+  sketch feet_too_plan on xz(-480 mm) { o = rect(16 mm, 60 mm, center: [0, 80 mm]) }
+  foot_too = extrude(feet_too_plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

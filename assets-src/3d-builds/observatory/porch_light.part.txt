@@ -1,0 +1,12 @@
+partdown 3
+part "Lamp over the door" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a0"
+  made by mold as "Pressed glass"
+
+  sketch hood_plan on yz { o = polygon([[-3380 mm, 3010 mm], [-3380 mm, 2950 mm], [-3600 mm, 2870 mm], [-3600 mm, 2900 mm]]) }
+  hood = extrude(hood_plan, 460 mm, both: true)
+  sketch bulb_plan on xy(2850 mm) { o = rect(300 mm, 70 mm, center: [0, -3500 mm]) }
+  bulb = extrude(bulb_plan, 55 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

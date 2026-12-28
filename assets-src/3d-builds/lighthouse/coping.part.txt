@@ -1,0 +1,14 @@
+partdown 3
+part "Coping slab and steps" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#c9c1b2"
+  made by cast
+
+  sketch slab_plan on xy(730 mm) { o = ngon(8, across: 5860 mm, turn: 22.5 deg) }
+  slab = extrude(slab_plan, 170 mm)
+  soft = chamfer(edges(slab.top, slab.sides), 35 mm)
+  // Four treads down to the ground in front.
+  sketch run on yz { steps = polygon([[-2700 mm, -400 mm], [-2700 mm, 720 mm], [-3230 mm, 720 mm], [-3230 mm, 540 mm], [-3530 mm, 540 mm], [-3530 mm, 360 mm], [-3830 mm, 360 mm], [-3830 mm, 180 mm], [-4150 mm, 180 mm], [-4150 mm, -400 mm]]) }
+  steps = extrude(run, 1690 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

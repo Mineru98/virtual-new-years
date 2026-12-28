@@ -1,0 +1,17 @@
+partdown 3
+part "Chair cushion" {
+  material "Wool" (density: 250 kg/m3)
+  color "#c25a4a"
+  made by sew
+
+  // 방석.
+  sketch ring1 on xy(402 mm) { outline = polygon([[180 mm, 0 mm], [166.3 mm, 68.88 mm], [127.28 mm, 127.28 mm], [68.88 mm, 166.3 mm], [0 mm, 180 mm], [-68.88 mm, 166.3 mm], [-127.28 mm, 127.28 mm], [-166.3 mm, 68.88 mm], [-180 mm, 0 mm], [-166.3 mm, -68.88 mm], [-127.28 mm, -127.28 mm], [-68.88 mm, -166.3 mm], [-0 mm, -180 mm], [68.88 mm, -166.3 mm], [127.28 mm, -127.28 mm], [166.3 mm, -68.88 mm]]) }
+  sketch ring2 on xy(415 mm) { outline = polygon([[190 mm, 0 mm], [175.54 mm, 72.71 mm], [134.35 mm, 134.35 mm], [72.71 mm, 175.54 mm], [0 mm, 190 mm], [-72.71 mm, 175.54 mm], [-134.35 mm, 134.35 mm], [-175.54 mm, 72.71 mm], [-190 mm, 0 mm], [-175.54 mm, -72.71 mm], [-134.35 mm, -134.35 mm], [-72.71 mm, -175.54 mm], [-0 mm, -190 mm], [72.71 mm, -175.54 mm], [134.35 mm, -134.35 mm], [175.54 mm, -72.71 mm]]) }
+  sketch ring3 on xy(428 mm) { outline = polygon([[182 mm, 0 mm], [168.15 mm, 69.65 mm], [128.69 mm, 128.69 mm], [69.65 mm, 168.15 mm], [0 mm, 182 mm], [-69.65 mm, 168.15 mm], [-128.69 mm, 128.69 mm], [-168.15 mm, 69.65 mm], [-182 mm, 0 mm], [-168.15 mm, -69.65 mm], [-128.69 mm, -128.69 mm], [-69.65 mm, -168.15 mm], [-0 mm, -182 mm], [69.65 mm, -168.15 mm], [128.69 mm, -128.69 mm], [168.15 mm, -69.65 mm]]) }
+  sketch ring4 on xy(436 mm) { outline = polygon([[120 mm, 0 mm], [110.87 mm, 45.92 mm], [84.85 mm, 84.85 mm], [45.92 mm, 110.87 mm], [0 mm, 120 mm], [-45.92 mm, 110.87 mm], [-84.85 mm, 84.85 mm], [-110.87 mm, 45.92 mm], [-120 mm, 0 mm], [-110.87 mm, -45.92 mm], [-84.85 mm, -84.85 mm], [-45.92 mm, -110.87 mm], [-0 mm, -120 mm], [45.92 mm, -110.87 mm], [84.85 mm, -84.85 mm], [110.87 mm, -45.92 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

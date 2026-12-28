@@ -1,0 +1,21 @@
+partdown 3
+part "Broth pot" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#aeb4b8"
+  made by spin
+
+  // 국물 솥과 뚜껑.
+  sketch ring1 on xy(0 mm) { outline = polygon([[120 mm, 0 mm], [103.92 mm, 60 mm], [60 mm, 103.92 mm], [0 mm, 120 mm], [-60 mm, 103.92 mm], [-103.92 mm, 60 mm], [-120 mm, 0 mm], [-103.92 mm, -60 mm], [-60 mm, -103.92 mm], [-0 mm, -120 mm], [60 mm, -103.92 mm], [103.92 mm, -60 mm]]) }
+  sketch ring2 on xy(150 mm) { outline = polygon([[125 mm, 0 mm], [108.25 mm, 62.5 mm], [62.5 mm, 108.25 mm], [0 mm, 125 mm], [-62.5 mm, 108.25 mm], [-108.25 mm, 62.5 mm], [-125 mm, 0 mm], [-108.25 mm, -62.5 mm], [-62.5 mm, -108.25 mm], [-0 mm, -125 mm], [62.5 mm, -108.25 mm], [108.25 mm, -62.5 mm]]) }
+  sketch ring3 on xy(155 mm) { outline = polygon([[135 mm, 0 mm], [116.91 mm, 67.5 mm], [67.5 mm, 116.91 mm], [0 mm, 135 mm], [-67.5 mm, 116.91 mm], [-116.91 mm, 67.5 mm], [-135 mm, 0 mm], [-116.91 mm, -67.5 mm], [-67.5 mm, -116.91 mm], [-0 mm, -135 mm], [67.5 mm, -116.91 mm], [116.91 mm, -67.5 mm]]) }
+  sketch ring4 on xy(175 mm) { outline = polygon([[120 mm, 0 mm], [103.92 mm, 60 mm], [60 mm, 103.92 mm], [0 mm, 120 mm], [-60 mm, 103.92 mm], [-103.92 mm, 60 mm], [-120 mm, 0 mm], [-103.92 mm, -60 mm], [-60 mm, -103.92 mm], [-0 mm, -120 mm], [60 mm, -103.92 mm], [103.92 mm, -60 mm]]) }
+  sketch ring5 on xy(200 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  sketch ring6 on xy(225 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

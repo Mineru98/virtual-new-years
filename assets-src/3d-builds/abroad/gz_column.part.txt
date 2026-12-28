@@ -1,0 +1,29 @@
+partdown 3
+part "Gazebo column" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#f6f2ea"
+  made by carve
+
+  // 흰 기둥: 받침, 배가 살짝 부른 몸, 둥근 머리.
+  sketch plan1 on xy(240 mm) { outline = rect(380 mm, 380 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 90 mm)
+  sketch ring3 on xy(320 mm) { outline = polygon([[175 mm, 0 mm], [151.55 mm, 87.5 mm], [87.5 mm, 151.55 mm], [0 mm, 175 mm], [-87.5 mm, 151.55 mm], [-151.55 mm, 87.5 mm], [-175 mm, 0 mm], [-151.55 mm, -87.5 mm], [-87.5 mm, -151.55 mm], [-0 mm, -175 mm], [87.5 mm, -151.55 mm], [151.55 mm, -87.5 mm]]) }
+  sketch ring4 on xy(380 mm) { outline = polygon([[175 mm, 0 mm], [151.55 mm, 87.5 mm], [87.5 mm, 151.55 mm], [0 mm, 175 mm], [-87.5 mm, 151.55 mm], [-151.55 mm, 87.5 mm], [-175 mm, 0 mm], [-151.55 mm, -87.5 mm], [-87.5 mm, -151.55 mm], [-0 mm, -175 mm], [87.5 mm, -151.55 mm], [151.55 mm, -87.5 mm]]) }
+  sketch ring5 on xy(420 mm) { outline = polygon([[135 mm, 0 mm], [116.91 mm, 67.5 mm], [67.5 mm, 116.91 mm], [0 mm, 135 mm], [-67.5 mm, 116.91 mm], [-116.91 mm, 67.5 mm], [-135 mm, 0 mm], [-116.91 mm, -67.5 mm], [-67.5 mm, -116.91 mm], [-0 mm, -135 mm], [67.5 mm, -116.91 mm], [116.91 mm, -67.5 mm]]) }
+  sketch ring6 on xy(1400 mm) { outline = polygon([[128 mm, 0 mm], [110.85 mm, 64 mm], [64 mm, 110.85 mm], [0 mm, 128 mm], [-64 mm, 110.85 mm], [-110.85 mm, 64 mm], [-128 mm, 0 mm], [-110.85 mm, -64 mm], [-64 mm, -110.85 mm], [-0 mm, -128 mm], [64 mm, -110.85 mm], [110.85 mm, -64 mm]]) }
+  sketch ring7 on xy(2720 mm) { outline = polygon([[108 mm, 0 mm], [93.53 mm, 54 mm], [54 mm, 93.53 mm], [0 mm, 108 mm], [-54 mm, 93.53 mm], [-93.53 mm, 54 mm], [-108 mm, 0 mm], [-93.53 mm, -54 mm], [-54 mm, -93.53 mm], [-0 mm, -108 mm], [54 mm, -93.53 mm], [93.53 mm, -54 mm]]) }
+  sketch ring8 on xy(2770 mm) { outline = polygon([[145 mm, 0 mm], [125.57 mm, 72.5 mm], [72.5 mm, 125.57 mm], [0 mm, 145 mm], [-72.5 mm, 125.57 mm], [-125.57 mm, 72.5 mm], [-145 mm, 0 mm], [-125.57 mm, -72.5 mm], [-72.5 mm, -125.57 mm], [-0 mm, -145 mm], [72.5 mm, -125.57 mm], [125.57 mm, -72.5 mm]]) }
+  sketch ring9 on xy(2800 mm) { outline = polygon([[145 mm, 0 mm], [125.57 mm, 72.5 mm], [72.5 mm, 125.57 mm], [0 mm, 145 mm], [-72.5 mm, 125.57 mm], [-125.57 mm, 72.5 mm], [-145 mm, 0 mm], [-125.57 mm, -72.5 mm], [-72.5 mm, -125.57 mm], [-0 mm, -145 mm], [72.5 mm, -125.57 mm], [125.57 mm, -72.5 mm]]) }
+  sketch ring10 on xy(2860 mm) { outline = polygon([[175 mm, 0 mm], [151.55 mm, 87.5 mm], [87.5 mm, 151.55 mm], [0 mm, 175 mm], [-87.5 mm, 151.55 mm], [-151.55 mm, 87.5 mm], [-175 mm, 0 mm], [-151.55 mm, -87.5 mm], [-87.5 mm, -151.55 mm], [-0 mm, -175 mm], [87.5 mm, -151.55 mm], [151.55 mm, -87.5 mm]]) }
+  band11 = loft([ring3, ring4])
+  band12 = loft([ring4, ring5])
+  band13 = loft([ring5, ring6])
+  band14 = loft([ring6, ring7])
+  band15 = loft([ring7, ring8])
+  band16 = loft([ring8, ring9])
+  band17 = loft([ring9, ring10])
+  sketch plan18 on xy(2860 mm) { outline = rect(360 mm, 360 mm, center: [0 mm, 0 mm]) }
+  block19 = extrude(plan18, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

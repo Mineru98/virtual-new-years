@@ -1,0 +1,58 @@
+partdown 3
+part "Wall tile rows" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#4a4f55"
+  made by mold
+
+  // 담 위의 기왓골.
+  frame start1 = place(origin: [-1875 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run3 = extrude(cross2, 454.01 mm)
+  frame start4 = place(origin: [-1625 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run6 = extrude(cross5, 454.01 mm)
+  frame start7 = place(origin: [-1375 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross8 on start7 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run9 = extrude(cross8, 454.01 mm)
+  frame start10 = place(origin: [-1125 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross11 on start10 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run12 = extrude(cross11, 454.01 mm)
+  frame start13 = place(origin: [-875 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross14 on start13 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run15 = extrude(cross14, 454.01 mm)
+  frame start16 = place(origin: [-625 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross17 on start16 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run18 = extrude(cross17, 454.01 mm)
+  frame start19 = place(origin: [-375 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross20 on start19 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run21 = extrude(cross20, 454.01 mm)
+  frame start22 = place(origin: [-125 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross23 on start22 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run24 = extrude(cross23, 454.01 mm)
+  frame start25 = place(origin: [125 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross26 on start25 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run27 = extrude(cross26, 454.01 mm)
+  frame start28 = place(origin: [375 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross29 on start28 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run30 = extrude(cross29, 454.01 mm)
+  frame start31 = place(origin: [625 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross32 on start31 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run33 = extrude(cross32, 454.01 mm)
+  frame start34 = place(origin: [875 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross35 on start34 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run36 = extrude(cross35, 454.01 mm)
+  frame start37 = place(origin: [1125 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross38 on start37 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run39 = extrude(cross38, 454.01 mm)
+  frame start40 = place(origin: [1375 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross41 on start40 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run42 = extrude(cross41, 454.01 mm)
+  frame start43 = place(origin: [1625 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross44 on start43 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run45 = extrude(cross44, 454.01 mm)
+  frame start46 = place(origin: [1875 mm, -440 mm, 1410 mm], z: [0, 0.9030639846, 0.4295060415], x: [-1, 0, 0])
+  sketch cross47 on start46 { outline = polygon([[-62 mm, -30 mm], [-38 mm, 50 mm], [38 mm, 50 mm], [62 mm, -30 mm]]) }
+  run48 = extrude(cross47, 454.01 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

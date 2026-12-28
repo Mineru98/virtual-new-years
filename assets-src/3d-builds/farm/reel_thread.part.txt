@@ -1,0 +1,35 @@
+partdown 3
+part "Kite string" {
+  material "Silk" (density: 300 kg/m3)
+  color "#f2ede2"
+  made by "winding"
+
+  // 감긴 연줄.
+  sketch wind0a on yz(-77.2 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  sketch wind0b on yz(-61.8 mm) { outline = polygon([[-49.5 mm, -39.5 mm], [-39.5 mm, -49.5 mm], [39.5 mm, -49.5 mm], [49.5 mm, -39.5 mm], [49.5 mm, 39.5 mm], [39.5 mm, 49.5 mm], [-39.5 mm, 49.5 mm], [-49.5 mm, 39.5 mm]]) }
+  sketch wind0c on yz(-46.32 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  coil0a = loft([wind0a, wind0b])
+  coil0b = loft([wind0b, wind0c])
+  sketch wind1a on yz(-46.32 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  sketch wind1b on yz(-30.92 mm) { outline = polygon([[-49.5 mm, -39.5 mm], [-39.5 mm, -49.5 mm], [39.5 mm, -49.5 mm], [49.5 mm, -39.5 mm], [49.5 mm, 39.5 mm], [39.5 mm, 49.5 mm], [-39.5 mm, 49.5 mm], [-49.5 mm, 39.5 mm]]) }
+  sketch wind1c on yz(-15.44 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  coil1a = loft([wind1a, wind1b])
+  coil1b = loft([wind1b, wind1c])
+  sketch wind2a on yz(-15.44 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  sketch wind2b on yz(-0.04 mm) { outline = polygon([[-49.5 mm, -39.5 mm], [-39.5 mm, -49.5 mm], [39.5 mm, -49.5 mm], [49.5 mm, -39.5 mm], [49.5 mm, 39.5 mm], [39.5 mm, 49.5 mm], [-39.5 mm, 49.5 mm], [-49.5 mm, 39.5 mm]]) }
+  sketch wind2c on yz(15.44 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  coil2a = loft([wind2a, wind2b])
+  coil2b = loft([wind2b, wind2c])
+  sketch wind3a on yz(15.44 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  sketch wind3b on yz(30.84 mm) { outline = polygon([[-49.5 mm, -39.5 mm], [-39.5 mm, -49.5 mm], [39.5 mm, -49.5 mm], [49.5 mm, -39.5 mm], [49.5 mm, 39.5 mm], [39.5 mm, 49.5 mm], [-39.5 mm, 49.5 mm], [-49.5 mm, 39.5 mm]]) }
+  sketch wind3c on yz(46.32 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  coil3a = loft([wind3a, wind3b])
+  coil3b = loft([wind3b, wind3c])
+  sketch wind4a on yz(46.32 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  sketch wind4b on yz(61.72 mm) { outline = polygon([[-49.5 mm, -39.5 mm], [-39.5 mm, -49.5 mm], [39.5 mm, -49.5 mm], [49.5 mm, -39.5 mm], [49.5 mm, 39.5 mm], [39.5 mm, 49.5 mm], [-39.5 mm, 49.5 mm], [-49.5 mm, 39.5 mm]]) }
+  sketch wind4c on yz(77.2 mm) { outline = polygon([[-46.04 mm, -36.74 mm], [-36.74 mm, -46.04 mm], [36.74 mm, -46.04 mm], [46.04 mm, -36.74 mm], [46.04 mm, 36.74 mm], [36.74 mm, 46.04 mm], [-36.74 mm, 46.04 mm], [-46.04 mm, 36.74 mm]]) }
+  coil4a = loft([wind4a, wind4b])
+  coil4b = loft([wind4b, wind4c])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

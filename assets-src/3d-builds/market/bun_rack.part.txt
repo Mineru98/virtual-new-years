@@ -1,0 +1,20 @@
+partdown 3
+part "Bun rack" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ccce"
+  made by bend then weld
+
+  // 빵을 세워 두는 진열대.
+  sketch plan1 on xy(845 mm) { outline = rect(920 mm, 240 mm, center: [480 mm, -320 mm]) }
+  block2 = extrude(plan1, 15 mm)
+  sketch plan3 on xy(845 mm) { outline = rect(920 mm, 15 mm, center: [480 mm, -447.5 mm]) }
+  block4 = extrude(plan3, 55 mm)
+  sketch plan5 on xy(845 mm) { outline = rect(920 mm, 15 mm, center: [480 mm, -192.5 mm]) }
+  block6 = extrude(plan5, 105 mm)
+  sketch plan7 on xy(845 mm) { outline = rect(16 mm, 260 mm, center: [20 mm, -320 mm]) }
+  block8 = extrude(plan7, 75 mm)
+  sketch plan9 on xy(845 mm) { outline = rect(16 mm, 260 mm, center: [940 mm, -320 mm]) }
+  block10 = extrude(plan9, 75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Front steps" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#bbb1a1"
+  made by cast
+
+  sketch run on yz { steps = polygon([[-4100.00 mm, -400.00 mm], [-4100.00 mm, 720.00 mm], [-4660.00 mm, 720.00 mm], [-4660.00 mm, 540.00 mm], [-4970.00 mm, 540.00 mm], [-4970.00 mm, 360.00 mm], [-5280.00 mm, 360.00 mm], [-5280.00 mm, 180.00 mm], [-5590.00 mm, 180.00 mm], [-5590.00 mm, 0.00 mm], [-5590.00 mm, -400.00 mm]]) }
+  steps = extrude(run, 2360 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

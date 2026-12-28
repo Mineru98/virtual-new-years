@@ -1,0 +1,16 @@
+partdown 3
+part "Sunrise medallion" {
+  material "6061-T6"
+  color "#f0b45c"
+  made by laser then coat
+
+  // A round sun with two sets of rays, on the hub's face.
+  sketch long_plan on xz(1088 mm) { o = spin(polygon([[-99.62 mm, 874.34 mm], [99.62 mm, 874.34 mm], [0.00 mm, 2050.00 mm]]), count: 12) + ngon(24, across: 1840 mm) }
+  long = extrude(long_plan, 34 mm)
+  sketch short_plan on xz(1088 mm) { o = turn(spin(polygon([[-97.35 mm, 854.47 mm], [97.35 mm, 854.47 mm], [0.00 mm, 1560.00 mm]]), count: 12), 15 deg) }
+  short = extrude(short_plan, 44 mm)
+  sketch disc0 on xz(1120 mm) { o = ngon(24, across: 1420 mm) }
+  sketch disc1 on xz(1210 mm) { o = ngon(24, across: 1080 mm) }
+  sun = loft([disc0, disc1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

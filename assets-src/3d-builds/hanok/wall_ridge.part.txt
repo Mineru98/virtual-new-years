@@ -1,0 +1,12 @@
+partdown 3
+part "Wall ridge" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#54595f"
+  made by mold
+
+  // 담 위의 용마루.
+  sketch plan1 on yz(-2000 mm) { outline = polygon([[-85 mm, 1570 mm], [85 mm, 1570 mm], [85 mm, 1650 mm], [50 mm, 1700 mm], [-50 mm, 1700 mm], [-85 mm, 1650 mm]]) }
+  block2 = extrude(plan1, 4000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

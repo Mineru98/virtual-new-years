@@ -1,0 +1,48 @@
+partdown 3
+part "Cherry tree trunk" {
+  material "Cherry wood" (density: 620 kg/m3)
+  color "#5b4238"
+  made by "growing"
+
+  // 벚나무 줄기와 굵은 가지: 하나로 녹아 이어진다. 꽃은 게임에서 그린다.
+  wood = sculpt([
+    limb([[0 mm, 0 mm, -420 mm], [19 mm, 10 mm, 119 mm], [126 mm, -39 mm, 712 mm], [29 mm, 19 mm, 1305 mm], [-97 mm, 39 mm, 1684 mm]], d: [500 mm, 380 mm, 300 mm, 285 mm, 250 mm], blend: 250 mm),
+    limb([[-97 mm, 39 mm, 1684 mm], [292 mm, 231 mm, 1915 mm], [637 mm, 470 mm, 2182 mm], [989 mm, 666 mm, 2484 mm], [1348 mm, 805 mm, 2820 mm]], d: [215 mm, 175 mm, 140 mm, 108 mm, 75 mm], blend: 108 mm),
+    limb([[526 mm, 393 mm, 2097 mm], [837 mm, 261 mm, 2379 mm], [1108 mm, 112 mm, 2708 mm], [1365 mm, 12 mm, 3079 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[806 mm, 564 mm, 2327 mm], [918 mm, 812 mm, 2728 mm], [1003 mm, 1028 mm, 3165 mm], [1044 mm, 1213 mm, 3633 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[1061 mm, 693 mm, 2551 mm], [1349 mm, 682 mm, 2794 mm], [1612 mm, 673 mm, 3075 mm], [1843 mm, 636 mm, 3393 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[1348 mm, 805 mm, 2820 mm], [1535 mm, 998 mm, 3037 mm], [1691 mm, 1190 mm, 3291 mm], [1828 mm, 1363 mm, 3578 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-97 mm, 39 mm, 1684 mm], [-133 mm, 455 mm, 2041 mm], [-107 mm, 850 mm, 2433 mm], [-115 mm, 1222 mm, 2857 mm], [-105 mm, 1569 mm, 3313 mm]], d: [215 mm, 175 mm, 140 mm, 108 mm, 75 mm], blend: 108 mm),
+    limb([[-115 mm, 723 mm, 2307 mm], [139 mm, 923 mm, 2605 mm], [349 mm, 1126 mm, 2946 mm], [543 mm, 1296 mm, 3327 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-111 mm, 1028 mm, 2637 mm], [-323 mm, 1224 mm, 2934 mm], [-512 mm, 1399 mm, 3271 mm], [-656 mm, 1572 mm, 3642 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-113 mm, 1292 mm, 2948 mm], [28 mm, 1515 mm, 3233 mm], [156 mm, 1713 mm, 3554 mm], [265 mm, 1884 mm, 3906 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-105 mm, 1569 mm, 3313 mm], [-160 mm, 1737 mm, 3594 mm], [-208 mm, 1878 mm, 3898 mm], [-261 mm, 1984 mm, 4221 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-97 mm, 39 mm, 1684 mm], [-575 mm, 188 mm, 1950 mm], [-1014 mm, 391 mm, 2259 mm], [-1440 mm, 577 mm, 2607 mm], [-1842 mm, 766 mm, 2995 mm]], d: [215 mm, 175 mm, 140 mm, 108 mm, 75 mm], blend: 108 mm),
+    limb([[-874 mm, 326 mm, 2160 mm], [-1091 mm, 678 mm, 2385 mm], [-1321 mm, 994 mm, 2668 mm], [-1545 mm, 1276 mm, 3005 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-1219 mm, 480 mm, 2426 mm], [-1422 mm, 346 mm, 2801 mm], [-1604 mm, 251 mm, 3209 mm], [-1741 mm, 158 mm, 3643 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-1521 mm, 615 mm, 2685 mm], [-1687 mm, 824 mm, 2986 mm], [-1835 mm, 1010 mm, 3323 mm], [-1951 mm, 1177 mm, 3692 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-1842 mm, 766 mm, 2995 mm], [-2035 mm, 791 mm, 3279 mm], [-2197 mm, 827 mm, 3590 mm], [-2332 mm, 843 mm, 3921 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[29 mm, 19 mm, 1305 mm], [-187 mm, -302 mm, 1636 mm], [-382 mm, -614 mm, 2000 mm], [-555 mm, -914 mm, 2394 mm], [-752 mm, -1169 mm, 2817 mm]], d: [215 mm, 175 mm, 140 mm, 108 mm, 75 mm], blend: 108 mm),
+    limb([[-320 mm, -514 mm, 1883 mm], [-631 mm, -606 mm, 2146 mm], [-924 mm, -652 mm, 2453 mm], [-1179 mm, -728 mm, 2800 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-465 mm, -758 mm, 2189 mm], [-353 mm, -980 mm, 2589 mm], [-239 mm, -1154 mm, 3022 mm], [-144 mm, -1289 mm, 3482 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-594 mm, -965 mm, 2478 mm], [-769 mm, -1099 mm, 2779 mm], [-931 mm, -1201 mm, 3109 mm], [-1060 mm, -1293 mm, 3463 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-752 mm, -1169 mm, 2817 mm], [-791 mm, -1419 mm, 3032 mm], [-797 mm, -1650 mm, 3283 mm], [-771 mm, -1854 mm, 3564 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[29 mm, 19 mm, 1305 mm], [289 mm, -369 mm, 1553 mm], [574 mm, -719 mm, 1841 mm], [807 mm, -1085 mm, 2166 mm], [1065 mm, -1410 mm, 2528 mm]], d: [215 mm, 175 mm, 140 mm, 108 mm, 75 mm], blend: 108 mm),
+    limb([[483 mm, -607 mm, 1749 mm], [433 mm, -917 mm, 2083 mm], [357 mm, -1186 mm, 2459 mm], [303 mm, -1422 mm, 2872 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[686 mm, -895 mm, 1997 mm], [992 mm, -814 mm, 2277 mm], [1277 mm, -779 mm, 2601 mm], [1532 mm, -761 mm, 2963 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[859 mm, -1150 mm, 2239 mm], [927 mm, -1435 mm, 2453 mm], [1031 mm, -1685 mm, 2707 mm], [1104 mm, -1919 mm, 2998 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[1065 mm, -1410 mm, 2528 mm], [1256 mm, -1564 mm, 2727 mm], [1426 mm, -1711 mm, 2960 mm], [1568 mm, -1853 mm, 3223 mm]], d: [95 mm, 74 mm, 55 mm, 36 mm], blend: 48 mm),
+    limb([[-97 mm, 39 mm, 1684 mm], [-129 mm, 214 mm, 2172 mm], [-136 mm, 380 mm, 2665 mm], [-159 mm, 533 mm, 3165 mm], [-194 mm, 670 mm, 3669 mm]], d: [220 mm, 170 mm, 125 mm, 90 mm, 58 mm], blend: 110 mm),
+    limb([[-132 mm, 281 mm, 2369 mm], [123 mm, 512 mm, 2627 mm], [376 mm, 690 mm, 2946 mm], [580 mm, 862 mm, 3317 mm]], d: [75 mm, 58 mm, 45 mm, 32 mm], blend: 38 mm),
+    limb([[-139 mm, 399 mm, 2725 mm], [-328 mm, 639 mm, 2955 mm], [-516 mm, 839 mm, 3237 mm], [-682 mm, 1008 mm, 3567 mm]], d: [75 mm, 58 mm, 45 mm, 32 mm], blend: 38 mm),
+    limb([[-156 mm, 508 mm, 3085 mm], [-335 mm, 310 mm, 3285 mm], [-488 mm, 126 mm, 3532 mm], [-633 mm, -23 mm, 3820 mm]], d: [75 mm, 58 mm, 45 mm, 32 mm], blend: 38 mm),
+    limb([[-179 mm, 610 mm, 3447 mm], [14 mm, 486 mm, 3619 mm], [198 mm, 394 mm, 3830 mm], [360 mm, 323 mm, 4077 mm]], d: [75 mm, 58 mm, 45 mm, 32 mm], blend: 38 mm),
+    limb([[20 mm, 0 mm, 160 mm], [239 mm, 101 mm, 20 mm], [413 mm, 282 mm, -120 mm]], d: [210 mm, 140 mm, 90 mm], blend: 90 mm),
+    limb([[20 mm, 0 mm, 160 mm], [-33 mm, 258 mm, 20 mm], [-162 mm, 473 mm, -120 mm]], d: [210 mm, 140 mm, 90 mm], blend: 90 mm),
+    limb([[20 mm, 0 mm, 160 mm], [-252 mm, 62 mm, 20 mm], [-500 mm, 21 mm, -120 mm]], d: [210 mm, 140 mm, 90 mm], blend: 90 mm),
+    limb([[20 mm, 0 mm, 160 mm], [-149 mm, -213 mm, 20 mm], [-200 mm, -458 mm, -120 mm]], d: [210 mm, 140 mm, 90 mm], blend: 90 mm),
+    limb([[20 mm, 0 mm, 160 mm], [144 mm, -216 mm, 20 mm], [354 mm, -353 mm, -120 mm]], d: [210 mm, 140 mm, 90 mm], blend: 90 mm)
+  ], blend: 40 mm, detail: 17 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,48 @@
+partdown 3
+part "Bronze bell" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#77603a"
+  made by cast
+  // A tall Korean bell: narrow at the shoulder, full below the middle, drawn in a little at the mouth.
+  sketch o0 on xy(-335 mm) { o = ngon(40, across: 1000 mm) }
+  sketch o1 on xy(-372 mm) { o = ngon(40, across: 1090 mm) }
+  sketch o2 on xy(-530 mm) { o = ngon(40, across: 1176 mm) }
+  sketch o3 on xy(-1000 mm) { o = ngon(40, across: 1352 mm) }
+  sketch o4 on xy(-1370 mm) { o = ngon(40, across: 1432 mm) }
+  sketch o5 on xy(-1800 mm) { o = ngon(40, across: 1492 mm) }
+  sketch o6 on xy(-2030 mm) { o = ngon(40, across: 1496 mm) }
+  sketch o7 on xy(-2200 mm) { o = ngon(40, across: 1468 mm) }
+  wall_0 = loft([o1, o0])
+  wall_1 = loft([o2, o1])
+  wall_2 = loft([o3, o2])
+  wall_3 = loft([o4, o3])
+  wall_4 = loft([o5, o4])
+  wall_5 = loft([o6, o5])
+  wall_6 = loft([o7, o6])
+  // Raised bands at the shoulder and the mouth, and two cords.
+  sketch b0_low on xy(-515 mm) { o = ngon(40, across: 1195.8 mm) }
+  sketch b0_high on xy(-385 mm) { o = ngon(40, across: 1125.1 mm) }
+  band_0 = loft([b0_low, b0_high])
+  sketch b1_low on xy(-2185 mm) { o = ngon(40, across: 1498.5 mm) }
+  sketch b1_high on xy(-2035 mm) { o = ngon(40, across: 1523.2 mm) }
+  band_1 = loft([b1_low, b1_high])
+  sketch b2_low on xy(-1403 mm) { o = ngon(40, across: 1454.6 mm) }
+  sketch b2_high on xy(-1381 mm) { o = ngon(40, across: 1451.5 mm) }
+  band_2 = loft([b2_low, b2_high])
+  sketch b3_low on xy(-1971 mm) { o = ngon(40, across: 1513.0 mm) }
+  sketch b3_high on xy(-1949 mm) { o = ngon(40, across: 1512.6 mm) }
+  band_3 = loft([b3_low, b3_high])
+  // The hollow inside.
+  sketch h0 on xy(-2205 mm) { o = ngon(20, across: 1320 mm) }
+  sketch h1 on xy(-2030 mm) { o = ngon(20, across: 1336 mm) }
+  sketch h2 on xy(-1370 mm) { o = ngon(20, across: 1280 mm) }
+  sketch h3 on xy(-1000 mm) { o = ngon(20, across: 1208 mm) }
+  sketch h4 on xy(-560 mm) { o = ngon(20, across: 1040 mm) }
+  sketch h5 on xy(-470 mm) { o = ngon(20, across: 800 mm) }
+  hollow_0 = cut(loft: [h0, h1])
+  hollow_1 = cut(loft: [h1, h2])
+  hollow_2 = cut(loft: [h2, h3])
+  hollow_3 = cut(loft: [h3, h4])
+  hollow_4 = cut(loft: [h4, h5])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

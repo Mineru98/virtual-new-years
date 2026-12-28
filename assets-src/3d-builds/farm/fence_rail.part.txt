@@ -1,0 +1,19 @@
+partdown 3
+part "Fence rails" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a07a58"
+  made by saw then "planing"
+
+  // 가로대 셋: 길이 2.4 m로 옆 칸과 이어진다.
+  frame start1 = place(origin: [-1200 mm, -50 mm, 260 mm], z: [0.9999003609, 0, 0.0141162404], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-20 mm, -45 mm], [18 mm, -47 mm], [22 mm, 0 mm], [16 mm, 44 mm], [-18 mm, 46 mm], [-22 mm, 0 mm]]) }
+  run3 = sweep(cross2, along: [[-1200 mm, -50 mm, 260 mm], [-350 mm, -50 mm, 272 mm], [450 mm, -50 mm, 252.8 mm], [1200 mm, -50 mm, 260 mm]], bend: 0)
+  frame start4 = place(origin: [-1200 mm, -50 mm, 530 mm], z: [0.999930803, 0, -0.0117638918], x: [-0, 1, 0])
+  sketch cross5 on start4 { outline = polygon([[-20 mm, -45 mm], [18 mm, -47 mm], [22 mm, 0 mm], [16 mm, 44 mm], [-18 mm, 46 mm], [-22 mm, 0 mm]]) }
+  run6 = sweep(cross5, along: [[-1200 mm, -50 mm, 530 mm], [-350 mm, -50 mm, 520 mm], [450 mm, -50 mm, 536 mm], [1200 mm, -50 mm, 530 mm]], bend: 0)
+  frame start7 = place(origin: [-1200 mm, -50 mm, 800 mm], z: [0.9999557123, 0, 0.0094113479], x: [0, 1, 0])
+  sketch cross8 on start7 { outline = polygon([[-20 mm, -45 mm], [18 mm, -47 mm], [22 mm, 0 mm], [16 mm, 44 mm], [-18 mm, 46 mm], [-22 mm, 0 mm]]) }
+  run9 = sweep(cross8, along: [[-1200 mm, -50 mm, 800 mm], [-350 mm, -50 mm, 808 mm], [450 mm, -50 mm, 795.2 mm], [1200 mm, -50 mm, 800 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

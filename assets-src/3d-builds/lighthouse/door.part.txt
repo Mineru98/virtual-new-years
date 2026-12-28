@@ -1,0 +1,13 @@
+partdown 3
+part "Plank door" {
+  material "Oak" (density: 700 kg/m3)
+  color "#a23a2d"
+  made by router
+
+  sketch leaf_plan on xz(1598 mm) { leaf = path([-560 mm, 900 mm], line([560 mm, 900 mm]), line([560 mm, 2550 mm]), arc([-560 mm, 2550 mm], through: [0, 3110 mm])) }
+  leaf = extrude(leaf_plan, 70 mm)
+  // Grooves between the planks.
+  sketch groove_plan on leaf.front { grooves = repeat(rect(16 mm, 2400 mm, center: [0, 2000 mm]), at: row(from: [-420 mm, 0], to: [420 mm, 0], count: 7)) }
+  grooves = cut(groove_plan, depth: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

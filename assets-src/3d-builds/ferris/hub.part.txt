@@ -1,0 +1,16 @@
+partdown 3
+part "Hub drum" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e9e5dc"
+  made by cast then turn
+
+  // The drum that turns on the axle, with a wide flange on each side for the spokes.
+  frame hub_at = place(origin: [0, 1090 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch drum_plan on hub_at { o = ngon(24, across: 940 mm) }
+  drum = extrude(drum_plan, 2180 mm)
+  sketch flange_plan on xz(910 mm) { o = ngon(24, across: 2100 mm) }
+  flange = extrude(flange_plan, 180 mm)
+  soft = chamfer(edges(flange.start) + edges(flange.end), 40 mm)
+  other = mirror(flange + soft, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

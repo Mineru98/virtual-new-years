@@ -1,0 +1,16 @@
+partdown 3
+part "Octagonal stone footing" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a39a8c"
+  made by cast
+
+  // The masonry drum under the tower, slightly battered, sunk 400 mm into the ground.
+  sketch low on xy(-400 mm) { o = ngon(8, across: 6000 mm, turn: 22.5 deg) }
+  sketch high on xy(730 mm) { o = ngon(8, across: 5640 mm, turn: 22.5 deg) }
+  drum = loft([low, high])
+  // Cheek walls beside the steps.
+  sketch cheeks on yz(840 mm) { side = polygon([[-2600 mm, -400 mm], [-4330 mm, -400 mm], [-4330 mm, 300 mm], [-4130 mm, 330 mm], [-2700 mm, 1010 mm], [-2600 mm, 1010 mm]]) }
+  cheek = extrude(cheeks, 240 mm)
+  other = mirror(cheek, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

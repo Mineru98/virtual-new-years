@@ -1,0 +1,13 @@
+partdown 3
+part "Water" {
+  material "Water" (density: 1000 kg/m3)
+  color "#7fa6b8"
+  made by "filling"
+
+  // 물.
+  sketch ring1 on xy(180 mm) { outline = polygon([[160 mm, 0 mm], [138.56 mm, 80 mm], [80 mm, 138.56 mm], [0 mm, 160 mm], [-80 mm, 138.56 mm], [-138.56 mm, 80 mm], [-160 mm, 0 mm], [-138.56 mm, -80 mm], [-80 mm, -138.56 mm], [-0 mm, -160 mm], [80 mm, -138.56 mm], [138.56 mm, -80 mm]]) }
+  sketch ring2 on xy(205 mm) { outline = polygon([[162.5 mm, 0 mm], [140.73 mm, 81.25 mm], [81.25 mm, 140.73 mm], [0 mm, 162.5 mm], [-81.25 mm, 140.73 mm], [-140.73 mm, 81.25 mm], [-162.5 mm, 0 mm], [-140.73 mm, -81.25 mm], [-81.25 mm, -140.73 mm], [-0 mm, -162.5 mm], [81.25 mm, -140.73 mm], [140.73 mm, -81.25 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

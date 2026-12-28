@@ -1,0 +1,54 @@
+partdown 3
+part "Round rafters of one side" {
+  material "Korean pine" (density: 520 kg/m3)
+  color "#3c7f6d"
+  made by turn then saw
+  // Parallel in the middle, spreading like a fan toward the corner.
+  frame r0_at = place(origin: [148.33 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r0_plan on r0_at { o = ngon(6, across: 104 mm) }
+  r0 = extrude(r0_plan, 1370.6 mm)
+  frame r1_at = place(origin: [445.00 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r1_plan on r1_at { o = ngon(6, across: 104 mm) }
+  r1 = extrude(r1_plan, 1370.6 mm)
+  frame r2_at = place(origin: [741.67 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r2_plan on r2_at { o = ngon(6, across: 104 mm) }
+  r2 = extrude(r2_plan, 1370.6 mm)
+  frame r3_at = place(origin: [1038.33 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r3_plan on r3_at { o = ngon(6, across: 104 mm) }
+  r3 = extrude(r3_plan, 1370.6 mm)
+  frame r4_at = place(origin: [1335.00 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r4_plan on r4_at { o = ngon(6, across: 104 mm) }
+  r4 = extrude(r4_plan, 1370.6 mm)
+  frame r5_at = place(origin: [1631.67 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r5_plan on r5_at { o = ngon(6, across: 104 mm) }
+  r5 = extrude(r5_plan, 1370.6 mm)
+  frame r6_at = place(origin: [1928.33 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r6_plan on r6_at { o = ngon(6, across: 104 mm) }
+  r6 = extrude(r6_plan, 1370.6 mm)
+  frame r7_at = place(origin: [2225.00 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r7_plan on r7_at { o = ngon(6, across: 104 mm) }
+  r7 = extrude(r7_plan, 1370.6 mm)
+  frame r8_at = place(origin: [2521.67 mm, -2700.00 mm, 5097.94 mm], z: [0.0000000000, -0.9120011983, -0.4101875355], x: [1.0000000000, 0.0000000000, 0.0000000000])
+  sketch r8_plan on r8_at { o = ngon(6, across: 104 mm) }
+  r8 = extrude(r8_plan, 1370.6 mm)
+  frame r9_at = place(origin: [2640.00 mm, -2760.00 mm, 5068.41 mm], z: [0.1000362894, -0.9081506719, -0.4065158028], x: [0.9939877242, 0.1094915709, 0.0000000000])
+  sketch r9_plan on r9_at { o = ngon(6, across: 104 mm) }
+  r9 = extrude(r9_plan, 1310.4 mm)
+  frame r10_at = place(origin: [2745.00 mm, -2885.00 mm, 5007.72 mm], z: [0.2063462558, -0.8945646926, -0.3964533182], x: [0.9744130880, 0.2247646190, 0.0000000000])
+  sketch r10_plan on r10_at { o = ngon(6, across: 104 mm) }
+  r10 = extrude(r10_plan, 1190.5 mm)
+  frame r11_at = place(origin: [2850.00 mm, -3010.00 mm, 4948.14 mm], z: [0.3233066201, -0.8665625782, -0.3801869638], x: [0.9369159163, 0.3495548109, 0.0000000000])
+  sketch r11_plan on r11_at { o = ngon(6, across: 104 mm) }
+  r11 = extrude(r11_plan, 1084.7 mm)
+  frame r12_at = place(origin: [2955.00 mm, -3135.00 mm, 4889.67 mm], z: [0.4464817297, -0.8207384736, -0.3564301095], x: [0.8784321511, 0.4778670902, 0.0000000000])
+  sketch r12_plan on r12_at { o = ngon(6, across: 104 mm) }
+  r12 = extrude(r12_plan, 993.0 mm)
+  frame r13_at = place(origin: [3060.00 mm, -3260.00 mm, 4832.31 mm], z: [0.5688712985, -0.7555846644, -0.3247726291], x: [0.7988908411, 0.6014760377, 0.0000000000])
+  sketch r13_plan on r13_at { o = ngon(6, across: 104 mm) }
+  r13 = extrude(r13_plan, 913.2 mm)
+  frame r14_at = place(origin: [3165.00 mm, -3385.00 mm, 4776.07 mm], z: [0.6822224089, -0.6728031646, -0.2861965872], x: [0.7021744764, 0.7120049190, 0.0000000000])
+  sketch r14_plan on r14_at { o = ngon(6, across: 104 mm) }
+  r14 = extrude(r14_plan, 839.8 mm)
+  others = mirror(r0 + r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10 + r11 + r12 + r13 + r14, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

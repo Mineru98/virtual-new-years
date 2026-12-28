@@ -1,0 +1,12 @@
+partdown 3
+part "Raised frame on the bell" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#8d7142"
+  made by cast
+
+  // One of the four square frames under the shoulder. It faces -Y and leans with the wall.
+  sketch frame_plan on xz { frame = rect(500 mm, 410 mm) - rect(410 mm, 320 mm) }
+  frame = extrude(frame_plan, 60 mm, down: true)
+  soft = chamfer(edges(frame.start), 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

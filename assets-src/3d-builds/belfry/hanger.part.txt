@@ -1,0 +1,16 @@
+partdown 3
+part "Iron bell hanger" {
+  material "Wrought iron" (density: 7700 kg/m3)
+  color "#3a3a3a"
+  made by forge
+
+  // A strap round the beam, and the pin that the bell's loop hangs on.
+  sketch strap_plan on yz { strap = rect(364 mm, 460 mm, center: [0, 3905 mm], corner: 30 mm) - rect(304 mm, 374 mm, center: [0, 3925 mm]) }
+  strap = extrude(strap_plan, 150 mm, both: true)
+  sketch cheeks_plan on xz { cheeks = rect(34 mm, 190 mm, center: [-105 mm, 3590 mm]) + rect(34 mm, 190 mm, center: [105 mm, 3590 mm]) }
+  cheeks = extrude(cheeks_plan, 110 mm, both: true)
+  frame pin_axis = place(origin: [0, 0, 3540 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch pin_section on pin_axis { o = ngon(8, across: 62 mm) }
+  pin = extrude(pin_section, 300 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

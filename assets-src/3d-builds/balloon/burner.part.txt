@@ -1,0 +1,18 @@
+partdown 3
+part "Burner and its frame" {
+  material "304 stainless"
+  color "#c9ccd0"
+  made by bend then weld
+
+  // A square frame on the four posts, with two burner cans and their coils in the middle.
+  sketch ring_plan on xy(2255 mm) { o = rect(930 mm, 730 mm) - rect(830 mm, 630 mm) + rect(860 mm, 46 mm) }
+  ring = extrude(ring_plan, 50 mm)
+  sketch cans_plan on xy(2150 mm) { o = repeat(ngon(9, across: 230 mm), at: [[-150 mm, 0], [150 mm, 0]]) }
+  cans = extrude(cans_plan, 240 mm)
+  sketch lips_plan on xy(2370 mm) { o = repeat(ngon(9, across: 262 mm) - ngon(9, across: 206 mm), at: [[-150 mm, 0], [150 mm, 0]]) }
+  lips = extrude(lips_plan, 70 mm)
+  sketch coil_plan on xy(2290 mm) { o = repeat(ngon(9, across: 268 mm), at: [[-150 mm, 0], [150 mm, 0]]) }
+  coil = extrude(coil_plan, 34 mm)
+  more = repeat(coil, count: 2, by: [0, 0, -62 mm])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

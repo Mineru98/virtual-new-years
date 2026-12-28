@@ -1,0 +1,17 @@
+partdown 3
+part "Tea counter" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8c5c38"
+  made by saw then "planing"
+
+  // 찻집 탁자: 뒤에 선반이 있다.
+  sketch plan1 on xy(490 mm) { outline = rect(2000 mm, 420 mm, center: [0 mm, 1510 mm]) }
+  block2 = extrude(plan1, 790 mm)
+  sketch plan3 on xy(1280 mm) { outline = rect(2160 mm, 540 mm, center: [0 mm, 1510 mm]) }
+  block4 = extrude(plan3, 70 mm)
+  edge5 = chamfer(edges(block4.top), 12 mm)
+  sketch plan6 on xy(1330 mm) { outline = rect(2600 mm, 250 mm, center: [0 mm, 2425 mm]) }
+  block7 = extrude(plan6, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

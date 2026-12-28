@@ -1,0 +1,12 @@
+partdown 3
+part "Opened chestnut" {
+  material "Food" (density: 1000 kg/m3)
+  color "#e8c26a"
+  made by "roasting"
+
+  // 껍질이 벌어져 보이는 노란 속.
+  sketch plan1 on xy(18 mm) { outline = polygon([[-6 mm, -12 mm], [6 mm, -10 mm], [3 mm, 12 mm], [-4 mm, 10 mm]]) }
+  block2 = extrude(plan1, 9.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

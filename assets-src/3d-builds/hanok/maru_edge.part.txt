@@ -1,0 +1,13 @@
+partdown 3
+part "Porch front beam" {
+  material "Pine" (density: 520 kg/m3)
+  color "#9a6a40"
+  made by saw then "planing"
+
+  // 귀틀: 마루 앞 끝의 굵은 나무. 여기에 걸터앉는다. 모서리를 둥글렸다.
+  sketch plan1 on xy(350 mm) { outline = rect(9240 mm, 160 mm, center: [0 mm, -2780 mm]) }
+  block2 = extrude(plan1, 150 mm)
+  edge3 = fillet(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

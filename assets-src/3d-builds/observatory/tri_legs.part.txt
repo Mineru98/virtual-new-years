@@ -1,0 +1,36 @@
+partdown 3
+part "Tripod legs" {
+  material "Oak" (density: 700 kg/m3)
+  color "#9a6a3f"
+  made by router
+  // Three legs, each of two oak strips, with a tray bar to the middle.
+  frame leg_0l_at = place(origin: [12.00 mm, 560.00 mm, 20.00 mm], z: [0.0333249453, -0.3790712528, 0.9247672320], x: [-0.9994445698, -0.0126395491, 0.0308349441])
+  sketch leg_0l_plan on leg_0l_at { o = rect(26 mm, 44 mm) }
+  leg_0l = extrude(leg_0l_plan, 1200.3 mm)
+  frame leg_0r_at = place(origin: [-12.00 mm, 560.00 mm, 20.00 mm], z: [-0.0333249453, -0.3790712528, 0.9247672320], x: [-0.9994445698, 0.0126395491, -0.0308349441])
+  sketch leg_0r_plan on leg_0r_at { o = rect(26 mm, 44 mm) }
+  leg_0r = extrude(leg_0r_plan, 1200.3 mm)
+  frame tie_0_at = place(origin: [0.00 mm, 323.40 mm, 597.20 mm], z: [0.0000000000, -0.9924375656, -0.1227504719], x: [0.0000000000, -0.1227504719, 0.9924375656])
+  sketch tie_0_plan on tie_0_at { o = rect(16 mm, 60 mm) }
+  tie_0 = extrude(tie_0_plan, 325.9 mm)
+  frame leg_1l_at = place(origin: [-490.97 mm, -269.61 mm, 20.00 mm], z: [0.3116217472, 0.2183951578, 0.9247677772], x: [0.5106683972, -0.8592246486, 0.0308349028])
+  sketch leg_1l_plan on leg_1l_at { o = rect(26 mm, 44 mm) }
+  leg_1l = extrude(leg_1l_plan, 1200.3 mm)
+  frame leg_1r_at = place(origin: [-478.97 mm, -290.39 mm, 20.00 mm], z: [0.3449466164, 0.1606762739, 0.9247675204], x: [0.4887766051, -0.8718639311, -0.0308336827])
+  sketch leg_1r_plan on leg_1r_at { o = rect(26 mm, 44 mm) }
+  leg_1r = extrude(leg_1r_plan, 1200.3 mm)
+  frame tie_1_at = place(origin: [-280.07 mm, -161.70 mm, 597.20 mm], z: [0.8594740461, 0.4962222061, -0.1227513188], x: [0.1063055122, 0.0613760893, 0.9924374609])
+  sketch tie_1_plan on tie_1_at { o = rect(16 mm, 60 mm) }
+  tie_1 = extrude(tie_1_plan, 325.9 mm)
+  frame leg_2l_at = place(origin: [478.97 mm, -290.39 mm, 20.00 mm], z: [-0.3449466164, 0.1606762739, 0.9247675204], x: [0.4887766051, 0.8718639311, 0.0308336827])
+  sketch leg_2l_plan on leg_2l_at { o = rect(26 mm, 44 mm) }
+  leg_2l = extrude(leg_2l_plan, 1200.3 mm)
+  frame leg_2r_at = place(origin: [490.97 mm, -269.61 mm, 20.00 mm], z: [-0.3116217472, 0.2183951578, 0.9247677772], x: [0.5106683972, 0.8592246486, -0.0308349028])
+  sketch leg_2r_plan on leg_2r_at { o = rect(26 mm, 44 mm) }
+  leg_2r = extrude(leg_2r_plan, 1200.3 mm)
+  frame tie_2_at = place(origin: [280.07 mm, -161.70 mm, 597.20 mm], z: [-0.8594740461, 0.4962222061, -0.1227513188], x: [-0.1063055122, 0.0613760893, 0.9924374609])
+  sketch tie_2_plan on tie_2_at { o = rect(16 mm, 60 mm) }
+  tie_2 = extrude(tie_2_plan, 325.9 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

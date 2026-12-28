@@ -1,0 +1,14 @@
+partdown 3
+part "Lotus bud on the bell" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#a3844c"
+  made by cast
+
+  // One of the nine buds in each frame.
+  sketch a on xz(-30 mm) { o = ngon(7, across: 84 mm) }
+  sketch b on xz(14 mm) { o = ngon(7, across: 72 mm) }
+  sketch c on xz(44 mm) { o = ngon(7, across: 34 mm) }
+  low = loft([a, b])
+  high = loft([b, c])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Letter slot" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#26272a"
+  made by cast
+
+  // 편지 넣는 곳과 덮개, 앞 문의 테.
+  sketch plan1 on xy(845 mm) { outline = rect(210 mm, 76 mm, center: [0 mm, -188 mm]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

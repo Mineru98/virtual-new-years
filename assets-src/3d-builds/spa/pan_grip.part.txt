@@ -1,0 +1,13 @@
+partdown 3
+part "Wood grip" {
+  material "Cedar" (density: 380 kg/m3)
+  color "#8a5d3a"
+  made by turn
+
+  // 석쇠의 나무 손잡이.
+  frame start1 = place(origin: [335 mm, -335 mm, 481 mm], z: [0.7031625539, -0.7031625539, 0.1054743831], x: [0.7071067812, 0.7071067812, -0])
+  sketch cross2 on start1 { outline = polygon([[16 mm, 0 mm], [9.98 mm, 12.51 mm], [-3.56 mm, 15.6 mm], [-14.42 mm, 6.94 mm], [-14.42 mm, -6.94 mm], [-3.56 mm, -15.6 mm], [9.98 mm, -12.51 mm]]) }
+  run3 = extrude(cross2, 156.44 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Eating shelf" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw then "planing"
+
+  // 손님이 그릇을 놓는 나무 선반.
+  sketch plan1 on xy(775 mm) { outline = rect(2280 mm, 250 mm, center: [0 mm, -535 mm]) }
+  block2 = extrude(plan1, 35 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+  sketch plan4 on yz(-915 mm) { outline = polygon([[-410 mm, 600 mm], [-410 mm, 780 mm], [-620 mm, 780 mm]]) }
+  block5 = extrude(plan4, 30 mm)
+  sketch plan6 on yz(-15 mm) { outline = polygon([[-410 mm, 600 mm], [-410 mm, 780 mm], [-620 mm, 780 mm]]) }
+  block7 = extrude(plan6, 30 mm)
+  sketch plan8 on yz(885 mm) { outline = polygon([[-410 mm, 600 mm], [-410 mm, 780 mm], [-620 mm, 780 mm]]) }
+  block9 = extrude(plan8, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

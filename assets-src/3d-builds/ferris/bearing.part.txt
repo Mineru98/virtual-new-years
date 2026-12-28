@@ -1,0 +1,19 @@
+partdown 3
+part "Hub bearing and axle" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d8d5cd"
+  made by cast then turn
+
+  // The axle through both leg heads, with a round bearing housing on each.
+  frame axis_at = place(origin: [0, 2380 mm, 14000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch axle_plan on axis_at { o = ngon(16, across: 380 mm) }
+  axle = extrude(axle_plan, 4760 mm)
+  sketch house_plan on xz(1820 mm) { o = move(ngon(20, across: 1080 mm), by: [0, 14000 mm]) }
+  house = extrude(house_plan, 460 mm)
+  soft = chamfer(edges(house.start) + edges(house.end), 70 mm)
+  sketch cap_plan on xz(2280 mm) { o = move(ngon(16, across: 620 mm), by: [0, 14000 mm]) }
+  cap = extrude(cap_plan, 120 mm)
+  soft_too = chamfer(edges(cap.end), 50 mm)
+  other = mirror(house + soft + cap + soft_too, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

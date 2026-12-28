@@ -1,0 +1,12 @@
+partdown 3
+part "Clock face" {
+  material "Paper" (density: 700 kg/m3)
+  color "#fbf6ea"
+  made by cut
+
+  // 시계 판: 숫자 없는 열두 눈금.
+  sketch plan1 on xz(22.5 mm) { outline = polygon([[74.5 mm, 0 mm], [68.83 mm, 28.51 mm], [52.68 mm, 52.68 mm], [28.51 mm, 68.83 mm], [0 mm, 74.5 mm], [-28.51 mm, 68.83 mm], [-52.68 mm, 52.68 mm], [-68.83 mm, 28.51 mm], [-74.5 mm, 0 mm], [-68.83 mm, -28.51 mm], [-52.68 mm, -52.68 mm], [-28.51 mm, -68.83 mm], [-0 mm, -74.5 mm], [28.51 mm, -68.83 mm], [52.68 mm, -52.68 mm], [68.83 mm, -28.51 mm]]) }
+  block2 = extrude(plan1, 7.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

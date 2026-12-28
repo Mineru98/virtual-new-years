@@ -1,0 +1,19 @@
+partdown 3
+part "Low stone wall" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a89a88"
+  made by carve then "stacking"
+
+  // 화방벽: 옆과 뒤의 아랫부분을 감싼 돌벽.
+  sketch plan1 on xy(200 mm) { outline = rect(140 mm, 3920 mm, center: [-4470 mm, 780 mm]) }
+  block2 = extrude(plan1, 980 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  sketch plan4 on xy(200 mm) { outline = rect(140 mm, 3920 mm, center: [4470 mm, 780 mm]) }
+  block5 = extrude(plan4, 980 mm)
+  edge6 = chamfer(edges(block5.top), 20 mm)
+  sketch plan7 on xy(200 mm) { outline = rect(9080 mm, 140 mm, center: [0 mm, 2670 mm]) }
+  block8 = extrude(plan7, 980 mm)
+  edge9 = chamfer(edges(block8.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

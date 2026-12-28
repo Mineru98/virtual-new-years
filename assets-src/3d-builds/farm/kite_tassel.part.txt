@@ -1,0 +1,14 @@
+partdown 3
+part "Paper tassels" {
+  material "Mulberry paper" (density: 400 kg/m3)
+  color "#e2452f"
+  made by cut
+
+  // 양 날개 끝의 종이 술.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-432 mm, -130 mm], [-452 mm, -145 mm], [-480 mm, -130 mm], [-452 mm, 20 mm], [-445 mm, 20 mm]]) }
+  block2 = extrude(plan1, 1.5 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[445 mm, 20 mm], [452 mm, 20 mm], [480 mm, -130 mm], [452 mm, -145 mm], [432 mm, -130 mm]]) }
+  block4 = extrude(plan3, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

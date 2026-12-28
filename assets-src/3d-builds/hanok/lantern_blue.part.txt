@@ -1,0 +1,15 @@
+partdown 3
+part "Lantern, blue cloth" {
+  material "Silk" (density: 300 kg/m3)
+  color "#2f63b8"
+  made by sew then glue
+
+  // 청사초롱의 푸른 아랫부분.
+  sketch ring1 on xy(-560 mm) { outline = polygon([[105 mm, 0 mm], [90.93 mm, 52.5 mm], [52.5 mm, 90.93 mm], [0 mm, 105 mm], [-52.5 mm, 90.93 mm], [-90.93 mm, 52.5 mm], [-105 mm, 0 mm], [-90.93 mm, -52.5 mm], [-52.5 mm, -90.93 mm], [-0 mm, -105 mm], [52.5 mm, -90.93 mm], [90.93 mm, -52.5 mm]]) }
+  sketch ring2 on xy(-480 mm) { outline = polygon([[128 mm, 0 mm], [110.85 mm, 64 mm], [64 mm, 110.85 mm], [0 mm, 128 mm], [-64 mm, 110.85 mm], [-110.85 mm, 64 mm], [-128 mm, 0 mm], [-110.85 mm, -64 mm], [-64 mm, -110.85 mm], [-0 mm, -128 mm], [64 mm, -110.85 mm], [110.85 mm, -64 mm]]) }
+  sketch ring3 on xy(-360 mm) { outline = polygon([[135 mm, 0 mm], [116.91 mm, 67.5 mm], [67.5 mm, 116.91 mm], [0 mm, 135 mm], [-67.5 mm, 116.91 mm], [-116.91 mm, 67.5 mm], [-135 mm, 0 mm], [-116.91 mm, -67.5 mm], [-67.5 mm, -116.91 mm], [-0 mm, -135 mm], [67.5 mm, -116.91 mm], [116.91 mm, -67.5 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

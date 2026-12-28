@@ -1,0 +1,15 @@
+partdown 3
+part "Stepped lighthouse lens" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cc"
+  made by mold as "Pressed glass"
+
+  // Rings of glass prisms stacked into a barrel.
+  sketch half on xz { prisms = polygon([[0.00 mm, 11300.00 mm], [366.96 mm, 11300.00 mm], [316.96 mm, 11401.54 mm], [410.24 mm, 11401.54 mm], [360.24 mm, 11503.08 mm], [442.33 mm, 11503.08 mm], [392.33 mm, 11604.62 mm], [465.68 mm, 11604.62 mm], [415.68 mm, 11706.15 mm], [481.63 mm, 11706.15 mm], [431.63 mm, 11807.69 mm], [490.94 mm, 11807.69 mm], [440.94 mm, 11909.23 mm], [470.00 mm, 11909.23 mm], [470.00 mm, 12010.77 mm], [440.94 mm, 12010.77 mm], [490.94 mm, 12112.31 mm], [431.63 mm, 12112.31 mm], [481.63 mm, 12213.85 mm], [415.68 mm, 12213.85 mm], [465.68 mm, 12315.38 mm], [392.33 mm, 12315.38 mm], [442.33 mm, 12416.92 mm], [360.24 mm, 12416.92 mm], [410.24 mm, 12518.46 mm], [316.96 mm, 12518.46 mm], [366.96 mm, 12620.00 mm], [0.00 mm, 12620.00 mm]]) }
+  barrel = revolve(half, axis: y)
+  // A round bull's-eye lens on each of the four sides.
+  sketch eye_plan on yz { eye = polygon([[-380 mm, 11960 mm], [-560 mm, 11960 mm], [-548 mm, 12040 mm], [-520 mm, 12080 mm], [-532 mm, 12090 mm], [-506 mm, 12150 mm], [-516 mm, 12160 mm], [-480 mm, 12222 mm], [-380 mm, 12222 mm]]) }
+  eye = revolve(eye_plan, axis: x, at: 11960 mm)
+  eyes = spin(eye, count: 4, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

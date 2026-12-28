@@ -1,0 +1,16 @@
+partdown 3
+part "Lens frame" {
+  material "360 brass"
+  color "#b08d45"
+  made by cast then turn
+
+  // The brass rings that hold the lens, top and bottom, and its four bars.
+  sketch ring_plan on xz {
+    low = polygon([[0, 11240 mm], [430 mm, 11240 mm], [430 mm, 11320 mm], [0, 11320 mm]])
+    high = polygon([[0, 12600 mm], [400 mm, 12600 mm], [400 mm, 12660 mm], [120 mm, 12730 mm], [0, 12730 mm]])
+  }
+  rings = revolve(ring_plan, axis: y)
+  bar = tube(along: [[290 mm, 290 mm, 11300 mm], [368 mm, 368 mm, 11700 mm], [368 mm, 368 mm, 12220 mm], [290 mm, 290 mm, 12620 mm]], d: 34 mm, bend: 0)
+  bars = spin(bar, count: 4, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

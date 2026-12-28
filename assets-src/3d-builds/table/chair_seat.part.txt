@@ -1,0 +1,15 @@
+partdown 3
+part "Chair seat" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87a50"
+  made by saw then "planing"
+
+  // 의자 좌판과 푹신한 방석.
+  sketch ring1 on xy(375 mm) { outline = polygon([[170 mm, 0 mm], [157.06 mm, 65.06 mm], [120.21 mm, 120.21 mm], [65.06 mm, 157.06 mm], [0 mm, 170 mm], [-65.06 mm, 157.06 mm], [-120.21 mm, 120.21 mm], [-157.06 mm, 65.06 mm], [-170 mm, 0 mm], [-157.06 mm, -65.06 mm], [-120.21 mm, -120.21 mm], [-65.06 mm, -157.06 mm], [-0 mm, -170 mm], [65.06 mm, -157.06 mm], [120.21 mm, -120.21 mm], [157.06 mm, -65.06 mm]]) }
+  sketch ring2 on xy(385 mm) { outline = polygon([[195 mm, 0 mm], [180.16 mm, 74.62 mm], [137.89 mm, 137.89 mm], [74.62 mm, 180.16 mm], [0 mm, 195 mm], [-74.62 mm, 180.16 mm], [-137.89 mm, 137.89 mm], [-180.16 mm, 74.62 mm], [-195 mm, 0 mm], [-180.16 mm, -74.62 mm], [-137.89 mm, -137.89 mm], [-74.62 mm, -180.16 mm], [-0 mm, -195 mm], [74.62 mm, -180.16 mm], [137.89 mm, -137.89 mm], [180.16 mm, -74.62 mm]]) }
+  sketch ring3 on xy(405 mm) { outline = polygon([[195 mm, 0 mm], [180.16 mm, 74.62 mm], [137.89 mm, 137.89 mm], [74.62 mm, 180.16 mm], [0 mm, 195 mm], [-74.62 mm, 180.16 mm], [-137.89 mm, 137.89 mm], [-180.16 mm, 74.62 mm], [-195 mm, 0 mm], [-180.16 mm, -74.62 mm], [-137.89 mm, -137.89 mm], [-74.62 mm, -180.16 mm], [-0 mm, -195 mm], [74.62 mm, -180.16 mm], [137.89 mm, -137.89 mm], [180.16 mm, -74.62 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Column base stone" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#beb4a4"
+  made by carve
+
+  sketch q on xy(890 mm) { o = rect(560 mm, 560 mm) }
+  pad = extrude(q, 60 mm)
+  sketch a on xy(940 mm) { o = ngon(12, across: 480 mm) }
+  sketch b on xy(1050 mm) { o = ngon(12, across: 400 mm) }
+  drum = loft([a, b])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

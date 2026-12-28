@@ -1,0 +1,18 @@
+partdown 3
+part "Throw stripes" {
+  material "Wool" (density: 250 kg/m3)
+  color "#b9483c"
+  made by "weaving"
+
+  // 담요의 붉은 줄무늬.
+  sketch plan1 on yz(-440 mm) { outline = polygon([[-301.5 mm, 215 mm], [-290 mm, 215 mm], [-286 mm, 386 mm], [-256 mm, 414 mm], [177 mm, 414 mm], [177 mm, 429.5 mm], [-262 mm, 429.5 mm], [-299.5 mm, 395 mm]]) }
+  block2 = extrude(plan1, 22 mm)
+  sketch plan3 on yz(-380 mm) { outline = polygon([[-301.5 mm, 215 mm], [-290 mm, 215 mm], [-286 mm, 386 mm], [-256 mm, 414 mm], [177 mm, 414 mm], [177 mm, 429.5 mm], [-262 mm, 429.5 mm], [-299.5 mm, 395 mm]]) }
+  block4 = extrude(plan3, 22 mm)
+  sketch plan5 on yz(360 mm) { outline = polygon([[-301.5 mm, 215 mm], [-290 mm, 215 mm], [-286 mm, 386 mm], [-256 mm, 414 mm], [177 mm, 414 mm], [177 mm, 429.5 mm], [-262 mm, 429.5 mm], [-299.5 mm, 395 mm]]) }
+  block6 = extrude(plan5, 22 mm)
+  sketch plan7 on yz(420 mm) { outline = polygon([[-301.5 mm, 215 mm], [-290 mm, 215 mm], [-286 mm, 386 mm], [-256 mm, 414 mm], [177 mm, 414 mm], [177 mm, 429.5 mm], [-262 mm, 429.5 mm], [-299.5 mm, 395 mm]]) }
+  block8 = extrude(plan7, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

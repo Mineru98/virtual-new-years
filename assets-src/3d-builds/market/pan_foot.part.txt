@@ -1,0 +1,12 @@
+partdown 3
+part "Burner" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3c3d40"
+  made by cast
+
+  // 판 아래 화구.
+  sketch plan1 on xy(0 mm) { outline = rect(480 mm, 360 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 25 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

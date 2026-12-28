@@ -1,0 +1,11 @@
+partdown 3
+part "Folded towels" {
+  material "Cotton" (density: 300 kg/m3)
+  color "#f1ece2"
+  made by sew then fold
+
+  // 개어 둔 수건 두 장.
+  soft = sculpt([slab(rect(240 mm, 170 mm, corner: 20 mm), 38 mm, on: xy, round: 30 mm, at: [0, 0, 19 mm])], detail: 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Ceiling boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98d5f"
+  made by saw then "planing"
+
+  // 천장 널.
+  sketch plan1 on xy(3210 mm) { outline = rect(9800 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Lantern post" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7b5030"
+  made by saw then "planing"
+
+  // 등을 거는 나무 기둥과 팔.
+  sketch ring1 on xy(140 mm) { outline = polygon([[62 mm, 0 mm], [43.84 mm, 43.84 mm], [0 mm, 62 mm], [-43.84 mm, 43.84 mm], [-62 mm, 0 mm], [-43.84 mm, -43.84 mm], [-0 mm, -62 mm], [43.84 mm, -43.84 mm]]) }
+  sketch ring2 on xy(2460 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(2440 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring5 on xy(2500 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring6 on xy(2600 mm) { outline = polygon([[20 mm, 0 mm], [14.14 mm, 14.14 mm], [0 mm, 20 mm], [-14.14 mm, 14.14 mm], [-20 mm, 0 mm], [-14.14 mm, -14.14 mm], [-0 mm, -20 mm], [14.14 mm, -14.14 mm]]) }
+  band7 = loft([ring4, ring5])
+  band8 = loft([ring5, ring6])
+  frame start9 = place(origin: [-160 mm, 0 mm, 2300 mm], z: [0.9828721869, 0, 0.1842885351], x: [0, 1, 0])
+  sketch cross10 on start9 { outline = polygon([[-26 mm, -30 mm], [26 mm, -30 mm], [26 mm, 30 mm], [-26 mm, 30 mm]]) }
+  run11 = sweep(cross10, along: [[-160 mm, 0 mm, 2300 mm], [0 mm, 0 mm, 2330 mm], [260 mm, 0 mm, 2380 mm], [460 mm, 0 mm, 2370 mm], [520 mm, 0 mm, 2400 mm]], bend: 0)
+  frame start12 = place(origin: [20 mm, 0 mm, 1980 mm], z: [0.5449883506, 0, 0.8384436163], x: [0, 1, 0])
+  sketch cross13 on start12 { outline = polygon([[-18 mm, -20 mm], [18 mm, -20 mm], [18 mm, 20 mm], [-18 mm, 20 mm]]) }
+  run14 = sweep(cross13, along: [[20 mm, 0 mm, 1980 mm], [150 mm, 0 mm, 2180 mm], [300 mm, 0 mm, 2370 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

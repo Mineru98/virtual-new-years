@@ -1,0 +1,23 @@
+partdown 3
+part "Tower wall" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#f3efe6"
+  made by cast
+
+  // A gently tapering white tower on a rounded foot.
+  sketch half on xz { wall = polygon([[0.00 mm, 900.00 mm], [1980.00 mm, 900.00 mm], [1980.00 mm, 1150.00 mm], [1915.00 mm, 1230.00 mm], [1777.97 mm, 1300.00 mm], [1618.33 mm, 3400.00 mm], [1478.42 mm, 5600.00 mm], [1348.42 mm, 7800.00 mm], [1230.00 mm, 9900.00 mm], [0.00 mm, 9900.00 mm]]) }
+  tower = revolve(half, axis: y)
+  // Deep openings for the door and three windows.
+  sketch door_plan on xz(2300 mm) { hole = path([-560 mm, 890 mm], line([560 mm, 890 mm]), line([560 mm, 2550 mm]), arc([-560 mm, 2550 mm], through: [0, 3110 mm])) }
+  doorway = cut(door_plan, depth: 700 mm)
+  frame eye_0 = place(origin: [0.0 mm, -1610.8 mm, 4700 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0])
+  sketch niche_0_plan on eye_0 { hole = path([-300 mm, 0], line([300 mm, 0]), line([300 mm, 800 mm]), arc([-300 mm, 800 mm], through: [0, 1100 mm])) }
+  niche_0 = cut(niche_0_plan, depth: 330 mm)
+  frame eye_1 = place(origin: [1168.7 mm, -913.1 mm, 6700 mm], z: [0.78801, -0.61566, 0], x: [0.61566, 0.78801, 0])
+  sketch niche_1_plan on eye_1 { hole = path([-300 mm, 0], line([300 mm, 0]), line([300 mm, 800 mm]), arc([-300 mm, 800 mm], through: [0, 1100 mm])) }
+  niche_1 = cut(niche_1_plan, depth: 330 mm)
+  frame eye_2 = place(origin: [-1094.4 mm, -855.0 mm, 8250 mm], z: [-0.78801, -0.61566, 0], x: [0.61566, -0.78801, 0])
+  sketch niche_2_plan on eye_2 { hole = path([-300 mm, 0], line([300 mm, 0]), line([300 mm, 800 mm]), arc([-300 mm, 800 mm], through: [0, 1100 mm])) }
+  niche_2 = cut(niche_2_plan, depth: 330 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
