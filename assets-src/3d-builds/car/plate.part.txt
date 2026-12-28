@@ -1,0 +1,13 @@
+partdown 3
+part "New year plate" {
+  material "6061-T6"
+  color "#f4f1ea"
+  made by stamp then coat
+  param width = 330 mm in 300..400 mm "Width"
+  sketch plan on xz { outline = rect(width, 96 mm, corner: 14 mm) }
+  plate = extrude(plan, 8 mm)
+  sketch digits_plan on plate.front { digits = text("2027", height: 58 mm, font: bold, at: [0, -29 mm], align: center) }
+  digits = extrude(digits_plan, 3 mm)
+  color digits "#27435f"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Hub cap" {
+  material "304 stainless"
+  color "#d9dde0"
+  made by spin then grind
+  or made by stamp
+  sketch dome on xz { half = path([50 mm, 0], line([84 mm, 0]), arc([58 mm, 88 mm], through: [77 mm, 56 mm]), line([50 mm, 88 mm])) }
+  cap = revolve(dome, axis: x)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

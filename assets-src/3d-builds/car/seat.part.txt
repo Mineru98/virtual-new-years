@@ -1,0 +1,20 @@
+partdown 3
+part "Seat" {
+  material "Leather" (density: 400 kg/m3)
+  color "#e8d3b0"
+  made by sew
+  or made by mold
+  // A soft bench cushion and a leaning back with stitched channels.
+  seat = sculpt([
+    slab(rect(500 mm, 520 mm, corner: 110 mm), 150 mm, on: xy, round: 110 mm, at: [0, 120 mm, 395 mm]),
+    slab(rect(500 mm, 470 mm, corner: 130 mm), 140 mm, on: xz, round: 110 mm, turn: [-13 deg, 0, 0], at: [0, 440 mm, 640 mm], blend: 40 mm),
+    cut([
+      limb([[-120 mm, -100 mm, 500 mm], [-120 mm, 330 mm, 500 mm]], d: 16 mm, pair: true),
+      limb([[0, -100 mm, 500 mm], [0, 330 mm, 500 mm]], d: 16 mm),
+      limb([[-120 mm, 330 mm, 520 mm], [-120 mm, 400 mm, 840 mm]], d: 16 mm, pair: true),
+      limb([[0, 330 mm, 520 mm], [0, 400 mm, 840 mm]], d: 16 mm)
+    ], on_surface: 0, blend: 14 mm)
+  ], blend: 30 mm, detail: 7 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

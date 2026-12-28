@@ -1,0 +1,20 @@
+partdown 3
+part "Cabin lining" {
+  material "Leather" (density: 900 kg/m3)
+  color "#c08a5b"
+  made by thermoform
+  or made by layup
+  param cabin_w = 1180 mm in 1100..1240 mm "Cabin width"
+  sketch plan on xy(306 mm) { outline = rect(cabin_w + 6 mm, 946 mm, center: [0, 120 mm], corner: [172 mm, 172 mm, 152 mm, 152 mm]) }
+  tub = extrude(plan, 492 mm)
+  hollow = shell(open: tub.top, wall: 26 mm)
+  roll = fillet(edges(tub.top), 11 mm)
+  // The dashboard, a padded shelf under the windshield.
+  sketch dash_plan on yz { dash = polygon([[-345 mm, 560 mm], [-345 mm, 812 mm], [-205 mm, 806 mm], [-160 mm, 740 mm], [-190 mm, 600 mm]], corner: [4 mm, 26 mm, 46 mm, 30 mm, 20 mm]) }
+  dash = extrude(dash_plan, cabin_w - 60 mm, both: true)
+  // The tunnel between the seats.
+  sketch tunnel_plan on xz(-560 mm) { hump = rect(150 mm, 170 mm, center: [0, 390 mm], corner: [50 mm, 50 mm, 4 mm, 4 mm]) }
+  tunnel = extrude(tunnel_plan, 800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Picnic blanket" {
+  material "Wool" (density: 250 kg/m3)
+  color "#b8423c"
+  made by sew
+  sketch roll_plan on yz { roll = circle(d: 150 mm, center: [1296 mm, 950 mm]) }
+  roll = extrude(roll_plan, 500 mm, both: true)
+  soft = fillet(edges(roll.start) + edges(roll.end), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

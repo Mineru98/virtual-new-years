@@ -1,0 +1,14 @@
+partdown 3
+part "Suitcase" {
+  material "Leather" (density: 300 kg/m3)
+  color "#8b5a34"
+  made by sew then glue
+  sketch plan on xy(868 mm) { outline = rect(560 mm, 360 mm, center: [0, 1050 mm], corner: 46 mm) }
+  case = extrude(plan, 180 mm)
+  soft = fillet(edges(case.top) + edges(case.bottom), 22 mm)
+  sketch seam_plan on xy(958 mm) { band = offset(rect(560 mm, 360 mm, center: [0, 1050 mm], corner: 46 mm), 5 mm) }
+  seam = extrude(seam_plan, 12 mm, both: true)
+  handle = tube(along: [[-70 mm, 872 mm, 960 mm], [-70 mm, 830 mm, 960 mm], [70 mm, 830 mm, 960 mm], [70 mm, 872 mm, 960 mm]], d: 18 mm, bend: 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

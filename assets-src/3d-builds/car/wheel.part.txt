@@ -1,0 +1,17 @@
+partdown 3
+part "Steering wheel" {
+  material "Walnut" (density: 640 kg/m3)
+  color "#6b4226"
+  made by cnc_router then sand
+  or made by injection_mold
+  param d = 330 mm in 300..380 mm "Rim diameter"
+  sketch rim_plan on xz { ring = circle(d: 26 mm, center: [d / 2, 0]) }
+  rim = revolve(rim_plan, axis: y)
+  sketch hub_plan on xy(-22 mm) { hub = circle(d: 78 mm) }
+  hub = extrude(hub_plan, 30 mm)
+  sketch spokes_plan on xy(-9 mm) { spokes = spin(slot(from: [0, 0], to: [d / 2, 0], width: 24 mm, end_width: 17 mm), count: 3) }
+  spokes = extrude(spokes_plan, 8 mm)
+  column = tube(along: [[0, 0, -10 mm], [0, 0, -260 mm]], d: 34 mm)
+  soft = fillet(edges(hub.top, hub.sides), 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

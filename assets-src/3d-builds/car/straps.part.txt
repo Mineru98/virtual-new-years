@@ -1,0 +1,11 @@
+partdown 3
+part "Suitcase straps" {
+  material "Leather" (density: 900 kg/m3)
+  color "#e2c08a"
+  made by cut then sew
+  sketch belt_plan on yz(-180 mm) { loop = offset(rect(360 mm, 180 mm, center: [1050 mm, 958 mm], corner: 22 mm), 9 mm) - rect(362 mm, 182 mm, center: [1050 mm, 958 mm], corner: 22 mm) }
+  belt = extrude(belt_plan, 34 mm, both: true)
+  other = mirror(belt, across: yz)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

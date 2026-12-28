@@ -1,0 +1,13 @@
+partdown 3
+part "Tire" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2a2a2d"
+  made by mold
+  param r = 300 mm in 280..320 mm "Outer radius"
+  // The section of the tire, turned around the axle.
+  sketch section on xz { ring = path([-78 mm, 196 mm], line([-92 mm, 250 mm]), arc([-62 mm, r - 5 mm], radius: 52 mm, way: cw), line([62 mm, r - 5 mm]), arc([92 mm, 250 mm], radius: 52 mm, way: cw), line([78 mm, 196 mm])) }
+  tire = revolve(section, axis: x)
+  sketch groove_plan on xz { grooves = repeat(rect(9 mm, 14 mm), at: [[-34 mm, r - 3 mm], [0, r - 3 mm], [34 mm, r - 3 mm]]) }
+  grooves = cut(groove_plan, axis: x)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

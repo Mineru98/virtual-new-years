@@ -1,0 +1,27 @@
+partdown 3
+part "Bright trim" {
+  material "304 stainless"
+  color "#d9dde0"
+  made by bend then weld then grind
+  // Bumpers in front and behind, a windshield hoop, and a luggage rack.
+  front = tube(along: spline([[-690 mm, -1290 mm, 372 mm], [-600 mm, -1530 mm, 372 mm], [-300 mm, -1640 mm, 372 mm], [0, -1665 mm, 372 mm], [300 mm, -1640 mm, 372 mm], [600 mm, -1530 mm, 372 mm], [690 mm, -1290 mm, 372 mm]]), d: 56 mm)
+  rear = tube(along: spline([[-690 mm, 1290 mm, 392 mm], [-600 mm, 1530 mm, 392 mm], [-300 mm, 1625 mm, 392 mm], [0, 1645 mm, 392 mm], [300 mm, 1625 mm, 392 mm], [600 mm, 1530 mm, 392 mm], [690 mm, 1290 mm, 392 mm]]), d: 56 mm)
+  hoop = tube(along: [[-585 mm, -330 mm, 760 mm], [-535 mm, -215 mm, 1150 mm], [535 mm, -215 mm, 1150 mm], [585 mm, -330 mm, 760 mm]], d: 30 mm, bend: 70 mm)
+  cowl = tube(along: spline([[-585 mm, -330 mm, 800 mm], [-300 mm, -372 mm, 822 mm], [0, -384 mm, 828 mm], [300 mm, -372 mm, 822 mm], [585 mm, -330 mm, 800 mm]]), d: 26 mm)
+  rack_a = tube(along: [[-330 mm, 800 mm, 800 mm], [-330 mm, 850 mm, 870 mm], [-330 mm, 1360 mm, 860 mm], [330 mm, 1360 mm, 860 mm], [330 mm, 850 mm, 870 mm], [330 mm, 800 mm, 800 mm]], d: 22 mm, bend: 40 mm)
+  sketch slats_plan on xy(856 mm) { slats = repeat(rect(16 mm, 520 mm, center: [0, 1100 mm]), at: row(from: [-220 mm, 0], to: [220 mm, 0], count: 5)) }
+  slats = extrude(slats_plan, 9 mm)
+  legs = tube(along: [[-330 mm, 1340 mm, 860 mm], [-330 mm, 1390 mm, 660 mm]], d: 18 mm)
+  legs_r = tube(along: [[330 mm, 1340 mm, 860 mm], [330 mm, 1390 mm, 660 mm]], d: 18 mm)
+  // Grille bars in the air intake.
+  sketch bars_plan on xz(1545 mm) { bars = repeat(rect(540 mm, 11 mm), at: row(from: [0, 384 mm], to: [0, 456 mm], count: 4)) }
+  bars = extrude(bars_plan, 16 mm, down: true)
+  // Side mirrors and door handles.
+  stalk = tube(along: [[620 mm, -300 mm, 780 mm], [705 mm, -285 mm, 900 mm]], d: 14 mm)
+  sketch mirror_plan on xz(255 mm) { glass = circle(d: 124 mm, center: [742 mm, 912 mm]) }
+  mirror_cup = extrude(mirror_plan, 40 mm)
+  soft = fillet(edges(mirror_cup.end), 18 mm)
+  other = mirror(stalk + mirror_cup + soft, across: yz)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

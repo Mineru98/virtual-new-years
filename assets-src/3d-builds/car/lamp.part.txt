@@ -1,0 +1,9 @@
+partdown 3
+part "Headlight lens" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff3d6"
+  made by mold as "Pressed glass"
+  sketch lens_plan on xz { half = path([0, -40 mm], line([100 mm, -40 mm]), line([100 mm, 14 mm]), arc([0, 46 mm], through: [55 mm, 38 mm])) }
+  lens = revolve(lens_plan, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 3
+part "Headlight ring" {
+  material "304 stainless"
+  color "#d9dde0"
+  made by spin then grind
+  sketch ring_plan on xz { half = polygon([[92 mm, -60 mm], [122 mm, -60 mm], [126 mm, 16 mm], [112 mm, 30 mm], [98 mm, 18 mm]], corner: [0, 0, 10 mm, 8 mm, 4 mm]) }
+  ring = revolve(ring_plan, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

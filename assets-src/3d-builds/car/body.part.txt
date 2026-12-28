@@ -1,0 +1,48 @@
+partdown 3
+part "Car body" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#7fb9ad"
+  made by stamp then weld
+  or made by layup, material "Fiberglass" (density: 1850 kg/m3)
+
+  param axle = 1010 mm in 950..1080 mm "Axle distance from the middle"
+  param arch = 345 mm in 330..380 mm "Wheel arch radius"
+  param cabin_w = 1180 mm in 1100..1240 mm "Cabin width"
+
+  // A soft hull with four swelling fenders, melted into one skin.
+  hull = sculpt([
+    limb([[0, -1360 mm, 470 mm], [0, -900 mm, 520 mm], [0, -300 mm, 545 mm], [0, 300 mm, 545 mm], [0, 900 mm, 545 mm], [0, 1330 mm, 515 mm]],
+      d: [[900 mm, 460 mm, 420 mm], [1120 mm, 500 mm, 560 mm], [1330 mm, 600 mm, 590 mm], [1360 mm, 600 mm, 590 mm], [1240 mm, 560 mm, 590 mm], [960 mm, 500 mm, 460 mm]]),
+    slab(polygon([[-1520 mm, 300 mm], [1500 mm, 300 mm], [1500 mm, 520 mm], [760 mm, 780 mm], [-420 mm, 780 mm], [-1500 mm, 560 mm]], corner: 120 mm), 1240 mm, on: yz, round: 260 mm),
+    limb([[590 mm, -1330 mm, 500 mm], [605 mm, -1010 mm, 545 mm], [590 mm, -560 mm, 455 mm], [570 mm, -200 mm, 400 mm]],
+      d: [[330 mm, 420 mm, 400 mm], [380 mm, 560 mm, 470 mm], [300 mm, 420 mm, 340 mm], [200 mm, 300 mm, 200 mm]], pair: true, blend: 90 mm),
+    limb([[585 mm, 520 mm, 450 mm], [610 mm, 1010 mm, 550 mm], [560 mm, 1330 mm, 520 mm]],
+      d: [[250 mm, 420 mm, 300 mm], [390 mm, 600 mm, 500 mm], [330 mm, 440 mm, 380 mm]], pair: true, blend: 100 mm),
+    limb([[590 mm, -560 mm, 350 mm], [600 mm, 0, 345 mm], [590 mm, 560 mm, 350 mm]], d: [[190 mm, 300 mm, 250 mm]], pair: true, blend: 120 mm),
+    raise(limb([[0, -1380 mm, 700 mm], [0, -500 mm, 860 mm]], d: [[60 mm, 120 mm, 260 mm]]), by: 14 mm, blend: 90 mm),
+    cut([
+      limb([[700 mm, -330 mm, 830 mm], [760 mm, -335 mm, 600 mm], [760 mm, -330 mm, 360 mm], [740 mm, -200 mm, 290 mm], [740 mm, 330 mm, 290 mm], [760 mm, 470 mm, 380 mm], [760 mm, 480 mm, 600 mm], [700 mm, 480 mm, 830 mm]], d: 15 mm, pair: true),
+      limb([[-470 mm, -470 mm, 860 mm], [-430 mm, -900 mm, 860 mm], [-330 mm, -1330 mm, 800 mm], [0, -1420 mm, 800 mm], [330 mm, -1330 mm, 800 mm], [430 mm, -900 mm, 860 mm], [470 mm, -470 mm, 860 mm]], d: 13 mm)
+    ], on_surface: 0, blend: 4 mm)
+  ], blend: 130 mm, detail: 9 mm)
+
+  // A level underside.
+  sketch floor_plan on xy(232 mm) { all = rect(2200 mm, 4000 mm) }
+  underside = cut(floor_plan, depth: 400 mm)
+
+  // Wheel openings, only as deep as the wheels need.
+  sketch arch_r on yz(1000 mm) { holes = repeat(circle(r: arch), at: [[-axle, 300 mm], [axle, 300 mm]]) }
+  wells_r = cut(arch_r, depth: 560 mm)
+  sketch arch_l on yz(-440 mm) { holes = repeat(circle(r: arch), at: [[-axle, 300 mm], [axle, 300 mm]]) }
+  wells_l = cut(arch_l, depth: 560 mm)
+
+  // The open cabin.
+  sketch cabin_plan on xy(1000 mm) { hole = rect(cabin_w, 940 mm, center: [0, 120 mm], corner: [170 mm, 170 mm, 150 mm, 150 mm]) }
+  cabin = cut(cabin_plan, depth: 690 mm)
+
+  // The air intake in the nose.
+  sketch mouth_plan on xz(1800 mm) { mouth = rect(520 mm, 120 mm, center: [0, 420 mm], corner: 58 mm) }
+  mouth = cut(mouth_plan, depth: 330 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

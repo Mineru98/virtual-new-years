@@ -1,0 +1,9 @@
+partdown 3
+part "Tail light" {
+  material "PMMA" (density: 1190 kg/m3)
+  color "#b3262a"
+  made by injection_mold
+  sketch lens_plan on xz { half = path([0, -40 mm], line([52 mm, -40 mm]), line([52 mm, 6 mm]), arc([0, 26 mm], through: [30 mm, 20 mm])) }
+  lens = revolve(lens_plan, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
