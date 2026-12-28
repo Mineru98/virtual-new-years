@@ -1,4 +1,4 @@
-import { CatmullRomCurve3, Color, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Quaternion, TubeGeometry, Vector3, type Object3D } from 'three';
+import { CatmullRomCurve3, Color, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Quaternion, TubeGeometry, Vector3, type Object3D } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ClipName } from '../../player/avatar';
 import { games, heart } from '../../ui/games';
@@ -33,12 +33,13 @@ export default async (area: Area): Promise<void> => {
   area.sail = { from: [-190, 0, 84], to: [-92, 0, 30], eye: [-50, 5, 30] };
 
   // 땅. 강이 마을을 가로질러 서쪽 바다로 나가고, 해는 강 끝의 바다로 진다.
-  const river = (x: number, z: number) => smoothstep(8.8, 7.2, Math.abs(z - 14 - 0.012 * Math.max(0, x - 42) ** 2));
+  const river = (x: number, z: number) => smoothstep(7.95, 6.1, Math.abs(z - 14 - 0.012 * Math.max(0, x - 42) ** 2));
   const sea = (x: number, z: number) => smoothstep(-52 - 5 * fbm(z / 17, 3, 2), -70, x);
   const trail = (z: number) => -27 + 2.2 * Math.sin(z / 5);
   const height = (x: number, z: number) => {
     const wild = 9 + 24 * fbm(x / 34, z / 34, 3);
-    const hills = Math.max(smoothstep(-36, -78, z), smoothstep(54, 98, x), 0.75 * smoothstep(48, 84, z)) * wild;
+    const bank = smoothstep(9, 34, Math.abs(z - 14 - 0.012 * Math.max(0, x - 42) ** 2));
+    const hills = Math.max(smoothstep(-36, -78, z), smoothstep(50, 98, x), 0.75 * smoothstep(48, 84, z)) * wild * (0.12 + 0.88 * bank);
     const garden = 3.8 * smoothstep(-8.5, -20, z) * smoothstep(-48, -40, x) * smoothstep(-9, -16, x);
     const wet = Math.max(river(x, z), sea(x, z));
     return (Y + hills + garden) * (1 - wet) - Math.max(2.2 * river(x, z), 4.5 * sea(x, z));
@@ -84,12 +85,12 @@ export default async (area: Area): Promise<void> => {
   for (const x of [29, 22.3, 15.6, 8.9, 2.6, -11.5, -18]) near.push([x, Y, -4.7, 0]);
   near.push([41.5, Y, 1.2, -Math.PI / 2], [41.5, Y, -5.4, -Math.PI / 2]);
   const far: [number, number, number, number][] = [];
-  for (let k = 0; k < 8; k++) far.push([-6 + k * 6.75, Y, 27.6 + (k % 3) * 0.3, Math.PI]);
+  for (const [x, z] of [[-5.6, 27.8], [1, 27.5], [10.4, 27.9], [17, 27.6], [27.4, 27.8]] as const) far.push([x, Y, z, Math.PI]);
   const paints = ['#ffffff', '#ffe2c4', '#f2f0dc'];
   paints.forEach((color, k) => {
     const house = recolor(node(town, 'hoian-house'), color);
-    area.many(house, near.filter((_, i) => i % 3 === k));
-    area.many(house, far.filter((_, i) => i % 3 === k), false);
+    // 해가 앞에서 비추어 그림자는 집 뒤로 떨어지므로 그리지 않는다.
+    area.many(house, [...near, ...far].filter((_, i) => i % 3 === k), false);
   });
   for (const [x, , z, turn] of near) area.box(x, z - (turn ? 0 : 0.35), 3.2, 2.62, turn);
 
@@ -124,14 +125,14 @@ export default async (area: Area): Promise<void> => {
   area.lamp(-15, 2.8, 8.4, { color: '#ff9f7c', power: 7, reach: 7 });
 
   // 강가의 꽃배와 물가에 늘어놓은 화분
-  const market: [number, number, number, number][] = [[21.6, 0, 8, Math.PI / 2], [13.4, 0, 8.1, -Math.PI / 2], [5.4, 0, 7.95, Math.PI / 2], [-3.2, 0, 8.05, -Math.PI / 2], [17, 0, 19.9, Math.PI / 2], [1.5, 0, 20, -Math.PI / 2]];
-  const moored = area.many(node(town, 'flower-boat'), market);
+  const market: [number, number, number, number][] = [[21.6, 0, 8, Math.PI / 2], [13.4, 0, 8.1, -Math.PI / 2], [5.4, 0, 7.95, Math.PI / 2], [-3.2, 0, 8.05, -Math.PI / 2], [12, 0, 19.9, Math.PI / 2]];
+  const moored = area.many(node(town, 'flower-boat'), market, false);
   const pots = new Shape().cone([0, 0, 0], 0.15, 0.2, 0.26, 9, () => '#a65b3b', 'stone');
-  pots.ball([0, 0.43, 0], 0.26, 0.78, (_, i) => (i % 4 ? '#ffffff' : '#a8c07a'), 'grass', 5, 9, 0.12);
+  for (let k = 0; k < 8; k++) pots.ball([Math.cos(k * 2.4) * 0.078 * Math.sqrt(k), 0.45 - 0.018 * k, Math.sin(k * 2.4) * 0.075 * Math.sqrt(k)], 0.095, 0.8, (up) => (up > -0.3 ? '#ffffff' : '#7d9a5a'), 'none', 3, 5, 0.1);
   const marigolds: { at: [number, number, number]; color: string }[] = [];
-  for (let k = 0; k < 58; k++) {
+  for (let k = 0; k < 50; k++) {
     const row = k % 2;
-    const x = 25 - Math.floor(k / 2) * 1.05;
+    const x = 25 - Math.floor(k / 2) * 1.2;
     if (Math.abs(x - 13.4) < 1.9 || Math.abs(x + 4) < 1.6) continue;
     marigolds.push({ at: [x + row * 0.4, Y, 5.72 - row * 0.5], color: ['#ffa51f', '#ffc93a', '#ff7a2c', '#f7577a'][(k * 7 + Math.floor(k / 5)) % 4] });
   }
@@ -139,20 +140,20 @@ export default async (area: Area): Promise<void> => {
   // 새해에 집집이 들이는 금귤나무와 복사꽃 가지
   const kumquat = new Shape().cone([0, 0, 0], 0.26, 0.36, 0.42, 10, () => '#3f6fa8', 'stone').cone([0, 0.4, 0], 0.045, 0.03, 0.5, 6, () => '#6b4d3a', 'bark');
   kumquat.cone([0, 0.72, 0], 0.52, 0.08, 1.15, 10, (_, side) => (side * 10) % 3 < 1 ? '#4f7f3a' : '#3f6d33', 'grass', 0.12);
-  for (let k = 0; k < 20; k++) kumquat.ball([Math.cos(k * 2.4) * (0.5 - k * 0.018), 0.85 + k * 0.047, Math.sin(k * 2.4) * (0.5 - k * 0.018)], 0.062, 1, () => '#ff9a26', 'none', 4, 6, 0);
+  for (let k = 0; k < 15; k++) kumquat.ball([Math.cos(k * 2.4) * (0.5 - k * 0.024), 0.85 + k * 0.062, Math.sin(k * 2.4) * (0.5 - k * 0.024)], 0.068, 1, () => '#ff9a26', 'none', 3, 5, 0);
   const peach = new Shape().cone([0, 0, 0], 0.2, 0.27, 0.5, 9, () => '#c9473a', 'stone');
-  for (let k = 0; k < 9; k++) {
+  for (let k = 0; k < 8; k++) {
     const a = k * 2.4;
-    for (let j = 1; j < 9; j++) {
-      const far = 0.07 * j * (0.5 + 0.5 * ((k * 5) % 3));
-      const at = [Math.cos(a) * far, 0.45 + j * 0.16, Math.sin(a) * far];
-      peach.box(at, [0.03, 0.17, 0.03], '#5b4034', 'bark', a);
-      if (j > 2) peach.ball([at[0] + 0.05 * Math.sin(j * 9), at[1], at[2] + 0.05 * Math.cos(j * 7)], 0.075, 0.8, (_, i) => (i % 3 ? '#ff9cbb' : '#ffd0dc'), 'none', 3, 6, 0.2);
+    for (let j = 1; j < 7; j++) {
+      const far = 0.095 * j * (0.45 + 0.4 * ((k * 5) % 3));
+      const at = [Math.cos(a) * far, 0.4 + j * 0.21, Math.sin(a) * far];
+      peach.cone(at, 0.02, 0.016, 0.24, 3, () => '#5b4034', 'bark');
+      if (j > 1) peach.ball([at[0] + 0.06 * Math.sin(j * 9 + k), at[1] + 0.1, at[2] + 0.06 * Math.cos(j * 7 + k)], 0.085, 0.8, (_, i) => (i % 3 ? '#ff9cbb' : '#ffd0dc'), 'none', 3, 5, 0.2);
     }
   }
   const trees = (z: number, xs: number[]): [number, number, number, number][] => xs.map((x) => [x, Y, z, x]);
-  area.many(kumquat.mesh(prop), [...trees(-1.75, [25.6, 19, 12.2, -14.8]), [-7.6, Y, -11.9, 0], [-1.3, Y, -12.4, 1], [-1.3, Y, -3.2, 2]]);
-  area.many(peach.mesh(prop), [...trees(-1.75, [32, 5.7, -8.5, -21.2]), [-7.7, Y, -4, 1], [-5.2, Y, -12.8, 3]]);
+  area.many(kumquat.mesh(prop), [...trees(-1.75, [25.6, 19, 12.2, -14.8]), [-7.6, Y, -11.9, 0], [-1.3, Y, -12.4, 1], [-1.3, Y, -3.2, 2]], false);
+  area.many(peach.mesh(prop), [...trees(-1.75, [32, 5.7, -8.5, -21.2]), [-7.7, Y, -4, 1], [-5.2, Y, -12.8, 3]], false);
   for (const [x, z] of [[-7.6, -11.9], [-1.3, -12.4], [-1.3, -3.2], [-7.7, -4], [-5.2, -12.8]] as const) area.post(x, z, 0.3);
 
   // 사람들. 볕을 가리는 뾰족한 잎 모자를 썼다.
@@ -160,9 +161,9 @@ export default async (area: Area): Promise<void> => {
   const shoppers: [number, number, number, number][] = [[20.6, Y, 4.3, 0.2], [21.7, Y, 4.5, -0.2], [17.4, Y, 1.2, 1.9], [18.3, Y, 0.8, -1.3], [9.4, Y, 4.4, 0.1], [8.4, Y, 4.2, 0.4], [4.4, Y, 0.4, 2.6], [5.3, Y, 0.2, -2.8], [-8.7, Y, 3.6, 0.9], [-7.9, Y, 4.2, -2.2], [-20.6, Y, 1.2, 1.2], [-21.4, Y, 3.8, 0.3]];
   crowd(area, shoppers, { coats: silk, seed: 31 });
   const sellers: [number, number, number, number][] = [[24.2, 0.1, 8, Math.PI], [10.8, 0.1, 8.1, Math.PI], [2.8, 0.1, 7.95, Math.PI], [-0.6, 0.1, 8.05, Math.PI]];
-  crowd(area, sellers, { coats: ['#6b4a3a', '#7a3f55', '#3f5f6b'], seed: 32 });
+  shadeless(crowd(area, sellers, { coats: ['#6b4a3a', '#7a3f55', '#3f5f6b'], seed: 32 }));
   const seated: [number, number, number, number][] = [[-41, Y - 0.05, 34.2, -1.4], [-40.2, Y - 0.05, 35, -1.7], [-37.6, Y - 0.05, 29, -1.5]];
-  crowd(area, seated, { pose: 'sit', coats: silk, seed: 33 });
+  shadeless(crowd(area, seated, { pose: 'sit', coats: silk, seed: 33 }));
   const straw = new Shape().cone([0, 0, 0], 0.36, 0.02, 0.25, 12, (up) => (up > 0.6 ? '#f2e2b8' : '#e4cf9c'), 'fabric').cone([0, 0.005, 0], 0.02, 0.36, 0.01, 12, () => '#b89f6c', 'fabric');
   const caps: [number, number, number, number, number][] = [];
   for (const [spots, seed, drop, every] of [[shoppers, 31, 0, 2], [sellers, 32, 0, 1], [seated, 33, 0.12, 2]] as const) {
@@ -173,11 +174,11 @@ export default async (area: Area): Promise<void> => {
       if (i % every === 0) caps.push([x, y + (1.32 - drop) * tall, z, turn, tall]);
     });
   }
-  area.many(straw.mesh(prop), caps);
+  area.many(straw.mesh(prop), caps, false);
 
   // 강을 오가는 나룻배
   const ferry = area.place(node(boats, 'long-boat'), 40, 0, 14);
-  ferry.add(crowd(area, [[0.33, 0, 1.3, 0], [-0.33, 0, 1.3, 0], [0.33, 0, -1.3, 0], [-0.33, 0, -1.3, 0]], { pose: 'sit', coats: silk, seed: 34 }));
+  ferry.add(shadeless(crowd(area, [[0.33, 0, 1.3, 0], [-0.33, 0, 1.3, 0], [0.33, 0, -1.3, 0]], { pose: 'sit', coats: silk, seed: 34 })));
 
   // 두 끝이 닿을 듯한 다리. 바다 쪽으로 휘어 있다.
   const [bx, bz] = BRIDGE;
@@ -213,7 +214,7 @@ export default async (area: Area): Promise<void> => {
   for (const [x, z, turn, size] of [[-43.4, 27.4, 2.6, 0.95], [-50.6, 37, 3.4, 1], [-40.6, 41.4, 2.9, 1.1], [-30, 33, 0.8, 1], [-24.6, 28, 2.2, 0.9], [-20, 37.4, 3.6, 1.05], [-33.4, 44.6, 1.2, 1.1], [-52, 45.4, 2.4, 1], [-46.6, -3.6, 3.3, 0.9], [-43.6, 3.6, 3, 0.85]] as const) coconut.push([x, Y - 0.1, z, turn, size]);
   for (const [x, z, size] of [[26, -11, 1.1], [18.6, -10.4, 1], [12, -11.6, 1.2], [5.6, -10.6, 1], [-9.4, -10.6, 1], [35, -4.6, 1], [36.2, -9.6, 1.15], [-4.4, -16, 1.1], [31, -12, 1]] as const) fan.push([x, Y - 0.05, z, x, size]);
   for (const [x, , z] of [...coconut, ...fan]) area.post(x, z, 0.28);
-  for (let k = 0; k < 70; k++) {
+  for (let k = 0; k < 24; k++) {
     const x = -46 + random() * 128;
     const z = random() < 0.5 ? -20 - random() * 46 : 34 + random() * 40;
     if (height(x, z) < 0.3 || height(x, z) > 20 || (z < 0 && x < -12 && z > -34) || (z > 0 && x < -13 && z < 48)) continue;
@@ -221,8 +222,7 @@ export default async (area: Area): Promise<void> => {
   }
   area.many(node(palms, 'palm-a'), coconut.slice(0, 10));
   area.many(node(palms, 'palm-a'), coconut.slice(10), false);
-  area.many(node(palms, 'palm-b'), fan.slice(0, 9));
-  area.many(node(palms, 'palm-b'), fan.slice(9), false);
+  area.many(node(palms, 'palm-b'), fan, false);
   const greens: [number, number, number, number, number][] = [];
   for (let k = 0; k < 90; k++) {
     const x = -92 + random() * 190;
@@ -230,8 +230,10 @@ export default async (area: Area): Promise<void> => {
     if (height(x, z) < 1) continue;
     greens.push([x, ground(x, z) - 0.3, z, random() * 6, 1 + random() * 1.1]);
   }
-  for (const [x, z, s] of [[-13, -14, 1], [-17.6, -13, 0.9], [-10.6, -22, 1.1], [-43.6, -16, 1.1], [-44.4, -27, 1.2], [0.6, -17.6, 1.2], [9, -18, 1.1], [21, -17, 1.2]] as const) greens.push([x, ground(x, z) - 0.1, z, x, s]);
-  area.many(roundTree(prop, ['#5f8a45', '#729a4d', '#4d763c']), greens, false);
+  const close: [number, number, number, number, number][] = [];
+  for (const [x, z, s] of [[-13, -14, 1], [-17.6, -13, 0.9], [-10.6, -22, 1.1], [-43.6, -16, 1.1], [-44.4, -27, 1.2], [0.6, -17.6, 1.2], [9, -18, 1.1], [21, -17, 1.2]] as const) close.push([x, ground(x, z) - 0.1, z, x, s]);
+  area.many(roundTree(prop, ['#5f8a45', '#729a4d', '#4d763c']), close);
+  area.many(farTree(prop, ['#5f8a45', '#729a4d', '#4d763c'], '#6b4d3a'), greens, false);
   area.many(node(palms, 'bougain'), [[32.6, Y, -5, 0, 1.2], [-21.9, Y, -3.4, 1.4, 1.1], [-0.9, Y + 0.1, -9.9, -1.5, 1], [-33, Y, -2.2, 0.3, 1], [37.4, Y, 5, 0.4, 1.1], [-11, Y, 24, 2, 1.1]]);
   area.many(bush(prop, ['#6b8f4a', '#7da356']), [[-31, Y, -4.6, 0, 1], [-23.4, Y, -7, 1, 1.1], [-22.8, ground(-22.8, -13), -13, 2, 1.2], [-31.6, ground(-31.6, -12.4), -12.4, 1, 1], [-18, Y, 24.6, 2, 1.2], [-26, Y, 40, 1, 1.3]]);
 
@@ -246,11 +248,11 @@ export default async (area: Area): Promise<void> => {
   // 꽃나무 언덕
   const hill = (x: number, z: number): [number, number, number] => [x, ground(x, z), z];
   const cherries: [number, number, number, number, number][] = [];
-  for (const [x, z, turn, size] of [[-31.6, -24.4, 0.4, 1.05], [-23, -25, 2.6, 1.1], [-34.8, -17.6, 4, 0.95], [-20.6, -18.4, 1.2, 1], [-27.6, -29, 3.2, 1.15], [-37.6, -26.6, 5, 1.1], [-17, -27, 0.2, 1.05], [-30.6, -10.6, 2, 0.8]] as const) {
+  for (const [x, z, turn, size] of [[-31.6, -24.4, 0.4, 1.05], [-23, -25, 2.6, 1.1], [-34.8, -17.6, 4, 0.95], [-20.6, -18.4, 1.2, 1], [-27.6, -29, 3.2, 1.15], [-30.6, -10.6, 2, 0.8]] as const) {
     cherries.push([...hill(x, z), turn, size]);
     area.post(x, z, 0.34);
   }
-  area.many(node(abroad, 'blossom-tree'), cherries);
+  area.many(node(abroad, 'blossom-tree'), cherries, false);
   const holder = area.place(undefined, 0, -50, 0);
   const sample = createBlossom(holder, area.stage.world.scale).children[0] as InstancedMesh;
   holder.removeFromParent();
@@ -267,7 +269,7 @@ export default async (area: Area): Promise<void> => {
   flowers.computeBoundingSphere();
   flowers.castShadow = true;
   area.group.add(flowers);
-  area.many(roundTree(prop, ['#f7b3c8', '#fbcad8', '#ee9cb8'], '#5b4438', 9), [[-45, 3.4, -34], [-34, 5, -38], [-22, 5.4, -40], [-12, 3, -36], [-41, 6, -44], [-28, 9, -48], [-8, 4, -30], [-15, 9, -48]].map(([x, , z], i) => [x, ground(x, z) - 0.2, z, i, 1.1 + 0.1 * (i % 3)] as const), false);
+  area.many(farTree(prop, ['#f7b3c8', '#fbcad8', '#ee9cb8'], '#5b4438'), [[-37.6, 0, -26.6], [-17, 0, -26], [-20, 0, -31], [-45, 3.4, -34], [-34, 5, -38], [-22, 5.4, -40], [-12, 3, -36], [-41, 6, -44], [-28, 9, -48], [-8, 4, -30], [-15, 9, -48]].map(([x, , z], i) => [x, ground(x, z) - 0.2, z, i, 1.1 + 0.1 * (i % 3)] as const), false);
   area.lamp(-26, ground(-26, -20) + 2.6, -19, { color: '#ffc1cf', power: 8, reach: 10 });
   area.lamp(-27.6, 2.8, -6, { color: '#ffb87a', power: 7, reach: 8 });
 
@@ -601,7 +603,6 @@ function swinging(area: Area, node: Object3D, spots: { at: Vector3; color: strin
     const mesh = new InstancedMesh(child.geometry, child.material, spots.length);
     spots.forEach(({ color }, i) => mesh.setColorAt(i, new Color(color)));
     mesh.frustumCulled = false;
-    mesh.castShadow = true;
     area.group.add(mesh);
     made.push({ mesh, base: child.matrixWorld.clone() });
   });
@@ -629,7 +630,20 @@ function scatter(area: Area, node: Mesh, spots: { at: [number, number, number]; 
     mesh.setMatrixAt(i, matrix);
     mesh.setColorAt(i, new Color(color));
   });
-  mesh.castShadow = mesh.receiveShadow = true;
+  mesh.receiveShadow = true;
   mesh.computeBoundingSphere();
   area.group.add(mesh);
+}
+
+/** 멀리 있는 나무. 가까이에서 볼 일이 없어서 모양이 단순하다. */
+function farTree(material: MeshStandardMaterial, colors: string[], trunk: string): Mesh {
+  const shape = new Shape().cone([0, 0, 0], 0.22, 0.14, 2.2, 5, () => trunk, 'bark');
+  for (const [x, y, z, r] of [[0, 3.7, 0, 1.25], [0.95, 3.1, 0.3, 1], [-0.7, 3.2, 0.7, 1.05], [-0.2, 3, -0.95, 1]]) shape.ball([x, y, z], r, 0.8, (_, i) => colors[i % colors.length], 'grass', 4, 6);
+  return shape.mesh(material);
+}
+
+/** 멀찍이 있는 사람들의 그림자를 그리지 않는다. */
+function shadeless(group: Group): Group {
+  for (const child of group.children) child.castShadow = false;
+  return group;
 }
