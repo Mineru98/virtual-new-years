@@ -81,6 +81,11 @@ export class Wheel implements Activity {
     return this.stage.world.landmarks.at('ferris', 0, 0, 2.6);
   }
 
+  onPartner(): void {
+    const { companion } = this.stage;
+    if (companion && this.seat !== null) companion.ride = WHEEL * 2 + (1 - this.seat);
+  }
+
   prompts(player: Vector3): Prompt[] {
     if (this.seat !== null) return [];
     const at = this.platform;

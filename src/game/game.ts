@@ -27,12 +27,28 @@ import type { World } from '../world/world';
 import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from './activity';
 import { Clock, clockText, times } from './clock';
 import { dates, placeNames } from './dates';
+import { Balloon } from './balloon';
+import { Beacon } from './beacon';
+import { Bell } from './bell';
+import { Campfire } from './campfire';
 import { Drive } from './drive';
+import { Farm } from './farm';
+import { Fortune } from './fortune';
 import { Hands } from './hands';
+import { Items } from './items';
+import { Kite } from './kite';
 import { Letters } from './letters';
+import { Meals } from './meals';
+import { Moments } from './moments';
 import { PhotoMode } from './photo-mode';
 import { Rest } from './rest';
+import { SkyShow } from './sky-show';
+import { Snowballs } from './snowballs';
+import { Stars } from './stars';
 import { Sunrise } from './sunrise';
+import { Waltz } from './waltz';
+import { Wheel } from './wheel';
+import { Yut } from './yut';
 
 type Mode = 'lobby' | 'walk' | 'photo' | 'sheet';
 
@@ -221,7 +237,29 @@ export class Game {
     const hands = new Hands(stage, (name, answer) => this.askHands(name, answer));
     const letters = new Letters(stage);
     const rest = new Rest(stage);
-    const activities: Activity[] = [drive, hands, rest, new Sunrise(stage, rest), letters];
+    const activities: Activity[] = [
+      drive,
+      new Wheel(stage),
+      new Balloon(stage),
+      hands,
+      rest,
+      new Sunrise(stage, rest),
+      new SkyShow(stage, rest),
+      new Campfire(stage, rest),
+      new Meals(stage, rest),
+      new Bell(stage),
+      new Yut(stage),
+      new Kite(stage),
+      new Farm(stage),
+      new Waltz(stage),
+      new Fortune(stage),
+      new Stars(stage),
+      new Beacon(stage),
+      letters,
+      new Snowballs(stage, () => this.hud.splat()),
+      new Moments(stage, hands),
+    ];
+    activities.push(new Items(stage, () => activities.reduce((found, activity) => found || (activity.item ?? 0), 0)));
     return { activities, drive, hands, letters, photo: new PhotoMode(stage, this.input), rest };
   }
 
@@ -257,6 +295,7 @@ export class Game {
       setClock: (minutes, rate = 0.1) => sync.updateWorld({ clock: { minutes, rate, at: Date.now() } }),
       say: (text) => this.hud.say(text),
       announce: (text, small) => this.hud.announce(text, small),
+      ask: (text, yes, no, answer) => this.hud.ask(text, yes, no, answer),
       hold: (clip) => {
         this.held = clip;
         this.heldFor = Infinity;
@@ -308,13 +347,13 @@ export class Game {
     if (!partner) {
       this.remote = null;
       if (this.sync) this.companion = this.companionFor(other(this.who));
-      this.play?.drive.onPartner();
+      for (const activity of this.play?.activities ?? []) activity.onPartner?.();
       return;
     }
     const isNew = !this.remote;
     const avatar = this.avatars[partner.who];
     if (this.remote?.avatar !== avatar) this.remote = new RemotePlayer(avatar, this.world.terrain);
-    this.play?.drive.onPartner();
+    for (const activity of this.play?.activities ?? []) activity.onPartner?.();
     if (!isNew) return;
     this.play?.hands.letGo();
     this.hud.say(`${partner.name} 님이 들어왔어요.`);
@@ -350,7 +389,7 @@ export class Game {
   /** 손잡기 요청을 보여 준다. 편지를 쓰는 중이면 방해하지 않고 알림만 띄운다. */
   private askHands(name: string, answer: (accepted: boolean) => void): void {
     const text = `${name} 님이 손을 내밀었어요.`;
-    if (this.mode === 'sheet' || this.play?.drive.riding) {
+    if (this.mode === 'sheet' || this.riding) {
       this.hud.say(text);
       answer(false);
       return;
@@ -370,6 +409,10 @@ export class Game {
     });
   }
 
+  private get riding(): boolean {
+    return this.play?.activities.some(({ ride }) => ride) === true;
+  }
+
   /** 하던 일을 멈추고 두 손을 비운다. */
   private dropEverything(): void {
     for (const activity of this.play?.activities ?? []) activity.stop?.();
@@ -382,7 +425,7 @@ export class Game {
   private joinPose({ at, heading, clip: name }: Together): void {
     const busy = this.held !== null && !(this.held.startsWith('heart') && !this.sync?.host);
     const clip = clipNames.find((candidate) => candidate === name);
-    if (busy || !clip || this.play?.drive.riding || (this.mode !== 'walk' && this.mode !== 'photo')) return;
+    if (busy || !clip || this.riding || (this.mode !== 'walk' && this.mode !== 'photo')) return;
     this.walkTo = { at: new Vector3(...at), heading };
     this.held = clip;
     this.heldFor = POSE_HOLD_SECONDS;
@@ -411,7 +454,8 @@ export class Game {
   private showMarks(): void {
     const { landmarks, terrain } = this.world;
     const spots = this.play?.rest.benches.map(({ seats }) => seats[0].clone().lerp(seats[1], 0.5)) ?? [];
-    spots.push(landmarks.at('mailbox', 0, 0, 0.6));
+    spots.push(landmarks.at('mailbox', 0, 0, 0.6), landmarks.at('belfry', 2.6, 0, 0), landmarks.at('yut', 0, 0, 0), landmarks.at('kite', 0, 0, 0), landmarks.at('ferris', 0, 0, 2.6), landmarks.at('balloon', 0, 0, 2.2));
+    for (const activity of this.play?.activities ?? []) spots.push(...(activity.spots ?? []).map((spot) => spot.clone()));
     for (const spot of spots) spot.y = terrain.heightAt(spot.x, spot.z);
     this.world.mark(spots);
   }
@@ -575,7 +619,8 @@ export class Game {
     this.updatePartner(dt);
     if (this.mode === 'lobby') this.car.pose(dt);
     for (const activity of this.play?.activities ?? []) activity.update(dt, time);
-    const riding = this.play?.drive.riding === true;
+    const riding = this.play?.activities.some(({ ride }) => ride) === true;
+    this.rig.frame = this.play?.activities.find(({ view }) => view)?.view ?? null;
     const focus = this.play?.activities.reduce<Vector3 | null>((found, activity) => found ?? activity.focus ?? null, null) ?? this.motion.position;
     this.rig.update(dt, focus, this.motion.heading, this.motion.speed, !riding && this.partner ? this.partner.position : null);
     this.world.update(dt, time, focus);

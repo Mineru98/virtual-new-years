@@ -1,4 +1,4 @@
-import { auldLangSyne, firstLight, frequency, seasideRoad, type Song } from './songs';
+import { auldLangSyne, firstLight, frequency, gazeboWaltz, seasideRoad, type Song } from './songs';
 
 type Surface = 'snow' | 'sand' | 'stone';
 
@@ -17,6 +17,8 @@ export class Sound {
   private fireGain!: GainNode;
   private timer = 0;
   private isMuted = false;
+  private wanted: Song | null = null;
+  private changed = false;
   private skateGain!: GainNode;
   private waves!: { gain: GainNode; filter: BiquadFilterNode };
   private engine!: { gain: GainNode; low: OscillatorNode; high: OscillatorNode; road: GainNode };
@@ -306,6 +308,12 @@ export class Sound {
     source.onended = () => envelope.disconnect();
   }
 
+  /** 정해진 곡을 바로 연주한다. null이면 원래 음악으로 돌아간다. */
+  play(name: 'waltz' | null): void {
+    this.wanted = name === 'waltz' ? gazeboWaltz : null;
+    this.changed = true;
+  }
+
   private playSongs(): void {
     const context = this.context as AudioContext;
     const songs = [firstLight, seasideRoad, auldLangSyne];
@@ -314,8 +322,18 @@ export class Sound {
     let bar = 0;
     let next = context.currentTime + 1.2;
     let barAt = next + (songs[0].pickup ?? 0) * songs[0].beat;
+    const begin = (at: number, coming: Song) => {
+      index = 0;
+      bar = 0;
+      next = at;
+      barAt = next + (coming.pickup ?? 0) * coming.beat;
+    };
     const step = () => {
-      const current: Song = songs[song % songs.length];
+      if (this.changed) {
+        this.changed = false;
+        begin(context.currentTime + (this.wanted ? 0.3 : 4), this.wanted ?? songs[song % songs.length]);
+      }
+      const current: Song = this.wanted ?? songs[song % songs.length];
       while (next < context.currentTime + LOOKAHEAD) {
         const [name, length] = current.melody[index];
         this.musicBox(frequency(name) * 2, next, 0.5);
@@ -326,12 +344,8 @@ export class Sound {
           bar++;
         }
         if (++index === current.melody.length) {
-          song++;
-          index = 0;
-          bar = 0;
-          next += PAUSE_BETWEEN_SONGS;
-          const coming = songs[song % songs.length];
-          barAt = next + (coming.pickup ?? 0) * coming.beat;
+          if (!this.wanted) song++;
+          begin(next + (this.wanted ? 0 : PAUSE_BETWEEN_SONGS), this.wanted ?? songs[song % songs.length]);
         }
       }
     };

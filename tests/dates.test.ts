@@ -14,6 +14,10 @@ describe('데이트 수첩', () => {
     }
   });
 
+  it('조사한 갈래가 모두 월드의 데이트와 이어진다', () => {
+    for (const course of book.courses) for (const kind of course.kinds) expect(tasteOf[kind], kind).toBeDefined();
+  });
+
   it('갈래에 연결한 데이트가 실제로 있다', () => {
     const ids = new Set(dates.map(({ id }) => id));
     for (const id of Object.values(tasteOf)) expect(ids).toContain(id);

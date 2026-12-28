@@ -53,6 +53,8 @@ export class Companion implements Buddy {
 
   /** 내 옆에 나타난다. */
   appear(): void {
+    this.ride = 0;
+    this.item = 0;
     this.position.set(this.me.position.x + Math.cos(this.me.heading) * SIDE, 0, this.me.position.z - Math.sin(this.me.heading) * SIDE);
     this.terrain.resolve(this.position, 0.3);
     this.position.y = this.terrain.heightAt(this.position.x, this.position.z);

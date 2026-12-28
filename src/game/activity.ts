@@ -5,7 +5,7 @@ import type { Together, WorldEvent, WorldState } from '../net/messages';
 import type { Sync } from '../net/sync';
 import type { Avatar, ClipName } from '../player/avatar';
 import type { Buddy, Companion } from '../player/buddy';
-import type { CameraRig } from '../player/camera-rig';
+import type { CameraRig, Shot } from '../player/camera-rig';
 import type { Input } from '../player/input';
 import type { Motion } from '../player/motion';
 import type { IconName } from '../ui/dom';
@@ -52,6 +52,8 @@ export interface Stage {
   readonly held: ClipName | null;
   /** 걷기 대신 정해진 동작을 유지한다. null이면 다시 걷는다. */
   hold(clip: ClipName | null): void;
+  /** 상대의 요청을 보여 주고 답을 받는다. */
+  ask(text: string, yes: string, no: string, answer: (accepted: boolean) => void): void;
   /** 상대의 옆자리로 가서 함께 포즈를 취한다. */
   join(pose: Together): void;
   /** 상대를 옆자리로 부른다. */
@@ -83,8 +85,14 @@ export interface Activity {
   readonly ride?: number;
   /** true이면 조이스틱을 놀거리에서 쓴다. 밀어도 걸어 나가지 않는다. */
   readonly steering?: boolean;
+  /** 놀거리가 정한 구도. 이동과 버튼은 그대로 쓸 수 있다. */
+  readonly view?: Shot | null;
+  /** 반짝임을 띄울 자리 */
+  readonly spots?: Vector3[];
   /** 카메라가 따라갈 곳. 없으면 내 캐릭터를 따라간다. */
   readonly focus?: Vector3 | null;
+  /** 상대가 들어오거나 나갔을 때 불린다. */
+  onPartner?(): void;
   update(dt: number, time: number): void;
   onEvent?(event: WorldEvent): void;
   onWorld?(world: WorldState, instant: boolean): void;

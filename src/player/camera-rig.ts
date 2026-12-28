@@ -31,6 +31,8 @@ export class CameraRig {
   pitch = -0.1;
   distance = 4.6;
   shot: Shot | null = null;
+  /** 놀거리가 정한 구도. shot이 있으면 shot을 먼저 쓴다. */
+  frame: Shot | null = null;
   chase: Chase | null = null;
   /** shot으로 옮겨 가는 빠르기 */
   pace = 3.2;
@@ -54,18 +56,19 @@ export class CameraRig {
   }
 
   update(dt: number, focus: Vector3, heading: number, speed: number, partner: Vector3 | null): void {
-    if (this.shot) {
-      this.goal.copy(this.shot.position);
-      this.goalTarget.copy(this.shot.target);
+    const shot = this.shot ?? this.frame;
+    if (shot) {
+      this.goal.copy(shot.position);
+      this.goalTarget.copy(shot.target);
     } else {
       this.follow(dt, focus, heading, speed, partner);
     }
     const { camera } = this.engine;
-    const ease = this.settled ? 1 - Math.exp(-(this.shot ? this.pace : this.chase ? 14 : 9) * dt) : 1;
+    const ease = this.settled ? 1 - Math.exp(-(shot ? this.pace : this.chase ? 14 : 9) * dt) : 1;
     this.settled = true;
     this.position.lerp(this.goal, ease);
     this.target.lerp(this.goalTarget, ease);
-    this.engine.widen += ((this.chase && !this.shot ? this.chase.widen : 0) - this.engine.widen) * (1 - Math.exp(-2.5 * dt));
+    this.engine.widen += ((this.chase && !shot ? this.chase.widen : 0) - this.engine.widen) * (1 - Math.exp(-2.5 * dt));
     camera.position.copy(this.position);
     camera.lookAt(this.target);
   }

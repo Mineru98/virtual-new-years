@@ -65,6 +65,24 @@ export const firstLight: Song = {
   bars: { length: 4, chords: chords(`${Am} | ${C} | ${F} | ${C} | ${Dm} | ${F} | ${Em} | ${Am} | ${F} | ${C} | ${Dm} | ${G} | ${F} | ${C} | ${G} | ${Am}`) },
 };
 
+/** 정자에서 춤출 때 흐르는 새 왈츠 */
+export const gazeboWaltz: Song = {
+  beat: 0.33,
+  melody: notes(`
+    G4:1 C5:1 E5:1 G5:2 E5:1 F5:1 E5:1 D5:1 G5:3
+    G4:1 B4:1 D5:1 F5:2 D5:1 E5:1 D5:1 C5:1 E5:3
+    G4:1 C5:1 E5:1 A5:2 G5:1 F5:1 E5:1 F5:1 A5:3
+    G5:1 E5:1 C5:1 D5:2 B4:1 C5:3 C5:3
+    A5:2 A5:1 C6:2 A5:1 G5:2 E5:1 G5:3
+    F5:2 F5:1 A5:2 F5:1 E5:2 C5:1 E5:3
+    A5:2 A5:1 C6:2 A5:1 G5:2 E5:1 C5:3
+    D5:1 E5:1 F5:1 G5:1 B4:1 D5:1 C5:3 C5:3`),
+  bars: {
+    length: 3,
+    chords: chords(`${C} | ${C} | ${G} | ${G} | ${G} | ${G} | ${C} | ${C} | ${C} | ${F} | ${F} | ${F} | ${C} | ${G} | ${C} | ${C} | ${F} | ${F} | ${C} | ${C} | ${Dm} | ${F} | ${C} | ${C} | ${F} | ${F} | ${C} | ${Am} | ${Dm} | ${G} | ${C} | ${C}`),
+  },
+};
+
 const SEMITONES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 export function frequency(name: string): number {

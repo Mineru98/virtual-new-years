@@ -43,6 +43,11 @@ export class Balloon implements Activity {
     return t < FLIGHT ? Math.max(0, t) : null;
   }
 
+  onPartner(): void {
+    const { companion } = this.stage;
+    if (companion && this.seat !== null) companion.ride = BALLOON * 2 + (1 - this.seat);
+  }
+
   prompts(player: Vector3): Prompt[] {
     if (this.seat !== null) return [];
     const distance = flatDistance(player, this.home);

@@ -46,7 +46,7 @@ export class Drive implements Activity {
   /** 상대가 들어오거나 나가면, 따라다니는 캐릭터가 빈 자리를 채운다. */
   onPartner(): void {
     const { companion } = this.stage;
-    if (companion) companion.ride = this.seat === null ? 0 : CAR * 2 + (1 - this.seat);
+    if (companion && this.seat !== null) companion.ride = CAR * 2 + (1 - this.seat);
   }
 
   stop(): void {

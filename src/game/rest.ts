@@ -18,6 +18,8 @@ export interface Bench {
   /** 앉아서 바라보는 방향. 없으면 앞을 본다. */
   view?: number;
   distance?: number;
+  /** 자리마다 바라보는 방향이 다를 때 쓴다. */
+  facing?: [number, number];
   /** 앉았을 때 한 번 보여 주는 말 */
   line?: string;
   stamp?: string;
@@ -97,7 +99,7 @@ export class Rest implements Activity {
     this.since = 0;
     this.stamped = false;
     const spot = bench.seats[seat];
-    motion.place(spot.x, spot.z, bench.heading);
+    motion.place(spot.x, spot.z, bench.facing?.[seat] ?? bench.heading);
     motion.position.y = spot.y;
     stage.hold('sit');
     this.focus = bench.seats[0].clone().lerp(bench.seats[1], 0.5);
@@ -105,7 +107,7 @@ export class Rest implements Activity {
     rig.pitch = -0.07;
     const tall = stage.engine.camera.aspect < 1;
     rig.chase = { distance: (bench.distance ?? 3.7) + (tall ? 0.7 : 0), height: 0.42, look: 1.12, turn: 0, widen: 0 };
-    companion?.strike({ at: bench.seats[1 - seat].toArray(), heading: bench.heading, clip: 'sit' });
+    companion?.strike({ at: bench.seats[1 - seat].toArray(), heading: bench.facing?.[1 - seat] ?? bench.heading, clip: 'sit' });
     if (bench.line) stage.say(bench.line);
   }
 
@@ -120,6 +122,7 @@ export class Rest implements Activity {
     // 의자 앞으로 한 걸음 나와서 선다.
     const spot = bench.seats[this.seat];
     stage.motion.place(spot.x + Math.sin(bench.heading) * 0.75, spot.z + Math.cos(bench.heading) * 0.75, bench.heading);
+    stage.world.terrain.resolve(stage.motion.position, 0.3);
     stage.hold(null);
   }
 

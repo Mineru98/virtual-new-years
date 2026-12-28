@@ -1,5 +1,6 @@
-import { Group, InstancedMesh, Matrix4, Mesh, Object3D, Quaternion, Vector3, type MeshStandardMaterial } from 'three';
+import { BoxGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Object3D, Quaternion, Vector3 } from 'three';
 import type { Assets } from '../core/assets';
+import { tune } from './air';
 import type { Lamp } from './night-lights';
 import { places } from './places';
 import { dress } from './props';
@@ -281,6 +282,16 @@ export class Landmarks {
     if (node) this.spots.get(where)?.add(node);
   }
 
+  /** 물건을 나무 받침 위에 올린다. */
+  private lift(name: 'soban', height: number): void {
+    const node = this.parts.get(name);
+    if (!node) return;
+    node.position.y += height;
+    const stand = new Mesh(new BoxGeometry(1.25, height, 0.95).translate(0, height / 2, 0), tune(new MeshStandardMaterial({ color: '#7a5636', roughness: 0.8 }), undefined, 'plain'));
+    stand.castShadow = stand.receiveShadow = true;
+    this.spots.get(name)?.add(stand);
+  }
+
   /** 같은 물건 여러 개를 한 번에 그린다. */
   many(name: string, spots: Spot[], shadow = true): InstancedMesh | null {
     let mesh: Mesh | null = null;
@@ -336,6 +347,7 @@ export class Landmarks {
         break;
       case 'table':
         this.put('soban', 'soban');
+        this.lift('soban', 0.34);
         this.put('yut-mat', 'yut');
         this.put('tea-table', 'tea');
         break;
