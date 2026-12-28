@@ -15,6 +15,7 @@ import { createIce, onPond } from './ice';
 import { Landmarks } from './landmarks';
 import { Landscape } from './landscape';
 import { NightLights } from './night-lights';
+import { createPavement } from './pavement';
 import { createPropMaterial, dress } from './props';
 import { createRoads } from './road';
 import { createSky } from './sky';
@@ -86,7 +87,7 @@ export class World {
     this.landmarks = new Landmarks(this.terrain, prop, cloth);
     this.decorate();
     this.group.add(this.fireworks.points, this.lanterns.mesh, this.lights.group, this.beam);
-    this.island = [this.landmarks.group, this.scenery, createIce(this.terrain), createBackdrop(), this.ground.group, createRoads(land, surfaces), this.flora.group, this.grass, createSea(heights)];
+    this.island = [this.landmarks.group, this.scenery, createIce(this.terrain), createBackdrop(), this.ground.group, createRoads(land, surfaces), createPavement(land, prop), this.flora.group, this.grass, createSea(heights)];
     this.group.add(...this.island, this.hearts.points, this.bursts.points, this.prints.mesh, createSky(pointScale), this.daylight.group);
     scene.add(this.group);
   }

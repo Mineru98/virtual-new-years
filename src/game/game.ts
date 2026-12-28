@@ -4,7 +4,7 @@ import type { Engine } from '../core/engine';
 import type { Sound } from '../core/sound';
 import { createInvite, inviteUrl, parseInvite, type Invite } from '../net/invite';
 import { openLink } from '../net/link';
-import type { LinkStatus, PoseData, Profile, Together, Who, WorldEvent } from '../net/messages';
+import { rideNames, type LinkStatus, type PoseData, type Profile, type Together, type Who, type WorldEvent } from '../net/messages';
 import { shareLink } from '../net/share';
 import { Sync } from '../net/sync';
 import type { Transport } from '../net/transport';
@@ -14,8 +14,10 @@ import { CameraRig, type Shot } from '../player/camera-rig';
 import { Input } from '../player/input';
 import { Motion, wrapAngle } from '../player/motion';
 import { RemotePlayer } from '../player/remote';
+import type { Area } from '../areas/area';
 import { areaAt, areas, isAreaId, type AreaId } from '../areas/catalog';
 import { Keeper } from '../areas/keeper';
+import { lands } from '../areas/lands';
 import { slotAt } from '../areas/slots';
 import { Car } from '../ride/car';
 import { prefersReducedMotion } from '../ui/dom';
@@ -24,13 +26,15 @@ import type { LobbyView } from '../ui/lobby';
 import { AREA, draw as drawMap, mapView } from '../ui/map';
 import type { MiniMark } from '../ui/minimap';
 import { notebook } from '../ui/notebook';
+import { areaGuide } from '../ui/area-guide';
+import { josa } from '../ui/josa';
 import { photoResult, PhotoView } from '../ui/photo';
 import { timePicker } from '../ui/sheets';
 import { coast, places, type PlaceName } from '../world/places';
 import type { World } from '../world/world';
 import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from './activity';
 import { Clock, clockText, times } from './clock';
-import { dates, placeNames } from './dates';
+import { dates, placeNames, type DatePlan } from './dates';
 import { Balloon } from './balloon';
 import { Beacon } from './beacon';
 import { Bell } from './bell';
@@ -50,6 +54,7 @@ import { SkyShow } from './sky-show';
 import { Snowballs } from './snowballs';
 import { Stars } from './stars';
 import { Sunrise } from './sunrise';
+import { Travel } from '../travel/travel';
 import { Waltz } from './waltz';
 import { Wheel } from './wheel';
 import { Yut } from './yut';
@@ -102,6 +107,7 @@ interface Play {
   photo: PhotoMode;
   rest: Rest;
   keeper: Keeper;
+  travel: Travel;
 }
 
 export class Game {
@@ -279,9 +285,10 @@ export class Game {
       new Moments(stage, hands),
     ];
     const keeper = new Keeper(stage, rest, (id) => void this.enterArea(id));
-    activities.push(keeper);
+    const travel = new Travel(stage, { shift: (id, place, text) => this.shift(id, place, text), prepare: (id) => keeper.open(id), done: (id) => this.done.has(id) });
+    activities.push(keeper, travel);
     activities.push(new Items(stage, () => this.acts.reduce((found, activity) => found || (activity.item ?? 0), 0)));
-    return { activities, drive, hands, letters, photo: new PhotoMode(stage, this.input), rest, keeper };
+    return { activities, drive, hands, letters, photo: new PhotoMode(stage, this.input), rest, keeper, travel };
   }
 
   /** 놀거리에 필요한 기능만 묶어서 넘긴다. 캐릭터와 상대는 바뀔 수 있으므로 getter로 읽는다. */
@@ -544,18 +551,24 @@ export class Game {
     result.querySelector<HTMLElement>('.primary')?.focus({ preventScroll: true });
   }
 
+  private closeSheet: (() => void) | null = null;
+
   private openSheet(build: (close: () => void) => HTMLElement): boolean {
-    if (this.mode !== 'walk') return false;
+    // 비행기가 뜨는 동안처럼 장면을 보여 줄 때는 열지 않는다.
+    if (this.mode !== 'walk' || (this.play?.travel.ride ?? 0) > 0) return false;
     const opener = document.activeElement;
     let open = true;
-    const element = build(() => {
+    const close = () => {
       if (!open) return;
       open = false;
+      this.closeSheet = null;
       this.mode = 'walk';
       this.input.canMove = true;
       this.swapView(element, this.hud.element);
       this.hud.restoreFocus(opener);
-    });
+    };
+    const element = build(close);
+    this.closeSheet = close;
     this.mode = 'sheet';
     this.input.reset();
     this.input.canMove = false;
@@ -584,9 +597,61 @@ export class Game {
         done: this.done,
         onGo: (date) => {
           close();
-          if (isAreaId(date.place)) void this.enterArea(date.place);
-          else this.travel(date.place, true);
-          this.hud.say(date.how);
+          this.goTo(date);
+        },
+        onClose: close,
+      }),
+    );
+  }
+
+  /** 수첩에서 고른 데이트를 하러 간다. */
+  private goTo(date: DatePlan): void {
+    const here = this.world.area?.info;
+    const { place } = date;
+    if (here && here.id === place) {
+      this.hop(date.id);
+      this.hud.say(date.how);
+      return;
+    }
+    if (here?.kind === 'land' && (!isAreaId(place) || areas[place].kind === 'room')) {
+      this.offerHome();
+      return;
+    }
+    if (isAreaId(place)) void this.enterArea(place);
+    else this.travel(place, true);
+    if (!isAreaId(place) || areas[place].kind === 'room') this.hud.say(date.how);
+  }
+
+  /** 같은 곳 안에서 놀거리 앞으로 간다. */
+  private hop(id: string): void {
+    const at = this.world.area?.activities.map(({ named }) => named?.get(id)).find(Boolean);
+    if (!at) return;
+    this.dropEverything();
+    this.input.canMove = false;
+    this.hud.curtain(() => this.stand(at.x, at.z, this.motion.heading));
+  }
+
+  private offerHome(): void {
+    this.hud.ask('우리 섬에서 할 수 있어요. 비행기를 타고 돌아갈까요?', '돌아가기', '더 있기', (yes) => yes && this.play?.travel.propose('island', 'plane'));
+  }
+
+  /** 방이나 다른 나라 안에서 펼치는 지도 */
+  private openGuide(area: Area): void {
+    const room = area.info.kind === 'room';
+    this.openSheet((close) =>
+      areaGuide({
+        area,
+        me: this.motion.position,
+        done: this.done,
+        exit: room ? '밖으로 나가기' : '비행기 타고 우리 섬으로 돌아가기',
+        onGo: (date) => {
+          close();
+          this.goTo(date);
+        },
+        onExit: () => {
+          close();
+          if (room) this.leaveArea();
+          else this.play?.travel.propose('island', 'plane');
         },
         onClose: close,
       }),
@@ -594,6 +659,11 @@ export class Game {
   }
 
   private openMap(): void {
+    const { area } = this.world;
+    if (area) {
+      if (area.info.kind !== 'ride') this.openGuide(area);
+      return;
+    }
     const finished = new Set((Object.keys(places) as PlaceName[]).filter((place) => dates.some((date) => date.place === place) && dates.every((date) => date.place !== place || this.done.has(date.id))));
     this.openSheet((close) =>
       mapView({
@@ -622,7 +692,15 @@ export class Game {
   /** 건물 안으로 들어간다. 처음이면 그 방을 내려받는 동안 화면을 가린다. */
   private async enterArea(id: AreaId, tell = true): Promise<void> {
     const { play, world } = this;
-    if (!play || this.mode !== 'walk' || !this.input.canMove) return;
+    if (areas[id].kind !== 'room') {
+      this.offerTrip(id);
+      return;
+    }
+    if (world.area?.info.kind === 'land') {
+      this.offerHome();
+      return;
+    }
+    if (!play || play.travel.travelling || this.mode !== 'walk' || !this.input.canMove) return;
     const hand = play.hands.role !== null;
     this.dropEverything();
     this.input.canMove = false;
@@ -644,6 +722,30 @@ export class Game {
       this.input.canMove = true;
     }
     lift();
+  }
+
+  /** 다른 나라는 바로 옮겨 가지 않고 비행기나 배를 타고 간다. */
+  private offerTrip(id: AreaId): void {
+    const by = lands[id]?.by[0] ?? 'plane';
+    if (this.play?.travel.travelling) return;
+    this.hud.ask(`${josa(areas[id].name, '은/는')} 비행기를 타고 가요. 지금 떠날까요?`, '떠나기', '나중에', (yes) => yes && this.play?.travel.propose(id, by));
+  }
+
+  /** 화면을 가린 동안 다른 곳으로 옮긴다. 여행의 장면을 이을 때 쓴다. */
+  private async shift(id: AreaId | null, place: (area: Area | null) => [number, number, number], text: string): Promise<Area | null> {
+    const { play, world } = this;
+    const lift = await this.hud.cover(text);
+    this.closeSheet?.();
+    this.dropEverything();
+    const area = id && play ? await play.keeper.open(id) : null;
+    world.enter(area);
+    const [x, z, heading] = place(area);
+    const at = area ? area.at(x, 0, z) : new Vector3(x, 0, z);
+    const side = this.who === 'a' ? 0.35 : -0.35;
+    this.stand(at.x + side * Math.cos(heading), at.z - side * Math.sin(heading), heading);
+    await this.engine.warm();
+    lift();
+    return area;
   }
 
   /** 건물 밖의 문 앞으로 나온다. */
@@ -691,13 +793,21 @@ export class Game {
       this.theirSlot = theirs;
       this.showPartner();
       const id = areaAt(theirs);
-      if (first && theirs !== mine && mine === -1 && id && areas[id].kind === 'room') this.askTravel(`area:${id}`, false);
+      if (first && theirs !== mine && mine === -1 && id) {
+        if (areas[id].kind === 'room') this.askTravel(`area:${id}`, false);
+        else if (areas[id].kind === 'land') this.hud.ask(`${this.sync?.partner?.name ?? '상대'} 님은 지금 ${areas[id].name}에 있어요. 비행기로 따라갈까요?`, '따라가기', '나중에', (yes) => yes && this.play?.travel.start(id, 'plane', false));
+      }
     }
     return theirs === mine;
   }
 
   /** 먼 곳으로 바로 옮겨 간다. 함께 다니던 캐릭터도 따라온다. */
   private travel(place: PlaceName, tell: boolean): void {
+    if (this.play?.travel.travelling) return;
+    if (this.world.area?.info.kind === 'land') {
+      this.offerHome();
+      return;
+    }
     this.dropEverything();
     this.input.canMove = false;
     this.hud.curtain(() => {
@@ -746,6 +856,8 @@ export class Game {
     this.hud.setClock(clockText(this.clock.minutes));
     if (!this.world.area) this.watchPlace();
     if (this.mode === 'walk') this.updatePrompt();
+    const { ride } = this.play?.travel ?? { ride: 0 };
+    this.hud.minimap.element.hidden = ride > 0 || this.world.area?.info.kind === 'ride';
     if (this.hud.minimap.due(dt)) this.drawMinimap(time);
   }
 
@@ -835,7 +947,10 @@ export class Game {
     const buddy = this.remote ?? this.companion;
     if (!buddy) return;
     buddy.update(dt);
-    buddy.avatar.group.visible = buddy.active && this.watchPartner();
+    const travel = this.play?.travel;
+    const aboard = rideNames[buddy.ride >> 1] === 'trip';
+    buddy.avatar.group.visible = buddy.active && this.watchPartner() && !travel?.unseen && (!aboard || travel?.travelling === true);
+    this.avatars[this.who].group.visible = !travel?.unseen;
     if (buddy.ride === 0) this.leavePrints('partner', buddy.position, buddy.heading, buddy.speed, dt);
   }
 
@@ -944,6 +1059,6 @@ export class Game {
   /** 화면 캡처와 자동 테스트에서만 사용한다. */
   get debug() {
     const { mode, motion, rig, sync, play, remote, companion, car, input, clock } = this;
-    return { mode, motion, rig, sync, play, remote, companion, car, input, clock, startPhoto: () => this.startPhoto(), travel: (place: PlaceName) => this.travel(place, true), enter: (id: AreaId) => this.enterArea(id), leave: () => this.leaveArea(), acts: this.acts };
+    return { mode, motion, rig, sync, play, remote, companion, car, input, clock, startPhoto: () => this.startPhoto(), travel: (place: PlaceName) => this.travel(place, true), enter: (id: AreaId) => this.enterArea(id), leave: () => this.leaveArea(), visit: (id: AreaId) => this.shift(id, (area) => area?.arrive as [number, number, number], ''), acts: this.acts };
   }
 }

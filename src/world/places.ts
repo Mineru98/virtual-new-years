@@ -13,6 +13,9 @@ export interface Pad {
   bare?: number;
 }
 
+/** 활주로의 가운데 선과 양 끝 */
+export const RUNWAY = { x: -68, north: -184, south: -48, y: 3 };
+
 export const places = {
   /** 처음 들어오는 모래사장 앞 주차 자리 */
   start: { x: 46, z: 14 },
@@ -49,7 +52,9 @@ export const pads: Pad[] = [
   { ...places.town, r: 47, soft: 12, bare: 0.35 },
   { ...places.garden, r: 19, soft: 12, bare: 0.3 },
   { ...places.temple, r: 17, soft: 18, bare: 0.35 },
-  { ...places.airport, r: 34, soft: 14, bare: 0.2 },
+  { ...places.airport, r: 34, soft: 14, h: 3, bare: 0.2 },
+  // 활주로 자리를 평평하게 고른다.
+  ...[-176, -156, -136, -116, -96, -76, -56].map((z) => ({ x: RUNWAY.x, z, r: 15, soft: 12, h: 3 })),
   { ...places.plaza, r: 24, soft: 18, bare: 0.45 },
 ];
 
@@ -65,6 +70,12 @@ export const clearings: [number, number, number][] = [
   [places.lighthouse.x - 16, places.lighthouse.z + 6, 9],
   [places.camp.x - 3, places.camp.z + 3, 11],
   [places.observatory.x + 3, places.observatory.z + 4, 11],
+  [places.town.x, places.town.z - 24, 30],
+  [places.town.x, places.town.z + 22, 32],
+  [places.garden.x, places.garden.z, 18],
+  [places.temple.x, places.temple.z + 2, 14],
+  [places.airport.x, places.airport.z, 32],
+  ...[-176, -156, -136, -116, -96, -76, -56].map((z): [number, number, number] => [RUNWAY.x, z, 14]),
 ];
 
 /** 섬을 한 바퀴 도는 길 */

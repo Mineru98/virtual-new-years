@@ -46,6 +46,8 @@ const list = {
   sydney: land(35, '호주 시드니'),
   pacific: land(36, '하와이와 괌'),
   california: land(37, '샌프란시스코'),
+  cabin: { kind: 'ride' as const, slot: 38, name: '비행기 안' },
+  deck: { kind: 'ride' as const, slot: 39, name: '여객선 갑판' },
 };
 
 export type AreaId = keyof typeof list;
@@ -55,7 +57,7 @@ export const areaIds = Object.keys(list) as AreaId[];
 export const areas = list as Record<AreaId, Omit<AreaInfo, 'id'> & { door?: Door }>;
 
 /** 방과 나라의 코드는 처음 갈 때 내려받는다. */
-const builders = import.meta.glob<{ default: Build }>(['./rooms/*.ts', './lands/*.ts']);
+const builders = import.meta.glob<{ default: Build }>(['./rooms/*.ts', './lands/*.ts', './rides/*.ts']);
 
 const path = (id: AreaId): string => `./${areas[id].kind}s/${id}.ts`;
 

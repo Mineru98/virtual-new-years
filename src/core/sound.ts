@@ -20,6 +20,7 @@ export class Sound {
   private wanted: Song | null = null;
   private changed = false;
   private skateGain!: GainNode;
+  private jet!: { gain: GainNode; filter: BiquadFilterNode };
   private waves!: { gain: GainNode; filter: BiquadFilterNode };
   private engine!: { gain: GainNode; low: OscillatorNode; high: OscillatorNode; road: GainNode };
 
@@ -44,6 +45,7 @@ export class Sound {
     this.startWind();
     this.fireGain = this.startFire();
     this.skateGain = this.startSkate();
+    this.jet = this.loop('lowpass', 420, 0);
     this.waves = this.startWaves();
     this.engine = this.startEngine();
     document.addEventListener('visibilitychange', () => {
@@ -110,6 +112,13 @@ export class Sound {
 
   setSkating(speed: number): void {
     if (this.context) this.skateGain.gain.setTargetAtTime(Math.min(0.09, speed * 0.02), this.context.currentTime, 0.12);
+  }
+
+  /** 비행기나 배의 낮고 넓은 소리. 0에서 1 사이이다. */
+  setJet(level: number): void {
+    if (!this.context) return;
+    this.jet.gain.gain.setTargetAtTime(level * 0.26, this.context.currentTime, 0.4);
+    this.jet.filter.frequency.setTargetAtTime(260 + level * 520, this.context.currentTime, 0.4);
   }
 
   setFire(closeness: number): void {

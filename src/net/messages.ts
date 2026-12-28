@@ -24,7 +24,7 @@ export type WorldState = {
 export type Letter = { text: string; at: number };
 
 /** 무엇을 타고 있는지. 자리는 0이 운전석 또는 왼쪽이다. */
-export const rideNames = ['none', 'car', 'wheel', 'balloon'] as const;
+export const rideNames = ['none', 'car', 'wheel', 'balloon', 'trip', 'train', 'cable', 'carousel', 'boat', 'sled', 'other'] as const;
 export type RideName = (typeof rideNames)[number];
 
 /** [x, z, 방향, 동작 번호, 손에 든 물건 번호, 탈것 번호 * 2 + 자리] */
@@ -53,6 +53,8 @@ export type WorldEvent =
   | { type: 'countdown'; at: number }
   | { type: 'yut'; throw: number; turn: number }
   | { type: 'show'; name: string }
+  /** 다른 나라로 떠나는 여행. ask로 함께 가자고 묻고, yes나 go를 받으면 두 화면에서 같은 장면이 시작된다. */
+  | { type: 'trip'; step: 'ask' | 'yes' | 'no' | 'go' | 'skip'; to: string; by: 'plane' | 'ship' }
   /** step이 -1이면 자리를 잡았고, -2이면 그만두었다. note는 창에서 고른 결과이다. */
   | { type: 'doing'; id: string; step: number; note?: string };
 

@@ -91,6 +91,8 @@ export interface Activity {
   readonly view?: Shot | null;
   /** 반짝임을 띄울 자리 */
   readonly spots?: Vector3[];
+  /** 데이트 수첩의 이름과 그 자리. 안내 지도에 번호로 표시한다. */
+  readonly named?: ReadonlyMap<string, Vector3>;
   /** 카메라가 따라갈 곳. 없으면 내 캐릭터를 따라간다. */
   readonly focus?: Vector3 | null;
   /** 상대가 들어오거나 나갔을 때 불린다. */

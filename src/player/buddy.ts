@@ -20,8 +20,11 @@ export interface Buddy {
   update(dt: number): void;
 }
 
-/** 탈것에서 하는 동작. 열기구에서는 서 있는다. */
-export const rideClip = (ride: number): ClipName => (rideNames[ride >> 1] === 'balloon' ? 'idle' : 'sit');
+/** 탈것에서 하는 동작. 열기구에서는 서 있고, 비행기나 배에는 걸어서 오른다. */
+export const rideClip = (ride: number): ClipName => {
+  const name = rideNames[ride >> 1];
+  return name === 'balloon' ? 'idle' : name === 'trip' ? 'walk' : 'sit';
+};
 
 const NEAR = 1.5;
 const FAR = 2.7;

@@ -1,11 +1,12 @@
-import { BufferAttribute, BufferGeometry, CanvasTexture, Color, DataTexture, DataUtils, Group, HalfFloatType, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, RedFormat, Scene, ShaderMaterial, SRGBColorSpace, Vector3, type Material, type Object3D } from 'three';
+import { BackSide, BoxGeometry, BufferAttribute, BufferGeometry, Color, DataTexture, DataUtils, Group, HalfFloatType, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, Quaternion, RedFormat, Scene, ShaderMaterial, Vector3, type Material, type Object3D } from 'three';
 import type { Activity, Stage } from '../game/activity';
 import type { Bench, Rest } from '../game/rest';
-import { air, tune } from '../world/air';
+import { air } from '../world/air';
 import type { Indoor } from '../world/daylight';
 import { createFire, createMotes, createSmoke } from '../world/effects';
 import type { Lamp } from '../world/night-lights';
 import { dress } from '../world/props';
+import { createBoard, createSign, type Board, type BoardOptions, type Draw, type SignOptions } from '../world/sign';
 import { createDome } from '../world/sky';
 import { surface } from '../world/surfaces';
 import { Terrain, type Land } from '../world/terrain';
@@ -49,20 +50,6 @@ export interface GroundOptions {
   sea?: boolean;
 }
 
-export interface SignOptions {
-  width: number;
-  height: number;
-  color?: string;
-  back?: string | null;
-  /** 글자 높이가 판 높이에서 차지하는 비율 */
-  size?: number;
-  font?: string;
-  /** 스스로 빛나는 간판 */
-  glow?: boolean;
-}
-
-const TITLE = "'Gowun Batang', 'Nanum Myeongjo', serif";
-const PIXELS = 160;
 /** 카메라가 벽 밖으로 나갈 수 있는 거리(m) */
 const OUTSIDE = 0.9;
 
@@ -106,6 +93,13 @@ export class Area {
   cage: readonly (readonly [number, number, number, number, number])[] = [];
   /** 걸어 다닐 수 있는 네모들. 비어 있으면 어디든 갈 수 있다. */
   walk: readonly Rect[] = [];
+  /** 다른 나라에 닿는 비행기와 배의 길. eye에서 바라본다. */
+  flight: { from: Point; to: Point; eye: Point } = { from: [-170, 74, 90], to: [120, 12, -70], eye: [-8, 7, 66] };
+  sail: { from: Point; to: Point; eye: Point } | null = null;
+  /** 돌아가는 비행기나 배를 타는 자리 */
+  gate: Point | null = null;
+  /** 모델에 빛을 구워 두지 않은 방에서, 두 사람을 비추는 천장, 벽, 바닥의 빛 */
+  shell: { top: string; side: string; floor: string } | null = null;
   /** 미니맵에 그리는 그림과 그 범위 */
   sketch: { canvas: HTMLCanvasElement; rect: Rect } | null = null;
   /** 바깥에서 눈이 쌓인 정도와 얼음 위인지 */
@@ -113,6 +107,8 @@ export class Area {
   ice: (x: number, z: number) => boolean = () => false;
   /** 파도 소리의 크기. 0에서 1 사이이다. */
   waves = 0;
+  /** 다른 나라에 닿는 시각(분). 둘이 함께 왔거나 혼자이면 이 시각으로 맞춘다. */
+  hour: number | null = null;
   /** 바닥을 밟을 때 나는 소리 */
   floor: 'stone' | 'snow' | 'sand' = 'stone';
   private readonly origin: Vector3;
@@ -251,46 +247,13 @@ export class Area {
   }
 
   /** 글자를 적은 판. 앞면이 +z를 본다. */
-  sign(text: string, { width, height, color = '#fff6e6', back = null, size = 0.62, font = TITLE, glow = false }: SignOptions): Mesh {
-    return this.canvas(width, height, (context, w, h) => {
-      if (back) {
-        context.fillStyle = back;
-        context.fillRect(0, 0, w, h);
-      }
-      context.fillStyle = color;
-      context.textAlign = 'center';
-      context.textBaseline = 'middle';
-      const lines = text.split('\n');
-      let pixels = (h / lines.length) * size;
-      context.font = `${pixels}px ${font}`;
-      const widest = Math.max(...lines.map((line) => context.measureText(line).width));
-      if (widest > w * 0.92) {
-        pixels *= (w * 0.92) / widest;
-        context.font = `${pixels}px ${font}`;
-      }
-      lines.forEach((line, i) => context.fillText(line, w / 2, (h * (i + 0.5)) / lines.length + pixels * 0.04));
-    }, { glow, clear: back === null }).mesh;
+  sign(text: string, options: SignOptions): Mesh {
+    return createSign(text, options);
   }
 
   /** 그림을 그려서 붙이는 판. redraw로 다시 그린다. 앞면이 +z를 본다. */
-  canvas(width: number, height: number, draw: (context: CanvasRenderingContext2D, w: number, h: number) => void, { glow = false, clear = false, detail = PIXELS } = {}): { mesh: Mesh; redraw: (draw: (context: CanvasRenderingContext2D, w: number, h: number) => void) => void } {
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.min(1024, Math.round(width * detail));
-    canvas.height = Math.min(1024, Math.round(height * detail));
-    const context = canvas.getContext('2d') as CanvasRenderingContext2D;
-    const texture = new CanvasTexture(canvas);
-    texture.colorSpace = SRGBColorSpace;
-    texture.anisotropy = 4;
-    const redraw = (paint: typeof draw) => {
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      paint(context, canvas.width, canvas.height);
-      texture.needsUpdate = true;
-    };
-    redraw(draw);
-    const material = glow ? new MeshBasicMaterial({ map: texture, transparent: clear, toneMapped: false }) : tune(new MeshStandardMaterial({ map: texture, transparent: clear, roughness: 0.75 }), undefined, 'plain');
-    // 글꼴이 늦게 도착하면 다시 그린다.
-    void document.fonts?.ready.then(() => redraw(draw));
-    return { mesh: new Mesh(new PlaneGeometry(width, height), material), redraw };
+  canvas(width: number, height: number, draw: Draw, options: BoardOptions = {}): Board {
+    return createBoard(width, height, draw, options);
   }
 
   // 바닥과 벽
@@ -386,6 +349,14 @@ export class Area {
     return mesh;
   }
 
+  /** 땅 없이 깊은 바다만 펼친다. 배 위의 장면에 쓴다. */
+  openSea(depth = 9): void {
+    const half = new Uint16Array(4).fill(DataUtils.toHalfFloat(-depth));
+    const texture = new DataTexture(half, 2, 2, RedFormat, HalfFloatType);
+    texture.needsUpdate = true;
+    this.effects.add(createWater({ heights: texture, west: this.origin.x, north: this.origin.z, columns: 1, rows: 1, cell: 1, x: this.origin.x, z: this.origin.z, reach: 3600 }));
+  }
+
   // 놀거리와 효과
 
   /** 단계를 따라가며 함께 하는 놀거리를 더한다. */
@@ -463,6 +434,7 @@ export class Area {
     const scene = new Scene();
     scene.add(createDome());
     this.group.updateMatrixWorld(true);
+    if (this.shell) scene.add(softBox(this.shell, 0.35 + 0.65 * indoor.lamps, this.at(0, 1.4, 0)));
     this.group.traverse((node) => {
       if (!(node instanceof Mesh) || !node.geometry.hasAttribute('_light')) return;
       const copy = new Mesh(node.geometry, probeMaterial());
@@ -521,6 +493,14 @@ export class Area {
       });
     }
   }
+}
+
+/** 빛을 구워 두지 않은 방에서 둘레의 빛을 대신하는 상자 */
+function softBox({ top, side, floor }: { top: string; side: string; floor: string }, level: number, at: Vector3): Mesh {
+  const box = new Mesh(new BoxGeometry(6, 3, 6), [side, side, top, floor, side, side].map((color) => new MeshBasicMaterial({ color: new Color(color).multiplyScalar(level), side: BackSide, transparent: true, opacity: 0.86, toneMapped: false })));
+  box.position.copy(at);
+  box.updateMatrixWorld(true);
+  return box;
 }
 
 const toByte = (value: number): number => Math.round(Math.max(0, Math.min(1, value)) * 255);

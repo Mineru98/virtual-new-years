@@ -60,6 +60,8 @@ const islandDates: DatePlan[] = [
   { id: 'waltz', title: '정자에서 왈츠', place: 'plaza', how: '전구가 켜진 정자 가운데에서 춤을 춰요.' },
   { id: 'lanterns', title: '천등 한꺼번에 띄우기', place: 'plaza', how: '광장 가운데에서 천등 여든 개를 띄워요.' },
   { id: 'ice', title: '얼음 성 구경하기', place: 'plaza', how: '얼음 성 앞의 얼음 의자에 앉아요. 밤에 불이 켜져요.' },
+  { id: 'flight', title: '비행기 타고 떠나기', place: 'airport', how: '공항에서 갈 곳을 고르고 둘이 나란히 앉아 날아가요.' },
+  { id: 'voyage', title: '배 타고 떠나기', place: 'harbor', how: '항구의 매표소에서 표를 사고 갑판에서 바다를 봐요.' },
   { id: 'blossom', title: '한겨울의 벚꽃', place: 'plaza', how: '광장의 벚나무 아래에 함께 서 있어요.' },
 ];
 

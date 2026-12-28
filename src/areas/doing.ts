@@ -101,6 +101,10 @@ export class Doings implements Activity {
     return this.list.map(({ at: [x, y, z] }) => this.area.at(x, y, z));
   }
 
+  get named(): Map<string, Vector3> {
+    return new Map(this.list.map(({ id, at }) => [id, this.area.at(...at)]));
+  }
+
   get active(): Doing | null {
     return this.now?.doing ?? null;
   }
@@ -305,7 +309,7 @@ export class Doings implements Activity {
   }
 }
 
-function cue({ sound }: Stage, name: Cue): void {
+export function cue({ sound }: Stage, name: Cue): void {
   switch (name) {
     case 'tick':
       sound.tick(1.2);

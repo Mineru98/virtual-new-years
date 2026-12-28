@@ -3,6 +3,7 @@ import { flatDistance, type Activity, type Prompt, type Stage } from '../game/ac
 import type { Rest } from '../game/rest';
 import { Area } from './area';
 import { areaIds, areas, isOpen, loadBuild, type AreaId } from './catalog';
+import { pools } from './decor';
 
 /** 다녀온 곳을 이만큼까지 메모리에 남겨 둔다. */
 const KEEP = 3;
@@ -71,6 +72,7 @@ export class Keeper implements Activity {
         throw error;
       }
       area.shine();
+      if (area.info.kind === 'land') pools(area);
       return area;
     })();
     this.made.set(id, making);

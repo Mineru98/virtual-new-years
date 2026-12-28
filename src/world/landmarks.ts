@@ -1,13 +1,15 @@
 import { BoxGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Object3D, Quaternion, Vector3 } from 'three';
+import { isOpen } from '../areas/catalog';
 import type { Assets } from '../core/assets';
 import { tune } from './air';
+import { createSign } from './sign';
 import type { Lamp } from './night-lights';
-import { places } from './places';
+import { places, RUNWAY } from './places';
 import { dress } from './props';
 import type { Terrain } from './terrain';
 
 /** 3D Builds에서 만든 모델의 파일. 들어온 뒤에 차례로 내려받는다. */
-const FILES = ['hanok', 'belfry', 'ferris', 'market', 'table', 'spa', 'balloon', 'farm', 'abroad', 'lighthouse', 'observatory'] as const;
+const FILES = ['hanok', 'belfry', 'ferris', 'market', 'table', 'spa', 'balloon', 'farm', 'abroad', 'lighthouse', 'observatory', 'airport', 'plane', 'port', 'ship'] as const;
 type File = (typeof FILES)[number];
 
 /** 안으로 들어갈 수 있는 건물의 너비와 깊이(m). 원점은 앞면 아래의 가운데이고, 건물은 뒤(-z)로 뻗는다. */
@@ -89,9 +91,19 @@ export const layout = {
   greenhouse: near('garden', -4, 0, E),
   eatery: near('harbor', -7, 14, N),
   temple: near('temple', 0, -3, S),
+  /** 공항과 여객선 터미널 */
+  terminal: near('airport', 12, 0, E),
+  plane: near('airport', -10, -4, S),
+  windsock: near('airport', -16, 26, 0.6),
+  office: near('harbor', 9, -19, S),
+  pier: [89, 178, E],
+  ship: [91.15, 168.9, E],
 } satisfies Record<string, Spot>;
 
 export type LayoutName = keyof typeof layout;
+
+/** 땅이 아니라 물의 높이를 기준으로 놓는 것 */
+const afloat: Partial<Record<LayoutName, number>> = { pier: 1.65, ship: 0 };
 
 /** 벤치. 바다나 불을 바라보고 놓는다. */
 export const benches: Spot[] = [
@@ -182,7 +194,7 @@ export class Landmarks {
     for (const name of Object.keys(layout) as LayoutName[]) {
       const [x, z, heading, up = 0] = layout[name];
       const group = new Group();
-      group.position.set(x, terrain.land.heightAt(x, z) + up, z);
+      group.position.set(x, afloat[name] ?? terrain.land.heightAt(x, z) + up, z);
       group.rotation.y = heading;
       // 말판이 잘 보이도록 멍석은 조금 크게 깐다.
       if (name === 'yut') group.scale.setScalar(1.5);
@@ -267,7 +279,24 @@ export class Landmarks {
     post('brazier', 0, 0, 0.42);
     post('bonfire', 0, 0, 0.55);
     post('signpost', 0, 0, 0.12);
-    for (const name of Object.keys(buildings) as (keyof typeof buildings)[]) box(name, 0, -buildings[name][1] / 2 - 0.1, buildings[name][0] / 2, buildings[name][1] / 2 - 0.1);
+    // 공항은 가운데로 걸어서 지나갈 수 있다.
+    deck('terminal', 0, 0.5, 8.4, 5.1, 0.15);
+    for (const z of [-4, 4]) for (const x of [-4.3, 4.3]) box('terminal', x, z, 3.3, 0.14);
+    for (const x of [-7.5, 7.5]) box('terminal', x, 0, 0.14, 4);
+    box('terminal', 3.2, -2.2, 1.05, 0.4);
+    box('terminal', -4, -1.8, 1.1, 0.35);
+    post('terminal', 9.55, -1.6, 1.5);
+    for (const x of [-5.4, 5.4]) post('terminal', x, 4.95, 0.22);
+    for (const x of [-1.75, 1.75]) post('terminal', x, 5.2, 0.16);
+    box('plane', 0, 0, 1.7, 9.6);
+    box('plane', 3.4, 6.22, 1.7, 0.6);
+    post('windsock', 0, 0, 0.12);
+    box('office', 0, 0, 4.6, 3.1);
+    deck('office', 0, 0.3, 4.75, 4.3, 0.15);
+    deck('pier', 0, 0, 2.5, 13, 0.9);
+    for (const x of [-2.45, 2.45]) box('pier', x, 0, 0.12, 13);
+    box('pier', 0, 13.1, 2.5, 0.12);
+    for (const name of (Object.keys(buildings) as (keyof typeof buildings)[]).filter(isOpen)) box(name, 0, -buildings[name][1] / 2 - 0.1, buildings[name][0] / 2, buildings[name][1] / 2 - 0.1);
     for (const [x, z, heading] of fences) terrain.add([{ type: 'box', x, z, hx: 1.2, hz: 0.1, ry: heading }]);
     for (const [x, z] of [...lamps, ...lanterns, ...stoneLanterns]) terrain.add([{ type: 'circle', x, z, r: 0.18 }]);
     for (const [x, z, heading] of [...benches, ...seatsAround]) terrain.add([{ type: 'box', x: x - Math.sin(heading) * 0.12, z: z - Math.cos(heading) * 0.12, hx: 0.75, hz: 0.16, ry: heading }]);
@@ -318,7 +347,7 @@ export class Landmarks {
     );
     // 건물의 겉모습은 파일 하나에 하나씩 있다.
     await Promise.all(
-      (Object.keys(buildings) as LayoutName[]).filter((name) => assets.has(`front-${name}.glb`)).map(async (name) => {
+      (Object.keys(buildings) as (keyof typeof buildings)[]).filter((name) => isOpen(name) && assets.has(`front-${name}.glb`)).map(async (name) => {
         const { scene } = await assets.model(`front-${name}.glb`);
         dress({ scene }, this.material);
         this.spots.get(name)?.add(scene);
@@ -326,9 +355,25 @@ export class Landmarks {
     );
   }
 
-  private put(name: string, where: LayoutName): void {
+  /** at은 그 자리에서 조금 옮겨 놓을 때 쓰는 [x, y, z, 방향] */
+  private put(name: string, where: LayoutName, at?: [number, number, number, number?]): void {
     const node = this.parts.get(name);
-    if (node) this.spots.get(where)?.add(node);
+    if (!node) return;
+    if (!at) {
+      this.spots.get(where)?.add(node);
+      return;
+    }
+    const holder = new Group();
+    holder.position.set(at[0], at[1], at[2]);
+    holder.rotation.y = at[3] ?? 0;
+    holder.add(node);
+    this.spots.get(where)?.add(holder);
+  }
+
+  private sign(text: string, where: LayoutName, [x, y, z]: [number, number, number], width: number, height: number, back = '#fff6e3', color = '#2a3350'): void {
+    const board = createSign(text, { width, height, back, color, size: 0.6 });
+    board.position.set(x, y, z);
+    this.spots.get(where)?.add(board);
   }
 
   /** 물건을 나무 받침 위에 올린다. */
@@ -426,6 +471,30 @@ export class Landmarks {
         break;
       case 'lighthouse':
         this.put('lighthouse', 'lighthouse');
+        break;
+      case 'airport':
+        this.sign('둘만의 새해 공항', 'terminal', [0, 3.07, 5.31], 3.24, 0.48);
+        this.put('airport', 'terminal');
+        this.put('gate-desk', 'terminal', [3.2, 0.15, -2.2]);
+        this.put('lounge-seat', 'terminal', [-4, 0.15, -1.8, Math.PI]);
+        this.put('departure-board', 'terminal', [0, 4.28, -1]);
+        this.put('suitcase', 'terminal', [1.9, 0.15, -1.1, 0.5]);
+        this.put('windsock', 'windsock');
+        this.many('runway-light', Array.from({ length: 24 }, (_, i): Spot => [RUNWAY.x + (i % 2 ? 9 : -9), RUNWAY.north + 4 + Math.floor(i / 2) * 11.6, 0]), false);
+        break;
+      case 'plane': {
+        for (const part of ['plane', 'plane-gear', 'plane-stairs', 'plane-fan']) this.put(part, 'plane');
+        break;
+      }
+      case 'port':
+        this.sign('여객선 타는 곳', 'office', [0, 2.74, 4.62], 2.24, 0.44);
+        this.sign('표 사는 곳', 'office', [-2.68, 2.47, 3.08], 1.3, 0.24);
+        this.put('pier', 'pier');
+        this.put('port-office', 'office');
+        this.put('lifebuoy', 'pier', [-2.32, 1.55, 3.2, Math.PI / 2]);
+        break;
+      case 'ship':
+        for (const part of ['ship', 'ship-gate-l', 'ship-gate-r']) this.put(part, 'ship');
         break;
       case 'observatory':
         this.put('observatory', 'dome');

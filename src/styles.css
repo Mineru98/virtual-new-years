@@ -1293,6 +1293,61 @@ input.wish {
   }
 }
 
+.area-map {
+  display: block;
+  height: auto;
+  max-height: 46dvh;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+}
+
+/* 출발 안내판 */
+.departures {
+  display: grid;
+  gap: 8px;
+  max-height: 58dvh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.departures button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #22304f;
+  color: #fff3dd;
+  text-align: left;
+}
+
+.departures b {
+  font-family: var(--title);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.departures .when {
+  align-self: center;
+  color: #ffc27d;
+  font-variant-numeric: tabular-nums;
+}
+
+.departures .what {
+  grid-column: 1 / -1;
+  font-size: 15px;
+}
+
+.departures .count {
+  grid-column: 1 / -1;
+  color: #b9c3dc;
+  font-size: 13.5px;
+}
+
 /* 놀거리의 작은 놀이 */
 .swatch {
   display: inline-block;
