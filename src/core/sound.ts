@@ -1,6 +1,6 @@
-import { frequency, jingleBells, silentNight, type Song } from './songs';
+import { auldLangSyne, firstLight, frequency, seasideRoad, type Song } from './songs';
 
-type Surface = 'snow' | 'ice';
+type Surface = 'snow' | 'sand' | 'stone';
 
 const LOOKAHEAD = 0.6;
 const PAUSE_BETWEEN_SONGS = 9;
@@ -18,6 +18,8 @@ export class Sound {
   private timer = 0;
   private isMuted = false;
   private skateGain!: GainNode;
+  private waves!: { gain: GainNode; filter: BiquadFilterNode };
+  private engine!: { gain: GainNode; low: OscillatorNode; high: OscillatorNode; road: GainNode };
 
   /** 모바일 브라우저는 사용자가 화면을 누른 뒤에만 소리를 허용한다. */
   unlock(): void {
@@ -40,6 +42,8 @@ export class Sound {
     this.startWind();
     this.fireGain = this.startFire();
     this.skateGain = this.startSkate();
+    this.waves = this.startWaves();
+    this.engine = this.startEngine();
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) void context.suspend();
       else void context.resume();
@@ -57,15 +61,49 @@ export class Sound {
   }
 
   footstep(surface: Surface, strength: number): void {
-    if (surface === 'ice') return;
-    const context = this.context;
+    const { context } = this;
     if (!context) return;
     const now = context.currentTime;
-    // 눈이 눌리는 소리: 짧은 잡음 두 번
-    for (const [delay, level] of [[0, 1], [0.055, 0.6]] as const) {
-      const pitch = 1500 + Math.random() * 900;
-      this.burst(now + delay, 0.075, pitch, 0.9, 0.1 * strength * level);
+    if (surface === 'stone') {
+      this.burst(now, 0.045, 620 + Math.random() * 160, 1.6, 0.16 * strength);
+      return;
     }
+    // 눈이나 모래가 눌리는 소리: 짧은 잡음 두 번
+    const [low, level] = surface === 'snow' ? [1500, 0.1] : [820, 0.085];
+    for (const [delay, part] of [[0, 1], [0.055, 0.6]] as const) this.burst(now + delay, 0.08, low + Math.random() * 700, 0.9, level * strength * part);
+  }
+
+  /** 바다에 가까울수록 파도 소리가 커진다. */
+  setWaves(closeness: number): void {
+    if (this.context) this.waves.gain.gain.setTargetAtTime(closeness * 0.2, this.context.currentTime, 0.5);
+  }
+
+  /** 자동차 엔진과 바퀴 소리. speed는 m/s이다. */
+  setEngine(speed: number, running: boolean, near = 1): void {
+    const { context } = this;
+    if (!context) return;
+    const now = context.currentTime;
+    // 기어를 바꾸듯 소리의 높이가 올라갔다가 내려온다.
+    const gear = speed < 5 ? speed / 5 : speed < 10 ? 0.35 + ((speed - 5) / 5) * 0.6 : 0.5 + ((speed - 10) / 7) * 0.5;
+    const pitch = 42 + gear * 48;
+    this.engine.low.frequency.setTargetAtTime(pitch, now, 0.09);
+    this.engine.high.frequency.setTargetAtTime(pitch * 2.01, now, 0.09);
+    this.engine.gain.gain.setTargetAtTime(running ? (0.05 + gear * 0.05) * near : 0, now, 0.12);
+    this.engine.road.gain.setTargetAtTime(running ? Math.min(0.11, speed * 0.0085) * near : 0, now, 0.15);
+  }
+
+  horn(): void {
+    for (const [pitch, level] of [[392, 0.16], [494, 0.14]] as const) this.tone(pitch, level, 0.34, 'square', 900);
+  }
+
+  door(): void {
+    if (!this.context) return;
+    this.burst(this.context.currentTime, 0.07, 240, 1.2, 0.5);
+    this.burst(this.context.currentTime + 0.05, 0.05, 900, 2, 0.16);
+  }
+
+  thud(strength: number): void {
+    if (this.context) this.burst(this.context.currentTime, 0.18, 150, 0.8, 0.7 * strength);
   }
 
   setSkating(speed: number): void {
@@ -118,6 +156,29 @@ export class Sound {
     return node;
   }
 
+  /** 짧게 이어지는 소리 */
+  private tone(pitch: number, level: number, length: number, type: OscillatorType, cut: number): void {
+    const { context } = this;
+    if (!context || context.state !== 'running') return;
+    const start = context.currentTime;
+    const envelope = this.gain(0, this.master);
+    const filter = context.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = cut;
+    filter.connect(envelope);
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(level, start + 0.02);
+    envelope.gain.setValueAtTime(level, start + length - 0.05);
+    envelope.gain.linearRampToValueAtTime(0, start + length);
+    const source = context.createOscillator();
+    source.type = type;
+    source.frequency.value = pitch;
+    source.connect(filter);
+    source.start(start);
+    source.stop(start + length);
+    source.onended = () => envelope.disconnect();
+  }
+
   private chime(pitch: number, level: number, decay: number, delay: number, output: AudioNode = this.master): void {
     const context = this.context;
     if (!context || context.state !== 'running') return;
@@ -155,12 +216,12 @@ export class Sound {
 
   private playSongs(): void {
     const context = this.context as AudioContext;
-    const songs = [silentNight, jingleBells];
+    const songs = [firstLight, seasideRoad, auldLangSyne];
     let song = 0;
     let index = 0;
     let bar = 0;
     let next = context.currentTime + 1.2;
-    let barAt = next;
+    let barAt = next + (songs[0].pickup ?? 0) * songs[0].beat;
     const step = () => {
       const current: Song = songs[song % songs.length];
       while (next < context.currentTime + LOOKAHEAD) {
@@ -177,7 +238,8 @@ export class Sound {
           index = 0;
           bar = 0;
           next += PAUSE_BETWEEN_SONGS;
-          barAt = next;
+          const coming = songs[song % songs.length];
+          barAt = next + (coming.pickup ?? 0) * coming.beat;
         }
       }
     };
@@ -219,6 +281,48 @@ export class Sound {
     swell.gain.value = 0.022;
     slow.connect(swell).connect(gain.gain);
     slow.start();
+  }
+
+  /** 밀려왔다가 물러가는 파도 */
+  private startWaves(): { gain: GainNode; filter: BiquadFilterNode } {
+    const context = this.context as AudioContext;
+    const { gain, filter } = this.loop('lowpass', 700, 0);
+    const swell = this.gain(1, gain);
+    filter.disconnect();
+    filter.connect(swell);
+    for (const [speed, depth] of [[0.11, 0.42], [0.067, 0.3]]) {
+      const slow = context.createOscillator();
+      slow.frequency.value = speed;
+      slow.connect(this.gainTo(depth, swell.gain));
+      slow.connect(this.gainTo(depth * 620, filter.frequency));
+      slow.start();
+    }
+    return { gain, filter };
+  }
+
+  private gainTo(value: number, target: AudioParam): GainNode {
+    const node = (this.context as AudioContext).createGain();
+    node.gain.value = value;
+    node.connect(target);
+    return node;
+  }
+
+  private startEngine(): { gain: GainNode; low: OscillatorNode; high: OscillatorNode; road: GainNode } {
+    const context = this.context as AudioContext;
+    const gain = this.gain(0, this.master);
+    const filter = context.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 320;
+    filter.connect(gain);
+    const low = context.createOscillator();
+    low.type = 'sawtooth';
+    low.connect(filter);
+    const high = context.createOscillator();
+    high.type = 'triangle';
+    high.connect(filter);
+    low.start();
+    high.start();
+    return { gain, low, high, road: this.loop('bandpass', 520, 0).gain };
   }
 
   private startSkate(): GainNode {

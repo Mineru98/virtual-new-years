@@ -25,8 +25,10 @@ export class Assets {
     return texture;
   }
 
-  async init(): Promise<void> {
-    this.manifest = await this.fetchJson<Record<string, number>>('manifest.json');
+  /** first에 적은 파일만 진행률에 넣는다. */
+  async init(first: string[]): Promise<void> {
+    const sizes = await this.fetchJson<Record<string, number>>('manifest.json');
+    this.manifest = Object.fromEntries(first.map((file) => [file, sizes[file] ?? 0]));
   }
 
   url(file: string): string {
@@ -36,10 +38,6 @@ export class Assets {
   /** 직접 불러온 파일이 끝났다고 알린다. */
   done(file: string): void {
     this.report(file, this.manifest[file]);
-  }
-
-  has(file: string): boolean {
-    return file in this.manifest;
   }
 
   async model(file: string): Promise<GLTF> {
@@ -61,6 +59,7 @@ export class Assets {
   }
 
   private report(file: string, bytes: number): void {
+    if (!(file in this.manifest)) return;
     this.loaded.set(file, Math.min(bytes, this.manifest[file] ?? bytes));
     const total = Object.values(this.manifest).reduce((sum, size) => sum + size, 0);
     const done = [...this.loaded.values()].reduce((sum, size) => sum + size, 0);

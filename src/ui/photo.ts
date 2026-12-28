@@ -27,7 +27,7 @@ export class PhotoView {
     this.element = h(
       'div',
       { class: 'photo' },
-      h('button', { type: 'button', class: 'round leave', onclick: actions.onClose, attrs: { 'aria-label': '마을로 돌아가기' } }, icon('back')),
+      h('button', { type: 'button', class: 'round leave', onclick: actions.onClose, attrs: { 'aria-label': '돌아가기' } }, icon('back')),
       this.frame,
       h(
         'div',
@@ -50,7 +50,7 @@ export class PhotoView {
 /** 찍은 사진을 보여 주고 저장이나 공유로 이어 준다. */
 export function photoResult(image: Blob, onClose: () => void): HTMLElement {
   const url = URL.createObjectURL(image);
-  const file = new File([image], `christmas-${Date.now()}.jpg`, { type: image.type });
+  const file = new File([image], `newyear-${Date.now()}.jpg`, { type: image.type });
   const close = () => {
     URL.revokeObjectURL(url);
     onClose();

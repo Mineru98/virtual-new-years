@@ -9,18 +9,22 @@ interface SheetOptions {
   body: HTMLElement;
   /** 아래쪽 버튼. 없으면 닫기만 표시한다. */
   action?: { label: string; run: () => void };
+  /** 아래쪽 버튼 옆의 작은 버튼 */
+  other?: { label: string; run: () => void } | null;
+  wide?: boolean;
   onClose: () => void;
 }
 
-/** 끈으로 매단 선물 꼬리표 모양의 창 */
-function sheet({ title, body, action, onClose }: SheetOptions): HTMLElement {
+/** 한지로 만든 창 */
+export function sheet({ title, body, action, other, wide, onClose }: SheetOptions): HTMLElement {
   const element = h(
     'div',
-    { class: 'sheet', attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': title } },
+    { class: wide ? 'sheet wide' : 'sheet', attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': title } },
     h('div', { class: 'paper' }, h('h2', {}, title), body),
     h(
       'div',
       { class: 'sheet-actions' },
+      other && h('button', { type: 'button', class: 'secondary', onclick: other.run }, other.label),
       action && h('button', { type: 'button', class: 'primary', onclick: action.run }, action.label),
       h('button', { type: 'button', class: 'round', onclick: onClose, attrs: { 'aria-label': '닫기' } }, icon('close')),
     ),
@@ -63,26 +67,52 @@ export function letterReader({ name, letters, start, onShow, onReply, onClose }:
   return sheet({ title: `${name}에게서 온 편지`, body, action: { label: '답장 쓰기', run: onReply }, onClose });
 }
 
-/** onClose에는 쓰던 글을 넘겨서 다시 열었을 때 이어 쓸 수 있게 한다. */
-export function letterWriter(name: string, draft: string, onSend: (text: string) => void, onClose: (draft: string) => void): HTMLElement {
-  const input = h('textarea', { class: 'handwriting', maxLength: LETTER_LIMIT, value: draft, placeholder: '하고 싶은 말을 적어 보세요', attrs: { 'aria-label': '편지 내용' } });
+interface WriterOptions {
+  name: string;
+  draft: string;
+  onSend: (text: string) => void;
+  /** 받은 편지 다시 읽기. 받은 편지가 없으면 null이다. */
+  onPast: ((draft: string) => void) | null;
+  /** 쓰던 글을 넘겨서 다시 열었을 때 이어 쓸 수 있게 한다. */
+  onClose: (draft: string) => void;
+}
+
+export function letterWriter({ name, draft, onSend, onPast, onClose }: WriterOptions): HTMLElement {
+  const input = h('textarea', { class: 'handwriting', maxLength: LETTER_LIMIT, value: draft, placeholder: '새해에 하고 싶은 말을 적어 보세요', attrs: { 'aria-label': '편지 내용' } });
   const send = () => {
     const text = input.value.trim();
     if (text) onSend(text);
     else input.focus();
   };
-  return sheet({ title: `${name}에게 쓰는 편지`, body: input, action: { label: '선물 상자에 넣기', run: send }, onClose: () => onClose(input.value) });
+  return sheet({
+    title: `${name}에게 쓰는 편지`,
+    body: input,
+    action: { label: '우체통에 넣기', run: send },
+    other: onPast && { label: '받은 편지', run: () => onPast(input.value) },
+    onClose: () => onClose(input.value),
+  });
 }
 
-export function wishWriter(onRelease: (wish: string) => void, onClose: () => void): HTMLElement {
-  const input = h('input', { type: 'text', class: 'handwriting wish', maxLength: WISH_LIMIT, enterKeyHint: 'done', placeholder: '소원을 적어 보세요', attrs: { 'aria-label': '소원', autocomplete: 'off' } });
+/** 소원을 한 줄 적는다. */
+export function wishWriter(title: string, label: string, onDone: (wish: string) => void, onClose: () => void): HTMLElement {
+  const input = h('input', { type: 'text', class: 'handwriting wish', maxLength: WISH_LIMIT, enterKeyHint: 'done', placeholder: '새해 소원을 적어 보세요', attrs: { 'aria-label': '소원', autocomplete: 'off' } });
   const release = () => {
     const wish = input.value.trim();
-    if (wish) onRelease(wish);
+    if (wish) onDone(wish);
     else input.focus();
   };
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.isComposing) release();
   });
-  return sheet({ title: '소원 등불', body: input, action: { label: '등불 띄우기', run: release }, onClose });
+  return sheet({ title, body: input, action: { label, run: release }, onClose });
+}
+
+/** 하늘의 시각을 고른다. */
+export function timePicker(times: readonly { name: string; at: number; note: string }[], now: string, onPick: (at: number) => void, onClose: () => void): HTMLElement {
+  const body = h(
+    'ul',
+    { class: 'choices' },
+    ...times.map(({ name, at, note }) => h('li', {}, h('button', { type: 'button', onclick: () => onPick(at) }, h('b', {}, name), h('span', {}, note)))),
+  );
+  return sheet({ title: `지금은 ${now}`, body, onClose });
 }

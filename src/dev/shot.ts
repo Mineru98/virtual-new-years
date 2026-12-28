@@ -9,7 +9,7 @@ import { World } from '../world/world';
 /** 자동 캡처용 화면. 위치와 시각을 지정해서 한 장면만 그린다. */
 const engine = new Engine(document.querySelector('#stage') as HTMLCanvasElement, detectQuality());
 const assets = new Assets(engine.renderer);
-await assets.init();
+await assets.init([]);
 const [world, a, b] = await Promise.all([World.load(engine, assets), assets.model('character-a.glb'), assets.model('character-b.glb')]);
 const people = [new Avatar(a), new Avatar(b)];
 engine.scene.add(...people.map(({ group }) => group));

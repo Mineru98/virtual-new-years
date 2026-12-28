@@ -32,7 +32,7 @@ interface Saved {
 const LETTERS_KEPT = 20;
 
 /** 처음 들어온 날의 월드. 해가 뜨기 27분 전에서 시작하고 1초에 6초씩 흐른다. */
-export const freshWorld = (): WorldState => ({ clock: { minutes: 7 * 60 + 4, rate: 0.1, at: Date.now() }, car: [41, 20, Math.PI], stamps: [], beacon: false });
+export const freshWorld = (): WorldState => ({ clock: { minutes: 7 * 60 + 14, rate: 0.1, at: Date.now() }, car: [52, 21, 2.7], stamps: [], beacon: false });
 
 const other = (who: Who): Who => (who === 'a' ? 'b' : 'a');
 

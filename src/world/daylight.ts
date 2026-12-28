@@ -14,8 +14,11 @@ const HANDOVER = -9;
 /** 새해 첫 해가 뜨는 시각(분) */
 export const SUNRISE = 7 * 60 + 31;
 
-/** 시각(분)에 맞는 해의 고도(도). 해는 12분에 약 2.2도씩 떠오른다. */
-export const elevationAt = (minutes: number): number => clamp((minutes - SUNRISE) * 0.185, -20, 24);
+/** 해가 지는 시각(분) */
+export const SUNSET = 17 * 60 + 24;
+
+/** 시각(분)에 맞는 해의 고도(도). 해는 12분에 약 2.2도씩 떠오르고, 저녁에는 거꾸로 내려간다. */
+export const elevationAt = (minutes: number): number => clamp(Math.min(minutes - SUNRISE, SUNSET - minutes) * 0.185, -20, 24);
 
 /** 시각에 따라 하늘과 빛을 바꾼다. */
 export class Daylight {
@@ -61,7 +64,9 @@ export class Daylight {
     this.elevation = e;
     const mood = readMood(e, this.mood);
     const rise = (e * Math.PI) / 180;
-    const azimuth = SUNRISE_AZIMUTH + Math.max(0, e) * 0.018;
+    // 낮에는 남쪽을 지나 저녁에 서쪽 산 너머로 진다.
+    const swing = SUNRISE_AZIMUTH + Math.max(0, e) * 0.018;
+    const azimuth = swing + (Math.PI - swing * 2) * smoothstep(SUNRISE + 130, SUNSET - 130, minutes);
     air.uSunDir.value.set(Math.cos(azimuth) * Math.cos(rise), Math.sin(rise), Math.sin(azimuth) * Math.cos(rise));
     air.uDisc.value.copy(mood.disc).multiplyScalar(mood.discGain);
     air.uZenith.value.copy(mood.zenith);

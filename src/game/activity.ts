@@ -4,7 +4,7 @@ import type { Sound } from '../core/sound';
 import type { Together, WorldEvent, WorldState } from '../net/messages';
 import type { Sync } from '../net/sync';
 import type { Avatar, ClipName } from '../player/avatar';
-import type { Buddy } from '../player/buddy';
+import type { Buddy, Companion } from '../player/buddy';
 import type { CameraRig } from '../player/camera-rig';
 import type { Input } from '../player/input';
 import type { Motion } from '../player/motion';
@@ -46,6 +46,8 @@ export interface Stage {
   readonly partner: Buddy | null;
   readonly partnerName: string;
   say(text: string): void;
+  /** 화면 가운데에 크게 띄운다. */
+  announce(text: string, small?: string): void;
   /** 걷기 대신 유지하고 있는 동작 */
   readonly held: ClipName | null;
   /** 걷기 대신 정해진 동작을 유지한다. null이면 다시 걷는다. */
@@ -54,6 +56,12 @@ export interface Stage {
   join(pose: Together): void;
   /** 상대를 옆자리로 부른다. */
   invite(pose: Together): void;
+  /** 상대의 손에 든 물건을 바꾸거나 자리에 앉힐 수 있는, 따라다니는 캐릭터. 접속한 사람이 있으면 null이다. */
+  readonly companion: Companion | null;
+  /** 지금의 시각(분) */
+  readonly minutes: number;
+  /** 시각을 맞춘다. rate는 1초에 흐르는 분이다. */
+  setClock(minutes: number, rate?: number): void;
   /** 하던 일을 멈추고 두 손을 비운다. 앉기처럼 새로운 일을 시작할 때 부른다. */
   dropEverything(): void;
   /** 화면 전체를 쓰는 창을 연다. 이미 다른 화면이 열려 있으면 build를 부르지 않고 false를 돌려준다. */
@@ -67,6 +75,14 @@ export interface Activity {
   /** 하고 있는 일을 그만두는 행동. 하고 있지 않으면 null이다. */
   quit?(): Quit | null;
   tools?(): Tool[];
+  /** 하던 일을 바로 멈춘다. 다른 일을 시작하거나 걸어 나갈 때 불린다. */
+  stop?(): void;
+  /** 손에 든 물건의 번호. 상대 화면에도 같은 물건이 보인다. */
+  readonly item?: number;
+  /** 탈것 번호 * 2 + 자리. 타고 있지 않으면 0이다. */
+  readonly ride?: number;
+  /** 카메라가 따라갈 곳. 없으면 내 캐릭터를 따라간다. */
+  readonly focus?: Vector3 | null;
   update(dt: number, time: number): void;
   onEvent?(event: WorldEvent): void;
   onWorld?(world: WorldState, instant: boolean): void;

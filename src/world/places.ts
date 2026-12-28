@@ -25,7 +25,8 @@ export const places = {
   belfry: { x: -58, z: 142 },
   harbor: { x: 52, z: 178 },
   balloon: { x: -118, z: 22 },
-  shrine: { x: -128, z: -232 },
+  /** 세계의 새해 광장 */
+  plaza: { x: -124, z: -240 },
 } as const;
 
 export type PlaceName = keyof typeof places;
@@ -34,13 +35,13 @@ export const pads: Pad[] = [
   { ...places.start, r: 13, soft: 12, bare: 0.75 },
   { ...places.lighthouse, r: 13, soft: 14, bare: 0.6 },
   { ...places.observatory, r: 14, soft: 16, bare: 0.5 },
-  { ...places.pond, r: 21, soft: 16 },
+  { ...places.pond, r: 19, soft: 16 },
   { ...places.camp, r: 15, soft: 14, bare: 0.3 },
   { ...places.village, r: 34, soft: 22, bare: 0.75 },
   { ...places.belfry, r: 15, soft: 14, bare: 0.65 },
   { ...places.harbor, r: 24, soft: 16, h: 2.6, bare: 0.7 },
   { ...places.balloon, r: 20, soft: 20, bare: 0.1 },
-  { ...places.shrine, r: 13, soft: 16, bare: 0.6 },
+  { ...places.plaza, r: 24, soft: 18, bare: 0.45 },
 ];
 
 /** 섬을 한 바퀴 도는 길 */

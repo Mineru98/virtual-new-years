@@ -1,13 +1,16 @@
 import type { StickView } from '../player/input';
+import type { Prompt, Tool } from '../game/activity';
 import { h, icon, type IconName } from './dom';
 import { drawSplat } from './splat';
 
 export interface HudActions {
   onPartner: () => void;
+  onBook: () => void;
+  onMap: () => void;
   onPhoto: () => void;
   onLetter: () => void;
+  onTime: () => void;
   onMute: (muted: boolean) => void;
-  onThrow: () => void;
 }
 
 export interface PartnerView {
@@ -17,17 +20,19 @@ export interface PartnerView {
 }
 
 const QUIET_AFTER_MS = 4000;
-const TOAST_MS = 3600;
+const TOAST_MS = 3800;
 const ASK_MS = 11000;
 /** 걷는 방법을 보여 주는 시간, 처음 걷기 시작한 뒤 다음 안내를 띄울 때까지의 시간, 그 안내를 보여 주는 시간 */
 const HINT_MS = 7000;
 const TIP_DELAY_MS = 2600;
 const TIP_MS = 6500;
-const HOW_TO_WALK = matchMedia('(hover: hover) and (pointer: fine)').matches ? '방향키나 WASD로 걷기' : '화면을 끌어서 걷기';
+const HAS_KEYS = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const HOW_TO_WALK = HAS_KEYS ? '방향키나 WASD로 걷고, Shift로 뛰기' : '화면 왼쪽 아래를 끌어서 걷기';
+export const HOW_TO_DRIVE = HAS_KEYS ? '위아래로 달리고 멈추기, 좌우로 방향 바꾸기' : '왼쪽 아래를 위로 밀면 출발해요';
 /** 행동 버튼과 화면 가장자리 사이에 남기는 간격(px) */
 const PROMPT_MARGIN = 14;
 
-/** 마을을 걸어 다닐 때의 화면. 평소에는 상대 이름표와 작은 버튼 두 개만 보인다. */
+/** 월드를 돌아다닐 때의 화면. 평소에는 상대 이름표와 시각, 작은 버튼만 보인다. */
 export class HudView {
   readonly element: HTMLElement;
   /** 다른 화면에서도 보이도록 HUD 바깥에 따로 붙인다. */
@@ -35,20 +40,27 @@ export class HudView {
   private readonly partnerName = h('b');
   private readonly partnerStatus = h('small');
   private readonly partner: HTMLButtonElement;
-  private readonly prompt: HTMLButtonElement;
+  private readonly clock: HTMLButtonElement;
+  private readonly prompt: HTMLElement;
+  private readonly promptMain: HTMLButtonElement;
+  private readonly promptOther: HTMLButtonElement;
   private readonly side: HTMLButtonElement;
-  private readonly throwButton: HTMLButtonElement;
+  private readonly tools = h('div', { class: 'tools' });
   private readonly stick: HTMLElement;
   private readonly knob = h('i');
   private readonly hint = h('p', { class: 'hint' }, HOW_TO_WALK);
   private readonly menuToggle = h('button', { type: 'button', class: 'round', attrs: { 'aria-label': '메뉴', 'aria-expanded': 'false' } }, icon('more'));
   private readonly toast = h('p', { class: 'toast', attrs: { role: 'status', 'data-visible': 'false' } });
+  private readonly title = h('p', { class: 'headline', attrs: { 'aria-hidden': 'true' } });
   private act: () => void = () => {};
+  private otherAct: () => void = () => {};
   private sideAct: () => void = () => {};
   private walked = false;
   private hintTimer = 0;
-  private promptLabel = '';
+  private promptKey = '';
   private promptHalf = 0;
+  private toolKey = '';
+  private toolActs: (() => void)[] = [];
   private quietTimer = 0;
   private toastTimer = 0;
   private dismissAsk: () => void = () => {};
@@ -57,24 +69,24 @@ export class HudView {
 
   constructor(actions: HudActions) {
     this.partner = h('button', { type: 'button', class: 'tag', onclick: actions.onPartner }, h('span', { attrs: { style: 'min-width: 0' } }, this.partnerName, this.partnerStatus));
-    this.prompt = h('button', { type: 'button', class: 'prompt', hidden: true, onclick: () => this.act() });
+    this.clock = h('button', { type: 'button', class: 'clock', onclick: actions.onTime, attrs: { 'aria-label': '시간 바꾸기' } });
+    this.promptMain = h('button', { type: 'button', class: 'main', onclick: () => this.act() });
+    this.promptOther = h('button', { type: 'button', class: 'other', onclick: () => this.otherAct() });
+    this.prompt = h('div', { class: 'prompt', hidden: true }, this.promptMain, this.promptOther);
     this.side = h('button', { type: 'button', class: 'side', hidden: true, onclick: () => this.sideAct() });
-    this.throwButton = h('button', { type: 'button', class: 'round throw', onclick: actions.onThrow, attrs: { 'aria-label': '눈 뭉쳐 던지기' } }, icon('snowball'));
     this.stick = h('div', { class: 'stick', hidden: true, attrs: { 'aria-hidden': 'true' } }, this.knob);
-    this.element = h(
-      'div',
-      { class: 'hud' },
-      this.partner,
-      this.menu(actions),
-      this.stick,
-      this.hint,
-      this.prompt,
-      this.side,
-      this.throwButton,
-    );
-    this.overlay = h('div', { class: 'overlay' }, this.toast);
+    this.element = h('div', { class: 'hud' }, this.partner, this.clock, this.menu(actions), this.stick, this.hint, this.prompt, this.side, this.tools);
+    this.overlay = h('div', { class: 'overlay' }, this.title, this.toast);
     window.addEventListener('pointerdown', () => this.wake(), { passive: true });
+    window.addEventListener('keydown', (event) => this.key(event));
     this.wake();
+  }
+
+  /** 컴퓨터에서는 E나 스페이스로 행동 버튼을, Q로 그만두기 버튼을 누른다. */
+  private key(event: KeyboardEvent): void {
+    if (event.repeat || !this.element.isConnected || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    if (event.code === 'KeyE' && !this.prompt.hidden) this.act();
+    if (event.code === 'KeyQ' && !this.side.hidden) this.sideAct();
   }
 
   private menu(actions: HudActions): HTMLElement {
@@ -108,7 +120,14 @@ export class HudView {
       sound.replaceChildren(muted ? '소리 켜기' : '소리 끄기', icon(muted ? 'mute' : 'sound'));
       actions.onMute(muted);
     });
-    items.append(item('camera', '사진 찍기', actions.onPhoto), item('letter', '편지 쓰기', actions.onLetter), sound);
+    items.append(
+      item('map', '지도', actions.onMap),
+      item('book', '데이트 수첩', actions.onBook),
+      item('camera', '사진 찍기', actions.onPhoto),
+      item('letter', '편지', actions.onLetter),
+      item('clock', '시간 바꾸기', actions.onTime),
+      sound,
+    );
     const onkeydown = ({ key }: KeyboardEvent) => {
       if (key !== 'Escape' || !isOpen) return;
       setOpen(false);
@@ -123,6 +142,10 @@ export class HudView {
     this.partner.dataset.state = connected ? 'connected' : 'waiting';
   }
 
+  setClock(text: string): void {
+    if (this.clock.textContent !== text) this.clock.textContent = text;
+  }
+
   setStick(stick: StickView): void {
     this.stick.hidden = !stick.active;
     if (!stick.active) return;
@@ -131,7 +154,10 @@ export class HudView {
   }
 
   /** 들어온 직후에 걷는 방법을 알려 준다. */
-  showHint(): void {
+  showHint(text = HOW_TO_WALK): void {
+    window.clearTimeout(this.hintTimer);
+    this.hint.textContent = text;
+    this.hint.hidden = false;
     this.hintTimer = window.setTimeout(() => this.hideHint(), HINT_MS);
   }
 
@@ -146,25 +172,30 @@ export class HudView {
     this.walked = true;
     this.hideHint();
     this.hintTimer = window.setTimeout(() => {
-      this.hint.textContent = '반짝이는 곳에 가 보세요';
+      this.hint.textContent = '반짝이는 곳에 가 보세요. 먼 곳은 지도에서 바로 갈 수 있어요';
       this.hint.hidden = false;
       this.hintTimer = window.setTimeout(() => this.hideHint(), TIP_MS);
     }, TIP_DELAY_MS);
   }
 
-  /** 가까이 있는 대상 옆에 행동 버튼을 띄운다. label이 null이면 숨긴다. */
-  setPrompt(label: string | null, x = 0, y = 0, act: () => void = () => {}): void {
-    this.act = act;
-    if (label !== this.promptLabel || this.prompt.hidden !== (label === null)) {
-      this.promptLabel = label ?? '';
-      this.prompt.textContent = this.promptLabel;
-      this.prompt.hidden = label === null;
+  /** 가까이 있는 대상 옆에 행동 버튼을 띄운다. null이면 숨긴다. */
+  setPrompt(prompt: Pick<Prompt, 'label' | 'act' | 'other'> | null, x = 0, y = 0): void {
+    const key = prompt ? `${prompt.label}|${prompt.other?.label ?? ''}` : '';
+    if (key !== this.promptKey) {
+      this.promptKey = key;
+      this.prompt.hidden = !prompt;
+      this.promptMain.textContent = prompt?.label ?? '';
+      this.promptOther.textContent = prompt?.other?.label ?? '';
+      this.promptOther.hidden = !prompt?.other;
       this.promptHalf = this.prompt.offsetWidth / 2;
     }
-    if (label === null) return;
+    if (!prompt) return;
+    this.act = prompt.act;
+    this.otherAct = prompt.other?.act ?? (() => {});
     const edge = this.promptHalf + PROMPT_MARGIN;
     const inside = Math.max(edge, Math.min(window.innerWidth - edge, x));
-    this.prompt.style.transform = `translate(${Math.round(inside)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
+    const height = Math.max(150, Math.min(window.innerHeight - 170, y));
+    this.prompt.style.transform = `translate(${Math.round(inside)}px, ${Math.round(height)}px) translate(-50%, -50%)`;
   }
 
   /** 화면 아래 가운데의 보조 버튼. 하던 일을 그만두거나, 놀거리에 밀린 손잡기를 보여 준다. */
@@ -176,9 +207,17 @@ export class HudView {
     if (label !== null) this.hideHint();
   }
 
-  /** 두 손을 쓰는 중에는 눈덩이를 던질 수 없으므로 버튼을 숨긴다. */
-  set canThrow(value: boolean) {
-    if (this.throwButton.hidden === value) this.throwButton.hidden = !value;
+  /** 오른쪽 아래의 둥근 버튼 */
+  setTools(tools: Tool[]): void {
+    this.toolActs = tools.map(({ act }) => act);
+    const key = tools.map(({ icon, label, on }) => `${icon}${label}${on ? 1 : 0}`).join('|');
+    if (key === this.toolKey) return;
+    this.toolKey = key;
+    this.tools.replaceChildren(
+      ...tools.map(({ icon: name, label, on }, i) =>
+        h('button', { type: 'button', class: 'tool', onclick: () => this.toolActs[i]?.(), attrs: { 'aria-pressed': String(on ?? false) } }, h('span', { class: 'round' }, icon(name)), h('small', {}, label)),
+      ),
+    );
   }
 
   say(text: string): void {
@@ -186,6 +225,14 @@ export class HudView {
     this.toast.dataset.visible = 'true';
     window.clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => (this.toast.dataset.visible = 'false'), TOAST_MS);
+  }
+
+  /** 화면 가운데에 크게 띄우는 말. 도착한 곳의 이름이나 카운트다운에 쓴다. */
+  announce(text: string, small = ''): void {
+    this.title.replaceChildren(text, ...(small ? [h('small', {}, small)] : []));
+    this.title.classList.remove('on');
+    void this.title.offsetWidth;
+    this.title.classList.add('on');
   }
 
   /** 상대의 요청에 답한다. 답하지 않으면 거절로 처리한다. */
@@ -216,7 +263,16 @@ export class HudView {
   /** 창을 닫은 뒤 초점을 창을 열었던 버튼으로 돌려준다. 그 버튼이 사라졌으면 메뉴로 옮긴다. */
   restoreFocus(opener: Element | null): void {
     const visible = opener instanceof HTMLElement && this.element.contains(opener) && opener.offsetParent !== null;
+    if (HAS_KEYS && !visible) return;
     (visible ? opener : this.menuToggle).focus({ preventScroll: true });
+  }
+
+  /** 다른 곳으로 옮겨 가는 동안 화면을 잠깐 가린다. */
+  curtain(change: () => void): void {
+    const veil = h('div', { class: 'veil', attrs: { 'aria-hidden': 'true' } });
+    this.overlay.append(veil);
+    window.setTimeout(change, 420);
+    window.setTimeout(() => veil.remove(), 1200);
   }
 
   /** 눈덩이에 맞았을 때 화면에 눈이 묻었다가 흘러내린다. */

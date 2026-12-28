@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import type { PoseData } from '../net/messages';
 import type { Terrain } from '../world/terrain';
-import { clipNames, type Avatar } from "./avatar";
+import { clipNames, type Avatar } from './avatar';
 import type { Buddy } from './buddy';
 import { wrapAngle } from './motion';
 
@@ -68,7 +68,8 @@ export class RemotePlayer implements Buddy {
     const beforeZ = this.position.z;
     this.position.x += (x - this.position.x) * ease;
     this.position.z += (z - this.position.z) * ease;
-    this.position.y = this.terrain.heightAt(this.position.x, this.position.z);
+    const seated = clipNames[to.clip] === 'sit' || clipNames[to.clip] === 'roast' ? this.terrain.seatAt(x, z) : null;
+    this.position.y = seated ?? this.terrain.heightAt(this.position.x, this.position.z);
     this.heading = wrapAngle(this.heading + wrapAngle(from.heading + wrapAngle(to.heading - from.heading) * t - this.heading) * ease);
     const moved = jumped ? 0 : Math.hypot(this.position.x - beforeX, this.position.z - beforeZ) / Math.max(dt, 1e-4);
     this.speed += (moved - this.speed) * (1 - Math.exp(-10 * dt));

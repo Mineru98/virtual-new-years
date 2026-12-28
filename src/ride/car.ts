@@ -1,4 +1,4 @@
-import { Color, Euler, Group, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, ShaderMaterial, AdditiveBlending, Vector3, type Object3D } from 'three';
+import { Color, Euler, Group, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, ShaderMaterial, AdditiveBlending, Vector3, type Object3D } from 'three';
 import { air, hazeChunk, outputChunk, tune } from '../world/air';
 import { clamp } from '../world/noise';
 import type { RoadLine } from '../world/landscape';
@@ -298,12 +298,11 @@ void main() {
   float spread = 0.42 + far * 0.2;
   float l = exp(-pow((vAt.x - 0.5) / spread, 2.0)) + exp(-pow((vAt.x + 0.5) / spread, 2.0));
   float fade = smoothstep(0.0, 1.6, far) * exp(-far * 0.2) * smoothstep(15.0, 9.0, far);
-  gl_FragColor = vec4(vec3(1.0, 0.82, 0.55) * l * fade * uPower * 0.55, 1.0);
+  gl_FragColor = vec4(vec3(1.0, 0.82, 0.55) * l * fade * uPower * 0.3, 1.0);
   ${outputChunk}
 }`,
   });
   const beams = new Mesh(geometry, material);
   beams.renderOrder = 8;
-  void MeshBasicMaterial;
   return beams;
 }

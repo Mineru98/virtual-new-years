@@ -27,6 +27,7 @@ const key = (x: number, z: number): number => Math.floor((x + 600) / CELL) * 100
 export class Terrain {
   private readonly cells = new Map<number, Collider[]>();
   private readonly decks: Deck[] = [];
+  private readonly seats: Vector3[] = [];
 
   constructor(readonly land: Landscape) {}
 
@@ -46,6 +47,15 @@ export class Terrain {
 
   addDeck(deck: Deck): void {
     this.decks.push(deck);
+  }
+
+  /** 앉는 자리의 발밑 높이를 알려 둔다. 상대의 화면에서도 같은 높이에 앉아 보이게 한다. */
+  addSeat(at: Vector3): void {
+    this.seats.push(at);
+  }
+
+  seatAt(x: number, z: number): number | null {
+    return this.seats.find((seat) => Math.abs(seat.x - x) < 0.25 && Math.abs(seat.z - z) < 0.25)?.y ?? null;
   }
 
   private deckAt(x: number, z: number): number | null {

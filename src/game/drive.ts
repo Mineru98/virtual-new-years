@@ -23,6 +23,7 @@ export class Drive implements Activity {
   constructor(
     private readonly stage: Stage,
     private readonly car: Car,
+    private readonly onDrive: () => void = () => {},
   ) {
     stage.sync.events.on('car', (data) => (this.incoming = data));
   }
@@ -32,6 +33,24 @@ export class Drive implements Activity {
     const { partner } = this.stage;
     if (!partner || partner.ride >> 1 !== CAR) return null;
     return partner.ride & 1;
+  }
+
+  get ride(): number {
+    return this.seat === null ? 0 : CAR * 2 + this.seat;
+  }
+
+  get riding(): boolean {
+    return this.seat !== null;
+  }
+
+  /** 상대가 들어오거나 나가면, 따라다니는 캐릭터가 빈 자리를 채운다. */
+  onPartner(): void {
+    const { companion } = this.stage;
+    if (companion) companion.ride = this.seat === null ? 0 : CAR * 2 + (1 - this.seat);
+  }
+
+  stop(): void {
+    this.leave();
   }
 
   prompts(player: Vector3): Prompt[] {
@@ -60,7 +79,10 @@ export class Drive implements Activity {
   tools(): Tool[] {
     if (this.seat === null) return [];
     const horn: Tool = { icon: 'horn', label: '경적 울리기', act: () => this.honk() };
-    if (this.seat === 1) return [horn];
+    if (this.seat === 1) {
+      if (this.theirs !== null) return [horn];
+      return [{ icon: 'route', label: '운전석으로 옮기기', act: () => (this.seat = 0) }, horn];
+    }
     return [
       {
         icon: 'route',
@@ -68,7 +90,7 @@ export class Drive implements Activity {
         on: this.cruising,
         act: () => {
           this.cruising = !this.cruising;
-          this.stage.say(this.cruising ? '해안 도로를 따라 알아서 달립니다. 경치를 구경하세요.' : '다시 직접 운전합니다.');
+          this.stage.say(this.cruising ? '해안 도로를 따라 알아서 달려요. 경치를 구경하세요.' : '다시 직접 운전해요.');
         },
       },
       horn,
@@ -88,6 +110,8 @@ export class Drive implements Activity {
     this.incoming = null;
     stage.sound.door();
     stage.rig.yaw = car.heading;
+    stage.rig.pitch = -0.12;
+    if (seat === 0) this.onDrive();
     const { partner } = stage;
     // 혼자일 때는 따라다니는 캐릭터가 남은 자리에 탄다.
     if (partner instanceof Companion) partner.ride = CAR * 2 + (1 - seat);

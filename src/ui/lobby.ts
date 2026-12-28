@@ -7,7 +7,8 @@ export interface LobbyOptions {
   name: string;
   who: Who;
   onPick: (who: Who) => void;
-  onEnter: (name: string) => void;
+  /** alone이면 초대하지 않고 혼자 둘러본다. */
+  onEnter: (name: string, alone: boolean) => void;
 }
 
 const NAME_LIMIT = 12;
@@ -17,6 +18,7 @@ export class LobbyView {
   readonly element: HTMLElement;
   private readonly picks: Record<Who, HTMLLabelElement>;
   private readonly submit: HTMLButtonElement;
+  private readonly alone: HTMLButtonElement;
   private readonly enterLabel: string;
 
   constructor(options: LobbyOptions) {
@@ -39,25 +41,30 @@ export class LobbyView {
       required: true,
       attrs: { autocomplete: 'nickname' },
     });
+    const enter = (alone: boolean) => {
+      const name = input.value.trim();
+      if (!name && !alone) {
+        input.focus();
+        return;
+      }
+      input.blur();
+      options.onEnter(name || '나', alone);
+    };
     this.submit = h('button', { type: 'submit', class: 'primary', disabled: true }, '불러오는 중');
+    this.alone = h('button', { type: 'button', class: 'text', hidden: true, onclick: () => enter(true) }, '혼자 먼저 둘러보기');
     this.element = h(
       'form',
       {
         class: 'lobby',
+        noValidate: true,
         onsubmit: (event: SubmitEvent) => {
           event.preventDefault();
-          const name = input.value.trim();
-          if (!name) {
-            input.focus();
-            return;
-          }
-          input.blur();
-          options.onEnter(name);
+          enter(false);
         },
       },
-      h('h1', {}, '둘만의 크리스마스 마을'),
+      h('h1', {}, '둘만의 새해 바다', h('small', {}, options.invited ? '초대받은 자리가 기다리고 있어요' : '둘이서 걷고, 달리고, 첫 해를 보는 곳')),
       h('fieldset', {}, h('legend', { class: 'visually-hidden' }, '내 캐릭터'), this.picks.a, this.picks.b),
-      h('div', { class: 'enter' }, h('label', { class: 'field' }, h('span', { attrs: { style: 'flex: none' } }, '이름'), input), this.submit),
+      h('div', { class: 'enter' }, h('label', { class: 'field' }, h('span', { attrs: { style: 'flex: none' } }, '이름'), input), this.submit, !options.invited && this.alone),
     );
   }
 
@@ -65,6 +72,7 @@ export class LobbyView {
   set progress(ratio: number) {
     const ready = ratio >= 1;
     this.submit.disabled = !ready;
+    this.alone.hidden = !ready;
     this.submit.textContent = ready ? this.enterLabel : `불러오는 중 ${Math.round(ratio * 100)}%`;
   }
 

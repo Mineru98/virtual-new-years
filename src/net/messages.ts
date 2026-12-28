@@ -45,6 +45,7 @@ export type WorldEvent =
   | { type: 'pose'; clip: string }
   | ({ type: 'together' } & Together)
   | { type: 'treat' }
+  | { type: 'travel'; place: string }
   | { type: 'horn' }
   | { type: 'ride'; name: RideName; step: 'go' | 'stop'; at: number }
   | { type: 'firework'; seed: number }
