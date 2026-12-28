@@ -206,7 +206,8 @@ export class Game {
     if (host && Date.now() - sync.world.clock.at > 30 * 60_000) sync.updateWorld({ clock: { minutes: 7 * 60 + 14, rate: 0.1, at: Date.now() } });
     this.clock.set(sync.world.clock, !host);
     const { x, z } = places.start;
-    this.motion.place(x + 1, z - 1, 1.3);
+    // 둘이 거의 같이 들어와도 겹치지 않게 나란히 선다.
+    this.motion.place(x + 1, z + (host ? -1 : 0.2), 1.3);
     this.rig.yaw = 1.3;
     this.rig.pitch = -0.06;
     this.companion = new Companion(this.avatars[other(this.who)], this.world.terrain, this.motion);
@@ -781,15 +782,18 @@ export class Game {
     const at = this.motion.position;
     const quit = play.activities.reduce<Quit | null>((found, activity) => found ?? activity.quit?.() ?? null, null);
     const riding = play.activities.some(({ ride }) => ride);
-    const prompts = play.activities.filter((activity) => activity !== play.hands).flatMap((activity) => activity.prompts(at));
+    // 무언가를 타거나 놀고 있는 동안에는 그 놀거리의 버튼만 보여 준다. 앉아 있을 때는 옆의 놀거리도 함께 할 수 있다.
+    const busy = play.activities.find((activity) => activity !== play.hands && activity !== play.rest && (activity.ride || activity.quit?.()));
+    const open = busy ? [busy] : play.activities;
+    const prompts = open.filter((activity) => activity !== play.hands).flatMap((activity) => activity.prompts(at));
     const nearest = prompts.reduce<Prompt | null>((best, prompt) => (!best || prompt.distance < best.distance ? prompt : best), null);
-    const [hand] = this.held || riding ? [] : play.hands.prompts(at);
+    const [hand] = this.held || riding || busy ? [] : play.hands.prompts(at);
 
     // 놀거리와 손잡기를 함께 할 수 있는 곳에서는 놀거리를 원래 자리에, 손잡기를 보조 자리에 보여 준다.
     const main = nearest ?? hand;
     const side = quit ?? (nearest && hand ? hand : null);
     this.hud.setSide(side?.label ?? null, side?.act);
-    this.hud.setTools(play.activities.flatMap((activity) => activity.tools?.() ?? []));
+    this.hud.setTools(open.flatMap((activity) => activity.tools?.() ?? []));
     if (!main) {
       this.hud.setPrompt(null);
       return;

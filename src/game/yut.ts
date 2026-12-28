@@ -8,6 +8,8 @@ import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from 
 const REACH = 3.3;
 const TOSS_SECONDS = 1.35;
 const STEP_SECONDS = 0.28;
+/** 윷 메시지의 turn. 0은 시작, 1은 던지기이다. */
+const STOPPED = 2;
 
 export type Side = 'me' | 'partner';
 
@@ -145,7 +147,18 @@ export class Yut implements Activity {
     return this.playing ? this.shot : null;
   }
 
+  /** 내가 그만두면 상대도 기다리지 않도록 알린다. */
   stop(): void {
+    if (!this.playing) return;
+    this.end();
+    this.stage.sync.sendEvent({ type: 'yut', throw: 0, turn: STOPPED });
+  }
+
+  onPartner(): void {
+    this.end();
+  }
+
+  private end(): void {
     if (!this.playing) return;
     this.playing = false;
     this.moving = null;
@@ -184,6 +197,11 @@ export class Yut implements Activity {
       const near = flatDistance(this.stage.motion.position, this.at) < 7;
       if (!this.playing && near) this.begin(false);
       else if (!near) this.stage.say(`${this.stage.partnerName} 님이 한옥 마을에서 윷놀이를 하자고 해요.`);
+      return;
+    }
+    if (event.turn === STOPPED) {
+      if (this.playing) this.stage.say(`${this.stage.partnerName} 님이 윷판에서 일어났어요.`);
+      this.end();
       return;
     }
     if (this.playing && this.turn === 'partner' && event.throw >= 1 && event.throw <= 5) this.cast(event.throw);
@@ -284,7 +302,7 @@ export class Yut implements Activity {
     stage.sound.sparkle();
     (won ? stage.me : stage.partner?.avatar)?.playOnce('cheer');
     stage.stamp('yut');
-    this.stop();
+    this.end();
   }
 }
 
