@@ -17,12 +17,12 @@ def tessellate(self, o):
 r._tessellate = types.MethodType(tessellate, r)
 M = os.environ.get('MODELS', '/root/work/models/eatery')
 X, Z, H = 6.4, 4.9, 3.7
-CREAM, OAK, DARK, BOARD, STONE = '#eadcc2', '#b07d4f', '#5a3b27', '#9a6b44', '#8d857b'
+CREAM, OAK, DARK, BOARD, STONE = '#f0e4cd', '#bd8a5a', '#6a4a34', '#9a6b44', '#8d857b'
 sin, cos, pi = math.sin, math.cos, math.pi
 
 # ── 껍데기 ──
-r.floor(-X, X, -Z, Z, '#a9794f', 'wood', rough=0.4)
-r.ceiling(-X, X, -Z, Z, H, '#8a6243', layer='wood')
+r.floor(-X, X, -Z, Z, '#c49c6e', 'wood', rough=0.45)
+r.ceiling(-X, X, -Z, Z, H, '#b48a60', layer='wood')
 sea = (3.1, 6.0, 0.86, 1.94); side = (2.45, 2.4, 1.15, 1.25); door = (5.6, 1.2, 0.0, 2.2); front = (9.4, 2.3, 1.05, 1.2)
 r.wall(-X, -Z, X, -Z, H, CREAM, holes=[sea]); r.window(-X, -Z, X, -Z, sea, bars=(4, 1), r=0.034, color=DARK); r.window(-X, -Z, X, -Z, (3.1, 6.0, 2.36, 0.44), bars=(12, 1), r=0.014, color=DARK)
 r.wall(X, -Z, X, Z, H, CREAM)
@@ -39,7 +39,7 @@ def boards(a, b, at, axis, h=0.86, skip=()):
     for i in range(n):
         c = a + w * (i + 0.5)
         if any(s0 < c < s1 for s0, s1 in skip): continue
-        col = ['#8f6340', '#9b6d47', '#86592f', '#95683f'][(i * 7) % 4]
+        col = ['#a97c55', '#b5875d', '#a07350', '#ae8159'][(i * 7) % 4]
         if axis == 'x': r.box((c, 0, at), (w - 0.014, h, 0.03), col, layer='wood')
         else: r.box((at, 0, c), (0.03, h, w - 0.014), col, layer='wood')
 boards(-X, X, -Z + 0.02, 'x', skip=[(-6.4, -3.7)]); boards(-X, X, Z - 0.02, 'x', skip=[(-0.45, 0.85)]); boards(-Z, Z, -X + 0.02, 'z', skip=[(-4.9, -2.7)]); boards(-Z, Z, X - 0.02, 'z', skip=[(-0.7, 3.7)])
@@ -83,6 +83,10 @@ r.box((TX, TY - 0.06, TZ), (2.1, 0.06, 1.0), '#a56f42', layer='wood', rough=0.32
 for x in (-0.92, 0.92):
     for z in (-0.38, 0.38): r.box((TX + x, 0, TZ + z), (0.09, TY - 0.06, 0.09), DARK, layer='wood', bevel=0.01)
     r.box((TX + x, 0.16, TZ), (0.06, 0.06, 0.76), DARK, layer='wood')
+# 상에 늘 놓여 있는 물병과 컵, 수저통
+r.lathe((TX + 0.9, TY, TZ - 0.22), [(0, 0), (0.05, 0), (0.055, 0.15), (0.035, 0.19), (0.04, 0.21), (0, 0.21)], '#cfe3e6', sides=14, rough=0.12); r.box((TX - 0.88, TY, TZ - 0.24), (0.12, 0.15, 0.12), '#8a5a35', layer='wood', bevel=0.01)
+for k in range(5): r.cyl((TX - 0.91 + k * 0.015, TY + 0.08, TZ - 0.26 + (k % 2) * 0.03), 0.005, 0.16, '#c9a24a', sides=5, metal=0.7, rough=0.3)
+for dx, dz in ((0.8, -0.36), (0.93, -0.38)): r.lathe((TX + dx, TY, TZ + dz), [(0, 0), (0.03, 0), (0.038, 0.075), (0.032, 0.075), (0, 0.012)], '#d8dcdd', sides=12, metal=0.7, rough=0.3)
 def bench(x, z, w, d=0.42, y=0.4, color='#8c5d39', cushions=()):
     r.box((x, y - 0.05, z), (w, 0.05, d), color, layer='wood', bevel=0.012)
     for sx in (-1, 1): r.box((x + sx * (w / 2 - 0.12), 0, z), (0.07, y - 0.05, d - 0.06), DARK, layer='wood')
@@ -187,11 +191,11 @@ for x, y, z in ((TX - 0.62, 2.12, TZ), (TX + 0.62, 2.12, TZ), (SX, 2.05, SZ), (B
 r.box((-X + 0.05, 1.18, 1.25), (0.03, 0.0, 0.0), DARK) if False else None
 
 # ── 빛 ──
-W = '#ffcb8f'
-for at, w in (((TX - 0.62, 2.0, TZ), 26), ((TX + 0.62, 2.0, TZ), 26), ((SX, 1.93, SZ), 30), ((BX, 1.88, BZ + 0.1), 30), ((0.9, 2.42, 1.2), 34), ((-1.6, 2.22, 3.2), 26)): r.lamp(at, W, w, 0.14)
-r.lamp((GX, 1.55, GZ), '#ffc07a', 22, 0.2); r.lamp((HX, 2.3, -3.9), W, 26, 0.2); r.panel((HX, 0.25, HZ + 0.86), (1.6, 0.3), '#ff7a30', 16, aim=(0, 0, 1))
-r.panel((3.3, 1.3, 4.45), (2.0, 0.5), '#bfe6ff', 8, aim=(0, -1, -0.2))
-r.spot((3.3, 3.2, TC), (5.9, 0.8, TC), '#ffe0b0', 60, 62)
+W = '#ffd9ac'; G = 1.75
+for at, w in (((TX - 0.62, 2.0, TZ), 26), ((TX + 0.62, 2.0, TZ), 26), ((SX, 1.93, SZ), 30), ((BX, 1.88, BZ + 0.1), 30), ((0.9, 2.42, 1.2), 40), ((-1.6, 2.22, 3.2), 28)): r.lamp(at, W, w * G, 0.14)
+r.lamp((GX, 1.55, GZ), '#ffcf98', 22 * G, 0.2); r.lamp((HX, 2.3, -3.9), W, 26 * G, 0.2); r.panel((HX, 0.25, HZ + 0.86), (1.6, 0.3), '#ff7a30', 22, aim=(0, 0, 1))
+r.panel((3.3, 1.3, 4.45), (2.0, 0.5), '#bfe6ff', 12, aim=(0, -1, -0.2))
+r.spot((3.3, 3.2, TC), (5.9, 0.8, TC), '#ffe6c4', 130, 64); r.lamp((4.1, 2.1, TC), W, 16, 0.2)
 
 # ── 움직이는 것: 게임에서 복제하는 물건은 방 밖(x = 20부터)에 하나씩 만들어 둔다 ──
 def away(k): return (20.0 + k * 1.5, 0.0, 0.0)

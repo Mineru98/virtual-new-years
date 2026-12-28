@@ -173,7 +173,7 @@ cut_ = [(-0.28 + math.cos(a) * 0.86, 0.30 + math.sin(a) * 0.86) for a in np.lins
 for k in range(24): r.prism((MX, 1.08, MZ), [moon[k], moon[k + 1], cut_[k + 1], cut_[k]], 0.42 if k < 16 else 0.3, '#ffe7ae', glow=0.34, layer='plaster', rough=0.8)
 r.box((MX - 0.1, 0.3, MZ), (1.5, 0.12, 0.46), '#d8b37c', layer='wood', rough=0.4, bevel=0.02); r.cushion((MX - 0.45, 0.42, MZ), (0.52, 0.09, 0.44), '#8fb0d8'); r.cushion((MX + 0.25, 0.42, MZ), (0.52, 0.09, 0.44), '#f0b9a8')
 r.box((MX - 0.05, 0, MZ), (1.1, 0.31, 0.36), '#3a4f6c', bevel=0.02)
-r.box((-0.55, 0, 5.72), (2.3, 0.86, 0.46), '#d8b489', layer='wood', bevel=0.02); r.box((-0.55, 0.86, 5.88), (2.3, 1.15, 0.12), '#3b5d80', layer='wood')
+r.box((-0.55, 0, 5.72), (2.3, 0.86, 0.46), '#d8b489', layer='wood', bevel=0.02); r.wall(0.6, 5.94, -1.7, 5.94, 1.15, '#3b5d80', y=0.86, layer='wood')
 for j in range(2): r.box((-0.55, 1.15 + j * 0.45, 5.72), (2.3, 0.04, 0.34), '#d8b489', layer='wood')
 def plush(x, y, z, s, c, belly='#fff4e4'):
     r.ball((x, y + s * 0.85, z), s, c, scale=(1, 0.88, 0.95), detail=2, layer='fabric', rough=0.95); r.ball((x, y + s * 0.62, z - s * 0.32), s * 0.75, belly, scale=(0.95, 0.75, 0.9), detail=2, layer='fabric', rough=0.95)

@@ -2,9 +2,33 @@
 방 사이는 1 m씩 떨어져 있어서 카메라가 벽 밖으로 조금 나가도 옆방의 벽이 가리지 않는다."""
 import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-from roomkit import Room
+import bmesh
+from mathutils import Vector
+from roomkit import Room, V
 
-r = Room('hotel', tess=0.66, samples=128)
+class Lean(Room):
+    """방 네 개를 한 파일에 넣으려고 삼각형을 아끼는 Room. 넓은 면만 잘게 나누고, 작은 모서리의 둥글림과 바닥에 닿는 면은 뺀다."""
+    def _add(self, bm, look, angle=38):
+        bm.normal_update()
+        hidden = [f for f in bm.faces if f.normal.z < -0.99 and all(abs(v.co.z) < 0.021 for v in f.verts)] if self.now is None else []
+        if hidden and len(bm.faces) > 1: bmesh.ops.delete(bm, geom=hidden, context='FACES')
+        if self.now is None and any(f.calc_area() > 1.6 and min(e.calc_length() for e in f.edges) > 0.5 for f in bm.faces):
+            for _ in range(7):
+                long = {e for f in bm.faces if f.calc_area() > 0.12 for e in f.edges if e.calc_length() > self.grid and min(k.calc_length() for k in f.edges) > 0.16}
+                if not long: break
+                bmesh.ops.subdivide_edges(bm, edges=list(long), cuts=1, use_grid_fill=True)
+        return super()._add(bm, look, angle)
+    def box(self, at, size, color, bevel=0.0, near=False, **k): return super().box(at, size, color, bevel=bevel if near or bevel >= 0.035 or self.now else 0.0, **k)
+    def cushion(self, at, size, color, puff=0.35, turn=0.0, **look):
+        """roomkit의 쿠션보다 성긴 쿠션"""
+        x, y, z = at; w, h, d = size; bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+        for v in bm.verts:
+            a, b, c = v.co * 2; lift = 1 - puff * max(abs(a), abs(b)) ** 4; soft = 1 - 0.06 * (a * a * b * b); v.co = Vector((a * w / 2 * soft, b * d / 2 * soft, c * h / 2 * lift))
+        import mathutils
+        bm.transform(mathutils.Matrix.Translation(V(x, y + h / 2, z)) @ mathutils.Matrix.Rotation(turn, 4, 'Z'))
+        return self._add(bm, dict(color=color, **{'rough': 0.95, 'layer': 'fabric', **look}), angle=80)
+
+r = Lean('hotel', tess=2.4, samples=int(os.environ.get('SAMPLES', 128))); r.grid = 0.72
 BUILT = os.environ.get('HOTEL_BUILT', '/root/work/models2/hotel/built.json')
 IVORY, WALNUT, BRASS, TEAL, CREAM = '#efe6d6', '#6b4530', '#cfa04a', '#2f5d62', '#f6eedf'
 sin, cos, pi = math.sin, math.cos, math.pi
@@ -30,10 +54,9 @@ def skirting(x0, x1, z0, z1, color, gaps=(), h=0.14):
             at = g1
 def plant(x, z, s=1.0, pot='#d9cbb2', leaf=('#4f7f4a', '#6a9a57')):
     r.lathe((x, 0, z), [(0, 0), (0.2 * s, 0), (0.25 * s, 0.42 * s), (0.21 * s, 0.42 * s), (0, 0.38 * s)], pot, sides=14, rough=0.5)
-    for k in range(9):
+    for k in range(7):
         a = k * 2.4; l = (0.75 + (k % 3) * 0.18) * s; q = (0.42 + (k % 2) * 0.12) * s
-        r.prism((x, 0, z), [], 0, '#000') if False else None
-        r.tube([(x, 0.4 * s, z), (x + cos(a) * q * 0.35, l + 0.3 * s, z + sin(a) * q * 0.35), (x + cos(a) * q, l + 0.12 * s, z + sin(a) * q)], 0.011 * s, leaf[0], sides=4)
+        r.tube([(x, 0.4 * s, z), (x + cos(a) * q * 0.35, l + 0.3 * s, z + sin(a) * q * 0.35), (x + cos(a) * q, l + 0.12 * s, z + sin(a) * q)], 0.011 * s, leaf[0], sides=3)
         r.ball((x + cos(a) * q * 0.8, l + 0.24 * s, z + sin(a) * q * 0.8), 0.24 * s, leaf[k % 2], scale=(0.75 * abs(cos(a)) + 0.3, 0.28, 0.75 * abs(sin(a)) + 0.3), detail=1, layer='grass')
 
 # ═════════ 로비와 뷔페: x -7.5..5.5, z 0.5..8, 높이 4.4 ═════════
@@ -66,7 +89,9 @@ for x in (AX0 + 0.12, -2.9, 1.5, AX1 - 0.12):
     r.box((x, 0, AZ0 + 0.1), (0.36, AH - 0.24, 0.16), '#e3d4b8', bevel=0.02); r.box((x, AH - 0.34, AZ0 + 0.13), (0.46, 0.12, 0.24), BRASS, metal=0.8, rough=0.3)
 for z in (AZ0 + 0.1, AZ1 - 0.1): r.box(((AX0 + AX1) / 2, AH - 0.2, z), (AX1 - AX0, 0.2, 0.2), '#e3d4b8', bevel=0.03)
 for x in (AX0 + 0.1, AX1 - 0.1): r.box((x, AH - 0.2, (AZ0 + AZ1) / 2), (0.2, 0.2, AZ1 - AZ0), '#e3d4b8', bevel=0.03)
-r.box((0.2, AH - 0.05, 4.4), (6.4, 0.05, 4.2), '#fbf3e2'); r.box((0.2, AH - 0.09, 4.4), (5.6, 0.05, 3.4), '#d9b978', metal=0.4, rough=0.4); r.box((0.2, AH - 0.1, 4.4), (5.4, 0.05, 3.2), '#fbf1da')
+r.box((0.2, AH - 0.09, 4.4), (5.6, 0.05, 3.4), '#fbf1da')
+for z in (2.66, 6.14): r.box((0.2, AH - 0.1, z), (5.72, 0.06, 0.08), '#d9b978', metal=0.4, rough=0.4)
+for x in (-2.64, 3.04): r.box((x, AH - 0.1, 4.4), (0.08, 0.06, 3.4), '#d9b978', metal=0.4, rough=0.4)
 # 북쪽 벽 가운데의 해돋이 부조
 sx, sy, sz = -0.7, 2.35, AZ0 + 0.03
 r.cyl((sx, sy, sz + 0.02), 1.22, 0.05, '#e9c98a', axis='z', sides=44, metal=0.4, rough=0.4)
@@ -89,7 +114,7 @@ for k in range(16):
     r.tube([(-1.3, 1.02, 4.4), (-1.3 + cos(a) * q * 0.5, h - 0.12, 4.4 + sin(a) * q * 0.5), (-1.3 + cos(a) * q, h, 4.4 + sin(a) * q)], 0.008, '#5b7f4c', sides=4)
     r.ball((-1.3 + cos(a) * q, h + 0.03, 4.4 + sin(a) * q), 0.085, ['#e2655a', '#f6d2bf', '#f1a26d', '#fbf0e0'][k % 4], scale=(1, 0.75, 1), detail=1, layer='fabric')
 # 프런트: 손님은 x=-4.9에서 서쪽을 본다
-r.box((-5.85, 0, 3.3), (0.62, 0.98, 3.3), WALNUT, layer='wood', bevel=0.02); r.box((-5.82, 0.98, 3.3), (0.8, 0.055, 3.46), '#f1e8da', rough=0.14, bevel=0.014)
+r.box((-5.85, 0, 3.3), (0.62, 0.98, 3.3), WALNUT, layer='wood', bevel=0.02); r.box((-5.82, 0.98, 3.3), (0.8, 0.055, 3.46), '#f1e8da', rough=0.14, bevel=0.014, near=True)
 for k in range(9): r.box((-5.53, 0.12, 1.85 + k * 0.362), (0.03, 0.76, 0.27), '#7d5339', layer='wood', bevel=0.012); r.box((-5.512, 0.2, 1.85 + k * 0.362), (0.012, 0.6, 0.03), **brass)
 r.box((-5.525, 0.02, 3.3), (0.03, 0.05, 3.3), '#ffcf8e', glow=0.5)
 r.box((-6.0, 0.98, 4.55), (0.3, 0.32, 0.42), '#23262d', rough=0.2, bevel=0.015, turn=0.0, tilt=(0, 0.2))
@@ -99,7 +124,7 @@ r.box((-7.35, 0, 3.3), (0.3, 1.05, 3.2), '#7d5339', layer='wood', bevel=0.02); r
 for i in range(7):
     for j in range(4):
         z, y = 1.96 + i * 0.446, 1.13 + j * 0.42; r.box((-7.31, y, z), (0.05, 0.36, 0.39), '#c49a6a' if (i + j) % 2 else '#b78b5c', layer='wood')
-        if (i * 3 + j) % 4 != 1: r.box((-7.275, y + 0.17, z), (0.02, 0.09, 0.035), sides=8, **brass) if False else r.cyl((-7.27, y + 0.2, z), 0.022, 0.012, axis='x', sides=8, **brass); r.box((-7.27, y + 0.08, z), (0.012, 0.11, 0.045), ['#b5473d', '#2f5d62', '#d9a441'][(i + j) % 3], bevel=0.004)
+        if (i * 3 + j) % 4 != 1: r.box((-7.27, y + 0.08, z), (0.012, 0.11, 0.045), ['#b5473d', '#2f5d62', '#d9a441'][(i + j) % 3], bevel=0.004)
         if (i * 5 + j) % 7 == 2: r.box((-7.27, y + 0.02, z + 0.1), (0.05, 0.2, 0.13), '#fbf4e4', bevel=0.004, tilt=(0, 0.1))
 r.box((-7.38, 2.82, 3.3), (0.3, 0.08, 3.4), **brass)
 # 벽난로와 소파
@@ -116,7 +141,7 @@ r.cushion((-4.8, 0.5, 6.05), (0.16, 0.4, 0.4), '#e0a458', turn=0.15); r.cushion(
 r.box((-6.1, 0, 6.75), (1.5, 0.016, 2.2), '#c9a47c', layer='fabric', rough=0.98, bevel=0.005)
 # 짐수레: 황동 새장 모양에 가방
 for x in (-2.75, -2.15):
-    for z in (7.05, 7.55): r.cyl((x, 0.02, z), 0.05, 0.04, '#2a2624', axis='x', sides=10); r.cyl((x, 0.1, z), 0.014, 1.2, sides=8, **brass)
+    for z in (7.05, 7.55): r.cyl((x, 0.02, z), 0.05, 0.04, '#2a2624', axis='x', sides=10); r.cyl((x, 0.1, z), 0.014, 1.2, sides=6, **brass)
     r.tube([(x, 1.3, 7.05), (x, 1.5, 7.15), (x, 1.56, 7.3), (x, 1.5, 7.45), (x, 1.3, 7.55)], 0.014, sides=6, **brass)
 r.tube([(-2.75, 1.56, 7.3), (-2.15, 1.56, 7.3)], 0.014, sides=6, **brass); r.box((-2.45, 0.08, 7.3), (0.72, 0.05, 0.62), '#8c4a42', layer='fabric', bevel=0.01)
 r.box((-2.5, 0.13, 7.28), (0.52, 0.32, 0.4), '#b5654f', layer='fabric', bevel=0.04, rough=0.7); r.box((-2.42, 0.45, 7.3), (0.4, 0.24, 0.32), '#e6d3a8', layer='fabric', bevel=0.04, rough=0.7)
@@ -126,25 +151,25 @@ plant(-7.0, 5.35, 0.9); plant(5.0, 7.45, 1.15); plant(5.0, 2.95, 0.95); plant(-3
 cx, cz = -0.2, 4.4
 r.cyl((cx, 3.5, cz), 0.012, 0.8, sides=6, **brass)
 for R, y, n in ((0.86, 3.05, 18), (0.55, 2.86, 12), (0.27, 2.7, 7)):
-    r.tube([(cx + cos(2 * pi * k / 28) * R, y + 0.2, cz + sin(2 * pi * k / 28) * R) for k in range(28)], 0.018, closed=True, sides=6, **brass)
-    for k in range(n): a = 2 * pi * k / n; r.lathe((cx + cos(a) * R, y, cz + sin(a) * R), [(0, 0), (0.032, 0.05), (0.032, 0.13), (0.012, 0.18), (0, 0.18)], '#fff3d8', sides=7, glow=0.55, rough=0.1)
+    r.tube([(cx + cos(2 * pi * k / 24) * R, y + 0.2, cz + sin(2 * pi * k / 24) * R) for k in range(24)], 0.018, closed=True, sides=4, **brass)
+    for k in range(n): a = 2 * pi * k / n; r.lathe((cx + cos(a) * R, y, cz + sin(a) * R), [(0, 0), (0.032, 0.05), (0.032, 0.13), (0.012, 0.18), (0, 0.18)], '#fff3d8', sides=5, glow=0.55, rough=0.1)
 for k in range(4): a = pi / 4 + k * pi / 2; r.tube([(cx, 3.72, cz), (cx + cos(a) * 0.86, 3.25, cz + sin(a) * 0.86)], 0.008, sides=5, **brass)
 
 # ───────── 뷔페 상: 두 사람은 뒤(z=3.35)에서 앞을 본다 ─────────
 bx, bz = 2.7, 4.25
-r.box((bx, 0, bz), (3.4, 0.8, 0.95), '#fbf5ea', layer='fabric', rough=0.95, bevel=0.03); r.box((bx, 0.8, bz), (3.5, 0.04, 1.05), '#fffaf0', layer='fabric', rough=0.9, bevel=0.012)
+r.box((bx, 0, bz), (3.4, 0.8, 0.95), '#fbf5ea', layer='fabric', rough=0.95, bevel=0.03); r.box((bx, 0.8, bz), (3.5, 0.04, 1.05), '#fffaf0', layer='fabric', rough=0.9, bevel=0.012, near=True)
 for k in range(11): r.lathe((bx - 1.62 + k * 0.324, 0.62, bz + 0.49), [(0.16, 0.18), (0.13, 0.08), (0.04, 0.02), (0, 0.0)], '#f2b9b4', sides=8, layer='fabric', rough=0.95)
 r.box((bx, 0.84, bz), (3.3, 0.006, 0.3), '#e79a94', layer='fabric', rough=0.95)
 food = lambda c, **k: dict(color=c, rough=0.55, **k)
 r.built(BUILT, {'tower__stem': brass, 'tower__plate': dict(color='#fbf7f0', rough=0.12), 'tower__rim': brass, 'tower__berry': food('#d7222c', ) | dict(rough=0.28), 'tower__leaf': food('#5f9a48'), 'tower__tart': food('#cf944f'), 'tower__cream': food('#fff0cf'), 'tower__cake': food('#f0d49c'), 'tower__icing': food('#fffaf2'), 'tower__macaron': food('#ee97a6'), 'tower__filling': food('#fff2e6'), 'tower__swirl': food('#fffaf2')},
-        at=(bx - 1.22 - 1.2, 0.846, bz - 0.02), tris=Some({'tower__berry': 70, 'tower__leaf': 26, 'tower__macaron': 72, 'tower__filling': 26, 'tower__tart': 60, 'tower__cream': 44}))
+        at=(bx - 1.22 - 1.2, 0.846, bz - 0.02), tris=Some({'tower__berry': 46, 'tower__leaf': 14, 'tower__macaron': 52, 'tower__filling': 12, 'tower__tart': 40, 'tower__cream': 24, 'tower__stem': 130, 'tower__plate': 110, 'tower__rim': 78, 'tower__swirl': 70, 'tower__cake': 10, 'tower__icing': 10}))
 def tray(x, z, w, d, c='#e9e3d6'): r.box((x, 0.845, z), (w, 0.018, d), c, metal=0.75, rough=0.22, bevel=0.008)
-def berry(x, y, z, s=1.0): r.lathe((x, y, z), [(0, 0), (0.016 * s, 0.012 * s), (0.024 * s, 0.032 * s), (0.02 * s, 0.046 * s), (0, 0.05 * s)], '#d7222c', sides=7, rough=0.3); r.cyl((x, y + 0.046 * s, z), 0.017 * s, 0.006 * s, '#5f9a48', top=0.004, sides=5)
+def berry(x, y, z, s=1.0): r.lathe((x, y, z), [(0, 0), (0.016 * s, 0.012 * s), (0.024 * s, 0.032 * s), (0.02 * s, 0.046 * s), (0, 0.05 * s)], '#d7222c', sides=6, rough=0.3); r.cyl((x, y + 0.046 * s, z), 0.017 * s, 0.006 * s, '#5f9a48', top=0.004, sides=5)
 tray(bx - 0.42, bz - 0.2, 0.62, 0.42)
 for i in range(5):
     for j in range(3): x, z = bx - 0.66 + i * 0.12, bz - 0.32 + j * 0.12; r.cyl((x, 0.863, z), 0.042, 0.045, ['#f7c9cf', '#fff3e2'][(i + j) % 2], top=0.036, sides=12, rough=0.4); berry(x, 0.905, z, 0.8)
 r.lathe((bx + 0.32, 0.845, bz - 0.2), [(0, 0), (0.1, 0), (0.05, 0.03), (0.2, 0.12), (0.24, 0.17), (0.225, 0.17), (0, 0.09)], '#dfe9ea', sides=22, rough=0.08)
-for k in range(24): a = k * 2.4; q = 0.17 * math.sqrt(k / 24); berry(bx + 0.32 + cos(a) * q, 0.97 + 0.07 * (1 - k / 24), bz - 0.2 + sin(a) * q, 1.15)
+for k in range(17): a = k * 2.4; q = 0.17 * math.sqrt(k / 17); berry(bx + 0.32 + cos(a) * q, 0.97 + 0.07 * (1 - k / 17), bz - 0.2 + sin(a) * q, 1.35)
 # 초콜릿 분수(흐르는 초콜릿은 게임에서 그린다)
 fx = bx + 1.2
 r.cyl((fx, 0.845, bz), 0.2, 0.05, '#c9ccd0', metal=0.8, rough=0.2, sides=26); r.lathe((fx, 0.89, bz), [(0, 0.03), (0.24, 0.03), (0.27, 0.08), (0.255, 0.08), (0.235, 0.05), (0, 0.045)], '#d6d9dc', metal=0.8, rough=0.18, sides=28)
@@ -152,7 +177,7 @@ r.cyl((fx, 0.92, bz), 0.035, 0.5, '#d6d9dc', metal=0.8, rough=0.2, sides=12)
 for R, y in ((0.18, 1.08), (0.125, 1.24), (0.075, 1.38)): r.lathe((fx, y, bz), [(0, 0.0), (R * 0.8, 0.0), (R, 0.03), (R * 0.9, 0.035), (0, 0.02)], '#d6d9dc', metal=0.8, rough=0.18, sides=24)
 for k in range(5):
     a = 0.3 + k * 0.42; x, z = fx + cos(a) * 0.42 - 0.05, bz + sin(a) * 0.36 + 0.02
-    if z < bz + 0.45: r.cyl((x, 0.845, z), 0.008, 0.2, '#e4c79a', sides=5, tilt=0) if False else r.tube([(x, 0.85, z), (x, 1.03, z)], 0.006, '#e4c79a', sides=5); berry(x, 1.0, z, 1.1)
+    if z < bz + 0.45: r.tube([(x, 0.85, z), (x, 1.03, z)], 0.006, '#e4c79a', sides=5); berry(x, 1.0, z, 1.1)
 r.cyl((bx + 0.02, 0.845, bz + 0.2), 0.225, 0.012, '#ffffff', sides=34, rough=0.1); r.lathe((bx + 0.02, 0.85, bz + 0.2), [(0.19, 0.004), (0.235, 0.016), (0.242, 0.02), (0.236, 0.022), (0.185, 0.01)], '#dcae52', metal=0.8, rough=0.25, sides=34)
 for x in (bx - 0.42, bx + 0.46): r.box((x, 0.845, bz + 0.22), (0.16, 0.014, 0.22), '#e79a94', layer='fabric', bevel=0.004); r.box((x - 0.02, 0.859, bz + 0.22), (0.012, 0.005, 0.17), **brass); r.box((x + 0.03, 0.859, bz + 0.22), (0.016, 0.005, 0.17), **brass)
 
@@ -189,7 +214,7 @@ for j in range(3):
 # 선베드 둘과 작은 탁자
 for x in (-7.6, -6.55):
     r.box((x, 0.2, -2.35), (0.66, 0.07, 1.25), CEDAR, layer='wood', bevel=0.012); r.box((x, 0.27, -2.35), (0.6, 0.09, 1.2), '#fbf4e6', layer='fabric', rough=0.95, bevel=0.03)
-    r.box((x, 0.24, -1.45), (0.6, 0.1, 0.85), '#fbf4e6', layer='fabric', rough=0.95, bevel=0.03, tilt=(0.75, 0)) if False else r.prism((x, 0.24, -1.72), [(0, 0), (0.62, 0.55), (0.55, 0.63), (-0.06, 0.1)], 0.6, '#fbf4e6', plane='zy', layer='fabric', rough=0.95)
+    r.prism((x, 0.24, -1.72), [(0, 0), (0.62, 0.55), (0.55, 0.63), (-0.06, 0.1)], 0.6, '#fbf4e6', plane='zy', layer='fabric', rough=0.95)
     for z in (-2.9, -1.8):
         for s in (-0.27, 0.27): r.box((x + s, 0, z), (0.05, 0.2, 0.05), CEDAR, layer='wood')
     r.cyl((x, 0.36, -2.75), 0.07, 0.5, '#f3a58d' if x < -7 else '#8cc6c6', axis='x', sides=12, layer='fabric', rough=0.98)
@@ -223,7 +248,7 @@ for x in (3.3, 4.8, 6.2, 7.7): r.cyl((x, 3.74, -6.7), 0.085, 0.22, '#17151f', to
 # 춤추는 바닥의 테두리(빛나는 판은 게임에서 그린다)
 r.box((5.5, 0, -4.6), (4.5, 0.012, 3.5), '#15131f', rough=0.12)
 # 바: 동쪽 벽
-r.box((8.35, 0, -4.3), (0.6, 1.02, 4.4), '#34264a', rough=0.35, layer='wood', bevel=0.02); r.box((8.3, 1.02, -4.3), (0.84, 0.05, 4.6), '#1c1828', rough=0.08, bevel=0.012); r.box((8.03, 0.9, -4.3), (0.03, 0.03, 4.4), NEON, glow=1.0); r.box((8.04, 0.14, -4.3), (0.05, 0.035, 4.4), **brass)
+r.box((8.35, 0, -4.3), (0.6, 1.02, 4.4), '#34264a', rough=0.35, layer='wood', bevel=0.02); r.box((8.3, 1.02, -4.3), (0.84, 0.05, 4.6), '#1c1828', rough=0.08, bevel=0.012, near=True); r.box((8.03, 0.9, -4.3), (0.03, 0.03, 4.4), NEON, glow=1.0); r.box((8.04, 0.14, -4.3), (0.05, 0.035, 4.4), **brass)
 for k in range(7): r.box((8.04, 0.24, -6.2 + k * 0.63), (0.02, 0.56, 0.5), '#46345f', layer='wood', bevel=0.01)
 r.box((9.86, 0, -4.3), (0.28, 3.1, 4.4), '#241d36', rough=0.4, layer='wood')
 for j, y in enumerate((1.12, 1.68, 2.24)):
@@ -231,11 +256,11 @@ for j, y in enumerate((1.12, 1.68, 2.24)):
     k = 0; z = -6.25
     while z < -2.3:
         k += 1; c = ['#3f7f62', '#c9853a', '#d8d4e6', '#8c3b52', '#e6c06a', '#4a6fa5'][(k * 5 + j * 2) % 6]; h = 0.2 + 0.05 * ((k * 3 + j) % 3)
-        if (k + j) % 3 == 0: r.lathe((9.58, y + 0.03, z), [(0, 0), (0.035, 0), (0.006, 0.02), (0.006, 0.09), (0.045, 0.14), (0.04, 0.22), (0, 0.13)], '#eaf4ff', sides=9, rough=0.05, glow=0.12)
-        else: r.lathe((9.58, y + 0.03, z), [(0, 0), (0.042, 0), (0.042, h * 0.62), (0.015, h * 0.78), (0.015, h), (0, h)], c, sides=9, rough=0.12, glow=0.1)
-        z += 0.17
+        if (k + j) % 3 == 0: r.lathe((9.58, y + 0.03, z), [(0, 0), (0.035, 0), (0.006, 0.02), (0.006, 0.09), (0.045, 0.14), (0.04, 0.22), (0, 0.13)], '#eaf4ff', sides=6, rough=0.05, glow=0.12)
+        else: r.lathe((9.58, y + 0.03, z), [(0, 0), (0.042, 0), (0.042, h * 0.62), (0.015, h * 0.78), (0.015, h), (0, h)], c, sides=6, rough=0.12, glow=0.1)
+        z += 0.215
 for z in (-5.9, -4.95, -3.65, -2.7):
-    r.cyl((7.45, 0, z), 0.2, 0.025, '#5a5870', metal=0.7, rough=0.3, sides=18); r.cyl((7.45, 0.025, z), 0.025, 0.62, '#5a5870', metal=0.7, rough=0.3, sides=8); r.cyl((7.45, 0.63, z), 0.2, 0.09, '#b8407e' if z < -4.3 else '#2f8fae', sides=20, layer='fabric', rough=0.9, bevel=0.02)
+    r.cyl((7.45, 0, z), 0.2, 0.025, '#5a5870', metal=0.7, rough=0.3, sides=14); r.cyl((7.45, 0.025, z), 0.025, 0.62, '#5a5870', metal=0.7, rough=0.3, sides=6); r.cyl((7.45, 0.63, z), 0.2, 0.09, '#b8407e' if z < -4.3 else '#2f8fae', sides=16, layer='fabric', rough=0.9, bevel=0.02)
 for z in (-5.6, -3.2): r.cyl((8.35, 1.07, z), 0.05, 0.12, '#ffb36a', sides=10, glow=0.7, rough=0.2)
 r.lathe((8.35, 1.07, -4.4), [(0, 0), (0.12, 0), (0.17, 0.1), (0.155, 0.1), (0, 0.04)], '#9fb7c4', sides=16, rough=0.15); [r.ball((8.35 + cos(k * 2.4) * 0.07, 1.17 + 0.03 * (k < 3), -4.4 + sin(k * 2.4) * 0.07), 0.045, ['#f0a93a', '#d8303a', '#8fbf4d'][k % 3], detail=1, rough=0.4) for k in range(8)]
 # 동그란 서서 마시는 탁자. 두 사람 앞(z=-3.55)
@@ -243,7 +268,7 @@ r.cyl((5.5, 0.012, -3.5), 0.26, 0.03, '#5a5870', metal=0.7, rough=0.3, sides=20)
 # 잔 탑을 쌓는 탁자
 r.cyl((2.0, 0, -4.2), 0.5, 0.72, '#efe4f6', sides=28, layer='fabric', rough=0.95, top=0.46); r.cyl((2.0, 0.72, -4.2), 0.52, 0.03, '#fbf4ff', sides=30, rough=0.12, bevel=0.01)
 # 창가의 낮은 소파
-for x, c in ((2.15, '#8c3b6a'), (8.85, '#2f6f8c')): r.box((x, 0.1, -8.35), (1.5, 0.3, 0.66), c, layer='fabric', rough=0.95, bevel=0.07, segments=2); r.box((x, 0.12, -7.98) if False else (x, 0.36, -8.62), (1.5, 0.2, 0.16), c, layer='fabric', rough=0.95, bevel=0.06, segments=2)
+for x, c in ((2.15, '#8c3b6a'), (8.85, '#2f6f8c')): r.box((x, 0.1, -8.35), (1.5, 0.3, 0.66), c, layer='fabric', rough=0.95, bevel=0.07, segments=2); r.box((x, 0.36, -8.62), (1.5, 0.2, 0.16), c, layer='fabric', rough=0.95, bevel=0.06, segments=2)
 
 # ═════════ 객실: x 6.5..13, z 0.5..8, 높이 3.1 ═════════
 DX0, DX1, DZ0, DZ1, DH = 6.5, 13.0, 0.5, 8.0, 3.1
@@ -295,7 +320,7 @@ r.lamp((9.9, 1.95, 4.4), '#ffd9ac', 44, 0.3); r.lamp((8.45, 0.95, 7.1), '#ffc78c
 
 # ═════════ 움직이는 것 ═════════
 with r.part('bell', (-5.78, 1.036, 3.22)):
-    r.built(BUILT, {'bell__foot': dict(color='#5b3826', rough=0.35, layer='wood'), 'bell__dome': dict(color='#dba63c', metal=1.0, rough=0.16), 'bell__band': dict(color='#a9741f', metal=0.9, rough=0.3), 'bell__knob': dict(color='#f0cf7a', metal=0.9, rough=0.2)}, at=(-5.78, 1.036, 3.22), scale=1.35)
+    r.built(BUILT, {'bell__foot': dict(color='#5b3826', rough=0.35, layer='wood'), 'bell__dome': dict(color='#dba63c', metal=1.0, rough=0.16), 'bell__band': dict(color='#a9741f', metal=0.9, rough=0.3), 'bell__knob': dict(color='#f0cf7a', metal=0.9, rough=0.2)}, at=(-5.78, 1.036, 3.22), scale=1.35, tris=Some({'bell__foot': 150, 'bell__dome': 420, 'bell__band': 140, 'bell__knob': 110}))
 with r.part('key', (-5.72, 1.04, 2.7)):
     r.cyl((-5.72, 1.045, 2.78), 0.034, 0.008, sides=14, **brass); r.box((-5.72, 1.042, 2.69), (0.014, 0.01, 0.13), **brass); r.box((-5.735, 1.042, 2.64), (0.03, 0.01, 0.016), **brass); r.box((-5.735, 1.042, 2.665), (0.03, 0.01, 0.012), **brass); r.box((-5.72, 1.04, 2.88), (0.07, 0.014, 0.13), '#ffffff', bevel=0.006, rough=0.3)
 tasty = dict(cake=(-0.105, -0.035), tart=(0.1, -0.055), macaron=(0.0, 0.1), choco=(-0.105, 0.085), pudding=(0.115, 0.075), sandwich=(0.005, -0.12))
@@ -309,7 +334,7 @@ x, z = part('tart')
 with r.part('tart', (x, py, z)): r.cyl((x, py, z), 0.036, 0.024, '#cf944f', top=0.048, sides=16, rough=0.6); r.cyl((x, py + 0.02, z), 0.043, 0.01, '#ffe9b8', sides=16, rough=0.4); [berry(x + cos(k * 2.1) * 0.02, py + 0.026, z + sin(k * 2.1) * 0.02, 0.85) for k in range(3)]
 x, z = part('macaron')
 with r.part('macaron', (x, py, z)):
-    for dx, y, c in ((-0.03, 0, '#ee97a6'), (0.034, 0, '#f6c3a8'), (0.0, 0.04, '#ee97a6')):
+    for dx, y, c in ((-0.03, 0, '#ee97a6'), (0.034, 0, '#f6c3a8'), (0.0, 0.037, '#ee97a6')):
         r.lathe((x + dx, py + y, z), [(0, 0), (0.026, 0.002), (0.03, 0.012), (0.027, 0.014), (0.027, 0.02), (0.03, 0.022), (0.026, 0.034), (0, 0.037)], c, sides=14, rough=0.6)
 x, z = part('choco')
 with r.part('choco', (x, py, z)):

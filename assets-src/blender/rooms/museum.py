@@ -11,22 +11,27 @@ X, Z, H = 9.0, 6.5, 4.8
 
 # ───────── 껍데기 ─────────
 r.floor(-X, X, -0.9, Z, '#cdc6ba', 'concrete', rough=0.32); r.floor(-3, 3, -Z, -0.9, '#cdc6ba', 'concrete', rough=0.32)
-r.floor(-X, -3.2, -Z, -1.1, '#10131f', 'none', rough=0.3); r.floor(3.2, X, -Z, -1.1, '#8d8b88', 'concrete', rough=0.5)
+r.floor(-X, -3.2, -Z, -1.1, '#10131f', 'none', rough=0.3); r.floor(3.2, X, -Z, -1.1, '#a5a29d', 'concrete', rough=0.5)
 r.ceiling(-X, X, -0.9, Z, H, '#f4f1ea'); r.ceiling(-X, -3.2, -Z, -1.1, 4.3, '#0e111c', 'none'); r.ceiling(3.2, X, -Z, -1.1, 4.5, '#8a8885', 'concrete')
 r._face((V(-3, H, -Z), Vector((1, 0, 0)), Vector((0, -1, 0))), Vector((0, 0, -1)), '#f4f1ea', dict(layer='plaster', rough=0.9), [(1.1, 3.8, 0.9, 3.6)], (6, Z - 0.9))
 for x0, z0, x1, z1 in ((-1.9, -5.6, -1.9, -2.0), (1.9, -2.0, 1.9, -5.6), (-1.9, -2.0, 1.9, -2.0), (1.9, -5.6, -1.9, -5.6)): r.wall(x0, z0, x1, z1, 0.5, '#f7f4ee', y=H)
 for i in range(4): r.box((-1.9 + 1.267 * i, H + 0.38, -3.8), (0.05, 0.1, 3.6), '#dcd8cf')
 left, right, door, back = (11.2, 5.4, 0.45, 3.5), (1.4, 5.4, 0.45, 3.5), (2 * X - 9.85, 1.7, 0.0, 2.6), (1.0, 4.0, 0.3, 4.0)
-r.wall(X, Z, -X, Z, H, WALL, holes=[left, right, door], thick=0.3)
-for w in (left, right): r.window(X, Z, -X, Z, w, color=DARK, bars=(4, 1), r=0.025, inset=0.16, layer='metal', rough=0.4)
-r.window(X, Z, -X, Z, door, color=DARK, bars=(2, 1), r=0.03, inset=0.16, layer='metal', rough=0.4)
+r.wall(X, Z, -X, Z, H, WALL, holes=[left, right, door], thick=0.14)
+def flat_window(hole, bars, w=0.045):
+    """안쪽에서만 보이는 창틀. 카메라가 벽 밖에 있어도 앞을 가리지 않는다."""
+    s, W, b, T = hole
+    def strip(s0, s1, b0, b1): r._face((V(X - s0, b0, Z + 0.1), Vector((-1, 0, 0)), Vector((0, 0, 1))), Vector((0, 1, 0)), DARK, dict(layer='none', rough=0.4), size=(s1 - s0, b1 - b0))
+    for i in range(bars + 1): x = s + W * i / bars; strip(max(s, x - w), min(s + W, x + w), b, b + T)
+    strip(s, s + W, b + T - 1.6 * w, b + T); strip(s, s + W, b, b + 1.6 * w)
+flat_window(left, 4); flat_window(right, 4); flat_window(door, 2, 0.05)
 r.wall(X, -0.9, X, Z, H, WALL); r.wall(-X, Z, -X, -0.9, H, '#eee3d0')
 r.wall(-X, -0.9, -3, -0.9, H, WALL); r.wall(3, -0.9, X, -0.9, H, TEAL, layer='fabric')
 gate = lambda s: (s, 1.3, 0.0, 2.55)
 r.wall(-3, -0.9, -3, -Z, H, WALL, holes=[gate(0.7)], thick=0.1); r.wall(-3, -Z, 3, -Z, H, WALL, holes=[back], thick=0.25); r.wall(3, -Z, 3, -0.9, H, WALL, holes=[gate(3.6)], thick=0.1)
 r.window(-3, -Z, 3, -Z, back, color='#e9e5dc', bars=(4, 3), r=0.022, inset=0.14, layer='none', rough=0.5)
 r.wall(-X, -Z, -3.2, -Z, 4.3, NIGHT, layer='none'); r.wall(-3.2, -Z, -3.2, -1.1, 4.3, NIGHT, holes=[gate(3.6)], thick=0.1, layer='none'); r.wall(-3.2, -1.1, -X, -1.1, 4.3, NIGHT, layer='none'); r.wall(-X, -1.1, -X, -Z, 4.3, NIGHT, layer='none')
-CON = '#9b9894'
+CON = '#b3b0ab'
 r.wall(3.2, -Z, X, -Z, 4.5, CON, layer='concrete'); r.wall(X, -Z, X, -1.1, 4.5, CON, layer='concrete'); r.wall(X, -1.1, 3.2, -1.1, 4.5, CON, layer='concrete'); r.wall(3.2, -1.1, 3.2, -Z, 4.5, CON, holes=[gate(0.5)], thick=0.1, layer='concrete')
 # 걸레받이와 문틀
 for x0, x1, z in ((-9, -3, -0.88), (3, 9, -0.88)): r.box(((x0 + x1) / 2, 0, z), (x1 - x0, 0.08, 0.03), TRIM if x0 < 0 else '#1b363a')
@@ -62,15 +67,15 @@ for z in (2.6, 5.8):
     r.cyl((-8.93, 2.74, z), 0.026, 1.08, '#4b3021', axis='z', sides=10); r.cyl((-8.93, 0.72, z), 0.032, 1.08, '#4b3021', axis='z', sides=10)
 r.box((-8.95, 1.18, 4.2), (0.05, 1.12, 1.32), '#6b4a33', layer='wood', rough=0.4, bevel=0.015); r.box((-8.925, 1.24, 4.2), (0.02, 1.0, 1.2), '#f7eeda')
 TX, TZ = -7.0, 4.2
-r.box((TX, 0.66, TZ), (0.82, 0.06, 1.9), '#8a5c3b', layer='wood', rough=0.35, bevel=0.015); r.box((TX, 0.56, TZ), (0.7, 0.1, 1.76), '#744b30', layer='wood')
+r.box((TX, 0.66, TZ), (0.82, 0.06, 2.2), '#8a5c3b', layer='wood', rough=0.35, bevel=0.015); r.box((TX, 0.56, TZ), (0.7, 0.1, 2.06), '#744b30', layer='wood')
 for x in (-0.33, 0.33):
-    for z in (-0.86, 0.86): r.box((TX + x, 0, TZ + z), (0.07, 0.6, 0.07), '#744b30', layer='wood')
+    for z in (-1.0, 1.0): r.box((TX + x, 0, TZ + z), (0.07, 0.6, 0.07), '#744b30', layer='wood')
 # 찍는 틀: 손님 쪽(+x)으로 기운 받침
 r.box((TX - 0.02, 0.72, TZ), (0.56, 0.04, 0.82), '#5a3a27', layer='wood', bevel=0.008)
 r.prism((TX - 0.02, 0.76, TZ), [(-0.25, 0), (0.25, 0), (0.25, 0.03), (-0.25, 0.23)], 0.74, '#a87449', layer='wood', rough=0.4)
-r.lathe((TX + 0.12, 0.72, TZ - 0.66), [(0, 0), (0.09, 0), (0.1, 0.03), (0.085, 0.03), (0.075, 0.015), (0, 0.015)], '#33302e', sides=18, rough=0.3); r.cyl((TX + 0.12, 0.735, TZ - 0.66), 0.074, 0.006, '#17151a', sides=18, rough=0.1)
-for i, c in enumerate(['#b8483a', '#d9a441', '#4f7f8a', '#7d9a5c']): r.lathe((TX + 0.2 - (i % 2) * 0.17, 0.72, TZ + 0.58 + (i // 2) * 0.17), [(0, 0), (0.05, 0), (0.062, 0.035), (0.052, 0.035), (0.045, 0.014), (0, 0.014)], '#f5efe2', sides=14, rough=0.2); r.cyl((TX + 0.2 - (i % 2) * 0.17, 0.738, TZ + 0.58 + (i // 2) * 0.17), 0.046, 0.005, c, sides=14, rough=0.2)
-for k in range(3): r.tube([(TX - 0.24, 0.74, TZ - 0.7 + k * 0.05), (TX - 0.02, 0.75, TZ - 0.76 + k * 0.05)], 0.008, '#b98a5c', sides=6, layer='wood')
+r.lathe((TX + 0.12, 0.72, TZ - 0.58), [(0, 0), (0.09, 0), (0.1, 0.03), (0.085, 0.03), (0.075, 0.015), (0, 0.015)], '#33302e', sides=18, rough=0.3); r.cyl((TX + 0.12, 0.735, TZ - 0.58), 0.074, 0.006, '#17151a', sides=18, rough=0.1)
+for i, c in enumerate(['#b8483a', '#d9a441', '#4f7f8a', '#7d9a5c']): r.lathe((TX + 0.2 - (i % 2) * 0.17, 0.72, TZ - 0.98 + (i // 2) * 0.17), [(0, 0), (0.05, 0), (0.062, 0.035), (0.052, 0.035), (0.045, 0.014), (0, 0.014)], '#f5efe2', sides=14, rough=0.2); r.cyl((TX + 0.2 - (i % 2) * 0.17, 0.738, TZ - 0.98 + (i // 2) * 0.17), 0.046, 0.005, c, sides=14, rough=0.2)
+for k in range(3): r.tube([(TX - 0.24, 0.74, TZ - 0.6 + k * 0.05), (TX - 0.02, 0.75, TZ - 0.66 + k * 0.05)], 0.008, '#b98a5c', sides=6, layer='wood')
 
 # ───────── 금관과 왕비의 옷장 ─────────
 CX, CZ = 6.35, 2.05
@@ -122,7 +127,7 @@ r.panel((0, H - 0.2, -3.8), (2.6, 2.6), SOFT, 45)
 for x in (-8.1, -6.7, -5.3, -3.9): r.spot((x, H - 0.4, 0.9), (x, 1.5, -0.9), '#fff0d8', 55, 42)
 for z in (2.6, 4.2, 5.8): r.spot((-6.6, H - 0.4, z), (-9, 1.6, z), '#ffe9c6', 45, 42)
 r.spot((CX, H - 0.4, 2.9), (CX, 0.8, CZ), '#fff0d0', 60, 26); r.spot((7.3, H - 0.4, 2.9), (DX, 0.8, DZ), '#fff0dc', 90, 40); r.spot((5.2, H - 0.4, 2.9), (4.2, 1.2, -0.6), '#fff0dc', 50, 44)
-r.spot((QX, 4.2, QZ), (QX, 0, QZ), '#fff6e6', 340, 42); r.lamp((QX, 2.6, QZ), '#ffeed6', 26, 0.5)
+r.spot((QX, 4.2, QZ), (QX, 0, QZ), '#fff6e6', 620, 44); r.lamp((QX, 2.9, QZ), '#fff0dc', 95, 0.6)
 r.lamp((-6.1, 2.6, -3.8), '#4a5cc0', 22, 0.4)
 
 # ───────── 움직이는 것 ─────────
@@ -137,13 +142,10 @@ AT = (DX - 0.9, 0.12, DZ)
 with r.part('silk', (DX, 0.12, DZ)): r.built(BUILT, {k: dict(color='#f4f4f4', rough=0.42, layer='fabric') for k in ('dress__skirt', 'dress__bodice', 'dress__sleeve')}, at=AT, tris=silk)
 with r.part('over', (DX, 0.12, DZ)): r.built(BUILT, {k: dict(color='#f4f4f4', rough=0.38, layer='fabric') for k in ('dress__overskirt', 'dress__bow')}, at=AT, tris=silk)
 with r.part('lace', (DX, 0.12, DZ)): r.built(BUILT, {**{k: dict(color='#fbf3e4', rough=0.9, layer='fabric') for k in ('dress__hem', 'dress__cuff', 'dress__collar')}, 'dress__bust': dict(color='#e2d1b6', rough=0.95, layer='fabric'), 'dress__stand': dict(color='#6b4a33', layer='wood'), 'dress__knob': dict(color='#6b4a33', layer='wood')}, at=AT, tris=silk)
-# 목판: 위쪽 변의 경첩을 축으로 여닫는다. 여기서는 닫힌 모양으로 만든다
-HX, HY = TX - 0.27, 1.0
-a = math.atan2(0.2, 0.5)
-with r.part('press', (HX, HY, TZ)):
-    r.box((HX + 0.27 * math.cos(a) + 0.02, HY - 0.27 * math.sin(a) - 0.0, TZ), (0.54, 0.035, 0.74), '#9a6a43', layer='wood', rough=0.4, bevel=0.008, tilt=(0, a))
-    r.box((HX + 0.27 * math.cos(a) + 0.03, HY - 0.27 * math.sin(a) + 0.035, TZ), (0.1, 0.05, 0.3), '#6b4a33', layer='wood', bevel=0.012, tilt=(0, a))
-    for s in (-1, 1): r.cyl((HX, HY, TZ + s * 0.3), 0.016, 0.1, '#b88f55', axis='z', sides=10, metal=0.7, rough=0.3)
+# 목판: 납작하게 놓인 모양으로 만든다. 게임에서 들어 올려 기운 종이 위에 덮는다
+with r.part('press', (TX, 0.74, TZ + 0.72)):
+    r.box((TX, 0.722, TZ + 0.72), (0.52, 0.045, 0.62), '#9a6a43', layer='wood', rough=0.4, bevel=0.01); r.box((TX, 0.766, TZ + 0.72), (0.1, 0.055, 0.3), '#6b4a33', layer='wood', bevel=0.014)
+    r.box((TX, 0.717, TZ + 0.72), (0.5, 0.008, 0.6), '#2c2624')
 # 천의 집에 고르는 살림 셋
 FZ = -3.3
 with r.part('table', (0, 0.08, FZ)):

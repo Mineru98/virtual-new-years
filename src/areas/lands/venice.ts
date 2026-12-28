@@ -70,8 +70,8 @@ export default async (area: Area): Promise<void> => {
   const isle = (x: number, z: number) => x > -62.2 && x < -36.2 && Math.abs(z) < 16.2 && Math.abs(z) > 2.9;
   const height = (x: number, z: number) => (town(x, z) || isle(x, z) ? Y : -4);
   area.ground({
-    width: 220,
-    depth: 200,
+    width: 128,
+    depth: 112,
     sea: true,
     height,
     paint: (x, z, y) => {
@@ -131,13 +131,15 @@ export default async (area: Area): Promise<void> => {
   const hulks = new Shape();
   const houses: Record<string, { node: Object3D; spots: [number, number, number, number][] }> = {
     red: { node: repaint(node('palazzo-a'), {}), spots: [[-19.1, Y, -6.85, 0], [9.6, Y, 11.35, Math.PI]] },
-    rose: { node: repaint(node('palazzo-a'), { wall: '#e39a86', brick: '#c9705a' }), spots: [[13.2, Y, -6.85, 0], [-9.6, Y, 11.35, Math.PI], [33.75, Y, 7.7, -Math.PI / 2]] },
-    ochre: { node: repaint(node('palazzo-b'), {}), spots: [[-9.55, Y, -6.85, 0], [19.2, Y, 11.35, Math.PI], [3.75, Y, -12.8, Math.PI]] },
+    rose: { node: repaint(node('palazzo-a'), { wall: '#e39a86', brick: '#c9705a' }), spots: [[13.2, Y, -6.85, 0], [-9.6, Y, 11.35, Math.PI]] },
+    ochre: { node: repaint(node('palazzo-b'), {}), spots: [[-9.55, Y, -6.85, 0], [19.2, Y, 11.35, Math.PI]] },
     cream: { node: repaint(node('palazzo-b'), { wall: '#f1dcae', shutter: '#3f6f86' }), spots: [[3.7, Y, -6.85, 0], [-19.2, Y, 11.35, Math.PI], [33.75, Y, -1.9, -Math.PI / 2]] },
-    coral: { node: repaint(node('palazzo-b'), { wall: '#d9694c', shutter: '#e9e0cc' }), spots: [[22.8, Y, -6.85, 0], [0, Y, 11.35, Math.PI], [-9.65, Y, -12.8, Math.PI]] },
+    coral: { node: repaint(node('palazzo-b'), { wall: '#d9694c', shutter: '#e9e0cc' }), spots: [[22.8, Y, -6.85, 0], [0, Y, 11.35, Math.PI]] },
   };
   for (const { node: house, spots } of Object.values(houses)) {
-    join(area.many(house, spots, false));
+    const row = area.many(house, spots, false);
+    for (const wall of row.children) wall.receiveShadow = true;
+    join(row);
     for (const [x, , z, turn] of spots) {
       area.box(x, z, 4.6, 2.85, turn);
       area.box(x + Math.sin(turn) * 3.3, z + Math.cos(turn) * 3.3, 1.75, 0.75, turn);
@@ -163,13 +165,12 @@ export default async (area: Area): Promise<void> => {
     back(-21.8, -18.2 - k * 4.95, Math.PI / 2, k % 2 === 0);
     back(13.8, -18.2 - k * 4.95, -Math.PI / 2, k % 2 === 1);
   }
-  back(13.1, -12.8, Math.PI, false);
-  back(17.9, -12.8, Math.PI, true);
-  back(-17, -12.8, Math.PI, true);
+  for (const [x, tall] of [[1.7, true], [6.6, false], [11.5, true], [-7.4, true], [-12.3, false], [-17.2, true]] as const) back(x, -12.9, Math.PI, tall);
+  for (const [z, tall] of [[6.4, true], [11.3, false]] as const) back(33.4, z, -Math.PI / 2, tall);
   for (const [x, tall] of [[-18, false], [-13, true], [12, false]] as const) back(x, -41.2, 0, tall);
   const near = small.length;
-  for (let k = 0; k < 13; k++) for (const z of [17.4, 24.6]) if (random() > 0.16) back(-18.5 + k * 5, z + random() * 0.7, k % 2 ? 0 : Math.PI, random() > 0.45);
-  for (let k = 0; k < 4; k++) for (let j = 0; j < 7; j++) if (random() > 0.18) back(21 + k * 6.4, -14 - j * 5.4, random() > 0.5 ? Math.PI / 2 : -Math.PI / 2, random() > 0.4);
+  for (let k = 0; k < 13; k++) if (random() > 0.12) back(-18.5 + k * 5, 17.6 + random() * 0.7, k % 2 ? 0 : Math.PI, random() > 0.35);
+  for (let k = 0; k < 3; k++) for (let j = 0; j < 6; j++) if (random() > 0.24) back(21 + k * 6.4, -14 - j * 5.4, random() > 0.5 ? Math.PI / 2 : -Math.PI / 2, random() > 0.4);
   // 먼 섬
   for (const [x, z, n] of [[-168, 46, 6], [-176, -34, 7], [-120, -118, 6], [-96, 128, 5]] as const) for (let k = 0; k < n; k++) back(x + random() * 9, z + k * 5.4, Math.PI / 2, random() > 0.5);
   const homes = casas(area, small.slice(0, near), true);
@@ -207,7 +208,7 @@ export default async (area: Area): Promise<void> => {
   for (const [x, z] of [[18.6, -2.6], [18.4, 3.3], [10.6, 3.35], [7.4, -2.9], [-13.6, 3.4], [-15.2, -2.8], [-24.8, -3.4], [-24.8, 3.6], [-35.4, 2.5], [-35.4, -2.6], [-50.2, 2.6], [-55.6, -2.6]] as const) poles.push([x, 0, z, x, 0.94 + 0.1 * Math.sin(x)]);
   join(area.many(node('striped-pole'), poles));
   const gondola = boats.get('gondola') as Object3D;
-  join(area.many(gondola, [[9.2, 0, -2.55, Math.PI / 2], [-12.4, 0, -2.5, -Math.PI / 2 + 0.03], [-20.2, 0, 2.9, Math.PI / 2 - 0.02], [-52.8, 0, 1.95, Math.PI / 2]]));
+  join(area.many(gondola, [[9.2, 0, -2.55, Math.PI / 2], [-12.4, 0, -2.5, -Math.PI / 2 + 0.03], [-20.2, 0, 2.9, Math.PI / 2 - 0.02], [-52.8, 0, 1.95, Math.PI / 2]], false));
 
   // 가로등
   const post = new Shape().cone([0, 0, 0], 0.2, 0.15, 0.3, 8, () => '#c9bfae', 'stone').cone([0, 0.3, 0], 0.055, 0.04, 2.5, 7, () => '#26302e', 'metal').box([0, 2.62, 0], [0.62, 0.05, 0.05], '#26302e', 'metal').cone([0, 3.18, 0], 0.17, 0.02, 0.16, 6, () => '#26302e', 'metal');
@@ -320,7 +321,9 @@ export default async (area: Area): Promise<void> => {
     { base: '#b22b45', trim: '#e6bd66', plume: '#2b2433', crest: '#e88a3a' },
     { base: '#d7a436', trim: '#fff2cf', plume: '#2f8f6c', crest: '#f3efe0' },
   ];
-  looks.forEach((look, n) => area.many(tint(mold, look, prop), wall.filter((_, i) => i % 4 === n).map(([x, y, z]) => [x, y, z, Math.PI, 0.86]), false));
+  const shelf = new Group();
+  area.group.add(shelf);
+  looks.forEach((look, n) => shelf.add(area.many(tint(mold, look, prop), wall.filter((_, i) => i % 4 === n).map(([x, y, z]) => [x, y, z, Math.PI, 0.86]), false)));
   const samples = [-0.36, 0.36].map((dx) => {
     const mask = tint(mold, { ...looks[0], plume: '#e8dfcf', crest: '#e8dfcf' }, prop);
     const stand = new Shape().cone([0, 0, 0], 0.09, 0.07, 0.03, 8, () => '#3b241a', 'wood').cone([0, 0.03, 0], 0.012, 0.012, 0.2, 6, () => '#3b241a', 'wood').mesh(prop);
@@ -384,7 +387,6 @@ export default async (area: Area): Promise<void> => {
     const [body, head] = people.children as [InstancedMesh, InstancedMesh];
     const cloth = new InstancedMesh((lady ? gown : cape).mesh(prop).geometry, prop, spots.length);
     cloth.instanceColor = body.instanceColor;
-    cloth.castShadow = true;
     const masks = new InstancedMesh(tint(face, look, prop).geometry, prop, spots.length);
     for (const mesh of [cloth, masks]) {
       mesh.instanceMatrix = head.instanceMatrix;
@@ -405,8 +407,14 @@ export default async (area: Area): Promise<void> => {
     women.push([Math.cos(a + 0.1) * r, 0, Math.sin(a + 0.1) * r, Math.PI - a]);
   }
   dance.add(masked(men, false, looks[3], 5), masked(women, true, looks[0], 6));
-  masked([[-15.4, Y, -23.4, 1.7], [-14.6, Y, -30.6, 1.2], [7.6, Y, -22.6, -1.9], [7, Y, -31.4, -1.2], [-0.9, Y, -35.4, 0.4], [-7.8, Y, -34.6, 0.2], [27, Y, 5.6, -2.2], [-15.4, Y, 5.6, 0.9]], false, looks[2], 9, 0.5);
-  masked([[-14.8, Y, -24.2, 1.9], [-15.4, Y, -31.3, 1.5], [8, Y, -23.5, -1.7], [7.8, Y, -30.8, -1.6], [0.2, Y, -35.9, 0.1], [-8.7, Y, -35.2, 0.5], [26.1, Y, 6.2, 2.6], [-14.6, Y, 6.2, -2.4]], true, looks[1], 10, 0.5);
+  const guests = new Group();
+  area.group.add(guests);
+  guests.add(
+    masked([[-15.4, Y, -23.4, 1.7], [-14.6, Y, -30.6, 1.2], [7.6, Y, -22.6, -1.9], [7, Y, -31.4, -1.2], [-0.9, Y, -35.4, 0.4], [-7.8, Y, -34.6, 0.2]], false, looks[2], 9, 0.5),
+    masked([[-14.8, Y, -24.2, 1.9], [-15.4, Y, -31.3, 1.5], [8, Y, -23.5, -1.7], [7.8, Y, -30.8, -1.6], [0.2, Y, -35.9, 0.1], [-8.7, Y, -35.2, 0.5]], true, looks[1], 10, 0.5),
+  );
+  masked([[27.2, Y, 5.6, -1.2], [-15.4, Y, 5.6, 0.9]], false, looks[2], 11, 0.5);
+  masked([[26.1, Y, 5.9, 1.9], [-14.6, Y, 6.2, -2.4]], true, looks[1], 12, 0.5);
 
   // 사공이 젓는 배
   const boatman = rower(prop);
@@ -655,6 +663,11 @@ export default async (area: Area): Promise<void> => {
   const at = new Vector3();
   area.onUpdate((dt, time) => {
     for (const mask of faces) mask.visible = worn;
+    // 집들에 가려 보이지 않는 사람과 가면은 그리지 않는다.
+    const eye = area.local(stage.engine.camera.position);
+    dance.visible = guests.visible = eye.z < -6 || Math.abs(eye.x - BRIDGE) < 7;
+    shelf.visible = eye.z > -9 && Math.abs(eye.x - 4.8) < 24;
+    passing.boat.visible = eye.z > -14 || eye.x < -24;
     // 갯벌을 도는 배
     const a = time * 0.05;
     passing.boat.position.set(-30 + 3.4 * Math.sin(a), 0.02 * Math.sin(time), -11 + 10.5 * Math.cos(a));
@@ -719,7 +732,10 @@ function repaint(source: Object3D, inks: { wall?: string; brick?: string; shutte
       const [r, g, b] = [color.getX(i), color.getY(i), color.getZ(i)];
       const glow = _surf.getZ(i);
       // 창은 은은하게 줄여서 등불보다 어둡게 한다.
-      if (glow > 0.2 && glow < 0.7) _surf.setZ(i, glow * 0.42);
+      if (glow > 0.2 && glow < 0.7) {
+        _surf.setZ(i, glow * 0.5);
+        color.setXYZ(i, 0.94, 0.46, 0.14);
+      }
       if (y > 9.8 || glow > 0.01) continue;
       const red = r > 0.45 && r < 0.56 && g > 0.15 && g < 0.21;
       const yellow = r > 0.69 && r < 0.75 && g > 0.38 && g < 0.46;
@@ -800,7 +816,13 @@ const roof = (w: number, h: number, d: number, x: number, y: number, z: number, 
 
 /** 세모 박공 */
 function gable(w: number, h: number, d: number, x: number, y: number, z: number, color: string): BufferGeometry {
-  return piece(new CylinderGeometry(1, 1, 1, 3, 1).rotateY(Math.PI).rotateX(-Math.PI / 2).translate(0, 0.5, 0).scale(w / Math.sqrt(3), h / 1.5, d).translate(x, y, z), color, 'plaster');
+  const [a, b, c] = [[-w / 2, 0], [w / 2, 0], [0, h]];
+  const wedge = (list: number[][][]) => list.flatMap((face) => face.flatMap(([px, py, side]) => [x + px, y + py, z + (side * d) / 2]));
+  const front = (side: number) => (side > 0 ? [a, b, c] : [b, a, c]).map((p) => [...p, side]);
+  const slope = ([p, q]: number[][]) => [[[...p, 1], [...p, -1], [...q, -1]], [[...p, 1], [...q, -1], [...q, 1]]];
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(wedge([front(1), front(-1), ...slope([b, c]), ...slope([c, a])])), 3));
+  return piece(geometry, color, 'plaster');
 }
 
 function chapel(prop: Prop): Mesh {
@@ -867,7 +889,7 @@ function casas(area: Area, list: Home[], close: boolean): { mesh: InstancedMesh 
   const opening = (x: number, y: number, h: number, green: string) => {
     trim.box([x, y - 0.1, d / 2], [1.02, h + 0.2, 0.1], '#f8f1e3', 'stone');
     trim.box([x, y - 0.16, d / 2 + 0.05], [1.2, 0.1, 0.16], '#f8f1e3', 'stone');
-    pane.box([x, y, d / 2 + 0.005], [0.78, h, 0.12], '#ffab5a');
+    pane.box([x, y, d / 2 + 0.005], [0.78, h, 0.12], '#ff9640');
     if (close) trim.box([x, y, d / 2 + 0.04], [0.05, h, 0.08], '#f8f1e3').box([x, y + h * 0.55, d / 2 + 0.04], [0.78, 0.05, 0.08], '#f8f1e3');
     for (const side of [-0.74, 0.74]) trim.box([x + side, y - 0.04, d / 2 + 0.02], [0.42, h + 0.08, 0.08], green, 'wood');
   };
@@ -879,10 +901,10 @@ function casas(area: Area, list: Home[], close: boolean): { mesh: InstancedMesh 
   }
   // 문
   trim.box([-1.25, 0, d / 2], [1.28, 2.5, 0.12], '#f8f1e3', 'stone').box([-1.25, 0.05, d / 2 + 0.02], [0.96, 2.26, 0.14], '#3f5b66', 'wood').box([-1.25, 0, d / 2 + 0.3], [1.5, 0.14, 0.6], '#c9bfae', 'stone');
-  pane.box([-1.25, 1.55, d / 2 + 0.05], [0.5, 0.5, 0.1], '#ffab5a');
+  pane.box([-1.25, 1.55, d / 2 + 0.05], [0.5, 0.5, 0.1], '#ff9640');
   for (const side of [-1, 1]) for (const z of [-1.1, 1.1]) {
     trim.box([(side * w) / 2, 3.4, z], [0.1, 1.5, 0.96], '#f8f1e3', 'stone');
-    pane.box([(side * w) / 2, 3.5, z], [0.13, 1.3, 0.74], '#ffab5a');
+    pane.box([(side * w) / 2, 3.5, z], [0.13, 1.3, 0.74], '#ff9640');
   }
   trim.box([1.5, tops, -1], [0.6, 1.7, 0.6], '#b0694a', 'concrete').cone([1.5, tops + 1.7, -1], 0.34, 0.56, 0.55, 8, () => '#d8cbb6', 'concrete');
   const tiles = fuse(prop, trim.mesh(prop).geometry, roof(w + 0.5, 1.35, d + 0.5, 0, tops + 0.05, 0, '#b4583c'));
@@ -1053,6 +1075,7 @@ void main() {
   r.y = abs(r.y) + 0.004;
   float best = 1e5;
   vec4 hit = vec4(0.0);
+  float high = 0.0;
   vec3 face = vec3(0.0);
   for (int i = 0; i < COUNT; i++) {
     vec4 wall = uWall[i];
@@ -1069,6 +1092,7 @@ void main() {
     if (c.a < 0.12) continue;
     best = t;
     hit = c;
+    high = v;
     face = level ? vec3(0.0, 0.0, uFace[i].x) : vec3(uFace[i].x, 0.0, 0.0);
   }
   float cover = smoothstep(0.12, 0.46, hit.a);
@@ -1077,7 +1101,8 @@ void main() {
   vec3 color = tone * (uSkyLight * 0.95 + uKeyColor * max(dot(face, uKeyDir), 0.0));
   color += tone * max(hit.a - 0.5, 0.0) * 2.0 * (0.25 + 5.5 * uLamps);
   float graze = 1.0 - max(dot(-ray, n), 0.0);
-  float strength = mix(0.34, 0.82, smoothstep(0.35, 0.97, graze));
+  // 지붕 쪽으로 갈수록 하늘빛에 녹아든다.
+  float strength = mix(0.34, 0.82, smoothstep(0.35, 0.97, graze)) * (1.0 - 0.75 * smoothstep(0.5, 0.96, high));
   gl_FragColor = vec4(applyAir(color * 0.86, vWorld), strength * cover);
   ${outputChunk}
 }`,
