@@ -76,12 +76,18 @@ export class LobbyView {
     this.submit.textContent = ready ? this.enterLabel : `불러오는 중 ${Math.round(ratio * 100)}%`;
   }
 
+  /** 월드를 열지 못한 까닭을 보여 준다. */
+  fail(text: string): void {
+    this.element.querySelector('.enter')?.replaceWith(h('p', { class: 'fail', attrs: { role: 'alert' } }, text));
+  }
+
   choose(who: Who): void {
     (this.picks[who].firstElementChild as HTMLInputElement).checked = true;
   }
 
   /** 캐릭터 발밑에 이름표를 맞춘다. */
   movePick(who: Who, x: number, y: number): void {
+    this.picks[who].style.visibility = 'visible';
     this.picks[who].style.transform = `translate(${x}px, ${y}px) translate(-50%, 0)`;
   }
 }

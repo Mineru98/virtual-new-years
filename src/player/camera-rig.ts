@@ -91,7 +91,8 @@ export class CameraRig {
     }
 
     this.goalTarget.set(focus.x, focus.y + (chase?.look ?? HEAD_HEIGHT), focus.z);
-    let distance = chase?.distance ?? this.distance;
+    // 세로로 긴 화면에서는 두 사람이 함께 들어오도록 조금 물러선다.
+    let distance = chase?.distance ?? this.distance + (this.engine.camera.aspect < 0.8 ? 0.9 : 0);
     if (partner && !chase) {
       const gap = Math.hypot(partner.x - focus.x, partner.z - focus.z);
       if (gap < 5) {

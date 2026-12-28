@@ -183,6 +183,8 @@ body {
   border-radius: 22px;
   background: var(--night);
   cursor: pointer;
+  /* 캐릭터의 자리를 알게 되면 보인다. */
+  visibility: hidden;
   transition: background-color 160ms ease-out;
 }
 
@@ -254,6 +256,17 @@ body {
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
   text-shadow: 0 1px 8px rgb(20 16 40 / 0.9);
+}
+
+.fail {
+  position: absolute;
+  inset: auto var(--safe-side) calc(var(--safe-bottom) + 20px);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 16px 22px;
+  border-radius: 22px;
+  background: var(--night-solid);
+  text-align: center;
 }
 
 /* 월드 */

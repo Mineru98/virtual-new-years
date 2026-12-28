@@ -52,24 +52,33 @@ visualViewport?.addEventListener('resize', () => {
 // 아이폰은 키보드가 닫힌 뒤에도 화면이 위로 밀린 채로 남을 때가 있다.
 document.addEventListener('focusout', () => window.scrollTo(0, 0));
 
-const engine = new Engine(canvas, detectQuality());
-const assets = new Assets(engine.renderer);
-assets.onProgress = (ratio) => (lobby.progress = Math.min(0.99, ratio));
-await assets.init(FIRST);
-const loadAvatar = async (who: Who) => new Avatar(await assets.model(`character-${who}.glb`));
-const [world, a, b] = await Promise.all([World.load(engine, assets), loadAvatar('a'), loadAvatar('b')]);
-game = new Game(engine, world, { a, b }, new Sound(), lobby, ui, canvas, profile.who);
-engine.start();
-lobby.progress = 1;
-const furnished = world.furnish(assets);
-furnished.then(
-  () => (document.documentElement.dataset.furnished = 'true'),
-  (error: unknown) => console.warn('건물을 모두 불러오지 못했습니다', error),
-);
+async function start(): Promise<void> {
+  const engine = new Engine(canvas, detectQuality());
+  const assets = new Assets(engine.renderer);
+  assets.onProgress = (ratio) => (lobby.progress = Math.min(0.99, ratio));
+  await assets.init(FIRST);
+  const loadAvatar = async (who: Who) => new Avatar(await assets.model(`character-${who}.glb`));
+  const [world, a, b] = await Promise.all([World.load(engine, assets), loadAvatar('a'), loadAvatar('b')]);
+  game = new Game(engine, world, { a, b }, new Sound(), lobby, ui, canvas, profile.who);
+  engine.start();
+  lobby.progress = 1;
+  world.furnish(assets).then(
+    () => (document.documentElement.dataset.furnished = 'true'),
+    (error: unknown) => console.warn('건물을 모두 불러오지 못했습니다', error),
+  );
 
-if (import.meta.env.DEV) {
-  const { exposeStats } = await import('./dev/stats');
-  exposeStats(engine);
-  Object.assign(window, { game, world, engine });
+  if (import.meta.env.DEV) {
+    const { exposeStats } = await import('./dev/stats');
+    exposeStats(engine);
+    Object.assign(window, { game, world, engine });
+  }
+}
+
+try {
+  await start();
+} catch (error) {
+  console.error(error);
+  const canDraw = document.createElement('canvas').getContext('webgl2') !== null;
+  lobby.fail(canDraw ? '불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침해 주세요.' : '이 브라우저에서는 3D 화면을 열 수 없어요. 크롬이나 사파리 최신 버전에서 열어 주세요.');
 }
 document.documentElement.dataset.ready = 'true';
