@@ -69,8 +69,9 @@ float groundWet;`,
   vec3 G = normalize(vFlat);
   vec3 sSand = texture(uSurf, vec3(p * 0.31, 0.0)).rgb;
   vec3 sGrass = texture(uSurf, vec3(p * 0.42 + big.rg * 0.6, 1.0)).rgb;
-  vec2 cliff = vec2(dot(p, vec2(G.z, -G.x)) / max(length(G.xz), 0.1), vAir.y);
-  vec3 sRock = texture(uSurf, vec3(cliff * 0.16, 2.0)).rgb;
+  // 바위는 동서와 남북에서 비춘 무늬를 섞는다. 경사 방향으로 돌리면 결이 소용돌이친다.
+  float eastern = smoothstep(0.35, 0.65, abs(G.x) / max(abs(G.x) + abs(G.z), 1e-3));
+  vec3 sRock = mix(texture(uSurf, vec3(p.x * 0.11 + p.y * 0.03, vAir.y * 0.14, 2.0)).rgb, texture(uSurf, vec3(p.y * 0.11 - p.x * 0.03, vAir.y * 0.14, 2.0)).rgb, eastern);
   vec3 sSnow = texture(uSurf, vec3(p * 0.19, 3.0)).rgb;
 
   float blotch = (mid.r - 0.5) * 0.7 + (sGrass.b - 0.5) * 0.5;

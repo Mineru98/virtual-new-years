@@ -33,10 +33,12 @@ void main() {
 
   // 해. 수평선 가까이에서는 공기 때문에 크고 붉게 보인다.
   float edge = acos(clamp(sun, -1.0, 1.0));
-  float disc = smoothstep(0.0275, 0.0245, edge);
-  float above = smoothstep(-0.004, 0.004, d.y);
-  color += uDisc * disc * above * (0.72 + 0.28 * sqrt(max(1.0 - edge * edge / 0.00076, 0.0)));
-  color += uDisc * 0.02 * exp(-edge * 26.0) * above;
+  float size = mix(0.043, 0.027, smoothstep(0.02, 0.17, uSunDir.y));
+  float disc = smoothstep(size, size * 0.93, edge);
+  float above = smoothstep(-0.003, 0.003, d.y);
+  float core = sqrt(max(1.0 - edge * edge / (size * size), 0.0));
+  color += (uDisc * 0.05 * exp(-edge * 24.0) + uGlow * 0.26 * exp(-edge * 13.0)) * above;
+  color = mix(color, uDisc * (0.8 + 0.3 * core) + uGlow * 0.5 * core, disc * above);
 
   // 구름. 해 쪽으로 조금 옮긴 자리와 두께를 비교해서 빛이 닿는 면을 찾는다.
   if (d.y > 0.012) {
@@ -51,7 +53,7 @@ void main() {
     float near = pow(max(sun, 0.0), 3.0);
     vec3 bright = uCloudLit * (0.7 + 0.9 * near) + uGlow * near * 0.55;
     vec3 cloud = mix(uCloudDark, bright, lit);
-    cloud += uDisc * 0.05 * pow(max(sun, 0.0), 60.0) * (1.0 - body * 0.7);
+    cloud += uDisc * 0.1 * pow(max(sun, 0.0), 60.0) * (1.0 - body * 0.7);
     float fade = smoothstep(0.012, 0.13, d.y);
     color = mix(color, mix(hazeColor(d), cloud, fade), body * (0.35 + 0.5 * fade));
   }

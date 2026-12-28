@@ -122,7 +122,7 @@ export class Daylight {
     this.floor.color.copy(mood.ground).lerp(new Color('#ffffff').multiply(mood.sky), 0.2).multiplyScalar(0.55);
     // 해의 원반이 너무 밝으면 반사광에 얼룩이 생기므로 굽는 동안만 낮춘다.
     const disc = air.uDisc.value.clone();
-    air.uDisc.value.multiplyScalar(0.35);
+    air.uDisc.value.multiplyScalar(0.6);
     const { texture } = this.generator.fromScene(this.scenery, 0.02, 0.1, 800);
     air.uDisc.value.copy(disc);
     this.environment?.dispose();

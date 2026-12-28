@@ -113,7 +113,7 @@ void main() {
   float sparkle = pow(clamp(w1.z * 0.65 + w2.z * 0.6 - 0.08, 0.0, 1.0), mix(2.5, 7.0, close)) * 2.2;
   float direct = pow(max(dot(R, uSunDir), 0.0), 180.0) * 1.4;
   float visible = smoothstep(-0.045, 0.02, uSunDir.y);
-  color += (uDisc * (path * sparkle * 0.085 + direct * 0.11) + uGlow * path * 0.12) * visible;
+  color += (uDisc * (path * sparkle * 0.13 + direct * 0.16) + uGlow * path * 0.12) * visible;
   // 밤에는 달빛이 같은 방식으로 비친다.
   color += uKeyColor * uNight * 0.12 * pow(max(dot(R, uKeyDir), 0.0), 60.0);
 
