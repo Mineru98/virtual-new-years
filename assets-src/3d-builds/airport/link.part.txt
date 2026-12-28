@@ -1,0 +1,12 @@
+partdown 3
+part "Tower link" {
+  material "Plaster" (density: 1200 kg/m3)
+  color "#f1e9d8"
+  made by "plastering"
+
+  // 건물과 탑을 잇는 낮은 칸.
+  sketch plan1 on xy(-400 mm) { outline = rect(1400 mm, 2000 mm, center: [8100 mm, 1600 mm]) }
+  block2 = extrude(plan1, 3100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

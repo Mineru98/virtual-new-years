@@ -1,0 +1,24 @@
+partdown 3
+part "Bogie frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3a4046"
+  made by cast then weld
+
+  // 바퀴 틀.
+  sketch plan1 on xy(360 mm) { outline = rect(80 mm, 2200 mm, center: [-760 mm, -3050 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  sketch plan3 on xy(360 mm) { outline = rect(80 mm, 2200 mm, center: [760 mm, -3050 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on xy(380 mm) { outline = rect(1600 mm, 320 mm, center: [0 mm, -3050 mm]) }
+  block6 = extrude(plan5, 160 mm)
+  sketch plan7 on xy(360 mm) { outline = rect(80 mm, 2200 mm, center: [-760 mm, 3050 mm]) }
+  block8 = extrude(plan7, 160 mm)
+  sketch plan9 on xy(360 mm) { outline = rect(80 mm, 2200 mm, center: [760 mm, 3050 mm]) }
+  block10 = extrude(plan9, 160 mm)
+  sketch plan11 on xy(380 mm) { outline = rect(1600 mm, 320 mm, center: [0 mm, 3050 mm]) }
+  block12 = extrude(plan11, 160 mm)
+  sketch plan13 on xy(260 mm) { outline = rect(2000 mm, 2600 mm, center: [0 mm, 0 mm]) }
+  block14 = extrude(plan13, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Eye" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fffdf4"
+  made by mold
+
+  // 커다란 눈.
+  sketch ring1 on xy(-105 mm) { outline = polygon([[20 mm, 0 mm], [16.18 mm, 11.76 mm], [6.18 mm, 19.02 mm], [-6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-20 mm, 0 mm], [-16.18 mm, -11.76 mm], [-6.18 mm, -19.02 mm], [6.18 mm, -19.02 mm], [16.18 mm, -11.76 mm]]) }
+  sketch ring2 on xy(-60 mm) { outline = polygon([[95 mm, 0 mm], [76.86 mm, 55.84 mm], [29.36 mm, 90.35 mm], [-29.36 mm, 90.35 mm], [-76.86 mm, 55.84 mm], [-95 mm, 0 mm], [-76.86 mm, -55.84 mm], [-29.36 mm, -90.35 mm], [29.36 mm, -90.35 mm], [76.86 mm, -55.84 mm]]) }
+  sketch ring3 on xy(0 mm) { outline = polygon([[115 mm, 0 mm], [93.04 mm, 67.6 mm], [35.54 mm, 109.37 mm], [-35.54 mm, 109.37 mm], [-93.04 mm, 67.6 mm], [-115 mm, 0 mm], [-93.04 mm, -67.6 mm], [-35.54 mm, -109.37 mm], [35.54 mm, -109.37 mm], [93.04 mm, -67.6 mm]]) }
+  sketch ring4 on xy(60 mm) { outline = polygon([[95 mm, 0 mm], [76.86 mm, 55.84 mm], [29.36 mm, 90.35 mm], [-29.36 mm, 90.35 mm], [-76.86 mm, 55.84 mm], [-95 mm, 0 mm], [-76.86 mm, -55.84 mm], [-29.36 mm, -90.35 mm], [29.36 mm, -90.35 mm], [76.86 mm, -55.84 mm]]) }
+  sketch ring5 on xy(95 mm) { outline = polygon([[50 mm, 0 mm], [40.45 mm, 29.39 mm], [15.45 mm, 47.55 mm], [-15.45 mm, 47.55 mm], [-40.45 mm, 29.39 mm], [-50 mm, 0 mm], [-40.45 mm, -29.39 mm], [-15.45 mm, -47.55 mm], [15.45 mm, -47.55 mm], [40.45 mm, -29.39 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

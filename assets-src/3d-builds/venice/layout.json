@@ -1,0 +1,50 @@
+{
+ "palazzo_a": {
+  "name": "palazzo-a",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "palazzo_b": {
+  "name": "palazzo-b",
+  "offset": [
+   14,
+   0,
+   0
+  ]
+ },
+ "canal_bridge": {
+  "name": "canal-bridge",
+  "offset": [
+   30,
+   0,
+   0
+  ]
+ },
+ "striped_pole": {
+  "name": "striped-pole",
+  "offset": [
+   38,
+   0,
+   0
+  ]
+ },
+ "mask": {
+  "name": "mask",
+  "offset": [
+   42,
+   0,
+   0
+  ]
+ },
+ "mask_table": {
+  "name": "mask-table",
+  "offset": [
+   45,
+   0,
+   0
+  ]
+ }
+}

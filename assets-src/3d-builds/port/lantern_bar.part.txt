@@ -1,0 +1,30 @@
+partdown 3
+part "Lantern bars" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by cut then weld
+
+  // 등불 방 창살.
+  sketch plan1 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3960 mm, 1550 mm]) }
+  block2 = extrude(plan1, 890 mm)
+  sketch plan3 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3843.5 mm, 1908.55 mm]) }
+  block4 = extrude(plan3, 890 mm)
+  sketch plan5 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3538.5 mm, 2130.14 mm]) }
+  block6 = extrude(plan5, 890 mm)
+  sketch plan7 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3161.5 mm, 2130.14 mm]) }
+  block8 = extrude(plan7, 890 mm)
+  sketch plan9 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [2856.5 mm, 1908.55 mm]) }
+  block10 = extrude(plan9, 890 mm)
+  sketch plan11 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [2740 mm, 1550 mm]) }
+  block12 = extrude(plan11, 890 mm)
+  sketch plan13 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [2856.5 mm, 1191.45 mm]) }
+  block14 = extrude(plan13, 890 mm)
+  sketch plan15 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3161.5 mm, 969.86 mm]) }
+  block16 = extrude(plan15, 890 mm)
+  sketch plan17 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3538.5 mm, 969.86 mm]) }
+  block18 = extrude(plan17, 890 mm)
+  sketch plan19 on xy(6630 mm) { outline = rect(44 mm, 44 mm, center: [3843.5 mm, 1191.45 mm]) }
+  block20 = extrude(plan19, 890 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

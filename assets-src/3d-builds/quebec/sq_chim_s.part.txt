@@ -1,0 +1,12 @@
+partdown 3
+part "Chimney snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // Chimney snow
+  sketch plan1 on xy(3040 mm) { outline = rect(960 mm, 1120 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

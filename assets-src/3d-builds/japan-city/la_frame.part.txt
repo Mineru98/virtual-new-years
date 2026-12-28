@@ -1,0 +1,18 @@
+partdown 3
+part "White frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e9e4dc"
+  made by cut then weld
+
+  // 전구를 단 흰 뼈대: 두 기둥과 둥근 아치, 받침.
+  sketch plan1 on xy(-300 mm) { outline = rect(1240 mm, 560 mm, center: [-2865 mm, 0 mm]) }
+  block2 = extrude(plan1, 440 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  sketch plan4 on xy(-300 mm) { outline = rect(1240 mm, 560 mm, center: [2865 mm, 0 mm]) }
+  block5 = extrude(plan4, 440 mm)
+  edge6 = chamfer(edges(block5.top), 20 mm)
+  sketch plan7 on xz(-70 mm) { outline = stroke([[2350 mm, 140 mm], [2350 mm, 3300 mm], [2304.85 mm, 3758.46 mm], [2171.12 mm, 4199.31 mm], [1953.95 mm, 4605.59 mm], [1661.7 mm, 4961.7 mm], [1305.59 mm, 5253.95 mm], [899.31 mm, 5471.12 mm], [458.46 mm, 5604.85 mm], [0 mm, 5650 mm], [-458.46 mm, 5604.85 mm], [-899.31 mm, 5471.12 mm], [-1305.59 mm, 5253.95 mm], [-1661.7 mm, 4961.7 mm], [-1953.95 mm, 4605.59 mm], [-2171.12 mm, 4199.31 mm], [-2304.85 mm, 3758.46 mm], [-2350 mm, 3300 mm], [-2350 mm, 140 mm]], width: 100 mm) + stroke([[3380 mm, 140 mm], [3380 mm, 3300 mm], [3328.65 mm, 3886.93 mm], [3176.16 mm, 4456.03 mm], [2927.17 mm, 4990 mm], [2589.23 mm, 5472.62 mm], [2172.62 mm, 5889.23 mm], [1690 mm, 6227.17 mm], [1156.03 mm, 6476.16 mm], [586.93 mm, 6628.65 mm], [0 mm, 6680 mm], [-586.93 mm, 6628.65 mm], [-1156.03 mm, 6476.16 mm], [-1690 mm, 6227.17 mm], [-2172.62 mm, 5889.23 mm], [-2589.23 mm, 5472.62 mm], [-2927.17 mm, 4990 mm], [-3176.16 mm, 4456.03 mm], [-3328.65 mm, 3886.93 mm], [-3380 mm, 3300 mm], [-3380 mm, 140 mm]], width: 100 mm) }
+  block8 = extrude(plan7, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Lamp post" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b8452f"
+  made by weld
+
+  // Lamp post
+  sketch plan1 on xy(0 mm) { outline = rect(100 mm, 100 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 1560 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

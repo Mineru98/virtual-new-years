@@ -1,0 +1,16 @@
+partdown 3
+part "Gold line" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0ab4a"
+  made by coat
+
+  // 선체의 금빛 줄.
+  frame start1 = place(origin: [-555 mm, -7000 mm, 1360 mm], z: [-0.4811711644, 0.8441599375, -0.2363647825], x: [-0.8687772702, -0.495203044, 0])
+  sketch cross2 on start1 { outline = polygon([[-25 mm, -30 mm], [25 mm, -30 mm], [25 mm, 30 mm], [-25 mm, 30 mm]]) }
+  run3 = sweep(cross2, along: [[-555 mm, -7000 mm, 1360 mm], [-1125 mm, -6000 mm, 1080 mm], [-1625 mm, -4000 mm, 820 mm], [-1855 mm, -1000 mm, 700 mm], [-1855 mm, 2500 mm, 790 mm], [-1725 mm, 4800 mm, 1290 mm], [-1555 mm, 6200 mm, 1790 mm], [-1425 mm, 7000 mm, 2090 mm]], bend: 0)
+  frame start4 = place(origin: [555 mm, -7000 mm, 1360 mm], z: [0.4811711644, 0.8441599375, -0.2363647825], x: [-0.8687772702, 0.495203044, 0])
+  sketch cross5 on start4 { outline = polygon([[-25 mm, -30 mm], [25 mm, -30 mm], [25 mm, 30 mm], [-25 mm, 30 mm]]) }
+  run6 = sweep(cross5, along: [[555 mm, -7000 mm, 1360 mm], [1125 mm, -6000 mm, 1080 mm], [1625 mm, -4000 mm, 820 mm], [1855 mm, -1000 mm, 700 mm], [1855 mm, 2500 mm, 790 mm], [1725 mm, 4800 mm, 1290 mm], [1555 mm, 6200 mm, 1790 mm], [1425 mm, 7000 mm, 2090 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

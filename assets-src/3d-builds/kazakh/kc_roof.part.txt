@@ -1,0 +1,14 @@
+partdown 3
+part "Roof boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5f5147"
+  made by saw
+
+  // 넓은 널 지붕.
+  sketch plan1 on xz(-3350 mm) { outline = polygon([[0 mm, 5880 mm], [-4800 mm, 2560 mm], [-4860 mm, 2660 mm], [0 mm, 6000 mm]]) }
+  block2 = extrude(plan1, 7050 mm)
+  sketch plan3 on xz(-3350 mm) { outline = polygon([[0 mm, 6000 mm], [4860 mm, 2660 mm], [4800 mm, 2560 mm], [0 mm, 5880 mm]]) }
+  block4 = extrude(plan3, 7050 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

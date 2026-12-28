@@ -1,0 +1,13 @@
+partdown 3
+part "Tea bowl" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#fbf7ef"
+  made by mold
+
+  // 찻사발.
+  sketch ring1 on xy(0 mm) { outline = polygon([[22 mm, 0 mm], [15.56 mm, 15.56 mm], [0 mm, 22 mm], [-15.56 mm, 15.56 mm], [-22 mm, 0 mm], [-15.56 mm, -15.56 mm], [-0 mm, -22 mm], [15.56 mm, -15.56 mm]]) }
+  sketch ring2 on xy(40 mm) { outline = polygon([[48 mm, 0 mm], [33.94 mm, 33.94 mm], [0 mm, 48 mm], [-33.94 mm, 33.94 mm], [-48 mm, 0 mm], [-33.94 mm, -33.94 mm], [-0 mm, -48 mm], [33.94 mm, -33.94 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Lit upstairs windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf88"
+  made by cut
+
+  // 이층 창의 불빛.
+  sketch plan1 on xy(3250 mm) { outline = rect(960 mm, 20 mm, center: [-1250 mm, -1600 mm]) }
+  block2 = extrude(plan1, 1500 mm)
+  sketch plan3 on xy(3250 mm) { outline = rect(960 mm, 20 mm, center: [1250 mm, -1600 mm]) }
+  block4 = extrude(plan3, 1500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

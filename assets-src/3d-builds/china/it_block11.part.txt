@@ -1,0 +1,52 @@
+partdown 3
+part "Ice bricks" {
+  material "Ice" (density: 917 kg/m3)
+  color "#f29fc4"
+  made by saw
+
+  // 한 면의 얼음 벽돌. 줄마다 어긋나게 쌓았다.
+  frame spot1 = place(origin: [-731.45 mm, -1937.91 mm, 4380 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [206.11 mm, 0 mm], [211.94 mm, 602.87 mm], [8.12 mm, 602.87 mm]]) }
+  leaf3 = extrude(shape2, 50 mm)
+  frame spot4 = place(origin: [-480.09 mm, -1937.91 mm, 4380 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [457.47 mm, 0 mm], [457.72 mm, 602.87 mm], [5.33 mm, 602.87 mm]]) }
+  leaf6 = extrude(shape5, 50 mm)
+  frame spot7 = place(origin: [22.62 mm, -1937.91 mm, 4380 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [457.47 mm, 0 mm], [452.14 mm, 602.87 mm], [-0.25 mm, 602.87 mm]]) }
+  leaf9 = extrude(shape8, 50 mm)
+  frame spot10 = place(origin: [525.33 mm, -1937.91 mm, 4380 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [206.11 mm, 0 mm], [198 mm, 602.87 mm], [-5.83 mm, 602.87 mm]]) }
+  leaf12 = extrude(shape11, 50 mm)
+  frame spot13 = place(origin: [-722.17 mm, -1914.81 mm, 5042.5 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape14 on spot13 { outline = polygon([[0 mm, 0 mm], [451.66 mm, 0 mm], [454.7 mm, 602.87 mm], [8.11 mm, 602.87 mm]]) }
+  leaf15 = extrude(shape14, 50 mm)
+  frame spot16 = place(origin: [-225.83 mm, -1914.81 mm, 5042.5 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape17 on spot16 { outline = polygon([[0 mm, 0 mm], [451.66 mm, 0 mm], [449.13 mm, 602.87 mm], [2.54 mm, 602.87 mm]]) }
+  leaf18 = extrude(shape17, 50 mm)
+  frame spot19 = place(origin: [270.5 mm, -1914.81 mm, 5042.5 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape20 on spot19 { outline = polygon([[0 mm, 0 mm], [451.66 mm, 0 mm], [443.55 mm, 602.87 mm], [-3.04 mm, 602.87 mm]]) }
+  leaf21 = extrude(shape20, 50 mm)
+  frame spot22 = place(origin: [-712.89 mm, -1891.71 mm, 5705 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape23 on spot22 { outline = polygon([[0 mm, 0 mm], [200.88 mm, 0 mm], [206.71 mm, 602.87 mm], [8.11 mm, 602.87 mm]]) }
+  leaf24 = extrude(shape23, 50 mm)
+  frame spot25 = place(origin: [-467.91 mm, -1891.71 mm, 5705 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape26 on spot25 { outline = polygon([[0 mm, 0 mm], [445.86 mm, 0 mm], [446.11 mm, 602.87 mm], [5.32 mm, 602.87 mm]]) }
+  leaf27 = extrude(shape26, 50 mm)
+  frame spot28 = place(origin: [22.05 mm, -1891.71 mm, 5705 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape29 on spot28 { outline = polygon([[0 mm, 0 mm], [445.86 mm, 0 mm], [440.54 mm, 602.87 mm], [-0.25 mm, 602.87 mm]]) }
+  leaf30 = extrude(shape29, 50 mm)
+  frame spot31 = place(origin: [512 mm, -1891.71 mm, 5705 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape32 on spot31 { outline = polygon([[0 mm, 0 mm], [200.88 mm, 0 mm], [192.77 mm, 602.87 mm], [-5.82 mm, 602.87 mm]]) }
+  leaf33 = extrude(shape32, 50 mm)
+  frame spot34 = place(origin: [-703.61 mm, -1868.62 mm, 6367.5 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape35 on spot34 { outline = polygon([[0 mm, 0 mm], [440.06 mm, 0 mm], [443.09 mm, 602.87 mm], [8.1 mm, 602.87 mm]]) }
+  leaf36 = extrude(shape35, 50 mm)
+  frame spot37 = place(origin: [-220.03 mm, -1868.62 mm, 6367.5 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape38 on spot37 { outline = polygon([[0 mm, 0 mm], [440.06 mm, 0 mm], [437.52 mm, 602.87 mm], [2.53 mm, 602.87 mm]]) }
+  leaf39 = extrude(shape38, 50 mm)
+  frame spot40 = place(origin: [263.55 mm, -1868.62 mm, 6367.5 mm], z: [0, -0.9993928259, 0.0348422104], x: [1, 0, 0])
+  sketch shape41 on spot40 { outline = polygon([[0 mm, 0 mm], [440.06 mm, 0 mm], [431.95 mm, 602.87 mm], [-3.04 mm, 602.87 mm]]) }
+  leaf42 = extrude(shape41, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

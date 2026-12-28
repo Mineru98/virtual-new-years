@@ -1,0 +1,22 @@
+partdown 3
+part "Noren curtain" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c23a2c"
+  made by cut then sew
+
+  // 입구에 드리운 짧은 천.
+  sketch plan1 on xz(470 mm) { outline = polygon([[-2220 mm, 2420 mm], [-2220 mm, 1980 mm], [-2040 mm, 1955 mm], [-1860 mm, 1975 mm], [-1690 mm, 1950 mm], [-1505 mm, 1980 mm], [-1505 mm, 2420 mm]]) }
+  block2 = extrude(plan1, 12 mm)
+  sketch plan3 on xz(490 mm) { outline = polygon([[-1475 mm, 2420 mm], [-1475 mm, 1980 mm], [-1295 mm, 1955 mm], [-1115 mm, 1975 mm], [-945 mm, 1950 mm], [-760 mm, 1980 mm], [-760 mm, 2420 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+  sketch plan5 on xz(470 mm) { outline = polygon([[-730 mm, 2420 mm], [-730 mm, 1980 mm], [-550 mm, 1955 mm], [-370 mm, 1975 mm], [-200 mm, 1950 mm], [-15 mm, 1980 mm], [-15 mm, 2420 mm]]) }
+  block6 = extrude(plan5, 12 mm)
+  sketch plan7 on xz(490 mm) { outline = polygon([[15 mm, 2420 mm], [15 mm, 1980 mm], [195 mm, 1955 mm], [375 mm, 1975 mm], [545 mm, 1950 mm], [730 mm, 1980 mm], [730 mm, 2420 mm]]) }
+  block8 = extrude(plan7, 12 mm)
+  sketch plan9 on xz(470 mm) { outline = polygon([[760 mm, 2420 mm], [760 mm, 1980 mm], [940 mm, 1955 mm], [1120 mm, 1975 mm], [1290 mm, 1950 mm], [1475 mm, 1980 mm], [1475 mm, 2420 mm]]) }
+  block10 = extrude(plan9, 12 mm)
+  sketch plan11 on xz(490 mm) { outline = polygon([[1505 mm, 2420 mm], [1505 mm, 1980 mm], [1685 mm, 1955 mm], [1865 mm, 1975 mm], [2035 mm, 1950 mm], [2220 mm, 1980 mm], [2220 mm, 2420 mm]]) }
+  block12 = extrude(plan11, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Light rings" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffc46a"
+  made by bend
+
+  // 층을 두른 금빛 빛 띠.
+  sketch ring1 on xy(4000 mm) { outline = polygon([[5550 mm, 0 mm], [4806.44 mm, 2775 mm], [2775 mm, 4806.44 mm], [0 mm, 5550 mm], [-2775 mm, 4806.44 mm], [-4806.44 mm, 2775 mm], [-5550 mm, 0 mm], [-4806.44 mm, -2775 mm], [-2775 mm, -4806.44 mm], [-0 mm, -5550 mm], [2775 mm, -4806.44 mm], [4806.44 mm, -2775 mm]]) }
+  sketch ring2 on xy(4350 mm) { outline = polygon([[5550 mm, 0 mm], [4806.44 mm, 2775 mm], [2775 mm, 4806.44 mm], [0 mm, 5550 mm], [-2775 mm, 4806.44 mm], [-4806.44 mm, 2775 mm], [-5550 mm, 0 mm], [-4806.44 mm, -2775 mm], [-2775 mm, -4806.44 mm], [-0 mm, -5550 mm], [2775 mm, -4806.44 mm], [4806.44 mm, -2775 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(15000 mm) { outline = polygon([[5030 mm, 0 mm], [4356.11 mm, 2515 mm], [2515 mm, 4356.11 mm], [0 mm, 5030 mm], [-2515 mm, 4356.11 mm], [-4356.11 mm, 2515 mm], [-5030 mm, 0 mm], [-4356.11 mm, -2515 mm], [-2515 mm, -4356.11 mm], [-0 mm, -5030 mm], [2515 mm, -4356.11 mm], [4356.11 mm, -2515 mm]]) }
+  sketch ring5 on xy(15350 mm) { outline = polygon([[5030 mm, 0 mm], [4356.11 mm, 2515 mm], [2515 mm, 4356.11 mm], [0 mm, 5030 mm], [-2515 mm, 4356.11 mm], [-4356.11 mm, 2515 mm], [-5030 mm, 0 mm], [-4356.11 mm, -2515 mm], [-2515 mm, -4356.11 mm], [-0 mm, -5030 mm], [2515 mm, -4356.11 mm], [4356.11 mm, -2515 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(26000 mm) { outline = polygon([[5000 mm, 0 mm], [4330.13 mm, 2500 mm], [2500 mm, 4330.13 mm], [0 mm, 5000 mm], [-2500 mm, 4330.13 mm], [-4330.13 mm, 2500 mm], [-5000 mm, 0 mm], [-4330.13 mm, -2500 mm], [-2500 mm, -4330.13 mm], [-0 mm, -5000 mm], [2500 mm, -4330.13 mm], [4330.13 mm, -2500 mm]]) }
+  sketch ring8 on xy(26350 mm) { outline = polygon([[5000 mm, 0 mm], [4330.13 mm, 2500 mm], [2500 mm, 4330.13 mm], [0 mm, 5000 mm], [-2500 mm, 4330.13 mm], [-4330.13 mm, 2500 mm], [-5000 mm, 0 mm], [-4330.13 mm, -2500 mm], [-2500 mm, -4330.13 mm], [-0 mm, -5000 mm], [2500 mm, -4330.13 mm], [4330.13 mm, -2500 mm]]) }
+  band9 = loft([ring7, ring8])
+  sketch ring10 on xy(37000 mm) { outline = polygon([[4900 mm, 0 mm], [4243.52 mm, 2450 mm], [2450 mm, 4243.52 mm], [0 mm, 4900 mm], [-2450 mm, 4243.52 mm], [-4243.52 mm, 2450 mm], [-4900 mm, 0 mm], [-4243.52 mm, -2450 mm], [-2450 mm, -4243.52 mm], [-0 mm, -4900 mm], [2450 mm, -4243.52 mm], [4243.52 mm, -2450 mm]]) }
+  sketch ring11 on xy(37350 mm) { outline = polygon([[4900 mm, 0 mm], [4243.52 mm, 2450 mm], [2450 mm, 4243.52 mm], [0 mm, 4900 mm], [-2450 mm, 4243.52 mm], [-4243.52 mm, 2450 mm], [-4900 mm, 0 mm], [-4243.52 mm, -2450 mm], [-2450 mm, -4243.52 mm], [-0 mm, -4900 mm], [2450 mm, -4243.52 mm], [4243.52 mm, -2450 mm]]) }
+  band12 = loft([ring10, ring11])
+  sketch ring13 on xy(48000 mm) { outline = polygon([[4760 mm, 0 mm], [4122.28 mm, 2380 mm], [2380 mm, 4122.28 mm], [0 mm, 4760 mm], [-2380 mm, 4122.28 mm], [-4122.28 mm, 2380 mm], [-4760 mm, 0 mm], [-4122.28 mm, -2380 mm], [-2380 mm, -4122.28 mm], [-0 mm, -4760 mm], [2380 mm, -4122.28 mm], [4122.28 mm, -2380 mm]]) }
+  sketch ring14 on xy(48350 mm) { outline = polygon([[4760 mm, 0 mm], [4122.28 mm, 2380 mm], [2380 mm, 4122.28 mm], [0 mm, 4760 mm], [-2380 mm, 4122.28 mm], [-4122.28 mm, 2380 mm], [-4760 mm, 0 mm], [-4122.28 mm, -2380 mm], [-2380 mm, -4122.28 mm], [-0 mm, -4760 mm], [2380 mm, -4122.28 mm], [4122.28 mm, -2380 mm]]) }
+  band15 = loft([ring13, ring14])
+  sketch ring16 on xy(59000 mm) { outline = polygon([[4620 mm, 0 mm], [4001.04 mm, 2310 mm], [2310 mm, 4001.04 mm], [0 mm, 4620 mm], [-2310 mm, 4001.04 mm], [-4001.04 mm, 2310 mm], [-4620 mm, 0 mm], [-4001.04 mm, -2310 mm], [-2310 mm, -4001.04 mm], [-0 mm, -4620 mm], [2310 mm, -4001.04 mm], [4001.04 mm, -2310 mm]]) }
+  sketch ring17 on xy(59350 mm) { outline = polygon([[4620 mm, 0 mm], [4001.04 mm, 2310 mm], [2310 mm, 4001.04 mm], [0 mm, 4620 mm], [-2310 mm, 4001.04 mm], [-4001.04 mm, 2310 mm], [-4620 mm, 0 mm], [-4001.04 mm, -2310 mm], [-2310 mm, -4001.04 mm], [-0 mm, -4620 mm], [2310 mm, -4001.04 mm], [4001.04 mm, -2310 mm]]) }
+  band18 = loft([ring16, ring17])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

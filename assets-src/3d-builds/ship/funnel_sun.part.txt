@@ -1,0 +1,12 @@
+partdown 3
+part "Sun disc" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#ffc45c"
+  made by cut then coat
+
+  // 굴뚝 양옆의 둥근 해 그림.
+  sketch plan1 on yz(-955 mm) { outline = polygon([[9080 mm, 5380 mm], [9052.6 mm, 5517.77 mm], [8974.56 mm, 5634.56 mm], [8857.77 mm, 5712.6 mm], [8720 mm, 5740 mm], [8582.23 mm, 5712.6 mm], [8465.44 mm, 5634.56 mm], [8387.4 mm, 5517.77 mm], [8360 mm, 5380 mm], [8387.4 mm, 5242.23 mm], [8465.44 mm, 5125.44 mm], [8582.23 mm, 5047.4 mm], [8720 mm, 5020 mm], [8857.77 mm, 5047.4 mm], [8974.56 mm, 5125.44 mm], [9052.6 mm, 5242.23 mm]]) }
+  block2 = extrude(plan1, 1910 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

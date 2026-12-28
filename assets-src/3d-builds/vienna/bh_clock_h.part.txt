@@ -1,0 +1,38 @@
+partdown 3
+part "Clock hands" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2b2422"
+  made by forge
+
+  // 자정 5분 전의 바늘과 눈금.
+  sketch plan1 on xz(45 mm) { outline = polygon([[-34.97 mm, 1.53 mm], [34.97 mm, -1.53 mm], [27.94 mm, 399.16 mm], [6.96 mm, 400.08 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+  sketch plan3 on xz(45 mm) { outline = polygon([[-21.65 mm, -12.5 mm], [21.65 mm, 12.5 mm], [-303.5 mm, 540.69 mm], [-316.5 mm, 533.19 mm]]) }
+  block4 = extrude(plan3, 20 mm)
+  sketch plan5 on xz(45 mm) { outline = polygon([[-22 mm, 700 mm], [22 mm, 700 mm], [22 mm, 600 mm], [-22 mm, 600 mm]]) }
+  block6 = extrude(plan5, 10 mm)
+  sketch plan7 on xz(45 mm) { outline = polygon([[339.61 mm, 612.22 mm], [360.39 mm, 600.22 mm], [310.39 mm, 513.62 mm], [289.61 mm, 525.62 mm]]) }
+  block8 = extrude(plan7, 10 mm)
+  sketch plan9 on xz(45 mm) { outline = polygon([[600.22 mm, 360.39 mm], [612.22 mm, 339.61 mm], [525.62 mm, 289.61 mm], [513.62 mm, 310.39 mm]]) }
+  block10 = extrude(plan9, 10 mm)
+  sketch plan11 on xz(45 mm) { outline = polygon([[700 mm, 22 mm], [700 mm, -22 mm], [600 mm, -22 mm], [600 mm, 22 mm]]) }
+  block12 = extrude(plan11, 10 mm)
+  sketch plan13 on xz(45 mm) { outline = polygon([[612.22 mm, -339.61 mm], [600.22 mm, -360.39 mm], [513.62 mm, -310.39 mm], [525.62 mm, -289.61 mm]]) }
+  block14 = extrude(plan13, 10 mm)
+  sketch plan15 on xz(45 mm) { outline = polygon([[360.39 mm, -600.22 mm], [339.61 mm, -612.22 mm], [289.61 mm, -525.62 mm], [310.39 mm, -513.62 mm]]) }
+  block16 = extrude(plan15, 10 mm)
+  sketch plan17 on xz(45 mm) { outline = polygon([[22 mm, -700 mm], [-22 mm, -700 mm], [-22 mm, -600 mm], [22 mm, -600 mm]]) }
+  block18 = extrude(plan17, 10 mm)
+  sketch plan19 on xz(45 mm) { outline = polygon([[-339.61 mm, -612.22 mm], [-360.39 mm, -600.22 mm], [-310.39 mm, -513.62 mm], [-289.61 mm, -525.62 mm]]) }
+  block20 = extrude(plan19, 10 mm)
+  sketch plan21 on xz(45 mm) { outline = polygon([[-600.22 mm, -360.39 mm], [-612.22 mm, -339.61 mm], [-525.62 mm, -289.61 mm], [-513.62 mm, -310.39 mm]]) }
+  block22 = extrude(plan21, 10 mm)
+  sketch plan23 on xz(45 mm) { outline = polygon([[-700 mm, -22 mm], [-700 mm, 22 mm], [-600 mm, 22 mm], [-600 mm, -22 mm]]) }
+  block24 = extrude(plan23, 10 mm)
+  sketch plan25 on xz(45 mm) { outline = polygon([[-612.22 mm, 339.61 mm], [-600.22 mm, 360.39 mm], [-513.62 mm, 310.39 mm], [-525.62 mm, 289.61 mm]]) }
+  block26 = extrude(plan25, 10 mm)
+  sketch plan27 on xz(45 mm) { outline = polygon([[-360.39 mm, 600.22 mm], [-339.61 mm, 612.22 mm], [-289.61 mm, 525.62 mm], [-310.39 mm, 513.62 mm]]) }
+  block28 = extrude(plan27, 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

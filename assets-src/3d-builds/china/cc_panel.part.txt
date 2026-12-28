@@ -1,0 +1,12 @@
+partdown 3
+part "Pedestal panels" {
+  material "Pine" (density: 520 kg/m3)
+  color "#54403a"
+  made by saw then "planing"
+
+  // 받침대의 도드라진 판.
+  sketch plan1 on xy(170 mm) { outline = rect(420 mm, 12 mm, center: [0 mm, -306 mm]) }
+  block2 = extrude(plan1, 530 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

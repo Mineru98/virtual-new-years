@@ -1,0 +1,12 @@
+partdown 3
+part "Pass scanner" {
+  material "PLA"
+  color "#23395d"
+  made by injection_mold
+
+  // 탑승권을 대는 판.
+  sketch plan1 on yz(-90 mm) { outline = polygon([[-300 mm, 900 mm], [-300 mm, 940 mm], [-120 mm, 1020 mm], [-100 mm, 1020 mm], [-100 mm, 900 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

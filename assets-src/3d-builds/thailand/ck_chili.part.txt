@@ -1,0 +1,13 @@
+partdown 3
+part "Chili" {
+  material "Food" (density: 900 kg/m3)
+  color "#d8301f"
+  made by "growing"
+
+  // 붉은 고추.
+  frame start1 = place(origin: [0 mm, 0 mm, 12 mm], z: [0.9931326192, 0.1135008708, 0.0283752177], x: [-0.1135465912, 0.9935326727, 0])
+  sketch cross2 on start1 { outline = polygon([[9 mm, 0 mm], [0 mm, 9 mm], [-9 mm, 0 mm], [-0 mm, -9 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, 0 mm, 12 mm], [35 mm, 4 mm, 13 mm], [68 mm, 16 mm, 10 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

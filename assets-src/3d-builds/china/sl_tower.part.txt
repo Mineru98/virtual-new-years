@@ -1,0 +1,12 @@
+partdown 3
+part "Top platform" {
+  material "Ice" (density: 917 kg/m3)
+  color "#a9d8f0"
+  made by cut then "stacking"
+
+  // 높이 4 m의 출발 단.
+  sketch plan1 on xy(-400 mm) { outline = rect(2520 mm, 2100 mm, center: [0 mm, 6550 mm]) }
+  block2 = extrude(plan1, 4400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

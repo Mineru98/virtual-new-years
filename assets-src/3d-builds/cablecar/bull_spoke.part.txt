@@ -1,0 +1,21 @@
+partdown 3
+part "Big wheel spokes" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4ecdc"
+  made by cut then weld then coat
+
+  // 도르래 살 여덟과 가운데 통.
+  sketch plan1 on xy(4270 mm) { outline = polygon([[1696.38 mm, 1139.79 mm], [-1714.26 mm, 448.42 mm], [-1696.38 mm, 360.21 mm], [1714.26 mm, 1051.58 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+  sketch plan3 on xy(4270.5 mm) { outline = polygon([[923.9 mm, 2225.14 mm], [-998.91 mm, -675.41 mm], [-923.9 mm, -725.14 mm], [998.91 mm, 2175.41 mm]]) }
+  block4 = extrude(plan3, 100 mm)
+  sketch plan5 on xy(4271 mm) { outline = polygon([[-389.79 mm, 2446.38 mm], [301.58 mm, -964.26 mm], [389.79 mm, -946.38 mm], [-301.58 mm, 2464.26 mm]]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xy(4271.5 mm) { outline = polygon([[-1475.14 mm, 1673.9 mm], [1425.41 mm, -248.91 mm], [1475.14 mm, -173.9 mm], [-1425.41 mm, 1748.91 mm]]) }
+  block8 = extrude(plan7, 100 mm)
+  sketch ring9 on xy(4190 mm) { outline = polygon([[260 mm, 750 mm], [225.17 mm, 880 mm], [130 mm, 975.17 mm], [0 mm, 1010 mm], [-130 mm, 975.17 mm], [-225.17 mm, 880 mm], [-260 mm, 750 mm], [-225.17 mm, 620 mm], [-130 mm, 524.83 mm], [-0 mm, 490 mm], [130 mm, 524.83 mm], [225.17 mm, 620 mm]]) }
+  sketch ring10 on xy(4450 mm) { outline = polygon([[260 mm, 750 mm], [225.17 mm, 880 mm], [130 mm, 975.17 mm], [0 mm, 1010 mm], [-130 mm, 975.17 mm], [-225.17 mm, 880 mm], [-260 mm, 750 mm], [-225.17 mm, 620 mm], [-130 mm, 524.83 mm], [-0 mm, 490 mm], [130 mm, 524.83 mm], [225.17 mm, 620 mm]]) }
+  band11 = loft([ring9, ring10])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Dragon body cloth" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c62a22"
+  made by sew
+
+  // 붉은 비단 몸통: 마디 가운데가 살짝 부풀고 아래가 트였다.
+  sketch ring1 on xz(700 mm) { outline = polygon([[0 mm, 2360 mm], [216 mm, 2297 mm], [333 mm, 2126 mm], [342 mm, 1928 mm], [270 mm, 1766 mm], [-270 mm, 1766 mm], [-342 mm, 1928 mm], [-333 mm, 2126 mm], [-216 mm, 2297 mm]]) }
+  sketch ring2 on xz(350 mm) { outline = polygon([[0 mm, 2390 mm], [234 mm, 2321.75 mm], [360.75 mm, 2136.5 mm], [370.5 mm, 1922 mm], [292.5 mm, 1746.5 mm], [-292.5 mm, 1746.5 mm], [-370.5 mm, 1922 mm], [-360.75 mm, 2136.5 mm], [-234 mm, 2321.75 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xz(350 mm) { outline = polygon([[0 mm, 2390 mm], [234 mm, 2321.75 mm], [360.75 mm, 2136.5 mm], [370.5 mm, 1922 mm], [292.5 mm, 1746.5 mm], [-292.5 mm, 1746.5 mm], [-370.5 mm, 1922 mm], [-360.75 mm, 2136.5 mm], [-234 mm, 2321.75 mm]]) }
+  sketch ring5 on xz(-0 mm) { outline = polygon([[0 mm, 2400 mm], [240 mm, 2330 mm], [370 mm, 2140 mm], [380 mm, 1920 mm], [300 mm, 1740 mm], [-300 mm, 1740 mm], [-380 mm, 1920 mm], [-370 mm, 2140 mm], [-240 mm, 2330 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xz(-0 mm) { outline = polygon([[0 mm, 2400 mm], [240 mm, 2330 mm], [370 mm, 2140 mm], [380 mm, 1920 mm], [300 mm, 1740 mm], [-300 mm, 1740 mm], [-380 mm, 1920 mm], [-370 mm, 2140 mm], [-240 mm, 2330 mm]]) }
+  sketch ring8 on xz(-350 mm) { outline = polygon([[0 mm, 2390 mm], [234 mm, 2321.75 mm], [360.75 mm, 2136.5 mm], [370.5 mm, 1922 mm], [292.5 mm, 1746.5 mm], [-292.5 mm, 1746.5 mm], [-370.5 mm, 1922 mm], [-360.75 mm, 2136.5 mm], [-234 mm, 2321.75 mm]]) }
+  band9 = loft([ring7, ring8])
+  sketch ring10 on xz(-350 mm) { outline = polygon([[0 mm, 2390 mm], [234 mm, 2321.75 mm], [360.75 mm, 2136.5 mm], [370.5 mm, 1922 mm], [292.5 mm, 1746.5 mm], [-292.5 mm, 1746.5 mm], [-370.5 mm, 1922 mm], [-360.75 mm, 2136.5 mm], [-234 mm, 2321.75 mm]]) }
+  sketch ring11 on xz(-700 mm) { outline = polygon([[0 mm, 2360 mm], [216 mm, 2297 mm], [333 mm, 2126 mm], [342 mm, 1928 mm], [270 mm, 1766 mm], [-270 mm, 1766 mm], [-342 mm, 1928 mm], [-333 mm, 2126 mm], [-216 mm, 2297 mm]]) }
+  band12 = loft([ring10, ring11])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

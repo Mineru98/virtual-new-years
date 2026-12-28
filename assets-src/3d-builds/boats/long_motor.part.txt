@@ -1,0 +1,25 @@
+partdown 3
+part "Outboard motor" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#4a5056"
+  made by cast then coat
+
+  // 뒤쪽 작은 모터와 긴 축, 손잡이, 물갈퀴.
+  sketch plan1 on xy(700 mm) { outline = rect(340 mm, 420 mm, center: [0 mm, 3510 mm]) }
+  block2 = extrude(plan1, 280 mm)
+  edge3 = chamfer(edges(block2.top), 40 mm)
+  frame start4 = place(origin: [0 mm, 3450 mm, 550 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  run6 = extrude(cross5, 200 mm)
+  frame start7 = place(origin: [0 mm, 3700 mm, 800 mm], z: [0, 0.8676653135, -0.4971487742], x: [-1, 0, 0])
+  sketch cross8 on start7 { outline = polygon([[28 mm, 0 mm], [14 mm, 24.25 mm], [-14 mm, 24.25 mm], [-28 mm, 0 mm], [-14 mm, -24.25 mm], [14 mm, -24.25 mm]]) }
+  run9 = extrude(cross8, 2132.16 mm)
+  frame start10 = place(origin: [0 mm, 3320 mm, 880 mm], z: [0, -0.9817798506, 0.1900219066], x: [1, 0, -0])
+  sketch cross11 on start10 { outline = polygon([[20 mm, 0 mm], [6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-16.18 mm, -11.76 mm], [6.18 mm, -19.02 mm]]) }
+  run12 = extrude(cross11, 631.51 mm)
+  frame start13 = place(origin: [0 mm, 5520 mm, -240 mm], z: [0, 0.847998304, -0.52999894], x: [-1, 0, 0])
+  sketch cross14 on start13 { outline = polygon([[130 mm, 0 mm], [65 mm, 112.58 mm], [-65 mm, 112.58 mm], [-130 mm, 0 mm], [-65 mm, -112.58 mm], [65 mm, -112.58 mm]]) }
+  run15 = extrude(cross14, 94.34 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

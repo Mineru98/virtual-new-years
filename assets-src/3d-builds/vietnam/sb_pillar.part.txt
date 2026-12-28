@@ -1,0 +1,17 @@
+partdown 3
+part "Curved pillar" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#e9ddcb"
+  made by cast
+
+  // 물에 선 기둥: 꽃대처럼 위가 벌어진다.
+  sketch rib1 on xy(-800 mm) { outline = polygon([[6390 mm, 459.34 mm], [6290.42 mm, 699.76 mm], [6050 mm, 799.34 mm], [5809.58 mm, 699.76 mm], [5710 mm, 459.34 mm], [5809.58 mm, 218.93 mm], [6050 mm, 119.34 mm], [6290.42 mm, 218.93 mm]]) }
+  sketch rib2 on xy(0 mm) { outline = polygon([[6170 mm, 459.34 mm], [6096.78 mm, 636.12 mm], [5920 mm, 709.34 mm], [5743.22 mm, 636.12 mm], [5670 mm, 459.34 mm], [5743.22 mm, 282.57 mm], [5920 mm, 209.34 mm], [6096.78 mm, 282.57 mm]]) }
+  sketch rib3 on xy(302.27 mm) { outline = polygon([[6040 mm, 459.34 mm], [5969.71 mm, 629.05 mm], [5800 mm, 699.34 mm], [5630.29 mm, 629.05 mm], [5560 mm, 459.34 mm], [5630.29 mm, 289.64 mm], [5800 mm, 219.34 mm], [5969.71 mm, 289.64 mm]]) }
+  sketch rib4 on xy(607.53 mm) { outline = polygon([[6180 mm, 459.34 mm], [6033.55 mm, 812.9 mm], [5680 mm, 959.34 mm], [5326.45 mm, 812.9 mm], [5180 mm, 459.34 mm], [5326.45 mm, 105.79 mm], [5680 mm, -40.66 mm], [6033.55 mm, 105.79 mm]]) }
+  hull5 = loft([rib1, rib2])
+  hull6 = loft([rib2, rib3])
+  hull7 = loft([rib3, rib4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Side log course" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87246"
+  made by turn
+
+  // Side log course
+  sketch plan1 on xz(-3150 mm) { outline = polygon([[135 mm, 0 mm], [84.17 mm, 105.55 mm], [-30.04 mm, 131.62 mm], [-121.63 mm, 58.57 mm], [-121.63 mm, -58.57 mm], [-30.04 mm, -131.62 mm], [84.17 mm, -105.55 mm]]) }
+  block2 = extrude(plan1, 5800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

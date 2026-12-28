@@ -1,0 +1,20 @@
+partdown 3
+part "Side branch leaves" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#f6d06c"
+  made by cut then "hammering"
+
+  // 가지 끝의 금 잎.
+  sketch plan1 on xz(0 mm) { outline = polygon([[57.2 mm, 256 mm], [46.57 mm, 278.46 mm], [65.08 mm, 300.3 mm], [74.92 mm, 273.42 mm]]) }
+  block2 = extrude(plan1, 4 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[54.48 mm, 117.3 mm], [45.51 mm, 135.04 mm], [59.86 mm, 152.9 mm], [68.3 mm, 131.6 mm]]) }
+  block4 = extrude(plan3, 4 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[-36.85 mm, 144.7 mm], [-50.66 mm, 159 mm], [-42.23 mm, 180.3 mm], [-27.88 mm, 162.44 mm]]) }
+  block6 = extrude(plan5, 4 mm)
+  sketch plan7 on xz(0 mm) { outline = polygon([[63.99 mm, 198.1 mm], [55.02 mm, 215.84 mm], [69.37 mm, 233.7 mm], [77.8 mm, 212.4 mm]]) }
+  block8 = extrude(plan7, 4 mm)
+  sketch plan9 on xz(0 mm) { outline = polygon([[-2.68 mm, 221.7 mm], [-16.49 mm, 236 mm], [-8.06 mm, 257.3 mm], [6.29 mm, 239.44 mm]]) }
+  block10 = extrude(plan9, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

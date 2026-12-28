@@ -1,0 +1,13 @@
+partdown 3
+part "Bulb" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff2d0"
+  made by mold
+
+  // 작은 전구.
+  sketch ring1 on xy(0 mm) { outline = polygon([[55 mm, 0 mm], [0 mm, 55 mm], [-55 mm, 0 mm], [-0 mm, -55 mm]]) }
+  sketch ring2 on xy(55 mm) { outline = polygon([[12 mm, 0 mm], [0 mm, 12 mm], [-12 mm, 0 mm], [-0 mm, -12 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

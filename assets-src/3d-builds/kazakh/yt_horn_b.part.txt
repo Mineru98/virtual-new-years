@@ -1,0 +1,12 @@
+partdown 3
+part "Large felt ornament" {
+  material "Wool felt" (density: 300 kg/m3)
+  color "#a8322c"
+  made by cut
+
+  // 벽의 큰 무늬.
+  sketch plan1 on xz(0 mm) { outline = polygon([[0 mm, -384.4 mm], [124 mm, -235.6 mm], [55.8 mm, -86.8 mm], [260.4 mm, -12.4 mm], [396.8 mm, 173.6 mm], [310 mm, 347.2 mm], [148.8 mm, 310 mm], [136.4 mm, 186 mm], [235.6 mm, 186 mm], [186 mm, 93 mm], [62 mm, 74.4 mm], [0 mm, 260.4 mm], [-62 mm, 74.4 mm], [-186 mm, 93 mm], [-235.6 mm, 186 mm], [-136.4 mm, 186 mm], [-148.8 mm, 310 mm], [-310 mm, 347.2 mm], [-396.8 mm, 173.6 mm], [-260.4 mm, -12.4 mm], [-55.8 mm, -86.8 mm], [-124 mm, -235.6 mm]]) }
+  block2 = extrude(plan1, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

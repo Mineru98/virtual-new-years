@@ -1,0 +1,28 @@
+partdown 3
+part "Roof timbers" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6f4527"
+  made by saw
+
+  // 박공 테, 도리, 받침대, 모서리 기둥.
+  sketch plan1 on xz(3490 mm) { outline = polygon([[-4720 mm, 2620 mm], [-4500 mm, 2520 mm], [0 mm, 5620 mm], [4500 mm, 2520 mm], [4720 mm, 2620 mm], [0 mm, 5950 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xz(-3310 mm) { outline = polygon([[-4720 mm, 2620 mm], [-4500 mm, 2520 mm], [0 mm, 5620 mm], [4500 mm, 2520 mm], [4720 mm, 2620 mm], [0 mm, 5950 mm]]) }
+  block4 = extrude(plan3, 120 mm)
+  sketch plan5 on xy(3180 mm) { outline = rect(200 mm, 6700 mm, center: [-3400 mm, -150 mm]) }
+  block6 = extrude(plan5, 200 mm)
+  sketch plan7 on xy(3180 mm) { outline = rect(200 mm, 6700 mm, center: [3400 mm, -150 mm]) }
+  block8 = extrude(plan7, 200 mm)
+  sketch plan9 on xy(4300 mm) { outline = rect(200 mm, 6700 mm, center: [-1750 mm, -150 mm]) }
+  block10 = extrude(plan9, 200 mm)
+  sketch plan11 on xy(4300 mm) { outline = rect(200 mm, 6700 mm, center: [1750 mm, -150 mm]) }
+  block12 = extrude(plan11, 200 mm)
+  sketch plan13 on xy(5450 mm) { outline = rect(200 mm, 6700 mm, center: [0 mm, -150 mm]) }
+  block14 = extrude(plan13, 200 mm)
+  sketch plan15 on xy(950 mm) { outline = rect(260 mm, 240 mm, center: [-3420 mm, -2320 mm]) }
+  block16 = extrude(plan15, 2550 mm)
+  sketch plan17 on xy(950 mm) { outline = rect(260 mm, 240 mm, center: [3420 mm, -2320 mm]) }
+  block18 = extrude(plan17, 2550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

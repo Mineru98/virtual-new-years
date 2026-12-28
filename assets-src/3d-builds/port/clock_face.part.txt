@@ -1,0 +1,12 @@
+partdown 3
+part "Clock face" {
+  material "Enamel" (density: 2500 kg/m3)
+  color "#fffaf0"
+  made by cut then coat
+
+  // 시계 판: 숫자 없이 눈금만 있다.
+  sketch plan1 on xz(-690.91 mm) { outline = polygon([[3910 mm, 5720 mm], [3882.59 mm, 5893.05 mm], [3803.05 mm, 6049.16 mm], [3679.16 mm, 6173.05 mm], [3523.05 mm, 6252.59 mm], [3350 mm, 6280 mm], [3176.95 mm, 6252.59 mm], [3020.84 mm, 6173.05 mm], [2896.95 mm, 6049.16 mm], [2817.41 mm, 5893.05 mm], [2790 mm, 5720 mm], [2817.41 mm, 5546.95 mm], [2896.95 mm, 5390.84 mm], [3020.84 mm, 5266.95 mm], [3176.95 mm, 5187.41 mm], [3350 mm, 5160 mm], [3523.05 mm, 5187.41 mm], [3679.16 mm, 5266.95 mm], [3803.05 mm, 5390.84 mm], [3882.59 mm, 5546.95 mm]]) }
+  block2 = extrude(plan1, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

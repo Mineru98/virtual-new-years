@@ -1,0 +1,17 @@
+partdown 3
+part "Potted palm" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4f8a50"
+  made by "growing"
+
+  // Potted palm
+  sketch ring1 on xy(330 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  sketch ring2 on xy(620 mm) { outline = polygon([[340 mm, 0 mm], [170 mm, 294.45 mm], [-170 mm, 294.45 mm], [-340 mm, 0 mm], [-170 mm, -294.45 mm], [170 mm, -294.45 mm]]) }
+  sketch ring3 on xy(950 mm) { outline = polygon([[220 mm, 0 mm], [110 mm, 190.53 mm], [-110 mm, 190.53 mm], [-220 mm, 0 mm], [-110 mm, -190.53 mm], [110 mm, -190.53 mm]]) }
+  sketch ring4 on xy(1150 mm) { outline = polygon([[40 mm, 0 mm], [20 mm, 34.64 mm], [-20 mm, 34.64 mm], [-40 mm, 0 mm], [-20 mm, -34.64 mm], [20 mm, -34.64 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

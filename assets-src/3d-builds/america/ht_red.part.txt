@@ -1,0 +1,20 @@
+partdown 3
+part "Maroon panels" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7d1f2a"
+  made by saw
+
+  // 짙은 붉은 몸판: 뒤 객실 아랫벽, 앞 판, 등받이.
+  sketch plan1 on xy(490 mm) { outline = rect(1760 mm, 2000 mm, center: [0 mm, 1100 mm]) }
+  block2 = extrude(plan1, 630 mm)
+  sketch plan3 on xy(480 mm) { outline = rect(1600 mm, 100 mm, center: [0 mm, -2850 mm]) }
+  block4 = extrude(plan3, 700 mm)
+  edge5 = chamfer(edges(block4.top), 50 mm)
+  sketch plan6 on xy(480 mm) { outline = rect(1600 mm, 100 mm, center: [0 mm, 2850 mm]) }
+  block7 = extrude(plan6, 670 mm)
+  edge8 = chamfer(edges(block7.top), 50 mm)
+  sketch plan9 on xy(500 mm) { outline = rect(120 mm, 2550 mm, center: [0 mm, -1175 mm]) }
+  block10 = extrude(plan9, 860 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

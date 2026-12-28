@@ -1,0 +1,18 @@
+partdown 3
+part "Banner trim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Banner trim
+  sketch plan1 on xy(3280 mm) { outline = rect(1000 mm, 60 mm, center: [0 mm, -70 mm]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xz(80 mm) { outline = polygon([[200 mm, 1900 mm], [141.42 mm, 2041.42 mm], [0 mm, 2100 mm], [-141.42 mm, 2041.42 mm], [-200 mm, 1900 mm], [-141.42 mm, 1758.58 mm], [-0 mm, 1700 mm], [141.42 mm, 1758.58 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+  sketch plan5 on xz(80 mm) { outline = polygon([[-360 mm, 2920 mm], [360 mm, 2920 mm], [360 mm, 3000 mm], [-360 mm, 3000 mm]]) }
+  block6 = extrude(plan5, 12 mm)
+  sketch plan7 on xz(80 mm) { outline = polygon([[-360 mm, 600 mm], [360 mm, 600 mm], [360 mm, 680 mm], [-360 mm, 680 mm]]) }
+  block8 = extrude(plan7, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

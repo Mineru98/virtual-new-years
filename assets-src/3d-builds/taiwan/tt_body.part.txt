@@ -1,0 +1,13 @@
+partdown 3
+part "Glass tier" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#3d7472"
+  made by cast
+
+  // 탑 한 단: 꽃봉오리처럼 위로 벌어진 팔각 유리 몸.
+  sketch ring1 on xy(0 mm) { outline = polygon([[3464.55 mm, 1435.06 mm], [1435.06 mm, 3464.55 mm], [-1435.06 mm, 3464.55 mm], [-3464.55 mm, 1435.06 mm], [-3464.55 mm, -1435.06 mm], [-1435.06 mm, -3464.55 mm], [1435.06 mm, -3464.55 mm], [3464.55 mm, -1435.06 mm]]) }
+  sketch ring2 on xy(4000 mm) { outline = polygon([[4573.2 mm, 1894.28 mm], [1894.28 mm, 4573.2 mm], [-1894.28 mm, 4573.2 mm], [-4573.2 mm, 1894.28 mm], [-4573.2 mm, -1894.28 mm], [-1894.28 mm, -4573.2 mm], [1894.28 mm, -4573.2 mm], [4573.2 mm, -1894.28 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

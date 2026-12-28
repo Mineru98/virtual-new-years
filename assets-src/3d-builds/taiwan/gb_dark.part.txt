@@ -1,0 +1,28 @@
+partdown 3
+part "Eyes, nose and hooves" {
+  material "Paper" (density: 400 kg/m3)
+  color "#4a2f2a"
+  made by coat
+
+  // 눈, 코, 발굽.
+  sketch plan1 on yz(-135.02 mm) { outline = polygon([[-816.14 mm, 1745.8 mm], [-827.8 mm, 1770.01 mm], [-853.99 mm, 1775.98 mm], [-874.99 mm, 1759.23 mm], [-874.99 mm, 1732.37 mm], [-853.99 mm, 1715.62 mm], [-827.8 mm, 1721.59 mm]]) }
+  block2 = extrude(plan1, 17.2 mm)
+  sketch ring3 on xy(0 mm) { outline = polygon([[-94.6 mm, -369.8 mm], [-148.08 mm, -296.19 mm], [-234.62 mm, -324.31 mm], [-234.62 mm, -415.29 mm], [-148.08 mm, -443.41 mm]]) }
+  sketch ring4 on xy(111.8 mm) { outline = polygon([[-103.2 mm, -369.8 mm], [-150.74 mm, -304.37 mm], [-227.66 mm, -329.36 mm], [-227.66 mm, -410.24 mm], [-150.74 mm, -435.23 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(0 mm) { outline = polygon([[-94.6 mm, 533.2 mm], [-148.08 mm, 606.81 mm], [-234.62 mm, 578.69 mm], [-234.62 mm, 487.71 mm], [-148.08 mm, 459.59 mm]]) }
+  sketch ring7 on xy(111.8 mm) { outline = polygon([[-103.2 mm, 533.2 mm], [-150.74 mm, 598.63 mm], [-227.66 mm, 573.64 mm], [-227.66 mm, 492.76 mm], [-150.74 mm, 467.77 mm]]) }
+  band8 = loft([ring6, ring7])
+  sketch plan9 on yz(117.82 mm) { outline = polygon([[-816.14 mm, 1745.8 mm], [-827.8 mm, 1770.01 mm], [-853.99 mm, 1775.98 mm], [-874.99 mm, 1759.23 mm], [-874.99 mm, 1732.37 mm], [-853.99 mm, 1715.62 mm], [-827.8 mm, 1721.59 mm]]) }
+  block10 = extrude(plan9, 17.2 mm)
+  sketch ring11 on xy(0 mm) { outline = polygon([[249.4 mm, -369.8 mm], [195.92 mm, -296.19 mm], [109.38 mm, -324.31 mm], [109.38 mm, -415.29 mm], [195.92 mm, -443.41 mm]]) }
+  sketch ring12 on xy(111.8 mm) { outline = polygon([[240.8 mm, -369.8 mm], [193.26 mm, -304.37 mm], [116.34 mm, -329.36 mm], [116.34 mm, -410.24 mm], [193.26 mm, -435.23 mm]]) }
+  band13 = loft([ring11, ring12])
+  sketch ring14 on xy(0 mm) { outline = polygon([[249.4 mm, 533.2 mm], [195.92 mm, 606.81 mm], [109.38 mm, 578.69 mm], [109.38 mm, 487.71 mm], [195.92 mm, 459.59 mm]]) }
+  sketch ring15 on xy(111.8 mm) { outline = polygon([[240.8 mm, 533.2 mm], [193.26 mm, 598.63 mm], [116.34 mm, 573.64 mm], [116.34 mm, 492.76 mm], [193.26 mm, 467.77 mm]]) }
+  band16 = loft([ring14, ring15])
+  sketch plan17 on xz(1113.7 mm) { outline = polygon([[-43 mm, 1599.6 mm], [43 mm, 1599.6 mm], [0 mm, 1548 mm]]) }
+  block18 = extrude(plan17, 17.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

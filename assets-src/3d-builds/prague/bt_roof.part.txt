@@ -1,0 +1,15 @@
+partdown 3
+part "Slate wedge roof" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#3f454c"
+  made by "roofing"
+
+  // 높은 쐐기 모양 석판 지붕.
+  sketch ring1 on xy(13300 mm) { outline = rect(6900 mm, 5300 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(14100 mm) { outline = rect(6100 mm, 4400 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(19300 mm) { outline = rect(3500 mm, 320 mm, center: [0 mm, 0 mm]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Gold spangle" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#ffdf86"
+  made by cut then "hammering"
+
+  // 흔들리는 작은 금 원판.
+  sketch plan1 on xz(0 mm) { outline = polygon([[9.5 mm, 0 mm], [5.92 mm, 7.43 mm], [-2.11 mm, 9.26 mm], [-8.56 mm, 4.12 mm], [-8.56 mm, -4.12 mm], [-2.11 mm, -9.26 mm], [5.92 mm, -7.43 mm]]) }
+  block2 = extrude(plan1, 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

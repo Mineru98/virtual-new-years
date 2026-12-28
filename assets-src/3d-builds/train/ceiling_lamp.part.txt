@@ -1,0 +1,17 @@
+partdown 3
+part "Ceiling lamps" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 천장의 둥근 등: 은은하게 빛난다.
+  sketch ring1 on xy(-120 mm) { outline = polygon([[60 mm, 0 mm], [48.54 mm, 35.27 mm], [18.54 mm, 57.06 mm], [-18.54 mm, 57.06 mm], [-48.54 mm, 35.27 mm], [-60 mm, 0 mm], [-48.54 mm, -35.27 mm], [-18.54 mm, -57.06 mm], [18.54 mm, -57.06 mm], [48.54 mm, -35.27 mm]]) }
+  sketch ring2 on xy(-90 mm) { outline = polygon([[130 mm, 0 mm], [105.17 mm, 76.41 mm], [40.17 mm, 123.64 mm], [-40.17 mm, 123.64 mm], [-105.17 mm, 76.41 mm], [-130 mm, 0 mm], [-105.17 mm, -76.41 mm], [-40.17 mm, -123.64 mm], [40.17 mm, -123.64 mm], [105.17 mm, -76.41 mm]]) }
+  sketch ring3 on xy(-30 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring4 on xy(30 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

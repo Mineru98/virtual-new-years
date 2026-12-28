@@ -1,0 +1,15 @@
+partdown 3
+part "Round table" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7b3f2a"
+  made by saw then "planing"
+
+  // 붉은 나무 둥근 탁자.
+  sketch ring1 on xy(680 mm) { outline = polygon([[560 mm, 0 mm], [526.23 mm, 191.53 mm], [428.98 mm, 359.96 mm], [280 mm, 484.97 mm], [97.24 mm, 551.49 mm], [-97.24 mm, 551.49 mm], [-280 mm, 484.97 mm], [-428.98 mm, 359.96 mm], [-526.23 mm, 191.53 mm], [-560 mm, 0 mm], [-526.23 mm, -191.53 mm], [-428.98 mm, -359.96 mm], [-280 mm, -484.97 mm], [-97.24 mm, -551.49 mm], [97.24 mm, -551.49 mm], [280 mm, -484.97 mm], [428.98 mm, -359.96 mm], [526.23 mm, -191.53 mm]]) }
+  sketch ring2 on xy(700 mm) { outline = polygon([[580 mm, 0 mm], [545.02 mm, 198.37 mm], [444.31 mm, 372.82 mm], [290 mm, 502.29 mm], [100.72 mm, 571.19 mm], [-100.72 mm, 571.19 mm], [-290 mm, 502.29 mm], [-444.31 mm, 372.82 mm], [-545.02 mm, 198.37 mm], [-580 mm, 0 mm], [-545.02 mm, -198.37 mm], [-444.31 mm, -372.82 mm], [-290 mm, -502.29 mm], [-100.72 mm, -571.19 mm], [100.72 mm, -571.19 mm], [290 mm, -502.29 mm], [444.31 mm, -372.82 mm], [545.02 mm, -198.37 mm]]) }
+  sketch ring3 on xy(735 mm) { outline = polygon([[570 mm, 0 mm], [535.62 mm, 194.95 mm], [436.65 mm, 366.39 mm], [285 mm, 493.63 mm], [98.98 mm, 561.34 mm], [-98.98 mm, 561.34 mm], [-285 mm, 493.63 mm], [-436.65 mm, 366.39 mm], [-535.62 mm, 194.95 mm], [-570 mm, 0 mm], [-535.62 mm, -194.95 mm], [-436.65 mm, -366.39 mm], [-285 mm, -493.63 mm], [-98.98 mm, -561.34 mm], [98.98 mm, -561.34 mm], [285 mm, -493.63 mm], [436.65 mm, -366.39 mm], [535.62 mm, -194.95 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

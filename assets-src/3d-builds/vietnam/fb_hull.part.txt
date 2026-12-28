@@ -1,0 +1,23 @@
+partdown 3
+part "Boat hull" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6b4a34"
+  made by saw then "planing"
+
+  // 배 몸통: 앞뒤가 들린 나무배. 속이 비어 있다.
+  sketch rib1 on xz(3550 mm) { outline = polygon([[-200 mm, 720 mm], [-120 mm, 420 mm], [120 mm, 420 mm], [200 mm, 720 mm], [150 mm, 720 mm], [90 mm, 470 mm], [-90 mm, 470 mm], [-150 mm, 720 mm]]) }
+  sketch rib2 on xz(2900 mm) { outline = polygon([[-460 mm, 560 mm], [-270 mm, 50 mm], [270 mm, 50 mm], [460 mm, 560 mm], [410 mm, 560 mm], [240 mm, 100 mm], [-240 mm, 100 mm], [-410 mm, 560 mm]]) }
+  sketch rib3 on xz(1800 mm) { outline = polygon([[-700 mm, 400 mm], [-460 mm, -200 mm], [460 mm, -200 mm], [700 mm, 400 mm], [650 mm, 400 mm], [430 mm, -150 mm], [-430 mm, -150 mm], [-650 mm, 400 mm]]) }
+  sketch rib4 on xz(0 mm) { outline = polygon([[-800 mm, 340 mm], [-560 mm, -250 mm], [560 mm, -250 mm], [800 mm, 340 mm], [750 mm, 340 mm], [530 mm, -200 mm], [-530 mm, -200 mm], [-750 mm, 340 mm]]) }
+  sketch rib5 on xz(-1800 mm) { outline = polygon([[-720 mm, 380 mm], [-480 mm, -200 mm], [480 mm, -200 mm], [720 mm, 380 mm], [670 mm, 380 mm], [450 mm, -150 mm], [-450 mm, -150 mm], [-670 mm, 380 mm]]) }
+  sketch rib6 on xz(-2900 mm) { outline = polygon([[-500 mm, 500 mm], [-320 mm, 40 mm], [320 mm, 40 mm], [500 mm, 500 mm], [450 mm, 500 mm], [290 mm, 90 mm], [-290 mm, 90 mm], [-450 mm, 500 mm]]) }
+  sketch rib7 on xz(-3450 mm) { outline = polygon([[-300 mm, 600 mm], [-200 mm, 300 mm], [200 mm, 300 mm], [300 mm, 600 mm], [250 mm, 600 mm], [170 mm, 350 mm], [-170 mm, 350 mm], [-250 mm, 600 mm]]) }
+  hull8 = loft([rib1, rib2])
+  hull9 = loft([rib2, rib3])
+  hull10 = loft([rib3, rib4])
+  hull11 = loft([rib4, rib5])
+  hull12 = loft([rib5, rib6])
+  hull13 = loft([rib6, rib7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

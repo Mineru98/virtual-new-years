@@ -1,0 +1,16 @@
+partdown 3
+part "Snow stage" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#e6edf5"
+  made by "packing"
+
+  // 눈을 다져 만든 두 단 무대.
+  sketch plan1 on xy(-400 mm) { outline = rect(8000 mm, 4700 mm, center: [0 mm, -150 mm]) }
+  block2 = extrude(plan1, 1100 mm)
+  edge3 = chamfer(edges(block2.top), 100 mm)
+  sketch plan4 on xy(600 mm) { outline = rect(7200 mm, 4000 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 750 mm)
+  edge6 = chamfer(edges(block5.top), 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

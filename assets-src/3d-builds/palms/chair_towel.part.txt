@@ -1,0 +1,13 @@
+partdown 3
+part "Folded towel" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#7fc0bd"
+  made by sew
+
+  // 등받이에 걸친 수건.
+  frame start1 = place(origin: [0 mm, 375 mm, 740 mm], z: [0, 0.4293587891, 0.9031340046], x: [1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-200 mm, -28 mm], [200 mm, -28 mm], [200 mm, -12 mm], [-200 mm, -12 mm]]) }
+  run3 = extrude(cross2, 337.71 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

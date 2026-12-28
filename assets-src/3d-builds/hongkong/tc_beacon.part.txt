@@ -1,0 +1,13 @@
+partdown 3
+part "Crown light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#bfeaff"
+  made by mold
+
+  // 꼭대기 안쪽의 푸른 불빛.
+  sketch ring1 on xy(64900 mm) { outline = polygon([[2500 mm, 0 mm], [1767.77 mm, 1767.77 mm], [0 mm, 2500 mm], [-1767.77 mm, 1767.77 mm], [-2500 mm, 0 mm], [-1767.77 mm, -1767.77 mm], [-0 mm, -2500 mm], [1767.77 mm, -1767.77 mm]]) }
+  sketch ring2 on xy(66600 mm) { outline = polygon([[1400 mm, 0 mm], [989.95 mm, 989.95 mm], [0 mm, 1400 mm], [-989.95 mm, 989.95 mm], [-1400 mm, 0 mm], [-989.95 mm, -989.95 mm], [-0 mm, -1400 mm], [989.95 mm, -989.95 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

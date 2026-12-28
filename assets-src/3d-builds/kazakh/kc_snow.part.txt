@@ -1,0 +1,14 @@
+partdown 3
+part "Thick roof snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // 지붕에 두껍게 쌓인 눈. 처마에서 도톰하게 말린다.
+  sketch plan1 on xz(-3280 mm) { outline = polygon([[0 mm, 5960 mm], [-4800 mm, 2640 mm], [-4980 mm, 2660 mm], [-5000 mm, 2860 mm], [-4700 mm, 3080 mm], [-2600 mm, 4550 mm], [0 mm, 6360 mm]]) }
+  block2 = extrude(plan1, 6900 mm)
+  sketch plan3 on xz(-3280 mm) { outline = polygon([[0 mm, 6360 mm], [2600 mm, 4550 mm], [4700 mm, 3080 mm], [5000 mm, 2860 mm], [4980 mm, 2660 mm], [4800 mm, 2640 mm], [0 mm, 5960 mm]]) }
+  block4 = extrude(plan3, 6900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

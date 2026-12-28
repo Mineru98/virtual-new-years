@@ -1,0 +1,12 @@
+partdown 3
+part "Parapet post" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#c0b7a8"
+  made by carve
+
+  // 연꽃 봉오리 머리가 있는 돌기둥.
+  sketch plan1 on xy(-200 mm) { outline = rect(260 mm, 260 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 1000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

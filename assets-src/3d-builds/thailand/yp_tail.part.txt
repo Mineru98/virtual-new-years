@@ -1,0 +1,14 @@
+partdown 3
+part "Lantern streamer" {
+  material "Paper" (density: 400 kg/m3)
+  color "#e2553f"
+  made by cut
+
+  // 등 아래 색 종이 꼬리와 줄.
+  sketch plan1 on xz(-4 mm) { outline = polygon([[-50 mm, -500 mm], [50 mm, -500 mm], [35 mm, -920 mm], [0 mm, -840 mm], [-35 mm, -920 mm]]) }
+  block2 = extrude(plan1, 8 mm)
+  sketch plan3 on xy(-80 mm) { outline = rect(12 mm, 12 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

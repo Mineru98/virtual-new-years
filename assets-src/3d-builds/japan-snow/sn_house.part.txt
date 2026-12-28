@@ -1,0 +1,15 @@
+partdown 3
+part "Snow house" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#eef3f9"
+  made by carve
+
+  // 눈으로 쌓은 작은 집. 창과 문이 뚫려 있다.
+  sketch plan1 on xz(-900 mm) { whole = polygon([[0 mm, 0 mm], [2000 mm, 0 mm], [2000 mm, 1550 mm], [1000 mm, 2550 mm], [0 mm, 1550 mm]])
+    gaps = polygon([[690 mm, 0 mm], [1310 mm, 0 mm], [1310 mm, 620 mm], [1250.8 mm, 802.21 mm], [1095.8 mm, 914.83 mm], [904.2 mm, 914.83 mm], [749.2 mm, 802.21 mm], [690 mm, 620 mm]]) + rect(380 mm, 380 mm, center: [420 mm, 1080 mm]) + rect(380 mm, 380 mm, center: [1580 mm, 1080 mm]) + polygon([[1170 mm, 1780 mm], [1120.21 mm, 1900.21 mm], [1000 mm, 1950 mm], [879.79 mm, 1900.21 mm], [830 mm, 1780 mm], [879.79 mm, 1659.79 mm], [1000 mm, 1610 mm], [1120.21 mm, 1659.79 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 1800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

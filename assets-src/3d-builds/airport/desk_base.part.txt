@@ -1,0 +1,12 @@
+partdown 3
+part "Desk base" {
+  material "Pine" (density: 520 kg/m3)
+  color "#23395d"
+  made by saw then coat
+
+  // 수속대 아랫단.
+  sketch plan1 on xy(0 mm) { outline = rect(1760 mm, 500 mm, center: [0 mm, 30 mm]) }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Light line" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#6fd0ff"
+  made by bend
+
+  // 턱 안에 묻힌 푸른 빛 줄.
+  frame start1 = place(origin: [-1130 mm, 5600 mm, 4430 mm], z: [0, -0.9935326727, -0.1135465912], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-50 mm, -20 mm], [50 mm, -20 mm], [50 mm, 30 mm], [-50 mm, 30 mm]]) }
+  run3 = sweep(cross2, along: [[-1130 mm, 5600 mm, 4430 mm], [-1130 mm, 4900 mm, 4350 mm], [-1130 mm, 3600 mm, 3850 mm], [-1130 mm, 1000 mm, 2790 mm], [-1130 mm, -1800 mm, 1650 mm], [-1130 mm, -4400 mm, 850 mm], [-1130 mm, -6400 mm, 590 mm], [-1130 mm, -8400 mm, 550 mm]], bend: 0)
+  frame start4 = place(origin: [1130 mm, 5600 mm, 4430 mm], z: [0, -0.9935326727, -0.1135465912], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[-50 mm, -20 mm], [50 mm, -20 mm], [50 mm, 30 mm], [-50 mm, 30 mm]]) }
+  run6 = sweep(cross5, along: [[1130 mm, 5600 mm, 4430 mm], [1130 mm, 4900 mm, 4350 mm], [1130 mm, 3600 mm, 3850 mm], [1130 mm, 1000 mm, 2790 mm], [1130 mm, -1800 mm, 1650 mm], [1130 mm, -4400 mm, 850 mm], [1130 mm, -6400 mm, 590 mm], [1130 mm, -8400 mm, 550 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Snow on ledges" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // 처마와 용마루에 쌓인 눈.
+  sketch plan1 on xy(18120 mm) { outline = rect(25400 mm, 1040 mm, center: [0 mm, 200 mm]) }
+  block2 = extrude(plan1, 300 mm)
+  sketch plan3 on xy(25320 mm) { outline = rect(4200 mm, 1300 mm, center: [0 mm, -300 mm]) }
+  block4 = extrude(plan3, 300 mm)
+  sketch plan5 on xy(20100 mm) { outline = rect(800 mm, 3300 mm, center: [-11800 mm, -50 mm]) }
+  block6 = extrude(plan5, 280 mm)
+  sketch plan7 on xy(20100 mm) { outline = rect(800 mm, 3300 mm, center: [11800 mm, -50 mm]) }
+  block8 = extrude(plan7, 280 mm)
+  sketch plan9 on yz(-9000 mm) { outline = polygon([[-4420 mm, 12140 mm], [-3740 mm, 13350 mm], [-3660 mm, 13550 mm], [-4020 mm, 13150 mm], [-4520 mm, 12360 mm]]) }
+  block10 = extrude(plan9, 4100 mm)
+  sketch plan11 on yz(4900 mm) { outline = polygon([[-4420 mm, 12140 mm], [-3740 mm, 13350 mm], [-3660 mm, 13550 mm], [-4020 mm, 13150 mm], [-4520 mm, 12360 mm]]) }
+  block12 = extrude(plan11, 4100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

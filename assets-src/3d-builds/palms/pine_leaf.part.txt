@@ -1,0 +1,25 @@
+partdown 3
+part "Pineapple crown" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#4f7f3e"
+  made by "growing"
+
+  // 파인애플 잎.
+  frame spot1 = place(origin: [35.38 mm, 1.31 mm, 202.67 mm], z: [0.7979782308, 0.4892446134, -0.3519523426], x: [-0.5226872289, 0.8525245221, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [34.75 mm, 0 mm], [17.38 mm, 165.08 mm]]) }
+  leaf3 = extrude(shape2, 1.5 mm)
+  frame spot4 = place(origin: [9.69 mm, 34.05 mm, 202.67 mm], z: [-0.2187104432, 0.9101072962, -0.3519523426], x: [-0.9723182385, -0.2336605296, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [34.75 mm, -0 mm], [17.38 mm, 165.08 mm]]) }
+  leaf6 = extrude(shape5, 1.5 mm)
+  frame spot7 = place(origin: [-29.39 mm, 19.74 mm, 202.67 mm], z: [-0.9331487184, 0.0732326291, -0.3519523426], x: [-0.0782384903, -0.9969346712, 0])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [34.75 mm, 0 mm], [17.38 mm, 165.08 mm]]) }
+  leaf9 = extrude(shape8, 1.5 mm)
+  frame spot10 = place(origin: [-27.85 mm, -21.85 mm, 202.67 mm], z: [-0.3580071813, -0.8648470423, -0.3519523426], x: [0.9239641922, -0.3824789817, 0])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [34.75 mm, 0 mm], [17.38 mm, 165.08 mm]]) }
+  leaf12 = extrude(shape11, 1.5 mm)
+  frame spot13 = place(origin: [12.18 mm, -33.24 mm, 202.67 mm], z: [0.7118881121, -0.6077374963, -0.3519523426], x: [0.6492797655, 0.7605496605, 0])
+  sketch shape14 on spot13 { outline = polygon([[0 mm, 0 mm], [34.75 mm, 0 mm], [17.38 mm, 165.08 mm]]) }
+  leaf15 = extrude(shape14, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

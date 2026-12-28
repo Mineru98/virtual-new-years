@@ -1,0 +1,16 @@
+partdown 3
+part "Spokes" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b9b4a8"
+  made by "drawing"
+
+  // Spokes
+  sketch plan1 on xz(-3 mm) { outline = polygon([[-270 mm, -4 mm], [270 mm, -4 mm], [270 mm, 4 mm], [-270 mm, 4 mm]]) }
+  block2 = extrude(plan1, 6 mm)
+  sketch plan3 on xz(-3 mm) { outline = polygon([[-131.58 mm, -235.8 mm], [138.51 mm, 231.8 mm], [131.58 mm, 235.8 mm], [-138.51 mm, -231.8 mm]]) }
+  block4 = extrude(plan3, 6 mm)
+  sketch plan5 on xz(-3 mm) { outline = polygon([[138.37 mm, -231.88 mm], [-131.44 mm, 235.88 mm], [-138.37 mm, 231.88 mm], [131.44 mm, -235.88 mm]]) }
+  block6 = extrude(plan5, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

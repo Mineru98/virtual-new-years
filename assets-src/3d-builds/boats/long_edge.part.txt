@@ -1,0 +1,18 @@
+partdown 3
+part "Canopy edge" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#2f8f8a"
+  made by cut then sew
+
+  // 지붕 끝의 청록 테와 옆 술.
+  sketch plan1 on xz(2240 mm) { outline = polygon([[-868.6 mm, 1992 mm], [-626.2 mm, 2172 mm], [-303 mm, 2282 mm], [0 mm, 2312 mm], [303 mm, 2282 mm], [626.2 mm, 2172 mm], [868.6 mm, 1992 mm], [834.2 mm, 1925 mm], [601.4 mm, 2105 mm], [291 mm, 2215 mm], [0 mm, 2245 mm], [-291 mm, 2215 mm], [-601.4 mm, 2105 mm], [-834.2 mm, 1925 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xz(-2790 mm) { outline = polygon([[-868.6 mm, 1992 mm], [-626.2 mm, 2172 mm], [-303 mm, 2282 mm], [0 mm, 2312 mm], [303 mm, 2282 mm], [626.2 mm, 2172 mm], [868.6 mm, 1992 mm], [834.2 mm, 1925 mm], [601.4 mm, 2105 mm], [291 mm, 2215 mm], [0 mm, 2245 mm], [-291 mm, 2215 mm], [-601.4 mm, 2105 mm], [-834.2 mm, 1925 mm]]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on yz(-868 mm) { outline = polygon([[-2250 mm, 1940 mm], [-2000 mm, 1860 mm], [-1750 mm, 1940 mm], [-1500 mm, 1860 mm], [-1250 mm, 1940 mm], [-1000 mm, 1860 mm], [-750 mm, 1940 mm], [-500 mm, 1860 mm], [-250 mm, 1940 mm], [0 mm, 1860 mm], [250 mm, 1940 mm], [500 mm, 1860 mm], [750 mm, 1940 mm], [1000 mm, 1860 mm], [1250 mm, 1940 mm], [1500 mm, 1860 mm], [1750 mm, 1940 mm], [2000 mm, 1860 mm], [2250 mm, 1940 mm], [2500 mm, 1860 mm], [2750 mm, 1940 mm], [2750 mm, 2020 mm], [-2250 mm, 2020 mm]]) }
+  block6 = extrude(plan5, 12 mm)
+  sketch plan7 on yz(856 mm) { outline = polygon([[-2250 mm, 1940 mm], [-2000 mm, 1860 mm], [-1750 mm, 1940 mm], [-1500 mm, 1860 mm], [-1250 mm, 1940 mm], [-1000 mm, 1860 mm], [-750 mm, 1940 mm], [-500 mm, 1860 mm], [-250 mm, 1940 mm], [0 mm, 1860 mm], [250 mm, 1940 mm], [500 mm, 1860 mm], [750 mm, 1940 mm], [1000 mm, 1860 mm], [1250 mm, 1940 mm], [1500 mm, 1860 mm], [1750 mm, 1940 mm], [2000 mm, 1860 mm], [2250 mm, 1940 mm], [2500 mm, 1860 mm], [2750 mm, 1940 mm], [2750 mm, 2020 mm], [-2250 mm, 2020 mm]]) }
+  block8 = extrude(plan7, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

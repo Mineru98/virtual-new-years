@@ -1,0 +1,18 @@
+partdown 3
+part "Window bars" {
+  material "6061-T6"
+  color "#aab0b4"
+  made by form
+
+  // 바다 쪽 창 위의 가는 가로대: 위 칸은 여닫는 창처럼 보인다.
+  sketch plan1 on xy(2335 mm) { outline = rect(40 mm, 1800 mm, center: [1395 mm, -3000 mm]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xy(2335 mm) { outline = rect(40 mm, 1800 mm, center: [1395 mm, -1000 mm]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xy(2335 mm) { outline = rect(40 mm, 1800 mm, center: [1395 mm, 1000 mm]) }
+  block6 = extrude(plan5, 30 mm)
+  sketch plan7 on xy(2335 mm) { outline = rect(40 mm, 1800 mm, center: [1395 mm, 3000 mm]) }
+  block8 = extrude(plan7, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

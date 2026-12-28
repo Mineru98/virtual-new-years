@@ -1,0 +1,14 @@
+partdown 3
+part "Dormer snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // Dormer snow
+  sketch plan1 on xz(-1800 mm) { outline = polygon([[0 mm, 1920 mm], [-700 mm, 1260 mm], [-720 mm, 1400 mm], [0 mm, 2100 mm]]) }
+  block2 = extrude(plan1, 1900 mm)
+  sketch plan3 on xz(-1800 mm) { outline = polygon([[0 mm, 2100 mm], [720 mm, 1400 mm], [700 mm, 1260 mm], [0 mm, 1920 mm]]) }
+  block4 = extrude(plan3, 1900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

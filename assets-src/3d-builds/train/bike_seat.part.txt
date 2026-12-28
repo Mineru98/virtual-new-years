@@ -1,0 +1,54 @@
+partdown 3
+part "Bike seats" {
+  material "Foam" (density: 60 kg/m3)
+  color "#e4702f"
+  made by mold then sew
+
+  // 나란한 두 의자: 앉는 면 0.87, 간격 0.66.
+  frame fr1 = place(origin: [-600 mm, 288.3 mm, 795.3 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [369.6 mm, 0 mm], [400.4 mm, -26.4 mm], [387.2 mm, -66 mm], [237.6 mm, -77.44 mm], [0 mm, -63.36 mm]]) }
+  frame fr3 = place(origin: [-565 mm, 320 mm, 790 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [420 mm, 0 mm], [455 mm, -30 mm], [440 mm, -75 mm], [270 mm, -88 mm], [0 mm, -72 mm]]) }
+  frame fr5 = place(origin: [-95 mm, 320 mm, 790 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [420 mm, 0 mm], [455 mm, -30 mm], [440 mm, -75 mm], [270 mm, -88 mm], [0 mm, -72 mm]]) }
+  frame fr7 = place(origin: [-60 mm, 288.3 mm, 795.3 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [369.6 mm, 0 mm], [400.4 mm, -26.4 mm], [387.2 mm, -66 mm], [237.6 mm, -77.44 mm], [0 mm, -63.36 mm]]) }
+  band9 = loft([ring2, ring4])
+  band10 = loft([ring4, ring6])
+  band11 = loft([ring6, ring8])
+  frame fr12 = place(origin: [-590 mm, 307.63 mm, 908.8 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring13 on fr12 { outline = polygon([[0 mm, 0 mm], [177.37 mm, 0 mm], [355.29 mm, -4.37 mm], [393.49 mm, -26.2 mm], [379.3 mm, -54.58 mm], [203.02 mm, -63.31 mm], [7.09 mm, -56.76 mm]]) }
+  frame fr14 = place(origin: [-555 mm, 300 mm, 880 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring15 on fr14 { outline = polygon([[0 mm, 0 mm], [201.56 mm, 0 mm], [403.73 mm, -4.96 mm], [447.15 mm, -29.77 mm], [431.02 mm, -62.02 mm], [230.7 mm, -71.94 mm], [8.06 mm, -64.5 mm]]) }
+  frame fr16 = place(origin: [-105 mm, 300 mm, 880 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring17 on fr16 { outline = polygon([[0 mm, 0 mm], [201.56 mm, 0 mm], [403.73 mm, -4.96 mm], [447.15 mm, -29.77 mm], [431.02 mm, -62.02 mm], [230.7 mm, -71.94 mm], [8.06 mm, -64.5 mm]]) }
+  frame fr18 = place(origin: [-70 mm, 307.63 mm, 908.8 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring19 on fr18 { outline = polygon([[0 mm, 0 mm], [177.37 mm, 0 mm], [355.29 mm, -4.37 mm], [393.49 mm, -26.2 mm], [379.3 mm, -54.58 mm], [203.02 mm, -63.31 mm], [7.09 mm, -56.76 mm]]) }
+  band20 = loft([ring13, ring15])
+  band21 = loft([ring15, ring17])
+  band22 = loft([ring17, ring19])
+  frame fr23 = place(origin: [60 mm, 288.3 mm, 795.3 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring24 on fr23 { outline = polygon([[0 mm, 0 mm], [369.6 mm, 0 mm], [400.4 mm, -26.4 mm], [387.2 mm, -66 mm], [237.6 mm, -77.44 mm], [0 mm, -63.36 mm]]) }
+  frame fr25 = place(origin: [95 mm, 320 mm, 790 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring26 on fr25 { outline = polygon([[0 mm, 0 mm], [420 mm, 0 mm], [455 mm, -30 mm], [440 mm, -75 mm], [270 mm, -88 mm], [0 mm, -72 mm]]) }
+  frame fr27 = place(origin: [565 mm, 320 mm, 790 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring28 on fr27 { outline = polygon([[0 mm, 0 mm], [420 mm, 0 mm], [455 mm, -30 mm], [440 mm, -75 mm], [270 mm, -88 mm], [0 mm, -72 mm]]) }
+  frame fr29 = place(origin: [600 mm, 288.3 mm, 795.3 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring30 on fr29 { outline = polygon([[0 mm, 0 mm], [369.6 mm, 0 mm], [400.4 mm, -26.4 mm], [387.2 mm, -66 mm], [237.6 mm, -77.44 mm], [0 mm, -63.36 mm]]) }
+  band31 = loft([ring24, ring26])
+  band32 = loft([ring26, ring28])
+  band33 = loft([ring28, ring30])
+  frame fr34 = place(origin: [70 mm, 307.63 mm, 908.8 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring35 on fr34 { outline = polygon([[0 mm, 0 mm], [177.37 mm, 0 mm], [355.29 mm, -4.37 mm], [393.49 mm, -26.2 mm], [379.3 mm, -54.58 mm], [203.02 mm, -63.31 mm], [7.09 mm, -56.76 mm]]) }
+  frame fr36 = place(origin: [105 mm, 300 mm, 880 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring37 on fr36 { outline = polygon([[0 mm, 0 mm], [201.56 mm, 0 mm], [403.73 mm, -4.96 mm], [447.15 mm, -29.77 mm], [431.02 mm, -62.02 mm], [230.7 mm, -71.94 mm], [8.06 mm, -64.5 mm]]) }
+  frame fr38 = place(origin: [555 mm, 300 mm, 880 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring39 on fr38 { outline = polygon([[0 mm, 0 mm], [201.56 mm, 0 mm], [403.73 mm, -4.96 mm], [447.15 mm, -29.77 mm], [431.02 mm, -62.02 mm], [230.7 mm, -71.94 mm], [8.06 mm, -64.5 mm]]) }
+  frame fr40 = place(origin: [590 mm, 307.63 mm, 908.8 mm], z: [1, -0, -0], x: [0, 0.1240347346, 0.9922778767])
+  sketch ring41 on fr40 { outline = polygon([[0 mm, 0 mm], [177.37 mm, 0 mm], [355.29 mm, -4.37 mm], [393.49 mm, -26.2 mm], [379.3 mm, -54.58 mm], [203.02 mm, -63.31 mm], [7.09 mm, -56.76 mm]]) }
+  band42 = loft([ring35, ring37])
+  band43 = loft([ring37, ring39])
+  band44 = loft([ring39, ring41])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Lantern glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a8"
+  made by cut
+
+  // 탑 꼭대기의 등불 방: 밤에 빛난다.
+  sketch ring1 on xy(6640 mm) { outline = polygon([[3950 mm, 1550 mm], [3835.41 mm, 1902.67 mm], [3535.41 mm, 2120.63 mm], [3164.59 mm, 2120.63 mm], [2864.59 mm, 1902.67 mm], [2750 mm, 1550 mm], [2864.59 mm, 1197.33 mm], [3164.59 mm, 979.37 mm], [3535.41 mm, 979.37 mm], [3835.41 mm, 1197.33 mm]]) }
+  sketch ring2 on xy(7500 mm) { outline = polygon([[3950 mm, 1550 mm], [3835.41 mm, 1902.67 mm], [3535.41 mm, 2120.63 mm], [3164.59 mm, 2120.63 mm], [2864.59 mm, 1902.67 mm], [2750 mm, 1550 mm], [2864.59 mm, 1197.33 mm], [3164.59 mm, 979.37 mm], [3535.41 mm, 979.37 mm], [3835.41 mm, 1197.33 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

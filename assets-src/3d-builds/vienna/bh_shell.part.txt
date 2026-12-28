@@ -1,0 +1,43 @@
+partdown 3
+part "Hall walls and ceiling" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f1e8d6"
+  made by "plastering"
+
+  // 방의 안쪽 면: 걸레받이, 허리 띠, 처마 돌림띠, 둥글게 넘어가는 천장. 바깥 면은 Blender에서 지운다.
+  sketch plan1 on xy(-300 mm) { outline = rect(25000 mm, 17000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 9700 mm)
+  sketch ring3 on xy(0 mm) { outline = rect(23860 mm, 15860 mm) }
+  sketch ring4 on xy(240 mm) { outline = rect(23860 mm, 15860 mm) }
+  sketch ring5 on xy(300 mm) { outline = rect(23940 mm, 15940 mm) }
+  sketch ring6 on xy(920 mm) { outline = rect(23940 mm, 15940 mm) }
+  sketch ring7 on xy(970 mm) { outline = rect(23780 mm, 15780 mm) }
+  sketch ring8 on xy(1050 mm) { outline = rect(23780 mm, 15780 mm) }
+  sketch ring9 on xy(1100 mm) { outline = rect(24000 mm, 16000 mm) }
+  sketch ring10 on xy(7950 mm) { outline = rect(24000 mm, 16000 mm) }
+  sketch ring11 on xy(8020 mm) { outline = rect(23720 mm, 15720 mm) }
+  sketch ring12 on xy(8160 mm) { outline = rect(23640 mm, 15640 mm) }
+  sketch ring13 on xy(8240 mm) { outline = rect(23160 mm, 15160 mm) }
+  sketch ring14 on xy(8360 mm) { outline = rect(23080 mm, 15080 mm) }
+  sketch ring15 on xy(8620 mm) { outline = rect(22760 mm, 14760 mm) }
+  sketch ring16 on xy(8860 mm) { outline = rect(22040 mm, 14040 mm) }
+  sketch ring17 on xy(9000 mm) { outline = rect(21000 mm, 13000 mm) }
+  hollow18 = cut(loft: [ring3, ring4])
+  hollow19 = cut(loft: [ring4, ring5])
+  hollow20 = cut(loft: [ring5, ring6])
+  hollow21 = cut(loft: [ring6, ring7])
+  hollow22 = cut(loft: [ring7, ring8])
+  hollow23 = cut(loft: [ring8, ring9])
+  hollow24 = cut(loft: [ring9, ring10])
+  hollow25 = cut(loft: [ring10, ring11])
+  hollow26 = cut(loft: [ring11, ring12])
+  hollow27 = cut(loft: [ring12, ring13])
+  hollow28 = cut(loft: [ring13, ring14])
+  hollow29 = cut(loft: [ring14, ring15])
+  hollow30 = cut(loft: [ring15, ring16])
+  hollow31 = cut(loft: [ring16, ring17])
+  sketch door_plan on xz(9000 mm) { outline = polygon([[-1350 mm, 0 mm], [1350 mm, 0 mm], [1350 mm, 2350 mm], [1283.93 mm, 2767.17 mm], [1092.17 mm, 3143.51 mm], [793.51 mm, 3442.17 mm], [417.17 mm, 3633.93 mm], [0 mm, 3700 mm], [-417.17 mm, 3633.93 mm], [-793.51 mm, 3442.17 mm], [-1092.17 mm, 3143.51 mm], [-1283.93 mm, 2767.17 mm], [-1350 mm, 2350 mm]]) }
+  doorway = cut(door_plan, depth: 1400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

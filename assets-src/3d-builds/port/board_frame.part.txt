@@ -1,0 +1,16 @@
+partdown 3
+part "Board frame" {
+  material "Pine" (density: 520 kg/m3)
+  color "#23395d"
+  made by saw then coat
+
+  // 간판 테와 받침.
+  sketch plan1 on xy(2430 mm) { outline = rect(2440 mm, 55 mm, center: [0 mm, -4547.5 mm]) }
+  block2 = extrude(plan1, 620 mm)
+  sketch plan3 on xy(2300 mm) { outline = rect(60 mm, 80 mm, center: [-800 mm, -4500 mm]) }
+  block4 = extrude(plan3, 300 mm)
+  sketch plan5 on xy(2300 mm) { outline = rect(60 mm, 80 mm, center: [800 mm, -4500 mm]) }
+  block6 = extrude(plan5, 300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

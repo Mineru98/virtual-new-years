@@ -1,0 +1,14 @@
+partdown 3
+part "Folded table" {
+  material "PLA"
+  color "#d6d1c6"
+  made by injection_mold
+
+  // 등받이 뒤에 접힌 식탁과 걸쇠.
+  sketch plan1 on yz(-200 mm) { outline = polygon([[358 mm, 665 mm], [388 mm, 885 mm], [420 mm, 880 mm], [392 mm, 660 mm]]) }
+  block2 = extrude(plan1, 400 mm)
+  sketch plan3 on yz(-25 mm) { outline = polygon([[392 mm, 885 mm], [396 mm, 915 mm], [428 mm, 912 mm], [416 mm, 870 mm]]) }
+  block4 = extrude(plan3, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

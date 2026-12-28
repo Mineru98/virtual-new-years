@@ -1,0 +1,22 @@
+partdown 3
+part "Cookie tray" {
+  material "Bread" (density: 350 kg/m3)
+  color "#e3b672"
+  made by "baking"
+
+  // 과자 쟁반.
+  sketch plan1 on xy(20 mm) { outline = polygon([[-55 mm, -55 mm], [-77.61 mm, -15.97 mm], [-122.33 mm, -15.93 mm], [-145 mm, -54.93 mm], [-122.45 mm, -94 mm], [-77.34 mm, -93.88 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+  sketch plan3 on xy(20 mm) { outline = polygon([[-55 mm, 55 mm], [-77.61 mm, 94.03 mm], [-122.33 mm, 94.07 mm], [-145 mm, 55.07 mm], [-122.45 mm, 16 mm], [-77.34 mm, 16.12 mm]]) }
+  block4 = extrude(plan3, 20 mm)
+  sketch plan5 on xy(20 mm) { outline = polygon([[45 mm, -55 mm], [22.39 mm, -15.97 mm], [-22.33 mm, -15.93 mm], [-45 mm, -54.93 mm], [-22.45 mm, -94 mm], [22.66 mm, -93.88 mm]]) }
+  block6 = extrude(plan5, 20 mm)
+  sketch plan7 on xy(20 mm) { outline = polygon([[45 mm, 55 mm], [22.39 mm, 94.03 mm], [-22.33 mm, 94.07 mm], [-45 mm, 55.07 mm], [-22.45 mm, 16 mm], [22.66 mm, 16.12 mm]]) }
+  block8 = extrude(plan7, 20 mm)
+  sketch plan9 on xy(20 mm) { outline = polygon([[145 mm, -55 mm], [122.39 mm, -15.97 mm], [77.67 mm, -15.93 mm], [55 mm, -54.93 mm], [77.55 mm, -94 mm], [122.66 mm, -93.88 mm]]) }
+  block10 = extrude(plan9, 20 mm)
+  sketch plan11 on xy(20 mm) { outline = polygon([[145 mm, 55 mm], [122.39 mm, 94.03 mm], [77.67 mm, 94.07 mm], [55 mm, 55.07 mm], [77.55 mm, 16 mm], [122.66 mm, 16.12 mm]]) }
+  block12 = extrude(plan11, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Teal ridge band" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#2a7f7c"
+  made by mold
+
+  // 용마루의 청록 띠.
+  sketch plan1 on xz(-550 mm) { outline = polygon([[5200 mm, 7226.29 mm], [4400 mm, 6882.06 mm], [3200 mm, 6621.29 mm], [1600 mm, 6526.33 mm], [0 mm, 6520 mm], [-1600 mm, 6526.33 mm], [-3200 mm, 6621.29 mm], [-4400 mm, 6882.06 mm], [-5200 mm, 7226.29 mm], [-5200 mm, 6976.29 mm], [-4400 mm, 6632.06 mm], [-3200 mm, 6371.29 mm], [-1600 mm, 6276.33 mm], [0 mm, 6270 mm], [1600 mm, 6276.33 mm], [3200 mm, 6371.29 mm], [4400 mm, 6632.06 mm], [5200 mm, 6976.29 mm]]) }
+  block2 = extrude(plan1, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

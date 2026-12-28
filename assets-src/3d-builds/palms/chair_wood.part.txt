@@ -1,0 +1,24 @@
+partdown 3
+part "Beach chair frame" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw then "planing"
+
+  // 바닷가 의자 뼈대: 다리, 팔걸이.
+  sketch plan1 on xy(-50 mm) { outline = rect(44 mm, 60 mm, center: [-310 mm, -300 mm]) }
+  block2 = extrude(plan1, 650 mm)
+  frame start3 = place(origin: [-310 mm, 420 mm, -50 mm], z: [0, -0.2940858488, 0.9557790087], x: [1, 0, -0])
+  sketch cross4 on start3 { outline = polygon([[-22 mm, -28 mm], [22 mm, -28 mm], [22 mm, 28 mm], [-22 mm, 28 mm]]) }
+  run5 = extrude(cross4, 680.07 mm)
+  sketch plan6 on xy(600 mm) { outline = rect(90 mm, 700 mm, center: [-310 mm, -50 mm]) }
+  block7 = extrude(plan6, 30 mm)
+  sketch plan8 on xy(-50 mm) { outline = rect(44 mm, 60 mm, center: [310 mm, -300 mm]) }
+  block9 = extrude(plan8, 650 mm)
+  frame start10 = place(origin: [310 mm, 420 mm, -50 mm], z: [0, -0.2940858488, 0.9557790087], x: [1, 0, -0])
+  sketch cross11 on start10 { outline = polygon([[-22 mm, -28 mm], [22 mm, -28 mm], [22 mm, 28 mm], [-22 mm, 28 mm]]) }
+  run12 = extrude(cross11, 680.07 mm)
+  sketch plan13 on xy(600 mm) { outline = rect(90 mm, 700 mm, center: [310 mm, -50 mm]) }
+  block14 = extrude(plan13, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

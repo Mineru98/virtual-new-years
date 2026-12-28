@@ -1,0 +1,13 @@
+partdown 3
+part "Straw" {
+  material "Paper" (density: 400 kg/m3)
+  color "#e4785a"
+  made by papercraft
+
+  // 빨대.
+  frame start1 = place(origin: [0 mm, 0 mm, 100 mm], z: [0.3303504247, 0, 0.9438583564], x: [0.9438583564, 0, -0.3303504247])
+  sketch cross2 on start1 { outline = polygon([[6 mm, 0 mm], [-3 mm, 5.2 mm], [-3 mm, -5.2 mm]]) }
+  run3 = extrude(cross2, 105.95 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

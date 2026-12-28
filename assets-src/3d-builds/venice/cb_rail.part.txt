@@ -1,0 +1,46 @@
+partdown 3
+part "Bridge handrail" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#ece4d4"
+  made by carve
+
+  // 흰 돌 난간 손잡이와 기둥.
+  sketch plan1 on xz(1290 mm) { outline = polygon([[-4500 mm, 680 mm], [-4500 mm, 800 mm], [-920 mm, 2590 mm], [920 mm, 2590 mm], [4500 mm, 800 mm], [4500 mm, 680 mm], [900 mm, 2470 mm], [-900 mm, 2470 mm]]) }
+  block2 = extrude(plan1, 240 mm)
+  sketch plan3 on xy(-50 mm) { outline = rect(300 mm, 300 mm, center: [-4500 mm, -1410 mm]) }
+  block4 = extrude(plan3, 1020 mm)
+  sketch plan5 on xy(950 mm) { outline = rect(360 mm, 360 mm, center: [-4500 mm, -1410 mm]) }
+  block6 = extrude(plan5, 80 mm)
+  sketch plan7 on xy(-50 mm) { outline = rect(300 mm, 300 mm, center: [4500 mm, -1410 mm]) }
+  block8 = extrude(plan7, 1020 mm)
+  sketch plan9 on xy(950 mm) { outline = rect(360 mm, 360 mm, center: [4500 mm, -1410 mm]) }
+  block10 = extrude(plan9, 80 mm)
+  sketch plan11 on xy(1800 mm) { outline = rect(300 mm, 300 mm, center: [-950 mm, -1410 mm]) }
+  block12 = extrude(plan11, 1020 mm)
+  sketch plan13 on xy(2800 mm) { outline = rect(360 mm, 360 mm, center: [-950 mm, -1410 mm]) }
+  block14 = extrude(plan13, 80 mm)
+  sketch plan15 on xy(1800 mm) { outline = rect(300 mm, 300 mm, center: [950 mm, -1410 mm]) }
+  block16 = extrude(plan15, 1020 mm)
+  sketch plan17 on xy(2800 mm) { outline = rect(360 mm, 360 mm, center: [950 mm, -1410 mm]) }
+  block18 = extrude(plan17, 80 mm)
+  sketch plan19 on xz(-1530 mm) { outline = polygon([[-4500 mm, 680 mm], [-4500 mm, 800 mm], [-920 mm, 2590 mm], [920 mm, 2590 mm], [4500 mm, 800 mm], [4500 mm, 680 mm], [900 mm, 2470 mm], [-900 mm, 2470 mm]]) }
+  block20 = extrude(plan19, 240 mm)
+  sketch plan21 on xy(-50 mm) { outline = rect(300 mm, 300 mm, center: [-4500 mm, 1410 mm]) }
+  block22 = extrude(plan21, 1020 mm)
+  sketch plan23 on xy(950 mm) { outline = rect(360 mm, 360 mm, center: [-4500 mm, 1410 mm]) }
+  block24 = extrude(plan23, 80 mm)
+  sketch plan25 on xy(-50 mm) { outline = rect(300 mm, 300 mm, center: [4500 mm, 1410 mm]) }
+  block26 = extrude(plan25, 1020 mm)
+  sketch plan27 on xy(950 mm) { outline = rect(360 mm, 360 mm, center: [4500 mm, 1410 mm]) }
+  block28 = extrude(plan27, 80 mm)
+  sketch plan29 on xy(1800 mm) { outline = rect(300 mm, 300 mm, center: [-950 mm, 1410 mm]) }
+  block30 = extrude(plan29, 1020 mm)
+  sketch plan31 on xy(2800 mm) { outline = rect(360 mm, 360 mm, center: [-950 mm, 1410 mm]) }
+  block32 = extrude(plan31, 80 mm)
+  sketch plan33 on xy(1800 mm) { outline = rect(300 mm, 300 mm, center: [950 mm, 1410 mm]) }
+  block34 = extrude(plan33, 1020 mm)
+  sketch plan35 on xy(2800 mm) { outline = rect(360 mm, 360 mm, center: [950 mm, 1410 mm]) }
+  block36 = extrude(plan35, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

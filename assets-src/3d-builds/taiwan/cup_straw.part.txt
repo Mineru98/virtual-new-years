@@ -1,0 +1,13 @@
+partdown 3
+part "Fat straw" {
+  material "Paper" (density: 400 kg/m3)
+  color "#e2553f"
+  made by papercraft
+
+  // 굵은 빨대.
+  frame start1 = place(origin: [0 mm, 0 mm, 150 mm], z: [0.1689638151, 0, 0.9856222548], x: [0.9856222548, 0, -0.1689638151])
+  sketch cross2 on start1 { outline = polygon([[12 mm, 0 mm], [-6 mm, 10.39 mm], [-6 mm, -10.39 mm]]) }
+  run3 = extrude(cross2, 106.53 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

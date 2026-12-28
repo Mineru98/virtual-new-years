@@ -1,0 +1,17 @@
+partdown 3
+part "Fan nose" {
+  material "6061-T6"
+  color "#e9e6de"
+  made by spin
+
+  // 팬 가운데 원뿔.
+  sketch ring1 on xy(-60 mm) { outline = polygon([[170 mm, 0 mm], [147.22 mm, 85 mm], [85 mm, 147.22 mm], [0 mm, 170 mm], [-85 mm, 147.22 mm], [-147.22 mm, 85 mm], [-170 mm, 0 mm], [-147.22 mm, -85 mm], [-85 mm, -147.22 mm], [-0 mm, -170 mm], [85 mm, -147.22 mm], [147.22 mm, -85 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[170 mm, 0 mm], [147.22 mm, 85 mm], [85 mm, 147.22 mm], [0 mm, 170 mm], [-85 mm, 147.22 mm], [-147.22 mm, 85 mm], [-170 mm, 0 mm], [-147.22 mm, -85 mm], [-85 mm, -147.22 mm], [-0 mm, -170 mm], [85 mm, -147.22 mm], [147.22 mm, -85 mm]]) }
+  sketch ring3 on xy(140 mm) { outline = polygon([[120 mm, 0 mm], [103.92 mm, 60 mm], [60 mm, 103.92 mm], [0 mm, 120 mm], [-60 mm, 103.92 mm], [-103.92 mm, 60 mm], [-120 mm, 0 mm], [-103.92 mm, -60 mm], [-60 mm, -103.92 mm], [-0 mm, -120 mm], [60 mm, -103.92 mm], [103.92 mm, -60 mm]]) }
+  sketch ring4 on xy(240 mm) { outline = polygon([[20 mm, 0 mm], [17.32 mm, 10 mm], [10 mm, 17.32 mm], [0 mm, 20 mm], [-10 mm, 17.32 mm], [-17.32 mm, 10 mm], [-20 mm, 0 mm], [-17.32 mm, -10 mm], [-10 mm, -17.32 mm], [-0 mm, -20 mm], [10 mm, -17.32 mm], [17.32 mm, -10 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

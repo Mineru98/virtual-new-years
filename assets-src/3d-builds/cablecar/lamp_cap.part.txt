@@ -1,0 +1,15 @@
+partdown 3
+part "Lamp caps" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by spin then coat
+
+  // 등갓과 줄.
+  sketch ring1 on xy(-20 mm) { outline = polygon([[200 mm, 0 mm], [141.42 mm, 141.42 mm], [0 mm, 200 mm], [-141.42 mm, 141.42 mm], [-200 mm, 0 mm], [-141.42 mm, -141.42 mm], [-0 mm, -200 mm], [141.42 mm, -141.42 mm]]) }
+  sketch ring2 on xy(90 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(80 mm) { outline = rect(20 mm, 20 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 640 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

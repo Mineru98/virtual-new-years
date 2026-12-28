@@ -1,0 +1,42 @@
+{
+ "pink_hotel": {
+  "name": "pink-hotel",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "flower_float": {
+  "name": "flower-float",
+  "offset": [
+   32,
+   0,
+   0
+  ]
+ },
+ "blue_chair": {
+  "name": "blue-chair",
+  "offset": [
+   40,
+   0,
+   0
+  ]
+ },
+ "balustrade": {
+  "name": "balustrade",
+  "offset": [
+   44,
+   0,
+   0
+  ]
+ },
+ "balloon_arch": {
+  "name": "balloon-arch",
+  "offset": [
+   52,
+   0,
+   0
+  ]
+ }
+}

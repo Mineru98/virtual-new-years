@@ -1,0 +1,24 @@
+partdown 3
+part "Blue slats" {
+  material "Pine" (density: 520 kg/m3)
+  color "#3f86c6"
+  made by saw
+
+  // 앉는 널과 등받이 널.
+  sketch plan1 on xy(405 mm) { outline = rect(490 mm, 88 mm, center: [0 mm, -191 mm]) }
+  block2 = extrude(plan1, 15 mm)
+  sketch plan3 on xy(405 mm) { outline = rect(490 mm, 88 mm, center: [0 mm, -83 mm]) }
+  block4 = extrude(plan3, 15 mm)
+  sketch plan5 on xy(405 mm) { outline = rect(490 mm, 88 mm, center: [0 mm, 25 mm]) }
+  block6 = extrude(plan5, 15 mm)
+  sketch plan7 on xy(405 mm) { outline = rect(490 mm, 88 mm, center: [0 mm, 133 mm]) }
+  block8 = extrude(plan7, 15 mm)
+  sketch plan9 on yz(-245 mm) { outline = polygon([[225 mm, 500 mm], [243 mm, 497 mm], [267 mm, 600 mm], [249 mm, 603 mm]]) }
+  block10 = extrude(plan9, 490 mm)
+  sketch plan11 on yz(-245 mm) { outline = polygon([[255 mm, 635 mm], [273 mm, 632 mm], [297 mm, 735 mm], [279 mm, 738 mm]]) }
+  block12 = extrude(plan11, 490 mm)
+  sketch plan13 on yz(-245 mm) { outline = polygon([[285 mm, 770 mm], [303 mm, 767 mm], [327 mm, 870 mm], [309 mm, 873 mm]]) }
+  block14 = extrude(plan13, 490 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Mat pattern" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#b8483a"
+  made by "weaving"
+
+  // 돗자리의 붉은 무늬 띠.
+  sketch plan1 on xy(18.5 mm) { whole = rect(1900 mm, 1600 mm, center: [0, -250 mm])
+    gaps = rect(1800 mm, 1500 mm, center: [0, -250 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Roof ribs" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#6a9280"
+  made by "roofing"
+
+  // 지붕 골.
+  sketch plan1 on yz(0 mm) { outline = polygon([[-2655 mm, 10551.25 mm], [-1953.75 mm, 12072.33 mm], [-1252.5 mm, 12961.92 mm], [-551.25 mm, 13497.27 mm], [150 mm, 13677.5 mm], [851.25 mm, 13497.27 mm], [1552.5 mm, 12961.92 mm], [2253.75 mm, 12072.33 mm], [2955 mm, 10551.25 mm]]) }
+  block2 = extrude(plan1, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

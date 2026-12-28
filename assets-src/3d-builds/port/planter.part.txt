@@ -1,0 +1,16 @@
+partdown 3
+part "Flower boxes" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw
+
+  // 창가의 화분.
+  sketch plan1 on xy(150 mm) { outline = rect(400 mm, 400 mm, center: [4180 mm, -3550 mm]) }
+  block2 = extrude(plan1, 350 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  sketch plan4 on xy(150 mm) { outline = rect(360 mm, 360 mm, center: [-1300 mm, -3370 mm]) }
+  block5 = extrude(plan4, 320 mm)
+  edge6 = chamfer(edges(block5.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

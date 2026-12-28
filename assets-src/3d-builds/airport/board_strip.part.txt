@@ -1,0 +1,12 @@
+partdown 3
+part "Board light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffc45c"
+  made by mold
+
+  // 안내판 위의 가는 불빛.
+  sketch plan1 on xy(-505 mm) { outline = rect(2340 mm, 152 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

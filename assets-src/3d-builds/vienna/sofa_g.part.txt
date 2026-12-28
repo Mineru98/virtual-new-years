@@ -1,0 +1,30 @@
+partdown 3
+part "Settee frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Settee frame
+  sketch plan1 on xz(-285 mm) { outline = polygon([[-860 mm, 300 mm], [-800 mm, 300 mm], [-800 mm, 780 mm], [0 mm, 980 mm], [800 mm, 780 mm], [800 mm, 300 mm], [860 mm, 300 mm], [860 mm, 820 mm], [0 mm, 1060 mm], [-860 mm, 820 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xy(240 mm) { outline = rect(1640 mm, 30 mm, center: [0 mm, -345 mm]) }
+  block4 = extrude(plan3, 70 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(50 mm, 50 mm, center: [-768 mm, -310 mm]) }
+  block6 = extrude(plan5, 270 mm)
+  sketch plan7 on xy(0 mm) { outline = rect(50 mm, 50 mm, center: [-768 mm, 220 mm]) }
+  block8 = extrude(plan7, 270 mm)
+  sketch plan9 on xy(600 mm) { outline = rect(70 mm, 550 mm, center: [-800 mm, -55 mm]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on xy(300 mm) { outline = rect(50 mm, 50 mm, center: [-800 mm, -295 mm]) }
+  block12 = extrude(plan11, 310 mm)
+  sketch plan13 on xy(0 mm) { outline = rect(50 mm, 50 mm, center: [768 mm, -310 mm]) }
+  block14 = extrude(plan13, 270 mm)
+  sketch plan15 on xy(0 mm) { outline = rect(50 mm, 50 mm, center: [768 mm, 220 mm]) }
+  block16 = extrude(plan15, 270 mm)
+  sketch plan17 on xy(600 mm) { outline = rect(70 mm, 550 mm, center: [800 mm, -55 mm]) }
+  block18 = extrude(plan17, 50 mm)
+  sketch plan19 on xy(300 mm) { outline = rect(50 mm, 50 mm, center: [800 mm, -295 mm]) }
+  block20 = extrude(plan19, 310 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

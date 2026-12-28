@@ -1,0 +1,12 @@
+partdown 3
+part "Ceramic leaf" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#4f9a6a"
+  made by "mosaic"
+
+  // Ceramic leaf
+  sketch plan1 on xz(-30 mm) { outline = polygon([[0 mm, 0 mm], [420 mm, 100 mm], [580 mm, 420 mm], [220 mm, 300 mm]]) }
+  block2 = extrude(plan1, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

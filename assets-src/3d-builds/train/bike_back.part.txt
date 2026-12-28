@@ -1,0 +1,18 @@
+partdown 3
+part "Seat rails" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d5"
+  made by bend then weld
+
+  // 의자 등 뒤의 봉과 옆 난간.
+  sketch plan1 on xy(1020 mm) { outline = rect(1160 mm, 30 mm, center: [0 mm, 405 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  frame start3 = place(origin: [-660 mm, 420 mm, 460 mm], z: [0, 0, 1], x: [0, -1, 0])
+  sketch cross4 on start3 { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  run5 = sweep(cross4, along: [[-660 mm, 420 mm, 460 mm], [-660 mm, 420 mm, 1120 mm], [-660 mm, -120 mm, 1120 mm], [-660 mm, -120 mm, 460 mm]], bend: 0)
+  frame start6 = place(origin: [660 mm, 420 mm, 460 mm], z: [0, 0, 1], x: [0, -1, 0])
+  sketch cross7 on start6 { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  run8 = sweep(cross7, along: [[660 mm, 420 mm, 460 mm], [660 mm, 420 mm, 1120 mm], [660 mm, -120 mm, 1120 mm], [660 mm, -120 mm, 460 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

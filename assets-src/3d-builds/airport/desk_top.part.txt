@@ -1,0 +1,13 @@
+partdown 3
+part "Desk top" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#f7f3ea"
+  made by cast then grind
+
+  // 윗판: 높이 0.90.
+  sketch plan1 on xy(860 mm) { outline = rect(1960 mm, 700 mm, center: [0 mm, -10 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

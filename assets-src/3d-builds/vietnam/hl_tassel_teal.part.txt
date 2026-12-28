@@ -1,0 +1,13 @@
+partdown 3
+part "Tassel, teal" {
+  material "Silk" (density: 300 kg/m3)
+  color "#3fa79a"
+  made by sew
+
+  // 아래의 술.
+  sketch ring1 on xy(-604.8 mm) { outline = polygon([[23.04 mm, 0 mm], [7.12 mm, 21.91 mm], [-18.64 mm, 13.54 mm], [-18.64 mm, -13.54 mm], [7.12 mm, -21.91 mm]]) }
+  sketch ring2 on xy(-417.6 mm) { outline = polygon([[8.64 mm, 0 mm], [2.67 mm, 8.22 mm], [-6.99 mm, 5.08 mm], [-6.99 mm, -5.08 mm], [2.67 mm, -8.22 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

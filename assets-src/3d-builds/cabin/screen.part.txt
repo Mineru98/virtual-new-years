@@ -1,0 +1,12 @@
+partdown 3
+part "Map screen" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#0c1420"
+  made by cut
+
+  // 지도 화면용 어두운 판 1.30 x 0.75. 그림은 게임에서 그린다.
+  sketch plan1 on xy(1250 mm) { outline = rect(1310 mm, 40 mm, center: [0 mm, -4160 mm]) }
+  block2 = extrude(plan1, 760 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Headlamp ring" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d9b45a"
+  made by spin
+
+  // Headlamp ring
+  sketch plan1 on xz(0 mm) { outline = polygon([[155 mm, 0 mm], [125.4 mm, 91.11 mm], [47.9 mm, 147.41 mm], [-47.9 mm, 147.41 mm], [-125.4 mm, 91.11 mm], [-155 mm, 0 mm], [-125.4 mm, -91.11 mm], [-47.9 mm, -147.41 mm], [47.9 mm, -147.41 mm], [125.4 mm, -91.11 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

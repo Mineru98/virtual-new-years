@@ -1,0 +1,15 @@
+partdown 3
+part "Flower leaves" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#4f7f43"
+  made by "growing"
+
+  // 꽃 밑의 잎.
+  sketch ring1 on xy(200 mm) { outline = polygon([[120 mm, 0 mm], [60 mm, 103.92 mm], [-60 mm, 103.92 mm], [-120 mm, 0 mm], [-60 mm, -103.92 mm], [60 mm, -103.92 mm]]) }
+  sketch ring2 on xy(340 mm) { outline = polygon([[190 mm, 0 mm], [95 mm, 164.54 mm], [-95 mm, 164.54 mm], [-190 mm, 0 mm], [-95 mm, -164.54 mm], [95 mm, -164.54 mm]]) }
+  sketch ring3 on xy(500 mm) { outline = polygon([[40 mm, 0 mm], [20 mm, 34.64 mm], [-20 mm, 34.64 mm], [-40 mm, 0 mm], [-20 mm, -34.64 mm], [20 mm, -34.64 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

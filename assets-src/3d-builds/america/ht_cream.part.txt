@@ -1,0 +1,38 @@
+partdown 3
+part "Cream frames" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f0e4c8"
+  made by saw
+
+  // 크림색 창틀과 위 띠.
+  sketch plan1 on xy(1120 mm) { outline = rect(1740 mm, 1980 mm, center: [0 mm, 1100 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [-840 mm, 140 mm]) }
+  block4 = extrude(plan3, 1180 mm)
+  sketch plan5 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [-840 mm, 780 mm]) }
+  block6 = extrude(plan5, 1180 mm)
+  sketch plan7 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [-840 mm, 1420 mm]) }
+  block8 = extrude(plan7, 1180 mm)
+  sketch plan9 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [-840 mm, 2060 mm]) }
+  block10 = extrude(plan9, 1180 mm)
+  sketch plan11 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [840 mm, 140 mm]) }
+  block12 = extrude(plan11, 1180 mm)
+  sketch plan13 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [840 mm, 780 mm]) }
+  block14 = extrude(plan13, 1180 mm)
+  sketch plan15 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [840 mm, 1420 mm]) }
+  block16 = extrude(plan15, 1180 mm)
+  sketch plan17 on xy(1120 mm) { outline = rect(70 mm, 80 mm, center: [840 mm, 2060 mm]) }
+  block18 = extrude(plan17, 1180 mm)
+  sketch plan19 on xy(2280 mm) { outline = rect(1960 mm, 5840 mm, center: [0 mm, 0 mm]) }
+  block20 = extrude(plan19, 120 mm)
+  sketch plan21 on xy(1120 mm) { outline = rect(60 mm, 60 mm, center: [-300 mm, 130 mm]) }
+  block22 = extrude(plan21, 1180 mm)
+  sketch plan23 on xy(1120 mm) { outline = rect(60 mm, 60 mm, center: [-300 mm, 2070 mm]) }
+  block24 = extrude(plan23, 1180 mm)
+  sketch plan25 on xy(1120 mm) { outline = rect(60 mm, 60 mm, center: [300 mm, 130 mm]) }
+  block26 = extrude(plan25, 1180 mm)
+  sketch plan27 on xy(1120 mm) { outline = rect(60 mm, 60 mm, center: [300 mm, 2070 mm]) }
+  block28 = extrude(plan27, 1180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

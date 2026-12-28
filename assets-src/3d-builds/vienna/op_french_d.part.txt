@@ -1,0 +1,12 @@
+partdown 3
+part "Loggia window glass, dark" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#3e5163"
+  made by cast
+
+  // 유리판. 앞면만 쓴다.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-650 mm, 0 mm], [650 mm, 0 mm], [650 mm, 2200 mm], [562.92 mm, 2525 mm], [325 mm, 2762.92 mm], [0 mm, 2850 mm], [-325 mm, 2762.92 mm], [-562.92 mm, 2525 mm], [-650 mm, 2200 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

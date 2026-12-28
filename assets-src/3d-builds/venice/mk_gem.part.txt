@@ -1,0 +1,13 @@
+partdown 3
+part "Gem" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#b3283a"
+  made by cut
+
+  // 가운데 보석.
+  sketch ring1 on xy(0 mm) { outline = polygon([[24 mm, 0 mm], [12 mm, 20.78 mm], [-12 mm, 20.78 mm], [-24 mm, 0 mm], [-12 mm, -20.78 mm], [12 mm, -20.78 mm]]) }
+  sketch ring2 on xy(14 mm) { outline = polygon([[14 mm, 0 mm], [7 mm, 12.12 mm], [-7 mm, 12.12 mm], [-14 mm, 0 mm], [-7 mm, -12.12 mm], [7 mm, -12.12 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

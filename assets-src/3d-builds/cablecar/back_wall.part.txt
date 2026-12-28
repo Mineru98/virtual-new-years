@@ -1,0 +1,15 @@
+partdown 3
+part "Back wall" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f1e4c8"
+  made by saw then coat
+
+  // 뒷벽: 창 세 개가 뚫려 있다.
+  sketch plan1 on xz(-2800 mm) { whole = polygon([[-3700 mm, 400 mm], [3700 mm, 400 mm], [3700 mm, 5200 mm], [-3700 mm, 5200 mm]])
+    gaps = (polygon([[-1600 mm, 2820 mm], [-1623.43 mm, 2876.57 mm], [-1680 mm, 2900 mm], [-3220 mm, 2900 mm], [-3276.57 mm, 2876.57 mm], [-3300 mm, 2820 mm], [-3300 mm, 1580 mm], [-3276.57 mm, 1523.43 mm], [-3220 mm, 1500 mm], [-1680 mm, 1500 mm], [-1623.43 mm, 1523.43 mm], [-1600 mm, 1580 mm]]) + polygon([[950 mm, 2820 mm], [926.57 mm, 2876.57 mm], [870 mm, 2900 mm], [-870 mm, 2900 mm], [-926.57 mm, 2876.57 mm], [-950 mm, 2820 mm], [-950 mm, 1580 mm], [-926.57 mm, 1523.43 mm], [-870 mm, 1500 mm], [870 mm, 1500 mm], [926.57 mm, 1523.43 mm], [950 mm, 1580 mm]]) + polygon([[3300 mm, 2820 mm], [3276.57 mm, 2876.57 mm], [3220 mm, 2900 mm], [1680 mm, 2900 mm], [1623.43 mm, 2876.57 mm], [1600 mm, 2820 mm], [1600 mm, 1580 mm], [1623.43 mm, 1523.43 mm], [1680 mm, 1500 mm], [3220 mm, 1500 mm], [3276.57 mm, 1523.43 mm], [3300 mm, 1580 mm]]))
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

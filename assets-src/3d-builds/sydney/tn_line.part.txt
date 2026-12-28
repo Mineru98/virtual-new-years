@@ -1,0 +1,28 @@
+partdown 3
+part "White lines" {
+  material "Paint" (density: 1200 kg/m3)
+  color "#f7f6f0"
+  made by "painting"
+
+  // 흰 선.
+  sketch plan1 on xy(0 mm) { outline = rect(20670 mm, 70 mm, center: [0 mm, -4500 mm]) }
+  block2 = extrude(plan1, 41 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(20670 mm, 70 mm, center: [0 mm, 4500 mm]) }
+  block4 = extrude(plan3, 41 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(20670 mm, 70 mm, center: [0 mm, -3400 mm]) }
+  block6 = extrude(plan5, 41 mm)
+  sketch plan7 on xy(0 mm) { outline = rect(20670 mm, 70 mm, center: [0 mm, 3400 mm]) }
+  block8 = extrude(plan7, 41 mm)
+  sketch plan9 on xy(0 mm) { outline = rect(70 mm, 9000 mm, center: [-10300 mm, 0 mm]) }
+  block10 = extrude(plan9, 41 mm)
+  sketch plan11 on xy(0 mm) { outline = rect(70 mm, 9000 mm, center: [10300 mm, 0 mm]) }
+  block12 = extrude(plan11, 41 mm)
+  sketch plan13 on xy(0 mm) { outline = rect(70 mm, 6800 mm, center: [-5550 mm, 0 mm]) }
+  block14 = extrude(plan13, 41 mm)
+  sketch plan15 on xy(0 mm) { outline = rect(70 mm, 6800 mm, center: [5550 mm, 0 mm]) }
+  block16 = extrude(plan15, 41 mm)
+  sketch plan17 on xy(0 mm) { outline = rect(11100 mm, 70 mm, center: [0 mm, 0 mm]) }
+  block18 = extrude(plan17, 41 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

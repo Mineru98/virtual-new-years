@@ -1,0 +1,12 @@
+partdown 3
+part "Reed mat" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d9c48c"
+  made by "weaving"
+
+  // 돗자리. 둘이 +Z 쪽에 앉는다.
+  sketch plan1 on xy(-20 mm) { outline = rect(2100 mm, 1800 mm, center: [0 mm, -250 mm]) }
+  block2 = extrude(plan1, 38 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Departure board" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 천장에 매단 빈 안내판: 2.4 x 0.9, 양면. 원점은 천장에 닿는 자리, 판은 아래로.
+  sketch plan1 on xy(-1420 mm) { outline = rect(2480 mm, 140 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 960 mm)
+  edge3 = chamfer(edges(block2.front), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

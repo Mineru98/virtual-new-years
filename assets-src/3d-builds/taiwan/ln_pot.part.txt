@@ -1,0 +1,13 @@
+partdown 3
+part "Clay pots" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b96a45"
+  made by mold
+
+  // 화분.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [62.35 mm, 78.18 mm], [-22.25 mm, 97.49 mm], [-90.1 mm, 43.39 mm], [-90.1 mm, -43.39 mm], [-22.25 mm, -97.49 mm], [62.35 mm, -78.18 mm]]) }
+  sketch ring2 on xy(280 mm) { outline = polygon([[165 mm, 0 mm], [102.88 mm, 129 mm], [-36.72 mm, 160.86 mm], [-148.66 mm, 71.59 mm], [-148.66 mm, -71.59 mm], [-36.72 mm, -160.86 mm], [102.88 mm, -129 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

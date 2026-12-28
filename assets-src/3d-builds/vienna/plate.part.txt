@@ -1,0 +1,15 @@
+partdown 3
+part "Cake plate" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#fbf7ef"
+  made by mold
+
+  // Cake plate
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [43.3 mm, 25 mm], [25 mm, 43.3 mm], [0 mm, 50 mm], [-25 mm, 43.3 mm], [-43.3 mm, 25 mm], [-50 mm, 0 mm], [-43.3 mm, -25 mm], [-25 mm, -43.3 mm], [-0 mm, -50 mm], [25 mm, -43.3 mm], [43.3 mm, -25 mm]]) }
+  sketch ring2 on xy(10 mm) { outline = polygon([[88 mm, 0 mm], [76.21 mm, 44 mm], [44 mm, 76.21 mm], [0 mm, 88 mm], [-44 mm, 76.21 mm], [-76.21 mm, 44 mm], [-88 mm, 0 mm], [-76.21 mm, -44 mm], [-44 mm, -76.21 mm], [-0 mm, -88 mm], [44 mm, -76.21 mm], [76.21 mm, -44 mm]]) }
+  sketch ring3 on xy(14 mm) { outline = polygon([[88 mm, 0 mm], [76.21 mm, 44 mm], [44 mm, 76.21 mm], [0 mm, 88 mm], [-44 mm, 76.21 mm], [-76.21 mm, 44 mm], [-88 mm, 0 mm], [-76.21 mm, -44 mm], [-44 mm, -76.21 mm], [-0 mm, -88 mm], [44 mm, -76.21 mm], [76.21 mm, -44 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

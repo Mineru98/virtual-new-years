@@ -1,0 +1,16 @@
+partdown 3
+part "Church body" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cdbf9f"
+  made by carve
+
+  // 두 탑 사이의 박공 앞면과 뒤쪽 신랑, 낮은 옆 통로.
+  sketch plan1 on xz(4400 mm) { outline = polygon([[-3400 mm, -500 mm], [3400 mm, -500 mm], [3400 mm, 12000 mm], [0 mm, 17000 mm], [-3400 mm, 12000 mm]]) }
+  block2 = extrude(plan1, 900 mm)
+  sketch plan3 on xy(-500 mm) { outline = rect(7200 mm, 12100 mm, center: [0 mm, 2450 mm]) }
+  block4 = extrude(plan3, 12100 mm)
+  sketch plan5 on xy(-500 mm) { outline = rect(14400 mm, 10000 mm, center: [0 mm, 3000 mm]) }
+  block6 = extrude(plan5, 6900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

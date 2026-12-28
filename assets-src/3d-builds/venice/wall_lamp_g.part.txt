@@ -1,0 +1,13 @@
+partdown 3
+part "Wall lantern light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a4"
+  made by mold
+
+  // Wall lantern light
+  sketch ring1 on xy(-130 mm) { outline = polygon([[65 mm, -340 mm], [32.5 mm, -283.71 mm], [-32.5 mm, -283.71 mm], [-65 mm, -340 mm], [-32.5 mm, -396.29 mm], [32.5 mm, -396.29 mm]]) }
+  sketch ring2 on xy(210 mm) { outline = polygon([[100 mm, -340 mm], [50 mm, -253.4 mm], [-50 mm, -253.4 mm], [-100 mm, -340 mm], [-50 mm, -426.6 mm], [50 mm, -426.6 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

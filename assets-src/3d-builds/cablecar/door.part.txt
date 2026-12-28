@@ -1,0 +1,19 @@
+partdown 3
+part "Cabin door" {
+  material "6061-T6"
+  color "#cfd3d5"
+  made by form
+
+  // 왼쪽(+X)의 미닫이문: 문틈, 레일, 손잡이. 닫혀 있다.
+  sketch plan1 on xz(460 mm) { outline = polygon([[865 mm, 20 mm], [935 mm, 120 mm], [975 mm, 660 mm], [985 mm, 800 mm], [955 mm, 1920 mm], [880 mm, 1920 mm], [840 mm, 800 mm], [820 mm, 20 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+  sketch plan3 on xz(-480 mm) { outline = polygon([[865 mm, 20 mm], [935 mm, 120 mm], [975 mm, 660 mm], [985 mm, 800 mm], [955 mm, 1920 mm], [880 mm, 1920 mm], [840 mm, 800 mm], [820 mm, 20 mm]]) }
+  block4 = extrude(plan3, 20 mm)
+  sketch plan5 on xy(1985 mm) { outline = rect(45 mm, 1500 mm, center: [952.5 mm, -150 mm]) }
+  block6 = extrude(plan5, 40 mm)
+  sketch plan7 on xy(800 mm) { outline = rect(55 mm, 40 mm, center: [982.5 mm, 320 mm]) }
+  block8 = extrude(plan7, 300 mm)
+  edge9 = chamfer(edges(block8.right), 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

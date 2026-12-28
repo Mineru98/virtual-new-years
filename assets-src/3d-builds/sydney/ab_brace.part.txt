@@ -1,0 +1,36 @@
+partdown 3
+part "Cross braces" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6c7a80"
+  made by weld
+
+  // 두 아치를 잇는 가로대.
+  sketch plan1 on xy(11423.15 mm) { outline = rect(280 mm, 6200 mm, center: [-21000 mm, 0 mm]) }
+  block2 = extrude(plan1, 320 mm)
+  sketch plan3 on xy(14100.57 mm) { outline = rect(280 mm, 6200 mm, center: [-17500 mm, 0 mm]) }
+  block4 = extrude(plan3, 320 mm)
+  sketch plan5 on xy(16247.82 mm) { outline = rect(280 mm, 6200 mm, center: [-14000 mm, 0 mm]) }
+  block6 = extrude(plan5, 320 mm)
+  sketch plan7 on xy(17876.7 mm) { outline = rect(280 mm, 6200 mm, center: [-10500 mm, 0 mm]) }
+  block8 = extrude(plan7, 320 mm)
+  sketch plan9 on xy(19002.1 mm) { outline = rect(280 mm, 6200 mm, center: [-7000 mm, 0 mm]) }
+  block10 = extrude(plan9, 320 mm)
+  sketch plan11 on xy(19644.55 mm) { outline = rect(280 mm, 6200 mm, center: [-3500 mm, 0 mm]) }
+  block12 = extrude(plan11, 320 mm)
+  sketch plan13 on xy(19840 mm) { outline = rect(280 mm, 6200 mm, center: [0 mm, 0 mm]) }
+  block14 = extrude(plan13, 320 mm)
+  sketch plan15 on xy(19644.55 mm) { outline = rect(280 mm, 6200 mm, center: [3500 mm, 0 mm]) }
+  block16 = extrude(plan15, 320 mm)
+  sketch plan17 on xy(19002.1 mm) { outline = rect(280 mm, 6200 mm, center: [7000 mm, 0 mm]) }
+  block18 = extrude(plan17, 320 mm)
+  sketch plan19 on xy(17876.7 mm) { outline = rect(280 mm, 6200 mm, center: [10500 mm, 0 mm]) }
+  block20 = extrude(plan19, 320 mm)
+  sketch plan21 on xy(16247.82 mm) { outline = rect(280 mm, 6200 mm, center: [14000 mm, 0 mm]) }
+  block22 = extrude(plan21, 320 mm)
+  sketch plan23 on xy(14100.57 mm) { outline = rect(280 mm, 6200 mm, center: [17500 mm, 0 mm]) }
+  block24 = extrude(plan23, 320 mm)
+  sketch plan25 on xy(11423.15 mm) { outline = rect(280 mm, 6200 mm, center: [21000 mm, 0 mm]) }
+  block26 = extrude(plan25, 320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

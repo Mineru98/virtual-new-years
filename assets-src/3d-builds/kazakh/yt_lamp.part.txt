@@ -1,0 +1,17 @@
+partdown 3
+part "Hanging lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd890"
+  made by mold
+
+  // 천장에 매단 둥근 등.
+  sketch ring1 on xy(2420 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  sketch ring2 on xy(2520 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  sketch ring3 on xy(2660 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  sketch ring4 on xy(2760 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

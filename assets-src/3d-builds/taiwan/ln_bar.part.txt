@@ -1,0 +1,46 @@
+partdown 3
+part "Rail bars" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3d6f62"
+  made by cut
+
+  // 난간 살.
+  sketch plan1 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-2080 mm, -2230 mm]) }
+  block2 = extrude(plan1, 780 mm)
+  sketch plan3 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-1835.29 mm, -2230 mm]) }
+  block4 = extrude(plan3, 780 mm)
+  sketch plan5 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-1590.59 mm, -2230 mm]) }
+  block6 = extrude(plan5, 780 mm)
+  sketch plan7 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-1345.88 mm, -2230 mm]) }
+  block8 = extrude(plan7, 780 mm)
+  sketch plan9 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-1101.18 mm, -2230 mm]) }
+  block10 = extrude(plan9, 780 mm)
+  sketch plan11 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-856.47 mm, -2230 mm]) }
+  block12 = extrude(plan11, 780 mm)
+  sketch plan13 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-611.76 mm, -2230 mm]) }
+  block14 = extrude(plan13, 780 mm)
+  sketch plan15 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-367.06 mm, -2230 mm]) }
+  block16 = extrude(plan15, 780 mm)
+  sketch plan17 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [-122.35 mm, -2230 mm]) }
+  block18 = extrude(plan17, 780 mm)
+  sketch plan19 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [122.35 mm, -2230 mm]) }
+  block20 = extrude(plan19, 780 mm)
+  sketch plan21 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [367.06 mm, -2230 mm]) }
+  block22 = extrude(plan21, 780 mm)
+  sketch plan23 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [611.76 mm, -2230 mm]) }
+  block24 = extrude(plan23, 780 mm)
+  sketch plan25 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [856.47 mm, -2230 mm]) }
+  block26 = extrude(plan25, 780 mm)
+  sketch plan27 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [1101.18 mm, -2230 mm]) }
+  block28 = extrude(plan27, 780 mm)
+  sketch plan29 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [1345.88 mm, -2230 mm]) }
+  block30 = extrude(plan29, 780 mm)
+  sketch plan31 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [1590.59 mm, -2230 mm]) }
+  block32 = extrude(plan31, 780 mm)
+  sketch plan33 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [1835.29 mm, -2230 mm]) }
+  block34 = extrude(plan33, 780 mm)
+  sketch plan35 on xy(2940 mm) { outline = rect(24 mm, 24 mm, center: [2080 mm, -2230 mm]) }
+  block36 = extrude(plan35, 780 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

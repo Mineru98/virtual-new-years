@@ -1,0 +1,15 @@
+partdown 3
+part "Cutwater pier" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#a08f75"
+  made by carve
+
+  // 물살을 가르는 세모 교각과 위의 돌 지붕.
+  sketch plan1 on xy(-3200 mm) { outline = polygon([[-1020 mm, 0 mm], [0 mm, -1250 mm], [1020 mm, 0 mm]]) }
+  block2 = extrude(plan1, 2750 mm)
+  sketch ring3 on xy(-450 mm) { outline = polygon([[-1100 mm, 0 mm], [0 mm, -1360 mm], [1100 mm, 0 mm]]) }
+  sketch ring4 on xy(350 mm) { outline = polygon([[-750 mm, 0 mm], [0 mm, -100 mm], [750 mm, 0 mm]]) }
+  cap_roof = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Ice snowflake" {
+  material "Ice" (density: 917 kg/m3)
+  color "#fff4cf"
+  made by carve
+
+  // 꼭대기의 눈꽃 별.
+  sketch plan1 on xz(-50 mm) { outline = polygon([[0 mm, 12150 mm], [75 mm, 11879.9 mm], [346.41 mm, 11950 mm], [150 mm, 11750 mm], [346.41 mm, 11550 mm], [75 mm, 11620.1 mm], [0 mm, 11350 mm], [-75 mm, 11620.1 mm], [-346.41 mm, 11550 mm], [-150 mm, 11750 mm], [-346.41 mm, 11950 mm], [-75 mm, 11879.9 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

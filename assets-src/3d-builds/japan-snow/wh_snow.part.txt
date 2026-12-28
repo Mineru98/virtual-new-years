@@ -1,0 +1,25 @@
+partdown 3
+part "Roof snow" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#eef3f8"
+  made by "falling"
+
+  // 지붕에 두툼하게 쌓인 눈.
+  sketch rib1 on xz(3720 mm) { outline = polygon([[-4720 mm, 3566.38 mm], [-4620 mm, 3724.51 mm], [-3200 mm, 4366.6 mm], [-1600 mm, 5116.13 mm], [0 mm, 5843 mm], [1600 mm, 5119.87 mm], [3200 mm, 4371.77 mm], [4620 mm, 3715.77 mm], [4720 mm, 3570.34 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib2 on xz(3600 mm) { outline = polygon([[-4720 mm, 3592.81 mm], [-4620 mm, 3831.11 mm], [-3200 mm, 4543.6 mm], [-1600 mm, 5383.56 mm], [0 mm, 6030 mm], [1600 mm, 5316.75 mm], [3200 mm, 4589.66 mm], [4620 mm, 3872.92 mm], [4720 mm, 3596.26 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib3 on xz(2200 mm) { outline = polygon([[-4720 mm, 3597.33 mm], [-4620 mm, 3812.39 mm], [-3200 mm, 4556.57 mm], [-1600 mm, 5296.55 mm], [0 mm, 6030 mm], [1600 mm, 5279.38 mm], [3200 mm, 4630.01 mm], [4620 mm, 3871.7 mm], [4720 mm, 3599.03 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib4 on xz(700 mm) { outline = polygon([[-4720 mm, 3586.82 mm], [-4620 mm, 3873.47 mm], [-3200 mm, 4540.97 mm], [-1600 mm, 5326.7 mm], [0 mm, 6030 mm], [1600 mm, 5331.2 mm], [3200 mm, 4577.77 mm], [4620 mm, 3882.27 mm], [4720 mm, 3597.9 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib5 on xz(-800 mm) { outline = polygon([[-4720 mm, 3593.29 mm], [-4620 mm, 3859.44 mm], [-3200 mm, 4626.42 mm], [-1600 mm, 5290.68 mm], [0 mm, 6030 mm], [1600 mm, 5269.53 mm], [3200 mm, 4537.72 mm], [4620 mm, 3812.76 mm], [4720 mm, 3590.08 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib6 on xz(-2300 mm) { outline = polygon([[-4720 mm, 3590.9 mm], [-4620 mm, 3854.53 mm], [-3200 mm, 4533.59 mm], [-1600 mm, 5311.1 mm], [0 mm, 6030 mm], [1600 mm, 5283.25 mm], [3200 mm, 4557.62 mm], [4620 mm, 3811.12 mm], [4720 mm, 3587.41 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib7 on xz(-3600 mm) { outline = polygon([[-4720 mm, 3601.69 mm], [-4620 mm, 3846.52 mm], [-3200 mm, 4593.89 mm], [-1600 mm, 5376.75 mm], [0 mm, 6030 mm], [1600 mm, 5387.77 mm], [3200 mm, 4593.31 mm], [4620 mm, 3857.05 mm], [4720 mm, 3590.14 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  sketch rib8 on xz(-3720 mm) { outline = polygon([[-4720 mm, 3565.54 mm], [-4620 mm, 3706.18 mm], [-3200 mm, 4389.19 mm], [-1600 mm, 5119.6 mm], [0 mm, 5843 mm], [1600 mm, 5123.85 mm], [3200 mm, 4367.08 mm], [4620 mm, 3704.64 mm], [4720 mm, 3566.8 mm], [4700 mm, 3522.74 mm], [0 mm, 5660 mm], [-4700 mm, 3522.74 mm]]) }
+  hull9 = loft([rib1, rib2])
+  hull10 = loft([rib2, rib3])
+  hull11 = loft([rib3, rib4])
+  hull12 = loft([rib4, rib5])
+  hull13 = loft([rib5, rib6])
+  hull14 = loft([rib6, rib7])
+  hull15 = loft([rib7, rib8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

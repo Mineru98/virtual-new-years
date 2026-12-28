@@ -1,0 +1,16 @@
+partdown 3
+part "Light line" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf80"
+  made by bend
+
+  // 바닥 가장자리를 따라 켜지는 빛 줄.
+  frame start1 = place(origin: [220 mm, -2835 mm, 2490 mm], z: [0.8003600872, 0.5333519585, -0.2737871786], x: [-0.5545407961, 0.8321565391, 0])
+  sketch cross2 on start1 { outline = polygon([[-20 mm, -22 mm], [20 mm, -22 mm], [20 mm, 22 mm], [-20 mm, 22 mm]]) }
+  run3 = sweep(cross2, along: [[220 mm, -2835 mm, 2490 mm], [1220 mm, -2168.61 mm, 2147.92 mm], [2220 mm, -1596.81 mm, 1828.61 mm], [3220 mm, -1145.13 mm, 1533.48 mm], [4220 mm, -831.88 mm, 1264.29 mm], [5220 mm, -665.64 mm, 1023.27 mm], [6220 mm, -643.87 mm, 813.44 mm], [7220 mm, -752.68 mm, 639.19 mm], [8220 mm, -967.73 mm, 508.03 mm], [9220 mm, -1255 mm, 440 mm]], bend: 0)
+  frame start4 = place(origin: [220 mm, -1165 mm, 2490 mm], z: [0.7682747938, 0.5836814091, -0.2628114415], x: [-0.6049469809, 0.7962657535, 0])
+  sketch cross5 on start4 { outline = polygon([[-20 mm, -22 mm], [20 mm, -22 mm], [20 mm, 22 mm], [-20 mm, 22 mm]]) }
+  run6 = sweep(cross5, along: [[220 mm, -1165 mm, 2490 mm], [1220 mm, -405.27 mm, 2147.92 mm], [2220 mm, 259.86 mm, 1828.61 mm], [3220 mm, 804.87 mm, 1533.48 mm], [4220 mm, 1211.45 mm, 1264.29 mm], [5220 mm, 1471.02 mm, 1023.27 mm], [6220 mm, 1586.13 mm, 813.44 mm], [7220 mm, 1570.65 mm, 639.19 mm], [8220 mm, 1448.94 mm, 508.03 mm], [9220 mm, 1255 mm, 440 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

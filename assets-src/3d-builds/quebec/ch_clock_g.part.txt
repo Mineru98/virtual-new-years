@@ -1,0 +1,12 @@
+partdown 3
+part "Clock face" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff2d8"
+  made by cast
+
+  // Clock face
+  sketch plan1 on xz(0 mm) { outline = polygon([[510 mm, 0 mm], [459.49 mm, 221.28 mm], [317.98 mm, 398.73 mm], [113.49 mm, 497.21 mm], [-113.49 mm, 497.21 mm], [-317.98 mm, 398.73 mm], [-459.49 mm, 221.28 mm], [-510 mm, 0 mm], [-459.49 mm, -221.28 mm], [-317.98 mm, -398.73 mm], [-113.49 mm, -497.21 mm], [113.49 mm, -497.21 mm], [317.98 mm, -398.73 mm], [459.49 mm, -221.28 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

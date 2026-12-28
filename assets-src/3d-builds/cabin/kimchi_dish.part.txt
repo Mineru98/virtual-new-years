@@ -1,0 +1,12 @@
+partdown 3
+part "Kimchi dish" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#f6f2e8"
+  made by mold
+
+  // 김치 종지.
+  sketch plan1 on xy(0 mm) { outline = rect(60 mm, 50 mm, center: [60 mm, -60 mm]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

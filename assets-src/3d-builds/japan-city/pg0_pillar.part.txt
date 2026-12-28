@@ -1,0 +1,16 @@
+partdown 3
+part "Pillars" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a9452f"
+  made by saw then "planing"
+
+  // 붉은 기둥.
+  sketch plan1 on xy(720 mm) { outline = rect(200 mm, 200 mm, center: [-2020 mm, -2020 mm]) }
+  block2 = extrude(plan1, 3020 mm)
+  sketch plan3 on xy(720 mm) { outline = rect(200 mm, 200 mm, center: [-767.6 mm, -2020 mm]) }
+  block4 = extrude(plan3, 3020 mm)
+  sketch plan5 on xy(720 mm) { outline = rect(200 mm, 200 mm, center: [767.6 mm, -2020 mm]) }
+  block6 = extrude(plan5, 3020 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

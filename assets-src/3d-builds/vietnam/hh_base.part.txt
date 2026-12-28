@@ -1,0 +1,18 @@
+partdown 3
+part "Weathered base band" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#a9825a"
+  made by coat
+
+  // 비바람에 바랜 벽 아랫단과 문 앞 돌 바닥.
+  sketch plan1 on xy(-350 mm) { outline = rect(1310 mm, 50 mm, center: [-2215 mm, -1755 mm]) }
+  block2 = extrude(plan1, 900 mm)
+  sketch plan3 on xy(-350 mm) { outline = rect(1310 mm, 50 mm, center: [2215 mm, -1755 mm]) }
+  block4 = extrude(plan3, 900 mm)
+  sketch plan5 on xy(-350 mm) { outline = rect(50 mm, 4100 mm, center: [-2855 mm, 300 mm]) }
+  block6 = extrude(plan5, 900 mm)
+  sketch plan7 on xy(-350 mm) { outline = rect(50 mm, 4100 mm, center: [2855 mm, 300 mm]) }
+  block8 = extrude(plan7, 900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

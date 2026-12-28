@@ -1,0 +1,12 @@
+partdown 3
+part "Clock face" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff3d2"
+  made by cut
+
+  // 불 켜진 시계판: 숫자 없이 눈금만 있다.
+  sketch plan1 on xz(2810 mm) { outline = polygon([[620 mm, 12450 mm], [558.6 mm, 12719.01 mm], [386.56 mm, 12934.74 mm], [137.96 mm, 13054.46 mm], [-137.96 mm, 13054.46 mm], [-386.56 mm, 12934.74 mm], [-558.6 mm, 12719.01 mm], [-620 mm, 12450 mm], [-558.6 mm, 12180.99 mm], [-386.56 mm, 11965.26 mm], [-137.96 mm, 11845.54 mm], [137.96 mm, 11845.54 mm], [386.56 mm, 11965.26 mm], [558.6 mm, 12180.99 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

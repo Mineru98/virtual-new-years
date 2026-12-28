@@ -1,0 +1,15 @@
+partdown 3
+part "Lime" {
+  material "Food" (density: 900 kg/m3)
+  color "#7fb23f"
+  made by cut
+
+  // 라임 반쪽.
+  sketch ring1 on xy(0 mm) { outline = polygon([[12 mm, 0 mm], [7.48 mm, 9.38 mm], [-2.67 mm, 11.7 mm], [-10.81 mm, 5.21 mm], [-10.81 mm, -5.21 mm], [-2.67 mm, -11.7 mm], [7.48 mm, -9.38 mm]]) }
+  sketch ring2 on xy(12 mm) { outline = polygon([[28 mm, 0 mm], [17.46 mm, 21.89 mm], [-6.23 mm, 27.3 mm], [-25.23 mm, 12.15 mm], [-25.23 mm, -12.15 mm], [-6.23 mm, -27.3 mm], [17.46 mm, -21.89 mm]]) }
+  sketch ring3 on xy(30 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

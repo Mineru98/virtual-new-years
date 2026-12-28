@@ -1,0 +1,25 @@
+partdown 3
+part "Bamboo mast and booms" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c9a45e"
+  made by cut
+
+  // 돛대와 비스듬한 활대.
+  sketch ring1 on xy(500 mm) { outline = polygon([[70 mm, -550 mm], [43.64 mm, -495.27 mm], [-15.58 mm, -481.76 mm], [-63.07 mm, -519.63 mm], [-63.07 mm, -580.37 mm], [-15.58 mm, -618.24 mm], [43.64 mm, -604.73 mm]]) }
+  sketch ring2 on xy(6400 mm) { outline = polygon([[40 mm, -550 mm], [24.94 mm, -518.73 mm], [-8.9 mm, -511 mm], [-36.04 mm, -532.64 mm], [-36.04 mm, -567.36 mm], [-8.9 mm, -589 mm], [24.94 mm, -581.27 mm]]) }
+  band3 = loft([ring1, ring2])
+  frame start4 = place(origin: [0 mm, -500 mm, 1250 mm], z: [0, 0.9984603532, 0.0554700196], x: [-1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[40 mm, 0 mm], [12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-32.36 mm, -23.51 mm], [12.36 mm, -38.04 mm]]) }
+  run6 = extrude(cross5, 3605.55 mm)
+  frame start7 = place(origin: [0 mm, -550 mm, 6250 mm], z: [0, -0.516869099, -0.8560644453], x: [0, 0.8560644453, -0.516869099])
+  sketch cross8 on start7 { outline = polygon([[12 mm, 0 mm], [-6 mm, 10.39 mm], [-6 mm, -10.39 mm]]) }
+  run9 = extrude(cross8, 6191.12 mm)
+  frame start10 = place(origin: [0 mm, -550 mm, 6000 mm], z: [-0.316895178, 0.1625103477, -0.9344344991], x: [-0.9470234337, 0, 0.3211644688])
+  sketch cross11 on start10 { outline = polygon([[10 mm, 0 mm], [-5 mm, 8.66 mm], [-5 mm, -8.66 mm]]) }
+  run12 = extrude(cross11, 6153.45 mm)
+  frame start13 = place(origin: [0 mm, -550 mm, 6000 mm], z: [0.316895178, 0.1625103477, -0.9344344991], x: [-0.9470234337, 0, -0.3211644688])
+  sketch cross14 on start13 { outline = polygon([[10 mm, 0 mm], [-5 mm, 8.66 mm], [-5 mm, -8.66 mm]]) }
+  run15 = extrude(cross14, 6153.45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

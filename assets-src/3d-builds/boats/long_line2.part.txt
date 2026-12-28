@@ -1,0 +1,16 @@
+partdown 3
+part "Painted lines" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f0b04a"
+  made by saw then coat
+
+  // 뱃전의 노란 줄.
+  frame start1 = place(origin: [-108.5 mm, -4250 mm, 1002 mm], z: [-0.2255428695, 0.8764619283, -0.4253761892], x: [-0.9684484249, -0.2492140613, 0])
+  sketch cross2 on start1 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run3 = sweep(cross2, along: [[-108.5 mm, -4250 mm, 1002 mm], [-301.5 mm, -3500 mm, 638 mm], [-513.8 mm, -2500 mm, 448.4 mm], [-687.5 mm, -1000 mm, 343.6 mm], [-726.1 mm, 1000 mm, 323.6 mm], [-648.9 mm, 2600 mm, 363.6 mm], [-533.1 mm, 3600 mm, 450.8 mm]], bend: 0)
+  frame start4 = place(origin: [108.5 mm, -4250 mm, 1002 mm], z: [0.2255428695, 0.8764619283, -0.4253761892], x: [-0.9684484249, 0.2492140613, 0])
+  sketch cross5 on start4 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run6 = sweep(cross5, along: [[108.5 mm, -4250 mm, 1002 mm], [301.5 mm, -3500 mm, 638 mm], [513.8 mm, -2500 mm, 448.4 mm], [687.5 mm, -1000 mm, 343.6 mm], [726.1 mm, 1000 mm, 323.6 mm], [648.9 mm, 2600 mm, 363.6 mm], [533.1 mm, 3600 mm, 450.8 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

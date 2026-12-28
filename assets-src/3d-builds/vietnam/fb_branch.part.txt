@@ -1,0 +1,25 @@
+partdown 3
+part "Peach branches" {
+  material "Branch" (density: 700 kg/m3)
+  color "#5b4032"
+  made by "growing"
+
+  // 뱃머리에 꽂은 복숭아 가지.
+  frame start1 = place(origin: [0 mm, 0 mm, 100 mm], z: [0.2940218822, 0, 0.9557986884], x: [0.1957602147, -0.9788010736, -0.0602195708])
+  sketch cross2 on start1 { outline = polygon([[14 mm, 0 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, 0 mm, 100 mm], [129.2 mm, 0 mm, 520 mm], [340 mm, 0 mm, 980 mm]], bend: 0)
+  frame start4 = place(origin: [0 mm, 0 mm, 100 mm], z: [0.0935224004, 0.2483370955, 0.9641484573], x: [0.1909769703, -0.9548848516, 0.2274262892])
+  sketch cross5 on start4 { outline = polygon([[14 mm, 0 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm]]) }
+  run6 = sweep(cross5, along: [[0 mm, 0 mm, 100 mm], [40.74 mm, 108.18 mm, 520 mm], [107.21 mm, 284.7 mm, 1100 mm]], bend: 0)
+  frame start7 = place(origin: [0 mm, 0 mm, 100 mm], z: [-0.2363700066, 0.1558064492, 0.9590899699], x: [0.1920207422, -0.9601037109, 0.2032951029])
+  sketch cross8 on start7 { outline = polygon([[14 mm, 0 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm]]) }
+  run9 = sweep(cross8, along: [[0 mm, 0 mm, 100 mm], [-103.51 mm, 68.23 mm, 520 mm], [-272.39 mm, 179.54 mm, 1220 mm]], bend: 0)
+  frame start10 = place(origin: [0 mm, 0 mm, 100 mm], z: [-0.242028261, -0.1487508157, 0.9587989965], x: [0.1950914894, -0.9754574469, -0.1020885894])
+  sketch cross11 on start10 { outline = polygon([[14 mm, 0 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm]]) }
+  run12 = sweep(cross11, along: [[0 mm, 0 mm, 100 mm], [-106.02 mm, -65.16 mm, 520 mm], [-278.99 mm, -171.47 mm, 980 mm]], bend: 0)
+  frame start13 = place(origin: [0 mm, 0 mm, 100 mm], z: [0.0841486367, -0.2509994262, 0.9643227131], x: [0.1892241207, -0.9461206037, -0.2627737343])
+  sketch cross14 on start13 { outline = polygon([[14 mm, 0 mm], [-7 mm, 12.12 mm], [-7 mm, -12.12 mm]]) }
+  run15 = sweep(cross14, along: [[0 mm, 0 mm, 100 mm], [36.65 mm, -109.32 mm, 520 mm], [96.45 mm, -287.68 mm, 1100 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Cane seat" {
+  material "Rattan" (density: 400 kg/m3)
+  color "#dcc08a"
+  made by "weaving"
+
+  // 라탄 짜임 자리.
+  sketch plan1 on xy(430 mm) { outline = polygon([[165 mm, 0 mm], [142.89 mm, 82.5 mm], [82.5 mm, 142.89 mm], [0 mm, 165 mm], [-82.5 mm, 142.89 mm], [-142.89 mm, 82.5 mm], [-165 mm, 0 mm], [-142.89 mm, -82.5 mm], [-82.5 mm, -142.89 mm], [-0 mm, -165 mm], [82.5 mm, -142.89 mm], [142.89 mm, -82.5 mm]]) }
+  block2 = extrude(plan1, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

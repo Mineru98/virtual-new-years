@@ -1,0 +1,25 @@
+partdown 3
+part "Upper vents" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffdca6"
+  made by cut
+
+  // 이층의 작은 창.
+  frame spot1 = place(origin: [-3050 mm, -1606 mm, 3520 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [600 mm, 0 mm], [600 mm, 600 mm], [0 mm, 600 mm]]) }
+  leaf3 = extrude(shape2, 4 mm)
+  frame spot4 = place(origin: [-1750 mm, -1606 mm, 3520 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [600 mm, 0 mm], [600 mm, 600 mm], [0 mm, 600 mm]]) }
+  leaf6 = extrude(shape5, 4 mm)
+  frame spot7 = place(origin: [-300 mm, -1606 mm, 3520 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [600 mm, 0 mm], [600 mm, 600 mm], [0 mm, 600 mm]]) }
+  leaf9 = extrude(shape8, 4 mm)
+  frame spot10 = place(origin: [1150 mm, -1606 mm, 3520 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [600 mm, 0 mm], [600 mm, 600 mm], [0 mm, 600 mm]]) }
+  leaf12 = extrude(shape11, 4 mm)
+  frame spot13 = place(origin: [2450 mm, -1606 mm, 3520 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape14 on spot13 { outline = polygon([[0 mm, 0 mm], [600 mm, 0 mm], [600 mm, 600 mm], [0 mm, 600 mm]]) }
+  leaf15 = extrude(shape14, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

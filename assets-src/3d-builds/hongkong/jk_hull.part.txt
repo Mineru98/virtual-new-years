@@ -1,0 +1,25 @@
+partdown 3
+part "Teak hull" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7b4a30"
+  made by saw then "planing"
+
+  // 나무 선체: 뒤가 높이 들린 전통 배. y=0이 물 높이.
+  sketch rib1 on xz(7000 mm) { outline = polygon([[-550 mm, 1620 mm], [-539 mm, 1141.5 mm], [-300 mm, 750 mm], [300 mm, 750 mm], [539 mm, 1141.5 mm], [550 mm, 1620 mm], [450 mm, 1620 mm], [420 mm, 1260 mm], [-420 mm, 1260 mm], [-450 mm, 1620 mm]]) }
+  sketch rib2 on xz(6000 mm) { outline = polygon([[-1120 mm, 1340 mm], [-1097.6 mm, 614 mm], [-620 mm, 20 mm], [620 mm, 20 mm], [1097.6 mm, 614 mm], [1120 mm, 1340 mm], [1020 mm, 1340 mm], [990 mm, 980 mm], [-990 mm, 980 mm], [-1020 mm, 1340 mm]]) }
+  sketch rib3 on xz(4000 mm) { outline = polygon([[-1620 mm, 1080 mm], [-1587.6 mm, 183.5 mm], [-1050 mm, -550 mm], [1050 mm, -550 mm], [1587.6 mm, 183.5 mm], [1620 mm, 1080 mm], [1520 mm, 1080 mm], [1490 mm, 720 mm], [-1490 mm, 720 mm], [-1520 mm, 1080 mm]]) }
+  sketch rib4 on xz(1000 mm) { outline = polygon([[-1850 mm, 960 mm], [-1813 mm, 47 mm], [-1300 mm, -700 mm], [1300 mm, -700 mm], [1813 mm, 47 mm], [1850 mm, 960 mm], [1750 mm, 960 mm], [1720 mm, 600 mm], [-1720 mm, 600 mm], [-1750 mm, 960 mm]]) }
+  sketch rib5 on xz(-2500 mm) { outline = polygon([[-1850 mm, 1050 mm], [-1813 mm, 109.5 mm], [-1300 mm, -660 mm], [1300 mm, -660 mm], [1813 mm, 109.5 mm], [1850 mm, 1050 mm], [1750 mm, 1050 mm], [1720 mm, 690 mm], [-1720 mm, 690 mm], [-1750 mm, 1050 mm]]) }
+  sketch rib6 on xz(-4800 mm) { outline = polygon([[-1720 mm, 1550 mm], [-1685.6 mm, 477.5 mm], [-1150 mm, -400 mm], [1150 mm, -400 mm], [1685.6 mm, 477.5 mm], [1720 mm, 1550 mm], [1620 mm, 1550 mm], [1590 mm, 1190 mm], [-1590 mm, 1190 mm], [-1620 mm, 1550 mm]]) }
+  sketch rib7 on xz(-6200 mm) { outline = polygon([[-1550 mm, 2050 mm], [-1519 mm, 977.5 mm], [-1000 mm, 100 mm], [1000 mm, 100 mm], [1519 mm, 977.5 mm], [1550 mm, 2050 mm], [1450 mm, 2050 mm], [1420 mm, 1690 mm], [-1420 mm, 1690 mm], [-1450 mm, 2050 mm]]) }
+  sketch rib8 on xz(-7000 mm) { outline = polygon([[-1420 mm, 2350 mm], [-1391.6 mm, 1360 mm], [-950 mm, 550 mm], [950 mm, 550 mm], [1391.6 mm, 1360 mm], [1420 mm, 2350 mm], [1320 mm, 2350 mm], [1290 mm, 1990 mm], [-1290 mm, 1990 mm], [-1320 mm, 2350 mm]]) }
+  hull9 = loft([rib1, rib2])
+  hull10 = loft([rib2, rib3])
+  hull11 = loft([rib3, rib4])
+  hull12 = loft([rib4, rib5])
+  hull13 = loft([rib5, rib6])
+  hull14 = loft([rib6, rib7])
+  hull15 = loft([rib7, rib8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

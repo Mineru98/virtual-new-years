@@ -1,0 +1,23 @@
+partdown 3
+part "Window frame" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#f3ecdf"
+  made by carve
+
+  // 창틀과 살. 벽에서 조금 나온다.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-805 mm, -130 mm], [805 mm, -130 mm], [805 mm, 1606.3 mm], [425.13 mm, 1809.7 mm], [0 mm, 1880 mm], [-425.13 mm, 1809.7 mm], [-805 mm, 1606.3 mm]])
+    gaps = polygon([[-675 mm, 0 mm], [675 mm, 0 mm], [675 mm, 1520.5 mm], [356.47 mm, 1691.06 mm], [0 mm, 1750 mm], [-356.47 mm, 1691.06 mm], [-675 mm, 1520.5 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 90 mm)
+  sketch plan3 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [-225 mm, -22.5 mm]) }
+  block4 = extrude(plan3, 1730.38 mm)
+  sketch plan5 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [225 mm, -22.5 mm]) }
+  block6 = extrude(plan5, 1730.38 mm)
+  sketch plan7 on xy(1503 mm) { outline = rect(1370 mm, 42 mm, center: [0 mm, -21 mm]) }
+  block8 = extrude(plan7, 35 mm)
+  sketch plan9 on xy(-210 mm) { outline = rect(1710 mm, 170 mm, center: [0 mm, -85 mm]) }
+  block10 = extrude(plan9, 85 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

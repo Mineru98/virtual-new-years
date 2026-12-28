@@ -1,0 +1,23 @@
+partdown 3
+part "Golden lotus finial" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0a93c"
+  made by cast
+
+  // 꼭대기의 금빛 연꽃 봉오리와 가는 첨탑.
+  sketch ring1 on xy(23340 mm) { outline = polygon([[600 mm, 0 mm], [424.26 mm, 424.26 mm], [0 mm, 600 mm], [-424.26 mm, 424.26 mm], [-600 mm, 0 mm], [-424.26 mm, -424.26 mm], [-0 mm, -600 mm], [424.26 mm, -424.26 mm]]) }
+  sketch ring2 on xy(23590 mm) { outline = polygon([[720 mm, 0 mm], [509.12 mm, 509.12 mm], [0 mm, 720 mm], [-509.12 mm, 509.12 mm], [-720 mm, 0 mm], [-509.12 mm, -509.12 mm], [-0 mm, -720 mm], [509.12 mm, -509.12 mm]]) }
+  sketch ring3 on xy(23840 mm) { outline = polygon([[350 mm, 0 mm], [247.49 mm, 247.49 mm], [0 mm, 350 mm], [-247.49 mm, 247.49 mm], [-350 mm, 0 mm], [-247.49 mm, -247.49 mm], [-0 mm, -350 mm], [247.49 mm, -247.49 mm]]) }
+  sketch ring4 on xy(24090 mm) { outline = polygon([[450 mm, 0 mm], [318.2 mm, 318.2 mm], [0 mm, 450 mm], [-318.2 mm, 318.2 mm], [-450 mm, 0 mm], [-318.2 mm, -318.2 mm], [-0 mm, -450 mm], [318.2 mm, -318.2 mm]]) }
+  sketch ring5 on xy(24690 mm) { outline = polygon([[160 mm, 0 mm], [113.14 mm, 113.14 mm], [0 mm, 160 mm], [-113.14 mm, 113.14 mm], [-160 mm, 0 mm], [-113.14 mm, -113.14 mm], [-0 mm, -160 mm], [113.14 mm, -113.14 mm]]) }
+  sketch ring6 on xy(24790 mm) { outline = polygon([[200 mm, 0 mm], [141.42 mm, 141.42 mm], [0 mm, 200 mm], [-141.42 mm, 141.42 mm], [-200 mm, 0 mm], [-141.42 mm, -141.42 mm], [-0 mm, -200 mm], [141.42 mm, -141.42 mm]]) }
+  sketch ring7 on xy(26000 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  band8 = loft([ring1, ring2])
+  band9 = loft([ring2, ring3])
+  band10 = loft([ring3, ring4])
+  band11 = loft([ring4, ring5])
+  band12 = loft([ring5, ring6])
+  band13 = loft([ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Bamboo frame" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c5a463"
+  made by cut
+
+  // 대나무 뼈대.
+  sketch ring1 on xy(-200 mm) { outline = polygon([[-1580 mm, 720 mm], [-1607.64 mm, 758.04 mm], [-1652.36 mm, 743.51 mm], [-1652.36 mm, 696.49 mm], [-1607.64 mm, 681.96 mm]]) }
+  sketch ring2 on xy(2620 mm) { outline = polygon([[-1584 mm, 720 mm], [-1608.88 mm, 754.24 mm], [-1649.12 mm, 741.16 mm], [-1649.12 mm, 698.84 mm], [-1608.88 mm, 685.76 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(-200 mm) { outline = polygon([[-1580 mm, -1000 mm], [-1607.64 mm, -961.96 mm], [-1652.36 mm, -976.49 mm], [-1652.36 mm, -1023.51 mm], [-1607.64 mm, -1038.04 mm]]) }
+  sketch ring5 on xy(2400 mm) { outline = polygon([[-1584 mm, -1000 mm], [-1608.88 mm, -965.76 mm], [-1649.12 mm, -978.84 mm], [-1649.12 mm, -1021.16 mm], [-1608.88 mm, -1034.24 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(-200 mm) { outline = polygon([[1660 mm, 720 mm], [1632.36 mm, 758.04 mm], [1587.64 mm, 743.51 mm], [1587.64 mm, 696.49 mm], [1632.36 mm, 681.96 mm]]) }
+  sketch ring8 on xy(2620 mm) { outline = polygon([[1656 mm, 720 mm], [1631.12 mm, 754.24 mm], [1590.88 mm, 741.16 mm], [1590.88 mm, 698.84 mm], [1631.12 mm, 685.76 mm]]) }
+  band9 = loft([ring7, ring8])
+  sketch ring10 on xy(-200 mm) { outline = polygon([[1660 mm, -1000 mm], [1632.36 mm, -961.96 mm], [1587.64 mm, -976.49 mm], [1587.64 mm, -1023.51 mm], [1632.36 mm, -1038.04 mm]]) }
+  sketch ring11 on xy(2400 mm) { outline = polygon([[1656 mm, -1000 mm], [1631.12 mm, -965.76 mm], [1590.88 mm, -978.84 mm], [1590.88 mm, -1021.16 mm], [1631.12 mm, -1034.24 mm]]) }
+  band12 = loft([ring10, ring11])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

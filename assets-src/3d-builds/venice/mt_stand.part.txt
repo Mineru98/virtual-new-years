@@ -1,0 +1,19 @@
+partdown 3
+part "Mask stand" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5d4330"
+  made by turn
+
+  // 가면을 세우는 받침.
+  sketch ring1 on xy(0 mm) { outline = polygon([[75 mm, 0 mm], [37.5 mm, 64.95 mm], [-37.5 mm, 64.95 mm], [-75 mm, 0 mm], [-37.5 mm, -64.95 mm], [37.5 mm, -64.95 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[70 mm, 0 mm], [35 mm, 60.62 mm], [-35 mm, 60.62 mm], [-70 mm, 0 mm], [-35 mm, -60.62 mm], [35 mm, -60.62 mm]]) }
+  sketch ring3 on xy(35 mm) { outline = polygon([[14 mm, 0 mm], [7 mm, 12.12 mm], [-7 mm, 12.12 mm], [-14 mm, 0 mm], [-7 mm, -12.12 mm], [7 mm, -12.12 mm]]) }
+  sketch ring4 on xy(200 mm) { outline = polygon([[14 mm, 0 mm], [7 mm, 12.12 mm], [-7 mm, 12.12 mm], [-14 mm, 0 mm], [-7 mm, -12.12 mm], [7 mm, -12.12 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch plan8 on xy(150 mm) { outline = rect(40 mm, 80 mm, center: [0 mm, 20 mm]) }
+  block9 = extrude(plan8, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

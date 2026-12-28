@@ -1,0 +1,21 @@
+partdown 3
+part "Woven palm walls" {
+  material "Palm leaf" (density: 200 kg/m3)
+  color "#c9a868"
+  made by "weaving"
+
+  // 야자 잎을 엮은 벽. 창과 문이 뚫려 있다.
+  sketch plan1 on xz(460 mm) { whole = polygon([[-1900 mm, 900 mm], [1900 mm, 900 mm], [1900 mm, 2900 mm], [-1900 mm, 2900 mm]])
+    gaps = polygon([[-450 mm, 800 mm], [450 mm, 800 mm], [450 mm, 2550 mm], [-450 mm, 2550 mm]]) + polygon([[-1450 mm, 1550 mm], [-850 mm, 1550 mm], [-850 mm, 2350 mm], [-1450 mm, 2350 mm]]) + polygon([[1450 mm, 2350 mm], [850 mm, 2350 mm], [850 mm, 1550 mm], [1450 mm, 1550 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(900 mm) { outline = rect(3860 mm, 60 mm, center: [0 mm, 1690 mm]) }
+  block4 = extrude(plan3, 2000 mm)
+  sketch plan5 on xy(900 mm) { outline = rect(60 mm, 2200 mm, center: [-1900 mm, 600 mm]) }
+  block6 = extrude(plan5, 2000 mm)
+  sketch plan7 on xy(900 mm) { outline = rect(60 mm, 2200 mm, center: [1900 mm, 600 mm]) }
+  block8 = extrude(plan7, 2000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

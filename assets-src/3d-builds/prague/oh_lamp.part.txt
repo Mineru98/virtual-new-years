@@ -1,0 +1,15 @@
+partdown 3
+part "Wall lantern frame" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2e3336"
+  made by forge
+
+  // Wall lantern frame
+  sketch plan1 on xy(300 mm) { outline = rect(40 mm, 340 mm, center: [0 mm, -170 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch ring3 on xy(200 mm) { outline = polygon([[120 mm, -320 mm], [60 mm, -216.08 mm], [-60 mm, -216.08 mm], [-120 mm, -320 mm], [-60 mm, -423.92 mm], [60 mm, -423.92 mm]]) }
+  sketch ring4 on xy(300 mm) { outline = polygon([[20 mm, -320 mm], [10 mm, -302.68 mm], [-10 mm, -302.68 mm], [-20 mm, -320 mm], [-10 mm, -337.32 mm], [10 mm, -337.32 mm]]) }
+  band5 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

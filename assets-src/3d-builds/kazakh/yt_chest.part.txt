@@ -1,0 +1,12 @@
+partdown 3
+part "Painted chest" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a2f3a"
+  made by saw
+
+  // 뒤쪽의 칠한 궤와 개어 쌓은 이불.
+  sketch plan1 on xy(50 mm) { outline = rect(1500 mm, 500 mm, center: [0 mm, 2300 mm]) }
+  block2 = extrude(plan1, 570 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

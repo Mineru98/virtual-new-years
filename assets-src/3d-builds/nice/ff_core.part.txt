@@ -1,0 +1,15 @@
+partdown 3
+part "Giant flower centre" {
+  material "Foam" (density: 60 kg/m3)
+  color "#ffd35a"
+  made by "papering"
+
+  // 빛나는 꽃 가운데.
+  sketch ring1 on xy(0 mm) { outline = polygon([[240 mm, 0 mm], [194.16 mm, 141.07 mm], [74.16 mm, 228.25 mm], [-74.16 mm, 228.25 mm], [-194.16 mm, 141.07 mm], [-240 mm, 0 mm], [-194.16 mm, -141.07 mm], [-74.16 mm, -228.25 mm], [74.16 mm, -228.25 mm], [194.16 mm, -141.07 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[220 mm, 0 mm], [177.98 mm, 129.31 mm], [67.98 mm, 209.23 mm], [-67.98 mm, 209.23 mm], [-177.98 mm, 129.31 mm], [-220 mm, 0 mm], [-177.98 mm, -129.31 mm], [-67.98 mm, -209.23 mm], [67.98 mm, -209.23 mm], [177.98 mm, -129.31 mm]]) }
+  sketch ring3 on xy(170 mm) { outline = polygon([[80 mm, 0 mm], [64.72 mm, 47.02 mm], [24.72 mm, 76.08 mm], [-24.72 mm, 76.08 mm], [-64.72 mm, 47.02 mm], [-80 mm, 0 mm], [-64.72 mm, -47.02 mm], [-24.72 mm, -76.08 mm], [24.72 mm, -76.08 mm], [64.72 mm, -47.02 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

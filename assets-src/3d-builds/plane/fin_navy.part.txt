@@ -1,0 +1,15 @@
+partdown 3
+part "Fin navy band" {
+  material "6061-T6"
+  color "#22395c"
+  made by form then coat
+
+  // 수직 꼬리날개를 색 띠별로 나눈 조각.
+  frame fr1 = place(origin: [0 mm, 6750 mm, 4550 mm], z: [0, 0, 1], x: [0.4770918629, 0.8788534317, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [199.12 mm, 0 mm], [762.83 mm, 208.73 mm], [1382.56 mm, 534.34 mm], [2269.1 mm, 1102.08 mm], [3083.24 mm, 1656.46 mm], [3068.74 mm, 1683.18 mm], [2160.32 mm, 1302.46 mm], [1201.27 mm, 868.31 mm], [590.6 mm, 525.99 mm], [108.48 mm, 166.98 mm]]) }
+  frame fr3 = place(origin: [0 mm, 7320 mm, 5250 mm], z: [0, 0, 1], x: [0.5001347483, 0.8659475928, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [174.95 mm, 0 mm], [660.39 mm, 189.43 mm], [1189.53 mm, 484.93 mm], [1941.67 mm, 1000.17 mm], [2630.82 mm, 1503.29 mm], [2616.82 mm, 1527.53 mm], [1836.64 mm, 1182.02 mm], [1014.48 mm, 788.01 mm], [494.09 mm, 477.35 mm], [87.43 mm, 151.54 mm]]) }
+  band5 = loft([ring2, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

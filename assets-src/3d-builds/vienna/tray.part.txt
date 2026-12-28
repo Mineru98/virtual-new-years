@@ -1,0 +1,13 @@
+partdown 3
+part "Silver tray" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d6"
+  made by stamp
+
+  // 은쟁반.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [86.6 mm, 36 mm], [50 mm, 62.35 mm], [0 mm, 72 mm], [-50 mm, 62.35 mm], [-86.6 mm, 36 mm], [-100 mm, 0 mm], [-86.6 mm, -36 mm], [-50 mm, -62.35 mm], [-0 mm, -72 mm], [50 mm, -62.35 mm], [86.6 mm, -36 mm]]) }
+  sketch ring2 on xy(7 mm) { outline = polygon([[115 mm, 0 mm], [99.59 mm, 41.4 mm], [57.5 mm, 71.71 mm], [0 mm, 82.8 mm], [-57.5 mm, 71.71 mm], [-99.59 mm, 41.4 mm], [-115 mm, 0 mm], [-99.59 mm, -41.4 mm], [-57.5 mm, -71.71 mm], [-0 mm, -82.8 mm], [57.5 mm, -71.71 mm], [99.59 mm, -41.4 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

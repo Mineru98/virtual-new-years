@@ -1,0 +1,12 @@
+partdown 3
+part "Back fin" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e8b23a"
+  made by cut
+
+  // 등지느러미 불꽃.
+  sketch plan1 on yz(-12 mm) { outline = polygon([[-160 mm, 0 mm], [160 mm, 0 mm], [240 mm, 200 mm], [60 mm, 130 mm], [20 mm, 260 mm], [-100 mm, 120 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

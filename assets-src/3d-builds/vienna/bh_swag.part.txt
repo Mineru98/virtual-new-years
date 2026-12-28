@@ -1,0 +1,28 @@
+partdown 3
+part "Gilded swag" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 발코니 앞판 가운데의 금빛 꽃줄과 둥근 장식.
+  sketch plan1 on xz(0 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  block2 = extrude(plan1, 35 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[-170 mm, 150 mm], [-407.5 mm, -12.63 mm], [-407.5 mm, -95.06 mm], [-170 mm, 110 mm]]) }
+  block4 = extrude(plan3, 22 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[-407.5 mm, -12.63 mm], [-645 mm, -80 mm], [-645 mm, -180 mm], [-407.5 mm, -95.06 mm]]) }
+  block6 = extrude(plan5, 22 mm)
+  sketch plan7 on xz(0 mm) { outline = polygon([[-645 mm, -80 mm], [-882.5 mm, -12.63 mm], [-882.5 mm, -95.06 mm], [-645 mm, -180 mm]]) }
+  block8 = extrude(plan7, 22 mm)
+  sketch plan9 on xz(0 mm) { outline = polygon([[-882.5 mm, -12.63 mm], [-1120 mm, 150 mm], [-1120 mm, 110 mm], [-882.5 mm, -95.06 mm]]) }
+  block10 = extrude(plan9, 22 mm)
+  sketch plan11 on xz(0 mm) { outline = polygon([[170 mm, 110 mm], [407.5 mm, -95.06 mm], [407.5 mm, -12.63 mm], [170 mm, 150 mm]]) }
+  block12 = extrude(plan11, 22 mm)
+  sketch plan13 on xz(0 mm) { outline = polygon([[407.5 mm, -95.06 mm], [645 mm, -180 mm], [645 mm, -80 mm], [407.5 mm, -12.63 mm]]) }
+  block14 = extrude(plan13, 22 mm)
+  sketch plan15 on xz(0 mm) { outline = polygon([[645 mm, -180 mm], [882.5 mm, -95.06 mm], [882.5 mm, -12.63 mm], [645 mm, -80 mm]]) }
+  block16 = extrude(plan15, 22 mm)
+  sketch plan17 on xz(0 mm) { outline = polygon([[882.5 mm, -95.06 mm], [1120 mm, 110 mm], [1120 mm, 150 mm], [882.5 mm, -12.63 mm]]) }
+  block18 = extrude(plan17, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

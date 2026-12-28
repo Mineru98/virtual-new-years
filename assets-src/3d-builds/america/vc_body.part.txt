@@ -1,0 +1,16 @@
+partdown 3
+part "Painted boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6f9fae"
+  made by saw
+
+  // 칠한 나무 널벽: 몸체와 세모 박공, 앞으로 나온 창(베이).
+  sketch plan1 on xy(900 mm) { outline = rect(4900 mm, 5500 mm, center: [0 mm, 250 mm]) }
+  block2 = extrude(plan1, 5600 mm)
+  sketch plan3 on xz(-3000 mm) { outline = polygon([[-2450 mm, 6400 mm], [2450 mm, 6400 mm], [0 mm, 8750 mm]]) }
+  block4 = extrude(plan3, 5400 mm)
+  sketch plan5 on xy(900 mm) { outline = polygon([[-2200 mm, -2450 mm], [-1620 mm, -3250 mm], [-220 mm, -3250 mm], [360 mm, -2450 mm]]) }
+  block6 = extrude(plan5, 5350 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

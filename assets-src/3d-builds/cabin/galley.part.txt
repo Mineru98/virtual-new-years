@@ -1,0 +1,12 @@
+partdown 3
+part "Galley counter" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c4c9cc"
+  made by bend then weld
+
+  // 기내식을 준비하는 조리대: 카트 문 두 칸.
+  sketch plan1 on xy(0 mm) { outline = rect(1200 mm, 780 mm, center: [-1100 mm, 3810 mm]) }
+  block2 = extrude(plan1, 920 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

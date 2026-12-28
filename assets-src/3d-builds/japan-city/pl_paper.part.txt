@@ -1,0 +1,23 @@
+partdown 3
+part "Round paper lantern" {
+  material "Paper" (density: 400 kg/m3)
+  color "#fbe4bf"
+  made by glue then "drying"
+
+  // 둥근 종이등. 밤에 켜진다.
+  sketch ring1 on xy(-560 mm) { outline = polygon([[120 mm, 0 mm], [100.95 mm, 64.88 mm], [49.85 mm, 109.16 mm], [-17.08 mm, 118.78 mm], [-78.58 mm, 90.69 mm], [-115.14 mm, 33.81 mm], [-115.14 mm, -33.81 mm], [-78.58 mm, -90.69 mm], [-17.08 mm, -118.78 mm], [49.85 mm, -109.16 mm], [100.95 mm, -64.88 mm]]) }
+  sketch ring2 on xy(-490 mm) { outline = polygon([[215 mm, 0 mm], [180.87 mm, 116.24 mm], [89.31 mm, 195.57 mm], [-30.6 mm, 212.81 mm], [-140.8 mm, 162.49 mm], [-206.29 mm, 60.57 mm], [-206.29 mm, -60.57 mm], [-140.8 mm, -162.49 mm], [-30.6 mm, -212.81 mm], [89.31 mm, -195.57 mm], [180.87 mm, -116.24 mm]]) }
+  sketch ring3 on xy(-400 mm) { outline = polygon([[262 mm, 0 mm], [220.41 mm, 141.65 mm], [108.84 mm, 238.32 mm], [-37.29 mm, 259.33 mm], [-171.57 mm, 198.01 mm], [-251.39 mm, 73.81 mm], [-251.39 mm, -73.81 mm], [-171.57 mm, -198.01 mm], [-37.29 mm, -259.33 mm], [108.84 mm, -238.32 mm], [220.41 mm, -141.65 mm]]) }
+  sketch ring4 on xy(-330 mm) { outline = polygon([[272 mm, 0 mm], [228.82 mm, 147.05 mm], [112.99 mm, 247.42 mm], [-38.71 mm, 269.23 mm], [-178.12 mm, 205.56 mm], [-260.98 mm, 76.63 mm], [-260.98 mm, -76.63 mm], [-178.12 mm, -205.56 mm], [-38.71 mm, -269.23 mm], [112.99 mm, -247.42 mm], [228.82 mm, -147.05 mm]]) }
+  sketch ring5 on xy(-260 mm) { outline = polygon([[262 mm, 0 mm], [220.41 mm, 141.65 mm], [108.84 mm, 238.32 mm], [-37.29 mm, 259.33 mm], [-171.57 mm, 198.01 mm], [-251.39 mm, 73.81 mm], [-251.39 mm, -73.81 mm], [-171.57 mm, -198.01 mm], [-37.29 mm, -259.33 mm], [108.84 mm, -238.32 mm], [220.41 mm, -141.65 mm]]) }
+  sketch ring6 on xy(-170 mm) { outline = polygon([[215 mm, 0 mm], [180.87 mm, 116.24 mm], [89.31 mm, 195.57 mm], [-30.6 mm, 212.81 mm], [-140.8 mm, 162.49 mm], [-206.29 mm, 60.57 mm], [-206.29 mm, -60.57 mm], [-140.8 mm, -162.49 mm], [-30.6 mm, -212.81 mm], [89.31 mm, -195.57 mm], [180.87 mm, -116.24 mm]]) }
+  sketch ring7 on xy(-100 mm) { outline = polygon([[120 mm, 0 mm], [100.95 mm, 64.88 mm], [49.85 mm, 109.16 mm], [-17.08 mm, 118.78 mm], [-78.58 mm, 90.69 mm], [-115.14 mm, 33.81 mm], [-115.14 mm, -33.81 mm], [-78.58 mm, -90.69 mm], [-17.08 mm, -118.78 mm], [49.85 mm, -109.16 mm], [100.95 mm, -64.88 mm]]) }
+  band8 = loft([ring1, ring2])
+  band9 = loft([ring2, ring3])
+  band10 = loft([ring3, ring4])
+  band11 = loft([ring4, ring5])
+  band12 = loft([ring5, ring6])
+  band13 = loft([ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

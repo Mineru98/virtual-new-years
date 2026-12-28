@@ -1,0 +1,16 @@
+partdown 3
+part "Haul rope" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3f4246"
+  made by "twisting"
+
+  // 승강장 안의 줄: 도르래에서 앞 끝(-3.5)까지. 밖의 줄은 게임에서 그린다.
+  frame start1 = place(origin: [-1900 mm, 750 mm, 4320 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[26 mm, 0 mm], [8.03 mm, 24.73 mm], [-21.03 mm, 15.28 mm], [-21.03 mm, -15.28 mm], [8.03 mm, -24.73 mm]]) }
+  run3 = extrude(cross2, 4250 mm)
+  frame start4 = place(origin: [1900 mm, 750 mm, 4320 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[26 mm, 0 mm], [8.03 mm, 24.73 mm], [-21.03 mm, 15.28 mm], [-21.03 mm, -15.28 mm], [8.03 mm, -24.73 mm]]) }
+  run6 = extrude(cross5, 4250 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

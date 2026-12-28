@@ -1,0 +1,20 @@
+partdown 3
+part "Lit arches" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd08a"
+  made by cut
+
+  // 아래층 아치창의 불빛.
+  sketch plan1 on xz(3760 mm) { outline = polygon([[-5975 mm, 550 mm], [-4825 mm, 550 mm], [-4825 mm, 2100 mm], [-4902.04 mm, 2387.5 mm], [-5112.5 mm, 2597.96 mm], [-5400 mm, 2675 mm], [-5687.5 mm, 2597.96 mm], [-5897.96 mm, 2387.5 mm], [-5975 mm, 2100 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+  sketch plan3 on xz(3760 mm) { outline = polygon([[-4175 mm, 550 mm], [-3025 mm, 550 mm], [-3025 mm, 2100 mm], [-3102.04 mm, 2387.5 mm], [-3312.5 mm, 2597.96 mm], [-3600 mm, 2675 mm], [-3887.5 mm, 2597.96 mm], [-4097.96 mm, 2387.5 mm], [-4175 mm, 2100 mm]]) }
+  block4 = extrude(plan3, 20 mm)
+  sketch plan5 on xz(3760 mm) { outline = polygon([[3025 mm, 550 mm], [4175 mm, 550 mm], [4175 mm, 2100 mm], [4097.96 mm, 2387.5 mm], [3887.5 mm, 2597.96 mm], [3600 mm, 2675 mm], [3312.5 mm, 2597.96 mm], [3102.04 mm, 2387.5 mm], [3025 mm, 2100 mm]]) }
+  block6 = extrude(plan5, 20 mm)
+  sketch plan7 on xz(3760 mm) { outline = polygon([[4825 mm, 550 mm], [5975 mm, 550 mm], [5975 mm, 2100 mm], [5897.96 mm, 2387.5 mm], [5687.5 mm, 2597.96 mm], [5400 mm, 2675 mm], [5112.5 mm, 2597.96 mm], [4902.04 mm, 2387.5 mm], [4825 mm, 2100 mm]]) }
+  block8 = extrude(plan7, 20 mm)
+  sketch plan9 on xz(4110 mm) { outline = polygon([[-750 mm, 50 mm], [750 mm, 50 mm], [750 mm, 2100 mm], [649.52 mm, 2475 mm], [375 mm, 2749.52 mm], [0 mm, 2850 mm], [-375 mm, 2749.52 mm], [-649.52 mm, 2475 mm], [-750 mm, 2100 mm]]) }
+  block10 = extrude(plan9, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

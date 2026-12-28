@@ -1,0 +1,16 @@
+partdown 3
+part "Candles" {
+  material "Wax" (density: 900 kg/m3)
+  color "#fff6e2"
+  made by cast
+
+  // Candles
+  sketch ring1 on xy(60 mm) { outline = polygon([[-132 mm, -170 mm], [-150 mm, -152 mm], [-168 mm, -170 mm], [-150 mm, -188 mm]]) }
+  sketch ring2 on xy(170 mm) { outline = polygon([[-132 mm, -170 mm], [-150 mm, -152 mm], [-168 mm, -170 mm], [-150 mm, -188 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(60 mm) { outline = polygon([[168 mm, -170 mm], [150 mm, -152 mm], [132 mm, -170 mm], [150 mm, -188 mm]]) }
+  sketch ring5 on xy(170 mm) { outline = polygon([[168 mm, -170 mm], [150 mm, -152 mm], [132 mm, -170 mm], [150 mm, -188 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

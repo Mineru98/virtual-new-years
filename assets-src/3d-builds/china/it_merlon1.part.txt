@@ -1,0 +1,16 @@
+partdown 3
+part "Ice battlement" {
+  material "Ice" (density: 917 kg/m3)
+  color "#eaf7fd"
+  made by saw
+
+  // 처마 위에 늘어선 얼음 덩이.
+  sketch plan1 on xy(7320 mm) { outline = rect(300 mm, 200 mm, center: [-529.1 mm, -1941.77 mm]) }
+  block2 = extrude(plan1, 300 mm)
+  sketch plan3 on xy(7320 mm) { outline = rect(300 mm, 200 mm, center: [0 mm, -1941.77 mm]) }
+  block4 = extrude(plan3, 300 mm)
+  sketch plan5 on xy(7320 mm) { outline = rect(300 mm, 200 mm, center: [529.1 mm, -1941.77 mm]) }
+  block6 = extrude(plan5, 300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

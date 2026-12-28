@@ -1,0 +1,29 @@
+partdown 3
+part "Bridge deck" {
+  material "Pine" (density: 520 kg/m3)
+  color "#d9a878"
+  made by saw then "planing"
+
+  // 걷는 바닥. 끝으로 갈수록 좁아지고 올라간다.
+  sketch rib1 on yz(220 mm) { outline = polygon([[-2780 mm, 2430 mm], [-1220 mm, 2430 mm], [-1220 mm, 2500 mm], [-2780 mm, 2500 mm]]) }
+  sketch rib2 on yz(1220 mm) { outline = polygon([[-2113.61 mm, 2087.92 mm], [-460.27 mm, 2087.92 mm], [-460.27 mm, 2157.92 mm], [-2113.61 mm, 2157.92 mm]]) }
+  sketch rib3 on yz(2220 mm) { outline = polygon([[-1541.81 mm, 1768.61 mm], [204.86 mm, 1768.61 mm], [204.86 mm, 1838.61 mm], [-1541.81 mm, 1838.61 mm]]) }
+  sketch rib4 on yz(3220 mm) { outline = polygon([[-1090.13 mm, 1473.48 mm], [749.87 mm, 1473.48 mm], [749.87 mm, 1543.48 mm], [-1090.13 mm, 1543.48 mm]]) }
+  sketch rib5 on yz(4220 mm) { outline = polygon([[-776.88 mm, 1204.29 mm], [1156.45 mm, 1204.29 mm], [1156.45 mm, 1274.29 mm], [-776.88 mm, 1274.29 mm]]) }
+  sketch rib6 on yz(5220 mm) { outline = polygon([[-610.64 mm, 963.27 mm], [1416.02 mm, 963.27 mm], [1416.02 mm, 1033.27 mm], [-610.64 mm, 1033.27 mm]]) }
+  sketch rib7 on yz(6220 mm) { outline = polygon([[-588.87 mm, 753.44 mm], [1531.13 mm, 753.44 mm], [1531.13 mm, 823.44 mm], [-588.87 mm, 823.44 mm]]) }
+  sketch rib8 on yz(7220 mm) { outline = polygon([[-697.68 mm, 579.19 mm], [1515.65 mm, 579.19 mm], [1515.65 mm, 649.19 mm], [-697.68 mm, 649.19 mm]]) }
+  sketch rib9 on yz(8220 mm) { outline = polygon([[-912.73 mm, 448.03 mm], [1393.94 mm, 448.03 mm], [1393.94 mm, 518.03 mm], [-912.73 mm, 518.03 mm]]) }
+  sketch rib10 on yz(9220 mm) { outline = polygon([[-1200 mm, 380 mm], [1200 mm, 380 mm], [1200 mm, 450 mm], [-1200 mm, 450 mm]]) }
+  hull11 = loft([rib1, rib2])
+  hull12 = loft([rib2, rib3])
+  hull13 = loft([rib3, rib4])
+  hull14 = loft([rib4, rib5])
+  hull15 = loft([rib5, rib6])
+  hull16 = loft([rib6, rib7])
+  hull17 = loft([rib7, rib8])
+  hull18 = loft([rib8, rib9])
+  hull19 = loft([rib9, rib10])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

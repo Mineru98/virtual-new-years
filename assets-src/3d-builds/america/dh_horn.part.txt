@@ -1,0 +1,14 @@
+partdown 3
+part "Golden horn" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#e2ab3a"
+  made by mold
+
+  // 가지가 난 금빛 뿔.
+  body = sculpt([
+    limb([[170.0 mm, 120.0 mm, 360.0 mm], [270.0 mm, 220.0 mm, 600.0 mm], [280.0 mm, 360.0 mm, 820.0 mm], [220.0 mm, 520.0 mm, 980.0 mm]], d: [130.0 mm, 105.0 mm, 80.0 mm, 30.0 mm]),
+    limb([[270.0 mm, 240.0 mm, 620.0 mm], [380.0 mm, 260.0 mm, 740.0 mm], [420.0 mm, 340.0 mm, 860.0 mm]], d: [80.0 mm, 60.0 mm, 30.0 mm])
+  ], blend: 20 mm, detail: 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

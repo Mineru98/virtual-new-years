@@ -1,0 +1,20 @@
+partdown 3
+part "Support wheels" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#3a4046"
+  made by mold
+
+  // 줄을 받치는 바퀴 넷 한 묶음: 윗면이 줄 밑에 닿는다.
+  sketch plan1 on yz(-45 mm) { outline = polygon([[-435 mm, 10555 mm], [-466.51 mm, 10651.98 mm], [-549.01 mm, 10711.92 mm], [-650.99 mm, 10711.92 mm], [-733.49 mm, 10651.98 mm], [-765 mm, 10555 mm], [-733.49 mm, 10458.02 mm], [-650.99 mm, 10398.08 mm], [-549.01 mm, 10398.08 mm], [-466.51 mm, 10458.02 mm]]) }
+  block2 = extrude(plan1, 90 mm)
+  sketch plan3 on yz(-45 mm) { outline = polygon([[-35 mm, 10555 mm], [-66.51 mm, 10651.98 mm], [-149.01 mm, 10711.92 mm], [-250.99 mm, 10711.92 mm], [-333.49 mm, 10651.98 mm], [-365 mm, 10555 mm], [-333.49 mm, 10458.02 mm], [-250.99 mm, 10398.08 mm], [-149.01 mm, 10398.08 mm], [-66.51 mm, 10458.02 mm]]) }
+  block4 = extrude(plan3, 90 mm)
+  sketch plan5 on yz(-45 mm) { outline = polygon([[365 mm, 10555 mm], [333.49 mm, 10651.98 mm], [250.99 mm, 10711.92 mm], [149.01 mm, 10711.92 mm], [66.51 mm, 10651.98 mm], [35 mm, 10555 mm], [66.51 mm, 10458.02 mm], [149.01 mm, 10398.08 mm], [250.99 mm, 10398.08 mm], [333.49 mm, 10458.02 mm]]) }
+  block6 = extrude(plan5, 90 mm)
+  sketch plan7 on yz(-45 mm) { outline = polygon([[765 mm, 10555 mm], [733.49 mm, 10651.98 mm], [650.99 mm, 10711.92 mm], [549.01 mm, 10711.92 mm], [466.51 mm, 10651.98 mm], [435 mm, 10555 mm], [466.51 mm, 10458.02 mm], [549.01 mm, 10398.08 mm], [650.99 mm, 10398.08 mm], [733.49 mm, 10458.02 mm]]) }
+  block8 = extrude(plan7, 90 mm)
+  sketch plan9 on xy(10510 mm) { outline = rect(130 mm, 1400 mm, center: [-135 mm, 0 mm]) }
+  block10 = extrude(plan9, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Blossoms" {
+  material "Foam" (density: 60 kg/m3)
+  color "#d6455a"
+  made by "growing"
+
+  // 붉은 꽃송이.
+  sketch ring1 on xy(-50 mm) { outline = polygon([[75 mm, 0 mm], [0 mm, 75 mm], [-75 mm, 0 mm], [-0 mm, -75 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[30 mm, 0 mm], [0 mm, 30 mm], [-30 mm, 0 mm], [-0 mm, -30 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

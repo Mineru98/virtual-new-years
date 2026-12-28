@@ -1,0 +1,24 @@
+partdown 3
+part "Door trim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by cast
+
+  // 문의 둥근 창 테와 손잡이.
+  sketch plan1 on xz(1545 mm) { whole = polygon([[-110 mm, 3380 mm], [-142.47 mm, 3479.92 mm], [-227.47 mm, 3541.68 mm], [-332.53 mm, 3541.68 mm], [-417.53 mm, 3479.92 mm], [-450 mm, 3380 mm], [-417.53 mm, 3280.08 mm], [-332.53 mm, 3218.32 mm], [-227.47 mm, 3218.32 mm], [-142.47 mm, 3280.08 mm]])
+    gaps = polygon([[-155 mm, 3380 mm], [-178.87 mm, 3453.47 mm], [-241.37 mm, 3498.88 mm], [-318.63 mm, 3498.88 mm], [-381.13 mm, 3453.47 mm], [-405 mm, 3380 mm], [-381.13 mm, 3306.53 mm], [-318.63 mm, 3261.12 mm], [-241.37 mm, 3261.12 mm], [-178.87 mm, 3306.53 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xy(2750 mm) { outline = rect(24 mm, 50 mm, center: [-56 mm, -1575 mm]) }
+  block4 = extrude(plan3, 250 mm)
+  sketch plan5 on xz(1545 mm) { whole = polygon([[450 mm, 3380 mm], [417.53 mm, 3479.92 mm], [332.53 mm, 3541.68 mm], [227.47 mm, 3541.68 mm], [142.47 mm, 3479.92 mm], [110 mm, 3380 mm], [142.47 mm, 3280.08 mm], [227.47 mm, 3218.32 mm], [332.53 mm, 3218.32 mm], [417.53 mm, 3280.08 mm]])
+    gaps = polygon([[405 mm, 3380 mm], [381.13 mm, 3453.47 mm], [318.63 mm, 3498.88 mm], [241.37 mm, 3498.88 mm], [178.87 mm, 3453.47 mm], [155 mm, 3380 mm], [178.87 mm, 3306.53 mm], [241.37 mm, 3261.12 mm], [318.63 mm, 3261.12 mm], [381.13 mm, 3306.53 mm]])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 30 mm)
+  sketch plan7 on xy(2750 mm) { outline = rect(24 mm, 50 mm, center: [56 mm, -1575 mm]) }
+  block8 = extrude(plan7, 250 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Turning tray" {
+  material "Pine" (density: 520 kg/m3)
+  color "#e6d3b0"
+  made by saw then "planing"
+
+  // 가운데 돌림판.
+  sketch ring1 on xy(735 mm) { outline = polygon([[300 mm, 0 mm], [270.29 mm, 130.17 mm], [187.05 mm, 234.55 mm], [66.76 mm, 292.48 mm], [-66.76 mm, 292.48 mm], [-187.05 mm, 234.55 mm], [-270.29 mm, 130.17 mm], [-300 mm, 0 mm], [-270.29 mm, -130.17 mm], [-187.05 mm, -234.55 mm], [-66.76 mm, -292.48 mm], [66.76 mm, -292.48 mm], [187.05 mm, -234.55 mm], [270.29 mm, -130.17 mm]]) }
+  sketch ring2 on xy(765 mm) { outline = polygon([[300 mm, 0 mm], [270.29 mm, 130.17 mm], [187.05 mm, 234.55 mm], [66.76 mm, 292.48 mm], [-66.76 mm, 292.48 mm], [-187.05 mm, 234.55 mm], [-270.29 mm, 130.17 mm], [-300 mm, 0 mm], [-270.29 mm, -130.17 mm], [-187.05 mm, -234.55 mm], [-66.76 mm, -292.48 mm], [66.76 mm, -292.48 mm], [187.05 mm, -234.55 mm], [270.29 mm, -130.17 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

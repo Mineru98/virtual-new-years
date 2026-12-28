@@ -1,0 +1,15 @@
+partdown 3
+part "Turret cone" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#3f454c"
+  made by "roofing"
+
+  // Turret cone
+  sketch ring1 on xy(15380 mm) { outline = polygon([[646.72 mm, 267.88 mm], [267.88 mm, 646.72 mm], [-267.88 mm, 646.72 mm], [-646.72 mm, 267.88 mm], [-646.72 mm, -267.88 mm], [-267.88 mm, -646.72 mm], [267.88 mm, -646.72 mm], [646.72 mm, -267.88 mm]]) }
+  sketch ring2 on xy(16600 mm) { outline = polygon([[314.12 mm, 130.11 mm], [130.11 mm, 314.12 mm], [-130.11 mm, 314.12 mm], [-314.12 mm, 130.11 mm], [-314.12 mm, -130.11 mm], [-130.11 mm, -314.12 mm], [130.11 mm, -314.12 mm], [314.12 mm, -130.11 mm]]) }
+  sketch ring3 on xy(18100 mm) { outline = polygon([[27.72 mm, 11.48 mm], [11.48 mm, 27.72 mm], [-11.48 mm, 27.72 mm], [-27.72 mm, 11.48 mm], [-27.72 mm, -11.48 mm], [-11.48 mm, -27.72 mm], [11.48 mm, -27.72 mm], [27.72 mm, -11.48 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

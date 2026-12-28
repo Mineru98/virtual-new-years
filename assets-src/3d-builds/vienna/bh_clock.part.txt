@@ -1,0 +1,23 @@
+partdown 3
+part "Wall clock" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 뒷벽 가운데의 금빛 시계 테와 양옆 장식.
+  sketch plan1 on xz(0 mm) { whole = polygon([[920 mm, 0 mm], [874.97 mm, 284.3 mm], [744.3 mm, 540.76 mm], [540.76 mm, 744.3 mm], [284.3 mm, 874.97 mm], [0 mm, 920 mm], [-284.3 mm, 874.97 mm], [-540.76 mm, 744.3 mm], [-744.3 mm, 540.76 mm], [-874.97 mm, 284.3 mm], [-920 mm, 0 mm], [-874.97 mm, -284.3 mm], [-744.3 mm, -540.76 mm], [-540.76 mm, -744.3 mm], [-284.3 mm, -874.97 mm], [-0 mm, -920 mm], [284.3 mm, -874.97 mm], [540.76 mm, -744.3 mm], [744.3 mm, -540.76 mm], [874.97 mm, -284.3 mm]])
+    gaps = polygon([[760 mm, 0 mm], [722.8 mm, 234.85 mm], [614.85 mm, 446.72 mm], [446.72 mm, 614.85 mm], [234.85 mm, 722.8 mm], [0 mm, 760 mm], [-234.85 mm, 722.8 mm], [-446.72 mm, 614.85 mm], [-614.85 mm, 446.72 mm], [-722.8 mm, 234.85 mm], [-760 mm, 0 mm], [-722.8 mm, -234.85 mm], [-614.85 mm, -446.72 mm], [-446.72 mm, -614.85 mm], [-234.85 mm, -722.8 mm], [-0 mm, -760 mm], [234.85 mm, -722.8 mm], [446.72 mm, -614.85 mm], [614.85 mm, -446.72 mm], [722.8 mm, -234.85 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[-550 mm, 800 mm], [550 mm, 800 mm], [300 mm, 1220 mm], [0 mm, 1400 mm], [-300 mm, 1220 mm]]) }
+  block4 = extrude(plan3, 100 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[-700 mm, -750 mm], [0 mm, -1200 mm], [700 mm, -750 mm], [400 mm, -700 mm], [-400 mm, -700 mm]]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xz(0 mm) { outline = polygon([[-850 mm, 350 mm], [-1450 mm, 400 mm], [-1350 mm, 100 mm], [-1750 mm, 150 mm], [-1550 mm, -200 mm], [-850 mm, -450 mm]]) }
+  block8 = extrude(plan7, 60 mm)
+  sketch plan9 on xz(0 mm) { outline = polygon([[850 mm, -450 mm], [1550 mm, -200 mm], [1750 mm, 150 mm], [1350 mm, 100 mm], [1450 mm, 400 mm], [850 mm, 350 mm]]) }
+  block10 = extrude(plan9, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Camellias" {
+  material "Flower" (density: 200 kg/m3)
+  color "#d2413c"
+  made by "growing"
+
+  // 동백꽃.
+  sketch ring1 on xy(950 mm) { outline = polygon([[-4365 mm, 950 mm], [-4372.5 mm, 962.99 mm], [-4387.5 mm, 962.99 mm], [-4395 mm, 950 mm], [-4387.5 mm, 937.01 mm], [-4372.5 mm, 937.01 mm]]) }
+  sketch ring2 on xy(972 mm) { outline = polygon([[-4335 mm, 950 mm], [-4357.5 mm, 988.97 mm], [-4402.5 mm, 988.97 mm], [-4425 mm, 950 mm], [-4402.5 mm, 911.03 mm], [-4357.5 mm, 911.03 mm]]) }
+  sketch ring3 on xy(995 mm) { outline = polygon([[-4360 mm, 950 mm], [-4370 mm, 967.32 mm], [-4390 mm, 967.32 mm], [-4400 mm, 950 mm], [-4390 mm, 932.68 mm], [-4370 mm, 932.68 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(1050 mm) { outline = polygon([[-4205 mm, 980 mm], [-4212.5 mm, 992.99 mm], [-4227.5 mm, 992.99 mm], [-4235 mm, 980 mm], [-4227.5 mm, 967.01 mm], [-4212.5 mm, 967.01 mm]]) }
+  sketch ring7 on xy(1072 mm) { outline = polygon([[-4175 mm, 980 mm], [-4197.5 mm, 1018.97 mm], [-4242.5 mm, 1018.97 mm], [-4265 mm, 980 mm], [-4242.5 mm, 941.03 mm], [-4197.5 mm, 941.03 mm]]) }
+  sketch ring8 on xy(1095 mm) { outline = polygon([[-4200 mm, 980 mm], [-4210 mm, 997.32 mm], [-4230 mm, 997.32 mm], [-4240 mm, 980 mm], [-4230 mm, 962.68 mm], [-4210 mm, 962.68 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(970 mm) { outline = polygon([[-4005 mm, 930 mm], [-4012.5 mm, 942.99 mm], [-4027.5 mm, 942.99 mm], [-4035 mm, 930 mm], [-4027.5 mm, 917.01 mm], [-4012.5 mm, 917.01 mm]]) }
+  sketch ring12 on xy(992 mm) { outline = polygon([[-3975 mm, 930 mm], [-3997.5 mm, 968.97 mm], [-4042.5 mm, 968.97 mm], [-4065 mm, 930 mm], [-4042.5 mm, 891.03 mm], [-3997.5 mm, 891.03 mm]]) }
+  sketch ring13 on xy(1015 mm) { outline = polygon([[-4000 mm, 930 mm], [-4010 mm, 947.32 mm], [-4030 mm, 947.32 mm], [-4040 mm, 930 mm], [-4030 mm, 912.68 mm], [-4010 mm, 912.68 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+  sketch ring16 on xy(1080 mm) { outline = polygon([[-3905 mm, 1000 mm], [-3912.5 mm, 1012.99 mm], [-3927.5 mm, 1012.99 mm], [-3935 mm, 1000 mm], [-3927.5 mm, 987.01 mm], [-3912.5 mm, 987.01 mm]]) }
+  sketch ring17 on xy(1102 mm) { outline = polygon([[-3875 mm, 1000 mm], [-3897.5 mm, 1038.97 mm], [-3942.5 mm, 1038.97 mm], [-3965 mm, 1000 mm], [-3942.5 mm, 961.03 mm], [-3897.5 mm, 961.03 mm]]) }
+  sketch ring18 on xy(1125 mm) { outline = polygon([[-3900 mm, 1000 mm], [-3910 mm, 1017.32 mm], [-3930 mm, 1017.32 mm], [-3940 mm, 1000 mm], [-3930 mm, 982.68 mm], [-3910 mm, 982.68 mm]]) }
+  band19 = loft([ring16, ring17])
+  band20 = loft([ring17, ring18])
+  sketch ring21 on xy(980 mm) { outline = polygon([[-3685 mm, 940 mm], [-3692.5 mm, 952.99 mm], [-3707.5 mm, 952.99 mm], [-3715 mm, 940 mm], [-3707.5 mm, 927.01 mm], [-3692.5 mm, 927.01 mm]]) }
+  sketch ring22 on xy(1002 mm) { outline = polygon([[-3655 mm, 940 mm], [-3677.5 mm, 978.97 mm], [-3722.5 mm, 978.97 mm], [-3745 mm, 940 mm], [-3722.5 mm, 901.03 mm], [-3677.5 mm, 901.03 mm]]) }
+  sketch ring23 on xy(1025 mm) { outline = polygon([[-3680 mm, 940 mm], [-3690 mm, 957.32 mm], [-3710 mm, 957.32 mm], [-3720 mm, 940 mm], [-3710 mm, 922.68 mm], [-3690 mm, 922.68 mm]]) }
+  band24 = loft([ring21, ring22])
+  band25 = loft([ring22, ring23])
+  sketch ring26 on xy(1090 mm) { outline = polygon([[-3605 mm, 1020 mm], [-3612.5 mm, 1032.99 mm], [-3627.5 mm, 1032.99 mm], [-3635 mm, 1020 mm], [-3627.5 mm, 1007.01 mm], [-3612.5 mm, 1007.01 mm]]) }
+  sketch ring27 on xy(1112 mm) { outline = polygon([[-3575 mm, 1020 mm], [-3597.5 mm, 1058.97 mm], [-3642.5 mm, 1058.97 mm], [-3665 mm, 1020 mm], [-3642.5 mm, 981.03 mm], [-3597.5 mm, 981.03 mm]]) }
+  sketch ring28 on xy(1135 mm) { outline = polygon([[-3600 mm, 1020 mm], [-3610 mm, 1037.32 mm], [-3630 mm, 1037.32 mm], [-3640 mm, 1020 mm], [-3630 mm, 1002.68 mm], [-3610 mm, 1002.68 mm]]) }
+  band29 = loft([ring26, ring27])
+  band30 = loft([ring27, ring28])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

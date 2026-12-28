@@ -1,0 +1,18 @@
+partdown 3
+part "Tram roof" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#a9adab"
+  made by bend then weld
+
+  // 둥근 지붕과 채광 돌출부.
+  sketch ring1 on xy(2740 mm) { outline = polygon([[-1150 mm, -3923.59 mm], [-1006.25 mm, -4647.94 mm], [-636.61 mm, -4990 mm], [636.61 mm, -4990 mm], [1006.25 mm, -4647.94 mm], [1150 mm, -3923.59 mm], [1150 mm, 3923.59 mm], [1006.25 mm, 4647.94 mm], [636.61 mm, 4990 mm], [-636.61 mm, 4990 mm], [-1006.25 mm, 4647.94 mm], [-1150 mm, 3923.59 mm]]) }
+  sketch ring2 on xy(2940 mm) { outline = polygon([[-1000 mm, -3805.65 mm], [-875 mm, -4508.23 mm], [-553.57 mm, -4840 mm], [553.57 mm, -4840 mm], [875 mm, -4508.23 mm], [1000 mm, -3805.65 mm], [1000 mm, 3805.65 mm], [875 mm, 4508.23 mm], [553.57 mm, 4840 mm], [-553.57 mm, 4840 mm], [-875 mm, 4508.23 mm], [-1000 mm, 3805.65 mm]]) }
+  sketch ring3 on xy(3040 mm) { outline = polygon([[-720 mm, -3585.48 mm], [-630 mm, -4247.42 mm], [-398.57 mm, -4560 mm], [398.57 mm, -4560 mm], [630 mm, -4247.42 mm], [720 mm, -3585.48 mm], [720 mm, 3585.48 mm], [630 mm, 4247.42 mm], [398.57 mm, 4560 mm], [-398.57 mm, 4560 mm], [-630 mm, 4247.42 mm], [-720 mm, 3585.48 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch plan6 on xy(3000 mm) { outline = rect(920 mm, 7200 mm, center: [0 mm, 0 mm]) }
+  block7 = extrude(plan6, 200 mm)
+  edge8 = chamfer(edges(block7.top), 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Blanket trim" {
+  material "Paper" (density: 400 kg/m3)
+  color "#ffcb4a"
+  made by glue
+
+  // 담요의 노란 테와 구름 무늬.
+  sketch plan1 on xz(-280 mm) { outline = polygon([[-211.15 mm, 497.5 mm], [-206 mm, 617.5 mm], [-133.9 mm, 727.5 mm], [0 mm, 757.5 mm], [133.9 mm, 727.5 mm], [206 mm, 617.5 mm], [211.15 mm, 497.5 mm], [192.7 mm, 485 mm], [188 mm, 605 mm], [122.2 mm, 715 mm], [0 mm, 745 mm], [-122.2 mm, 715 mm], [-188 mm, 605 mm], [-192.7 mm, 485 mm]]) }
+  block2 = extrude(plan1, 45 mm)
+  sketch plan3 on xz(80 mm) { outline = polygon([[-211.15 mm, 497.5 mm], [-206 mm, 617.5 mm], [-133.9 mm, 727.5 mm], [0 mm, 757.5 mm], [133.9 mm, 727.5 mm], [206 mm, 617.5 mm], [211.15 mm, 497.5 mm], [192.7 mm, 485 mm], [188 mm, 605 mm], [122.2 mm, 715 mm], [0 mm, 745 mm], [-122.2 mm, 715 mm], [-188 mm, 605 mm], [-192.7 mm, 485 mm]]) }
+  block4 = extrude(plan3, 45 mm)
+  sketch plan5 on yz(-217.5 mm) { outline = polygon([[132.5 mm, 545 mm], [118.59 mm, 578.59 mm], [85 mm, 592.5 mm], [51.41 mm, 578.59 mm], [37.5 mm, 545 mm], [51.41 mm, 511.41 mm], [85 mm, 497.5 mm], [118.59 mm, 511.41 mm]]) }
+  block6 = extrude(plan5, 20 mm)
+  sketch plan7 on yz(197.5 mm) { outline = polygon([[132.5 mm, 545 mm], [118.59 mm, 578.59 mm], [85 mm, 592.5 mm], [51.41 mm, 578.59 mm], [37.5 mm, 545 mm], [51.41 mm, 511.41 mm], [85 mm, 497.5 mm], [118.59 mm, 511.41 mm]]) }
+  block8 = extrude(plan7, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

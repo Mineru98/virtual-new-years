@@ -1,0 +1,12 @@
+partdown 3
+part "Festive blanket" {
+  material "Paper" (density: 400 kg/m3)
+  color "#e2452f"
+  made by glue
+
+  // 등에 덮은 붉은 담요.
+  sketch plan1 on xz(-260 mm) { outline = polygon([[-205 mm, 490 mm], [-200 mm, 610 mm], [-130 mm, 720 mm], [0 mm, 750 mm], [130 mm, 720 mm], [200 mm, 610 mm], [205 mm, 490 mm], [190.65 mm, 480 mm], [186 mm, 600 mm], [120.9 mm, 710 mm], [0 mm, 740 mm], [-120.9 mm, 710 mm], [-186 mm, 600 mm], [-190.65 mm, 480 mm]]) }
+  block2 = extrude(plan1, 360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

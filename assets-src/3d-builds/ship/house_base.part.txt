@@ -1,0 +1,12 @@
+partdown 3
+part "House base" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by cut then coat
+
+  // 선실 아래쪽 남색 띠.
+  sketch plan1 on xy(1900 mm) { outline = polygon([[3520 mm, 11060 mm], [3444.97 mm, 11340 mm], [3240 mm, 11544.97 mm], [2960 mm, 11620 mm], [-2960 mm, 11620 mm], [-3240 mm, 11544.97 mm], [-3444.97 mm, 11340 mm], [-3520 mm, 11060 mm], [-3520 mm, -960 mm], [-3444.97 mm, -1240 mm], [-3240 mm, -1444.97 mm], [-2960 mm, -1520 mm], [2960 mm, -1520 mm], [3240 mm, -1444.97 mm], [3444.97 mm, -1240 mm], [3520 mm, -960 mm]]) }
+  block2 = extrude(plan1, 340 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

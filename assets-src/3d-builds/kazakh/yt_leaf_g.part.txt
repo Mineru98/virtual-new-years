@@ -1,0 +1,14 @@
+partdown 3
+part "Door carving" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Door carving
+  sketch plan1 on xz(30 mm) { outline = polygon([[400 mm, 727.2 mm], [488 mm, 832.8 mm], [439.6 mm, 938.4 mm], [584.8 mm, 991.2 mm], [681.6 mm, 1123.2 mm], [620 mm, 1246.4 mm], [505.6 mm, 1220 mm], [496.8 mm, 1132 mm], [567.2 mm, 1132 mm], [532 mm, 1066 mm], [444 mm, 1052.8 mm], [400 mm, 1184.8 mm], [356 mm, 1052.8 mm], [268 mm, 1066 mm], [232.8 mm, 1132 mm], [303.2 mm, 1132 mm], [294.4 mm, 1220 mm], [180 mm, 1246.4 mm], [118.4 mm, 1123.2 mm], [215.2 mm, 991.2 mm], [360.4 mm, 938.4 mm], [312 mm, 832.8 mm]]) }
+  block2 = extrude(plan1, 10 mm)
+  sketch plan3 on xz(-38 mm) { outline = polygon([[400 mm, 727.2 mm], [488 mm, 832.8 mm], [439.6 mm, 938.4 mm], [584.8 mm, 991.2 mm], [681.6 mm, 1123.2 mm], [620 mm, 1246.4 mm], [505.6 mm, 1220 mm], [496.8 mm, 1132 mm], [567.2 mm, 1132 mm], [532 mm, 1066 mm], [444 mm, 1052.8 mm], [400 mm, 1184.8 mm], [356 mm, 1052.8 mm], [268 mm, 1066 mm], [232.8 mm, 1132 mm], [303.2 mm, 1132 mm], [294.4 mm, 1220 mm], [180 mm, 1246.4 mm], [118.4 mm, 1123.2 mm], [215.2 mm, 991.2 mm], [360.4 mm, 938.4 mm], [312 mm, 832.8 mm]]) }
+  block4 = extrude(plan3, 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

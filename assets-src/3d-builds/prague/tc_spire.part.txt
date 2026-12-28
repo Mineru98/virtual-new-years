@@ -1,0 +1,17 @@
+partdown 3
+part "Main spire" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#343a42"
+  made by "roofing"
+
+  // 여덟모 뾰족 지붕.
+  sketch ring1 on xy(18200 mm) { outline = polygon([[1986.34 mm, 822.77 mm], [822.77 mm, 1986.34 mm], [-822.77 mm, 1986.34 mm], [-1986.34 mm, 822.77 mm], [-1986.34 mm, -822.77 mm], [-822.77 mm, -1986.34 mm], [822.77 mm, -1986.34 mm], [1986.34 mm, -822.77 mm]]) }
+  sketch ring2 on xy(19600 mm) { outline = polygon([[1432.01 mm, 593.16 mm], [593.16 mm, 1432.01 mm], [-593.16 mm, 1432.01 mm], [-1432.01 mm, 593.16 mm], [-1432.01 mm, -593.16 mm], [-593.16 mm, -1432.01 mm], [593.16 mm, -1432.01 mm], [1432.01 mm, -593.16 mm]]) }
+  sketch ring3 on xy(23600 mm) { outline = polygon([[877.69 mm, 363.55 mm], [363.55 mm, 877.69 mm], [-363.55 mm, 877.69 mm], [-877.69 mm, 363.55 mm], [-877.69 mm, -363.55 mm], [-363.55 mm, -877.69 mm], [363.55 mm, -877.69 mm], [877.69 mm, -363.55 mm]]) }
+  sketch ring4 on xy(29200 mm) { outline = polygon([[55.43 mm, 22.96 mm], [22.96 mm, 55.43 mm], [-22.96 mm, 55.43 mm], [-55.43 mm, 22.96 mm], [-55.43 mm, -22.96 mm], [-22.96 mm, -55.43 mm], [22.96 mm, -55.43 mm], [55.43 mm, -22.96 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

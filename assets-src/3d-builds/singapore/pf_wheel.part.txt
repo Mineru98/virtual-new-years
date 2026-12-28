@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2d2f33"
+  made by mold
+
+  // Wheel
+  sketch plan1 on yz(-90 mm) { outline = polygon([[320 mm, 0 mm], [258.89 mm, 188.09 mm], [98.89 mm, 304.34 mm], [-98.89 mm, 304.34 mm], [-258.89 mm, 188.09 mm], [-320 mm, 0 mm], [-258.89 mm, -188.09 mm], [-98.89 mm, -304.34 mm], [98.89 mm, -304.34 mm], [258.89 mm, -188.09 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

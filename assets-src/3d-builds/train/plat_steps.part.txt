@@ -1,0 +1,14 @@
+partdown 3
+part "Side steps" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#b9ae9e"
+  made by cast
+
+  // 왼쪽 끝(-X)의 계단 세 단.
+  sketch plan1 on xy(-400 mm) { outline = rect(690 mm, 1700 mm, center: [-6295 mm, 50 mm]) }
+  block2 = extrude(plan1, 583.33 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(370 mm, 1700 mm, center: [-6135 mm, 50 mm]) }
+  block4 = extrude(plan3, 766.67 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

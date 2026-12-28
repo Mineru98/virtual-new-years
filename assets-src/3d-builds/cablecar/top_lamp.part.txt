@@ -1,0 +1,15 @@
+partdown 3
+part "Tower lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ff6a3c"
+  made by mold
+
+  // 꼭대기의 붉은 등.
+  sketch ring1 on xy(10980 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  sketch ring2 on xy(11060 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  sketch ring3 on xy(11150 mm) { outline = polygon([[40 mm, 0 mm], [28.28 mm, 28.28 mm], [0 mm, 40 mm], [-28.28 mm, 28.28 mm], [-40 mm, 0 mm], [-28.28 mm, -28.28 mm], [-0 mm, -40 mm], [28.28 mm, -28.28 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

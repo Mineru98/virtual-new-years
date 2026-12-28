@@ -1,0 +1,12 @@
+partdown 3
+part "Main door glass, lit" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // 유리판. 앞면만 쓴다.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-1150 mm, 0 mm], [1150 mm, 0 mm], [1150 mm, 1600 mm], [1062.46 mm, 2040.09 mm], [813.17 mm, 2413.17 mm], [440.09 mm, 2662.46 mm], [0 mm, 2750 mm], [-440.09 mm, 2662.46 mm], [-813.17 mm, 2413.17 mm], [-1062.46 mm, 2040.09 mm], [-1150 mm, 1600 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Paddles" {
+  material "Ash" (density: 680 kg/m3)
+  color "#b98a5c"
+  made by carve
+
+  // 노 두 개: 배 안에 걸쳐 있다.
+  frame start1 = place(origin: [-260 mm, -550 mm, 392 mm], z: [0.051214752, 0.9986876635, 0], x: [-0.9986876635, 0.051214752, 0])
+  sketch cross2 on start1 { outline = polygon([[16 mm, 0 mm], [4.94 mm, 15.22 mm], [-12.94 mm, 9.4 mm], [-12.94 mm, -9.4 mm], [4.94 mm, -15.22 mm]]) }
+  run3 = extrude(cross2, 1171.54 mm)
+  frame start4 = place(origin: [-200 mm, 600 mm, 392 mm], z: [0.0444006136, 0.9990138065, 0], x: [-0.9990138065, 0.0444006136, 0])
+  sketch cross5 on start4 { outline = polygon([[-75 mm, -8 mm], [75 mm, -8 mm], [75 mm, 8 mm], [-75 mm, 8 mm]]) }
+  run6 = extrude(cross5, 450.44 mm)
+  frame start7 = place(origin: [260 mm, -550 mm, 392 mm], z: [-0.051214752, 0.9986876635, 0], x: [-0.9986876635, -0.051214752, 0])
+  sketch cross8 on start7 { outline = polygon([[16 mm, 0 mm], [4.94 mm, 15.22 mm], [-12.94 mm, 9.4 mm], [-12.94 mm, -9.4 mm], [4.94 mm, -15.22 mm]]) }
+  run9 = extrude(cross8, 1171.54 mm)
+  frame start10 = place(origin: [200 mm, 600 mm, 392 mm], z: [-0.0444006136, 0.9990138065, 0], x: [-0.9990138065, -0.0444006136, 0])
+  sketch cross11 on start10 { outline = polygon([[-75 mm, -8 mm], [75 mm, -8 mm], [75 mm, 8 mm], [-75 mm, 8 mm]]) }
+  run12 = extrude(cross11, 450.44 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

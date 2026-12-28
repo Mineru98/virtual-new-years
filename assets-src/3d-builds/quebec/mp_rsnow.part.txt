@@ -1,0 +1,12 @@
+partdown 3
+part "Snow on the cloth" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // Snow on the cloth
+  sketch plan1 on yz(-1500 mm) { outline = polygon([[-300 mm, 2225 mm], [980 mm, 2475 mm], [980 mm, 2620 mm], [200 mm, 2500 mm], [-320 mm, 2300 mm]]) }
+  block2 = extrude(plan1, 3000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

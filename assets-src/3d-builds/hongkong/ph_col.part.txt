@@ -1,0 +1,17 @@
+partdown 3
+part "Veranda column" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#f6f1e6"
+  made by cast
+
+  // 회랑의 흰 둥근 기둥.
+  sketch plan1 on xy(450 mm) { outline = rect(280 mm, 280 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch ring3 on xy(580 mm) { outline = polygon([[105 mm, 0 mm], [74.25 mm, 74.25 mm], [0 mm, 105 mm], [-74.25 mm, 74.25 mm], [-105 mm, 0 mm], [-74.25 mm, -74.25 mm], [-0 mm, -105 mm], [74.25 mm, -74.25 mm]]) }
+  sketch ring4 on xy(2720 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch plan6 on xy(2700 mm) { outline = rect(280 mm, 280 mm, center: [0 mm, 0 mm]) }
+  block7 = extrude(plan6, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Snow ball lamp" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#eef4fa"
+  made by "packing"
+
+  // 눈 덩이 등불: 앞을 파내고 촛불을 넣었다.
+  sketch ring1 on xy(-30 mm) { outline = polygon([[194.01 mm, 80.36 mm], [80.36 mm, 194.01 mm], [-80.36 mm, 194.01 mm], [-194.01 mm, 80.36 mm], [-194.01 mm, -80.36 mm], [-80.36 mm, -194.01 mm], [80.36 mm, -194.01 mm], [194.01 mm, -80.36 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[217.11 mm, 89.93 mm], [89.93 mm, 217.11 mm], [-89.93 mm, 217.11 mm], [-217.11 mm, 89.93 mm], [-217.11 mm, -89.93 mm], [-89.93 mm, -217.11 mm], [89.93 mm, -217.11 mm], [217.11 mm, -89.93 mm]]) }
+  sketch ring3 on xy(270 mm) { outline = polygon([[175.54 mm, 72.71 mm], [72.71 mm, 175.54 mm], [-72.71 mm, 175.54 mm], [-175.54 mm, 72.71 mm], [-175.54 mm, -72.71 mm], [-72.71 mm, -175.54 mm], [72.71 mm, -175.54 mm], [175.54 mm, -72.71 mm]]) }
+  sketch ring4 on xy(370 mm) { outline = polygon([[92.39 mm, 38.27 mm], [38.27 mm, 92.39 mm], [-38.27 mm, 92.39 mm], [-92.39 mm, 38.27 mm], [-92.39 mm, -38.27 mm], [-38.27 mm, -92.39 mm], [38.27 mm, -92.39 mm], [92.39 mm, -38.27 mm]]) }
+  sketch ring5 on xy(400 mm) { outline = polygon([[18.48 mm, 7.65 mm], [7.65 mm, 18.48 mm], [-7.65 mm, 18.48 mm], [-18.48 mm, 7.65 mm], [-18.48 mm, -7.65 mm], [-7.65 mm, -18.48 mm], [7.65 mm, -18.48 mm], [18.48 mm, -7.65 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch mouth on xz(300 mm) { outline = polygon([[-100 mm, 30 mm], [100 mm, 30 mm], [100 mm, 150 mm], [70.71 mm, 220.71 mm], [0 mm, 250 mm], [-70.71 mm, 220.71 mm], [-100 mm, 150 mm]]) }
+  niche = cut(mouth, depth: 250 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

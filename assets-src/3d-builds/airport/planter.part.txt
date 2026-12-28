@@ -1,0 +1,16 @@
+partdown 3
+part "Planters" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw
+
+  // 앞의 긴 화분 둘.
+  sketch plan1 on xy(150 mm) { outline = rect(2000 mm, 400 mm, center: [-4000 mm, -5150 mm]) }
+  block2 = extrude(plan1, 380 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  sketch plan4 on xy(150 mm) { outline = rect(2000 mm, 400 mm, center: [4000 mm, -5150 mm]) }
+  block5 = extrude(plan4, 380 mm)
+  edge6 = chamfer(edges(block5.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

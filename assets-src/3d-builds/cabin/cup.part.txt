@@ -1,0 +1,16 @@
+partdown 3
+part "Tea cup" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#f6f2e8"
+  made by mold
+
+  // 차 컵.
+  sketch ring1 on xy(0 mm) { outline = polygon([[24 mm, 0 mm], [16.97 mm, 16.97 mm], [0 mm, 24 mm], [-16.97 mm, 16.97 mm], [-24 mm, 0 mm], [-16.97 mm, -16.97 mm], [-0 mm, -24 mm], [16.97 mm, -16.97 mm]]) }
+  sketch ring2 on xy(62 mm) { outline = polygon([[33 mm, 0 mm], [23.33 mm, 23.33 mm], [0 mm, 33 mm], [-23.33 mm, 23.33 mm], [-33 mm, 0 mm], [-23.33 mm, -23.33 mm], [-0 mm, -33 mm], [23.33 mm, -23.33 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(46 mm) { outline = polygon([[26 mm, 0 mm], [18.38 mm, 18.38 mm], [0 mm, 26 mm], [-18.38 mm, 18.38 mm], [-26 mm, 0 mm], [-18.38 mm, -18.38 mm], [-0 mm, -26 mm], [18.38 mm, -18.38 mm]]) }
+  sketch ring5 on xy(64 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  hollow6 = cut(loft: [ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

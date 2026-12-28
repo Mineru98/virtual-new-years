@@ -1,0 +1,28 @@
+partdown 3
+part "Stair cart" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3a4046"
+  made by weld
+
+  // 계단을 받치는 다리와 바퀴 틀.
+  sketch plan1 on xy(220 mm) { outline = rect(100 mm, 100 mm, center: [1670 mm, -6760 mm]) }
+  block2 = extrude(plan1, 1860 mm)
+  frame start3 = place(origin: [1670 mm, -6760 mm, 500 mm], z: [0.9413720142, 0, 0.3373703172], x: [0, 1, 0])
+  sketch cross4 on start3 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run5 = extrude(cross4, 1837.74 mm)
+  sketch plan6 on xy(160 mm) { outline = rect(3020 mm, 100 mm, center: [3090 mm, -6760 mm]) }
+  block7 = extrude(plan6, 100 mm)
+  sketch plan8 on xy(220 mm) { outline = rect(100 mm, 100 mm, center: [1670 mm, -5680 mm]) }
+  block9 = extrude(plan8, 1860 mm)
+  frame start10 = place(origin: [1670 mm, -5680 mm, 500 mm], z: [0.9413720142, 0, 0.3373703172], x: [0, 1, 0])
+  sketch cross11 on start10 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run12 = extrude(cross11, 1837.74 mm)
+  sketch plan13 on xy(160 mm) { outline = rect(3020 mm, 100 mm, center: [3090 mm, -5680 mm]) }
+  block14 = extrude(plan13, 100 mm)
+  sketch plan15 on xy(1000 mm) { outline = rect(100 mm, 1080 mm, center: [1670 mm, -6220 mm]) }
+  block16 = extrude(plan15, 80 mm)
+  sketch plan17 on xy(160 mm) { outline = rect(100 mm, 1080 mm, center: [1670 mm, -6220 mm]) }
+  block18 = extrude(plan17, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Dark roof" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#4b5158"
+  made by mold
+
+  // 검은 함석 지붕. 처마가 조금 나온다.
+  sketch plan1 on xz(-3700 mm) { outline = polygon([[-4750 mm, 3530 mm], [0 mm, 5690 mm], [4750 mm, 3530 mm], [4750 mm, 3410 mm], [0 mm, 5550 mm], [-4750 mm, 3410 mm]]) }
+  block2 = extrude(plan1, 7400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

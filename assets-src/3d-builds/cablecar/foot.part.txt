@@ -1,0 +1,13 @@
+partdown 3
+part "Tower footing" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#a59a8c"
+  made by cast
+
+  // 콘크리트 기초: 땅 아래로 0.5.
+  sketch plan1 on xy(-500 mm) { outline = rect(1500 mm, 1500 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 850 mm)
+  edge3 = chamfer(edges(block2.top), 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

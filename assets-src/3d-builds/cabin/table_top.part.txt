@@ -1,0 +1,14 @@
+partdown 3
+part "Open table" {
+  material "PLA"
+  color "#ddd8cc"
+  made by injection_mold
+
+  // 펼친 식탁: 윗면 0.66, 앞좌석 등받이에서 팔 두 개로 나온다. 원점은 경첩.
+  sketch plan1 on xy(-22 mm) { outline = polygon([[230 mm, 400 mm], [218.28 mm, 428.28 mm], [190 mm, 440 mm], [-190 mm, 440 mm], [-218.28 mm, 428.28 mm], [-230 mm, 400 mm], [-230 mm, 140 mm], [-218.28 mm, 111.72 mm], [-190 mm, 100 mm], [190 mm, 100 mm], [218.28 mm, 111.72 mm], [230 mm, 140 mm]]) }
+  block2 = extrude(plan1, 22 mm)
+  sketch plan3 on xy(-1 mm) { outline = polygon([[210 mm, 390 mm], [201.21 mm, 411.21 mm], [180 mm, 420 mm], [-180 mm, 420 mm], [-201.21 mm, 411.21 mm], [-210 mm, 390 mm], [-210 mm, 150 mm], [-201.21 mm, 128.79 mm], [-180 mm, 120 mm], [180 mm, 120 mm], [201.21 mm, 128.79 mm], [210 mm, 150 mm]]) }
+  block4 = extrude(plan3, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

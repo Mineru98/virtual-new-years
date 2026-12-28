@@ -1,0 +1,22 @@
+partdown 3
+part "Front stairs" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b9ad9b"
+  made by cast
+
+  // 현관으로 오르는 계단 여섯 단(한 단 0.2).
+  sketch plan1 on xy(-400 mm) { outline = rect(1920 mm, 1100 mm, center: [1460 mm, -2950 mm]) }
+  block2 = extrude(plan1, 1600 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(1680 mm, 330 mm, center: [1460 mm, -3615 mm]) }
+  block4 = extrude(plan3, 1400 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(1680 mm, 610 mm, center: [1460 mm, -3755 mm]) }
+  block6 = extrude(plan5, 1200 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(1680 mm, 890 mm, center: [1460 mm, -3895 mm]) }
+  block8 = extrude(plan7, 1000 mm)
+  sketch plan9 on xy(-400 mm) { outline = rect(1680 mm, 1170 mm, center: [1460 mm, -4035 mm]) }
+  block10 = extrude(plan9, 800 mm)
+  sketch plan11 on xy(-400 mm) { outline = rect(1680 mm, 1450 mm, center: [1460 mm, -4175 mm]) }
+  block12 = extrude(plan11, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

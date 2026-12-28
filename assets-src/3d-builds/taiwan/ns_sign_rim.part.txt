@@ -1,0 +1,15 @@
+partdown 3
+part "Sign rim" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cf3f2e"
+  made by bend
+
+  // 간판의 붉은 테.
+  sketch plan1 on xz(560 mm) { whole = rect(2020 mm, 460 mm, center: [0, 2450 mm])
+    gaps = rect(1880 mm, 320 mm, center: [0, 2450 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Golden whisker" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#e2ab3a"
+  made by mold
+
+  // 휘어진 수염.
+  body = sculpt([
+    limb([[160.0 mm, -800.0 mm, 60.0 mm], [400.0 mm, -920.0 mm, 40.0 mm], [580.0 mm, -840.0 mm, 200.0 mm], [620.0 mm, -680.0 mm, 400.0 mm]], d: [50.0 mm, 40.0 mm, 30.0 mm, 20.0 mm])
+  ], blend: 10 mm, detail: 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

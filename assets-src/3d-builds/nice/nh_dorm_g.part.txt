@@ -1,0 +1,12 @@
+partdown 3
+part "Dormer light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // Dormer light
+  sketch plan1 on xz(50 mm) { outline = polygon([[-350 mm, 210 mm], [350 mm, 210 mm], [350 mm, 800 mm], [303.11 mm, 975 mm], [175 mm, 1103.11 mm], [0 mm, 1150 mm], [-175 mm, 1103.11 mm], [-303.11 mm, 975 mm], [-350 mm, 800 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

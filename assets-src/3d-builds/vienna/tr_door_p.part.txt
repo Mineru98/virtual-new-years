@@ -1,0 +1,16 @@
+partdown 3
+part "Door panel" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#a3202a"
+  made by bend
+
+  // 접이문의 아래 판과 가운데 세로 살, 문 앞 발판.
+  sketch plan1 on xy(0 mm) { outline = rect(620 mm, 22 mm, center: [0 mm, -11 mm]) }
+  block2 = extrude(plan1, 780 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(44 mm, 26 mm, center: [0 mm, -13 mm]) }
+  block4 = extrude(plan3, 1980 mm)
+  sketch plan5 on xy(-160 mm) { outline = rect(720 mm, 150 mm, center: [0 mm, -25 mm]) }
+  block6 = extrude(plan5, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

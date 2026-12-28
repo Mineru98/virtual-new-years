@@ -1,0 +1,15 @@
+partdown 3
+part "Eave edge" {
+  material "6061-T6"
+  color "#fbf6ea"
+  made by bend
+
+  // 처마 끝 흰 테.
+  sketch plan1 on xy(2950 mm) { whole = rect(10200 mm, 7200 mm)
+    gaps = rect(10060 mm, 7060 mm)
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

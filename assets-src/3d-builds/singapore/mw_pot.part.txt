@@ -1,0 +1,17 @@
+partdown 3
+part "Plant pot" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#a8593c"
+  made by mold
+
+  // Plant pot
+  sketch ring1 on xy(0 mm) { outline = polygon([[120 mm, 0 mm], [84.85 mm, 84.85 mm], [0 mm, 120 mm], [-84.85 mm, 84.85 mm], [-120 mm, 0 mm], [-84.85 mm, -84.85 mm], [-0 mm, -120 mm], [84.85 mm, -84.85 mm]]) }
+  sketch ring2 on xy(300 mm) { outline = polygon([[180 mm, 0 mm], [127.28 mm, 127.28 mm], [0 mm, 180 mm], [-127.28 mm, 127.28 mm], [-180 mm, 0 mm], [-127.28 mm, -127.28 mm], [-0 mm, -180 mm], [127.28 mm, -127.28 mm]]) }
+  sketch ring3 on xy(301 mm) { outline = polygon([[200 mm, 0 mm], [141.42 mm, 141.42 mm], [0 mm, 200 mm], [-141.42 mm, 141.42 mm], [-200 mm, 0 mm], [-141.42 mm, -141.42 mm], [-0 mm, -200 mm], [141.42 mm, -141.42 mm]]) }
+  sketch ring4 on xy(350 mm) { outline = polygon([[200 mm, 0 mm], [141.42 mm, 141.42 mm], [0 mm, 200 mm], [-141.42 mm, 141.42 mm], [-200 mm, 0 mm], [-141.42 mm, -141.42 mm], [-0 mm, -200 mm], [141.42 mm, -141.42 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Canopy" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4ead6"
+  made by cut then sew
+
+  // 차양 천: 줄무늬 한 가지 색.
+  sketch plan1 on yz(-550 mm) { outline = polygon([[-980 mm, 2300 mm], [-700 mm, 2400 mm], [-100 mm, 2450 mm], [500 mm, 2410 mm], [780 mm, 2320 mm], [780 mm, 2305 mm], [500 mm, 2395 mm], [-100 mm, 2435 mm], [-700 mm, 2385 mm], [-980 mm, 2285 mm]]) }
+  block2 = extrude(plan1, 220 mm)
+  sketch plan3 on xy(2160 mm) { outline = rect(220 mm, 15 mm, center: [-440 mm, -977.5 mm]) }
+  block4 = extrude(plan3, 140 mm)
+  sketch plan5 on yz(-110 mm) { outline = polygon([[-980 mm, 2300 mm], [-700 mm, 2400 mm], [-100 mm, 2450 mm], [500 mm, 2410 mm], [780 mm, 2320 mm], [780 mm, 2305 mm], [500 mm, 2395 mm], [-100 mm, 2435 mm], [-700 mm, 2385 mm], [-980 mm, 2285 mm]]) }
+  block6 = extrude(plan5, 220 mm)
+  sketch plan7 on xy(2160 mm) { outline = rect(220 mm, 15 mm, center: [0 mm, -977.5 mm]) }
+  block8 = extrude(plan7, 140 mm)
+  sketch plan9 on yz(330 mm) { outline = polygon([[-980 mm, 2300 mm], [-700 mm, 2400 mm], [-100 mm, 2450 mm], [500 mm, 2410 mm], [780 mm, 2320 mm], [780 mm, 2305 mm], [500 mm, 2395 mm], [-100 mm, 2435 mm], [-700 mm, 2385 mm], [-980 mm, 2285 mm]]) }
+  block10 = extrude(plan9, 220 mm)
+  sketch plan11 on xy(2160 mm) { outline = rect(220 mm, 15 mm, center: [440 mm, -977.5 mm]) }
+  block12 = extrude(plan11, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

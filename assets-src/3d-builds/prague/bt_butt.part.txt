@@ -1,0 +1,26 @@
+partdown 3
+part "Corner buttresses" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#a7977c"
+  made by carve
+
+  // 모서리 버팀기둥과 층 띠.
+  sketch plan1 on xy(-500 mm) { outline = rect(750 mm, 750 mm, center: [-3625 mm, -2825 mm]) }
+  block2 = extrude(plan1, 6900 mm)
+  sketch plan3 on xy(6300 mm) { outline = rect(620 mm, 620 mm, center: [-3560 mm, -2760 mm]) }
+  block4 = extrude(plan3, 6600 mm)
+  sketch plan5 on xy(-500 mm) { outline = rect(750 mm, 750 mm, center: [-3625 mm, 2825 mm]) }
+  block6 = extrude(plan5, 6900 mm)
+  sketch plan7 on xy(6300 mm) { outline = rect(620 mm, 620 mm, center: [-3560 mm, 2760 mm]) }
+  block8 = extrude(plan7, 6600 mm)
+  sketch plan9 on xy(-500 mm) { outline = rect(750 mm, 750 mm, center: [3625 mm, -2825 mm]) }
+  block10 = extrude(plan9, 6900 mm)
+  sketch plan11 on xy(6300 mm) { outline = rect(620 mm, 620 mm, center: [3560 mm, -2760 mm]) }
+  block12 = extrude(plan11, 6600 mm)
+  sketch plan13 on xy(-500 mm) { outline = rect(750 mm, 750 mm, center: [3625 mm, 2825 mm]) }
+  block14 = extrude(plan13, 6900 mm)
+  sketch plan15 on xy(6300 mm) { outline = rect(620 mm, 620 mm, center: [3560 mm, 2760 mm]) }
+  block16 = extrude(plan15, 6600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

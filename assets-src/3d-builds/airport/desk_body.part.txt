@@ -1,0 +1,13 @@
+partdown 3
+part "Gate desk" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f1e9d8"
+  made by saw then coat
+
+  // 탑승 수속대 몸체: 폭 1.9, 손님은 앞(-Y)에 선다.
+  sketch plan1 on xy(60 mm) { outline = rect(1840 mm, 560 mm, center: [0 mm, 20 mm]) }
+  block2 = extrude(plan1, 800 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

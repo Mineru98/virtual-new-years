@@ -1,0 +1,52 @@
+partdown 3
+part "Clay tile rows, side" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#c4704a"
+  made by mold then "firing"
+
+  // 둥근 기와 줄. 한 줄이 처마에서 위까지 이어진다.
+  frame start1 = place(origin: [-180 mm, -4135 mm, 4842.97 mm], z: [0, 0.88804642, 0.4597537992], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run3 = extrude(cross2, 2753.23 mm)
+  frame start4 = place(origin: [180 mm, -4135 mm, 4842.97 mm], z: [0, 0.88804642, 0.4597537992], x: [-1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run6 = extrude(cross5, 2753.23 mm)
+  frame start7 = place(origin: [-540 mm, -4135 mm, 4842.97 mm], z: [0, 0.8906659607, 0.4546582743], x: [-1, 0, 0])
+  sketch cross8 on start7 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run9 = extrude(cross8, 2340.94 mm)
+  frame start10 = place(origin: [540 mm, -4135 mm, 4842.97 mm], z: [0, 0.8906659607, 0.4546582743], x: [-1, 0, 0])
+  sketch cross11 on start10 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run12 = extrude(cross11, 2340.94 mm)
+  frame start13 = place(origin: [-900 mm, -4135 mm, 4842.97 mm], z: [0, 0.8932725509, 0.4495154612], x: [-1, 0, 0])
+  sketch cross14 on start13 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run15 = extrude(cross14, 1931.1 mm)
+  frame start16 = place(origin: [900 mm, -4135 mm, 4842.97 mm], z: [0, 0.8932725509, 0.4495154612], x: [-1, 0, 0])
+  sketch cross17 on start16 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run18 = extrude(cross17, 1931.1 mm)
+  frame start19 = place(origin: [-1260 mm, -4135 mm, 4842.97 mm], z: [0, 0.895863804, 0.4443287575], x: [-1, 0, 0])
+  sketch cross20 on start19 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run21 = extrude(cross20, 1523.67 mm)
+  frame start22 = place(origin: [1260 mm, -4135 mm, 4842.97 mm], z: [0, 0.895863804, 0.4443287575], x: [-1, 0, 0])
+  sketch cross23 on start22 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run24 = extrude(cross23, 1523.67 mm)
+  frame start25 = place(origin: [-1620 mm, -4135 mm, 4842.97 mm], z: [0, 0.8984384412, 0.4390994961], x: [-1, 0, 0])
+  sketch cross26 on start25 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run27 = extrude(cross26, 1118.61 mm)
+  frame start28 = place(origin: [1620 mm, -4135 mm, 4842.97 mm], z: [0, 0.8984384412, 0.4390994961], x: [-1, 0, 0])
+  sketch cross29 on start28 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run30 = extrude(cross29, 1118.61 mm)
+  frame start31 = place(origin: [-1980 mm, -4135 mm, 4842.97 mm], z: [0, 0.9009992431, 0.4338206588], x: [-1, 0, 0])
+  sketch cross32 on start31 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run33 = extrude(cross32, 715.87 mm)
+  frame start34 = place(origin: [1980 mm, -4135 mm, 4842.97 mm], z: [0, 0.9009992431, 0.4338206588], x: [-1, 0, 0])
+  sketch cross35 on start34 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run36 = extrude(cross35, 715.87 mm)
+  frame start37 = place(origin: [-2340 mm, -4135 mm, 4842.97 mm], z: [0, 0.9035414996, 0.4285005933], x: [-1, 0, 0])
+  sketch cross38 on start37 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run39 = extrude(cross38, 315.43 mm)
+  frame start40 = place(origin: [2340 mm, -4135 mm, 4842.97 mm], z: [0, 0.9035414996, 0.4285005933], x: [-1, 0, 0])
+  sketch cross41 on start40 { outline = polygon([[-70 mm, -30 mm], [-42 mm, 55 mm], [42 mm, 55 mm], [70 mm, -30 mm]]) }
+  run42 = extrude(cross41, 315.43 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

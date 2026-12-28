@@ -1,0 +1,12 @@
+partdown 3
+part "Clock face" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff2d8"
+  made by cast
+
+  // 밝은 시계판.
+  sketch plan1 on xz(0 mm) { outline = polygon([[770 mm, 0 mm], [732.31 mm, 237.94 mm], [622.94 mm, 452.59 mm], [452.59 mm, 622.94 mm], [237.94 mm, 732.31 mm], [0 mm, 770 mm], [-237.94 mm, 732.31 mm], [-452.59 mm, 622.94 mm], [-622.94 mm, 452.59 mm], [-732.31 mm, 237.94 mm], [-770 mm, 0 mm], [-732.31 mm, -237.94 mm], [-622.94 mm, -452.59 mm], [-452.59 mm, -622.94 mm], [-237.94 mm, -732.31 mm], [-0 mm, -770 mm], [237.94 mm, -732.31 mm], [452.59 mm, -622.94 mm], [622.94 mm, -452.59 mm], [732.31 mm, -237.94 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

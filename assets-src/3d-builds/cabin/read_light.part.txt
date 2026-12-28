@@ -1,0 +1,13 @@
+partdown 3
+part "Reading light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 독서등: 좌석마다 하나.
+  sketch ring1 on xy(-12 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring2 on xy(12 mm) { outline = polygon([[34 mm, 0 mm], [24.04 mm, 24.04 mm], [0 mm, 34 mm], [-24.04 mm, 24.04 mm], [-34 mm, 0 mm], [-24.04 mm, -24.04 mm], [-0 mm, -34 mm], [24.04 mm, -24.04 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

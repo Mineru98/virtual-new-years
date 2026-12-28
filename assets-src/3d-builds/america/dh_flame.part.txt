@@ -1,0 +1,12 @@
+partdown 3
+part "Flame crest" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 구슬을 받치는 불꽃 무늬.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-160 mm, 0 mm], [160 mm, 0 mm], [220 mm, 160 mm], [120 mm, 120 mm], [100 mm, 270 mm], [0 mm, 160 mm], [-100 mm, 270 mm], [-120 mm, 120 mm], [-220 mm, 160 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

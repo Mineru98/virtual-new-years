@@ -1,0 +1,22 @@
+partdown 3
+part "Monitors" {
+  material "PLA"
+  color "#2b3138"
+  made by injection_mold
+
+  // 직원 쪽을 보는 화면 둘과 받침.
+  sketch plan1 on yz(-660 mm) { outline = polygon([[20 mm, 1030 mm], [50 mm, 1030 mm], [90 mm, 1300 mm], [60 mm, 1300 mm]]) }
+  block2 = extrude(plan1, 420 mm)
+  sketch plan3 on xy(890 mm) { outline = rect(60 mm, 40 mm, center: [-450 mm, 40 mm]) }
+  block4 = extrude(plan3, 170 mm)
+  sketch plan5 on xy(890 mm) { outline = rect(220 mm, 170 mm, center: [-450 mm, 35 mm]) }
+  block6 = extrude(plan5, 20 mm)
+  sketch plan7 on yz(210 mm) { outline = polygon([[20 mm, 1030 mm], [50 mm, 1030 mm], [90 mm, 1300 mm], [60 mm, 1300 mm]]) }
+  block8 = extrude(plan7, 420 mm)
+  sketch plan9 on xy(890 mm) { outline = rect(60 mm, 40 mm, center: [420 mm, 40 mm]) }
+  block10 = extrude(plan9, 170 mm)
+  sketch plan11 on xy(890 mm) { outline = rect(220 mm, 170 mm, center: [420 mm, 35 mm]) }
+  block12 = extrude(plan11, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

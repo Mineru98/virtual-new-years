@@ -1,0 +1,19 @@
+partdown 3
+part "Paper flower" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#f07fb0"
+  made by "growing"
+
+  // 종이 같은 꽃잎 석 장이 모인 꽃.
+  frame spot1 = place(origin: [79.34 mm, -79.66 mm, 49.43 mm], z: [-0.5917053012, 0, 0.8061543503], x: [0, 1, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [159.31 mm, 0 mm], [79.66 mm, 80.53 mm]]) }
+  leaf3 = extrude(shape2, 1.5 mm)
+  frame spot4 = place(origin: [29.31 mm, 108.54 mm, 49.43 mm], z: [0.2958526506, -0.5124318224, 0.8061543503], x: [-0.8660254038, -0.5, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [159.31 mm, -0 mm], [79.66 mm, 80.53 mm]]) }
+  leaf6 = extrude(shape5, 1.5 mm)
+  frame spot7 = place(origin: [-108.65 mm, -28.88 mm, 49.43 mm], z: [0.2958526506, 0.5124318224, 0.8061543503], x: [0.8660254038, -0.5, 0])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [159.31 mm, 0 mm], [79.66 mm, 80.53 mm]]) }
+  leaf9 = extrude(shape8, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

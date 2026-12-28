@@ -1,0 +1,18 @@
+partdown 3
+part "Copper roof" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#7ea592"
+  made by "roofing"
+
+  // 푸른 녹이 슨 구리 지붕: 가운데는 둥글게 솟고 날개채는 낮다.
+  sketch plan1 on yz(-6700 mm) { outline = polygon([[-2600 mm, 10550 mm], [-1912.5 mm, 12033.99 mm], [-1225 mm, 12901.87 mm], [-537.5 mm, 13424.16 mm], [150 mm, 13600 mm], [837.5 mm, 13424.16 mm], [1525 mm, 12901.87 mm], [2212.5 mm, 12033.99 mm], [2900 mm, 10550 mm]]) }
+  block2 = extrude(plan1, 13400 mm)
+  sketch ring3 on xy(9100 mm) { outline = rect(5200 mm, 5550 mm, center: [-9600 mm, 375 mm]) }
+  sketch ring4 on xy(10350 mm) { outline = rect(4000 mm, 3200 mm, center: [-9000 mm, 400 mm]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(9100 mm) { outline = rect(5200 mm, 5550 mm, center: [9600 mm, 375 mm]) }
+  sketch ring7 on xy(10350 mm) { outline = rect(4000 mm, 3200 mm, center: [9000 mm, 400 mm]) }
+  band8 = loft([ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

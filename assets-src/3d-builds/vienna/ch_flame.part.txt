@@ -1,0 +1,13 @@
+partdown 3
+part "Chandelier flame" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd890"
+  made by mold
+
+  // Chandelier flame
+  sketch ring1 on xy(170 mm) { outline = polygon([[40 mm, 0 mm], [0 mm, 40 mm], [-40 mm, 0 mm], [-0 mm, -40 mm]]) }
+  sketch ring2 on xy(320 mm) { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

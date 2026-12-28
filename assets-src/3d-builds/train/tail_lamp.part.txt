@@ -1,0 +1,14 @@
+partdown 3
+part "Tail lamps" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#d2342a"
+  made by mold
+
+  // 뒷등.
+  sketch plan1 on xz(4980 mm) { outline = polygon([[-795 mm, 1020 mm], [-811.75 mm, 1082.5 mm], [-857.5 mm, 1128.25 mm], [-920 mm, 1145 mm], [-982.5 mm, 1128.25 mm], [-1028.25 mm, 1082.5 mm], [-1045 mm, 1020 mm], [-1028.25 mm, 957.5 mm], [-982.5 mm, 911.75 mm], [-920 mm, 895 mm], [-857.5 mm, 911.75 mm], [-811.75 mm, 957.5 mm]]) }
+  block2 = extrude(plan1, 85 mm)
+  sketch plan3 on xz(4980 mm) { outline = polygon([[1045 mm, 1020 mm], [1028.25 mm, 1082.5 mm], [982.5 mm, 1128.25 mm], [920 mm, 1145 mm], [857.5 mm, 1128.25 mm], [811.75 mm, 1082.5 mm], [795 mm, 1020 mm], [811.75 mm, 957.5 mm], [857.5 mm, 911.75 mm], [920 mm, 895 mm], [982.5 mm, 911.75 mm], [1028.25 mm, 957.5 mm]]) }
+  block4 = extrude(plan3, 85 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

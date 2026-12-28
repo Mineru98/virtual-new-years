@@ -1,0 +1,15 @@
+partdown 3
+part "Lamp shade" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e4702f"
+  made by spin then coat
+
+  // 등갓.
+  sketch ring1 on xy(-20 mm) { outline = polygon([[200 mm, 0 mm], [161.8 mm, 117.56 mm], [61.8 mm, 190.21 mm], [-61.8 mm, 190.21 mm], [-161.8 mm, 117.56 mm], [-200 mm, 0 mm], [-161.8 mm, -117.56 mm], [-61.8 mm, -190.21 mm], [61.8 mm, -190.21 mm], [161.8 mm, -117.56 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[100 mm, 0 mm], [80.9 mm, 58.78 mm], [30.9 mm, 95.11 mm], [-30.9 mm, 95.11 mm], [-80.9 mm, 58.78 mm], [-100 mm, 0 mm], [-80.9 mm, -58.78 mm], [-30.9 mm, -95.11 mm], [30.9 mm, -95.11 mm], [80.9 mm, -58.78 mm]]) }
+  sketch ring3 on xy(150 mm) { outline = polygon([[40 mm, 0 mm], [32.36 mm, 23.51 mm], [12.36 mm, 38.04 mm], [-12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-40 mm, 0 mm], [-32.36 mm, -23.51 mm], [-12.36 mm, -38.04 mm], [12.36 mm, -38.04 mm], [32.36 mm, -23.51 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

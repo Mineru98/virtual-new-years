@@ -1,0 +1,14 @@
+partdown 3
+part "Painted eye" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f4ead6"
+  made by saw then "planing"
+
+  // 뱃머리에 그린 눈: 흰 동그라미와 검은 점.
+  sketch plan1 on yz(-1320 mm) { outline = polygon([[-5350 mm, 920 mm], [-5396.79 mm, 1048.56 mm], [-5515.27 mm, 1116.96 mm], [-5650 mm, 1093.21 mm], [-5737.94 mm, 988.4 mm], [-5737.94 mm, 851.6 mm], [-5650 mm, 746.79 mm], [-5515.27 mm, 723.04 mm], [-5396.79 mm, 791.44 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on yz(1270 mm) { outline = polygon([[-5350 mm, 920 mm], [-5396.79 mm, 1048.56 mm], [-5515.27 mm, 1116.96 mm], [-5650 mm, 1093.21 mm], [-5737.94 mm, 988.4 mm], [-5737.94 mm, 851.6 mm], [-5650 mm, 746.79 mm], [-5515.27 mm, 723.04 mm], [-5396.79 mm, 791.44 mm]]) }
+  block4 = extrude(plan3, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

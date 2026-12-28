@@ -1,0 +1,13 @@
+partdown 3
+part "Bamboo basket" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c79a5c"
+  made by "weaving"
+
+  // 꽃을 담은 대바구니.
+  sketch ring1 on xy(0 mm) { outline = polygon([[150 mm, 0 mm], [75 mm, 129.9 mm], [-75 mm, 129.9 mm], [-150 mm, 0 mm], [-75 mm, -129.9 mm], [75 mm, -129.9 mm]]) }
+  sketch ring2 on xy(240 mm) { outline = polygon([[210 mm, 0 mm], [105 mm, 181.87 mm], [-105 mm, 181.87 mm], [-210 mm, 0 mm], [-105 mm, -181.87 mm], [105 mm, -181.87 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

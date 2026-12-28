@@ -1,0 +1,15 @@
+partdown 3
+part "Lit ice core" {
+  material "Ice" (density: 917 kg/m3)
+  color "#3f9fe6"
+  made by cast
+
+  // 푸른 불빛이 비치는 얼음 속. 벽돌 사이 틈으로 보인다.
+  sketch plan1 on xz(-1750 mm) { whole = polygon([[-5000 mm, -400 mm], [5000 mm, -400 mm], [5000 mm, 5600 mm], [2600 mm, 5600 mm], [2600 mm, 6900 mm], [-2600 mm, 6900 mm], [-2600 mm, 5600 mm], [-5000 mm, 5600 mm]])
+    gaps = polygon([[-1550 mm, -200 mm], [1550 mm, -200 mm], [1550 mm, 2250 mm], [1474.14 mm, 2728.98 mm], [1253.98 mm, 3161.07 mm], [911.07 mm, 3503.98 mm], [478.98 mm, 3724.14 mm], [0 mm, 3800 mm], [-478.98 mm, 3724.14 mm], [-911.07 mm, 3503.98 mm], [-1253.98 mm, 3161.07 mm], [-1474.14 mm, 2728.98 mm], [-1550 mm, 2250 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 3500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

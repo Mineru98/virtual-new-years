@@ -1,0 +1,12 @@
+partdown 3
+part "Dormer roof" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#5f9a83"
+  made by "roofing"
+
+  // Dormer roof
+  sketch plan1 on xz(-2600 mm) { outline = polygon([[-860 mm, 1480 mm], [860 mm, 1480 mm], [0 mm, 2720 mm]]) }
+  block2 = extrude(plan1, 2600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

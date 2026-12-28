@@ -1,0 +1,68 @@
+partdown 3
+part "Shelter posts" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7d5a3d"
+  made by saw then grind
+
+  // 지붕 기둥과 들보, 버팀목.
+  sketch plan1 on xy(530 mm) { outline = rect(140 mm, 140 mm, center: [-2900 mm, -350 mm]) }
+  block2 = extrude(plan1, 2270 mm)
+  sketch plan3 on xy(550 mm) { outline = rect(200 mm, 200 mm, center: [-2900 mm, -350 mm]) }
+  block4 = extrude(plan3, 140 mm)
+  sketch plan5 on xy(530 mm) { outline = rect(140 mm, 140 mm, center: [-2900 mm, 1180 mm]) }
+  block6 = extrude(plan5, 2270 mm)
+  sketch plan7 on xy(550 mm) { outline = rect(200 mm, 200 mm, center: [-2900 mm, 1180 mm]) }
+  block8 = extrude(plan7, 140 mm)
+  sketch plan9 on xy(2720 mm) { outline = rect(100 mm, 2150 mm, center: [-2900 mm, 325 mm]) }
+  block10 = extrude(plan9, 120 mm)
+  sketch plan11 on xy(530 mm) { outline = rect(140 mm, 140 mm, center: [0 mm, -350 mm]) }
+  block12 = extrude(plan11, 2270 mm)
+  sketch plan13 on xy(550 mm) { outline = rect(200 mm, 200 mm, center: [0 mm, -350 mm]) }
+  block14 = extrude(plan13, 140 mm)
+  sketch plan15 on xy(530 mm) { outline = rect(140 mm, 140 mm, center: [0 mm, 1180 mm]) }
+  block16 = extrude(plan15, 2270 mm)
+  sketch plan17 on xy(550 mm) { outline = rect(200 mm, 200 mm, center: [0 mm, 1180 mm]) }
+  block18 = extrude(plan17, 140 mm)
+  sketch plan19 on xy(2720 mm) { outline = rect(100 mm, 2150 mm, center: [0 mm, 325 mm]) }
+  block20 = extrude(plan19, 120 mm)
+  sketch plan21 on xy(530 mm) { outline = rect(140 mm, 140 mm, center: [2900 mm, -350 mm]) }
+  block22 = extrude(plan21, 2270 mm)
+  sketch plan23 on xy(550 mm) { outline = rect(200 mm, 200 mm, center: [2900 mm, -350 mm]) }
+  block24 = extrude(plan23, 140 mm)
+  sketch plan25 on xy(530 mm) { outline = rect(140 mm, 140 mm, center: [2900 mm, 1180 mm]) }
+  block26 = extrude(plan25, 2270 mm)
+  sketch plan27 on xy(550 mm) { outline = rect(200 mm, 200 mm, center: [2900 mm, 1180 mm]) }
+  block28 = extrude(plan27, 140 mm)
+  sketch plan29 on xy(2720 mm) { outline = rect(100 mm, 2150 mm, center: [2900 mm, 325 mm]) }
+  block30 = extrude(plan29, 120 mm)
+  sketch plan31 on xy(2820 mm) { outline = rect(6800 mm, 120 mm, center: [0 mm, -350 mm]) }
+  block32 = extrude(plan31, 140 mm)
+  frame start33 = place(origin: [-2850 mm, -350 mm, 2350 mm], z: [0.6915714991, 0, 0.7223080102], x: [0.7223080102, 0, -0.6915714991])
+  sketch cross34 on start33 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run35 = extrude(cross34, 650.69 mm)
+  frame start36 = place(origin: [-50 mm, -350 mm, 2350 mm], z: [-0.6915714991, 0, 0.7223080102], x: [0.7223080102, -0, 0.6915714991])
+  sketch cross37 on start36 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run38 = extrude(cross37, 650.69 mm)
+  frame start39 = place(origin: [50 mm, -350 mm, 2350 mm], z: [0.6915714991, 0, 0.7223080102], x: [0.7223080102, 0, -0.6915714991])
+  sketch cross40 on start39 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run41 = extrude(cross40, 650.69 mm)
+  frame start42 = place(origin: [2850 mm, -350 mm, 2350 mm], z: [-0.6915714991, 0, 0.7223080102], x: [0.7223080102, -0, 0.6915714991])
+  sketch cross43 on start42 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run44 = extrude(cross43, 650.69 mm)
+  sketch plan45 on xy(2820 mm) { outline = rect(6800 mm, 120 mm, center: [0 mm, 1180 mm]) }
+  block46 = extrude(plan45, 140 mm)
+  frame start47 = place(origin: [-2850 mm, 1180 mm, 2350 mm], z: [0.6915714991, 0, 0.7223080102], x: [0.7223080102, 0, -0.6915714991])
+  sketch cross48 on start47 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run49 = extrude(cross48, 650.69 mm)
+  frame start50 = place(origin: [-50 mm, 1180 mm, 2350 mm], z: [-0.6915714991, 0, 0.7223080102], x: [0.7223080102, -0, 0.6915714991])
+  sketch cross51 on start50 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run52 = extrude(cross51, 650.69 mm)
+  frame start53 = place(origin: [50 mm, 1180 mm, 2350 mm], z: [0.6915714991, 0, 0.7223080102], x: [0.7223080102, 0, -0.6915714991])
+  sketch cross54 on start53 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run55 = extrude(cross54, 650.69 mm)
+  frame start56 = place(origin: [2850 mm, 1180 mm, 2350 mm], z: [-0.6915714991, 0, 0.7223080102], x: [0.7223080102, -0, 0.6915714991])
+  sketch cross57 on start56 { outline = polygon([[-35 mm, -35 mm], [35 mm, -35 mm], [35 mm, 35 mm], [-35 mm, 35 mm]]) }
+  run58 = extrude(cross57, 650.69 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

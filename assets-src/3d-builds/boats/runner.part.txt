@@ -1,0 +1,16 @@
+partdown 3
+part "Sled runners" {
+  material "Ash" (density: 680 kg/m3)
+  color "#a87648"
+  made by "steam bending"
+
+  // 앞이 둥글게 말려 올라간 나무 날 둘.
+  frame start1 = place(origin: [-250 mm, 780 mm, 30 mm], z: [0, -1, 0], x: [0, 0, -1])
+  sketch cross2 on start1 { outline = polygon([[-20 mm, -20 mm], [20 mm, -20 mm], [20 mm, 20 mm], [-20 mm, 20 mm]]) }
+  run3 = sweep(cross2, along: [[-250 mm, 780 mm, 30 mm], [-250 mm, -450 mm, 30 mm], [-250 mm, -660 mm, 70 mm], [-250 mm, -800 mm, 190 mm], [-250 mm, -830 mm, 320 mm], [-250 mm, -750 mm, 400 mm], [-250 mm, -660 mm, 380 mm]], bend: 0)
+  frame start4 = place(origin: [250 mm, 780 mm, 30 mm], z: [0, -1, 0], x: [0, 0, -1])
+  sketch cross5 on start4 { outline = polygon([[-20 mm, -20 mm], [20 mm, -20 mm], [20 mm, 20 mm], [-20 mm, 20 mm]]) }
+  run6 = sweep(cross5, along: [[250 mm, 780 mm, 30 mm], [250 mm, -450 mm, 30 mm], [250 mm, -660 mm, 70 mm], [250 mm, -800 mm, 190 mm], [250 mm, -830 mm, 320 mm], [250 mm, -750 mm, 400 mm], [250 mm, -660 mm, 380 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

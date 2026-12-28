@@ -1,0 +1,18 @@
+partdown 3
+part "Clock tower" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#d3c6ae"
+  made by carve
+
+  // 가운데 시계탑.
+  sketch plan1 on xy(11550 mm) { outline = rect(2700 mm, 2700 mm, center: [0 mm, -1450 mm]) }
+  block2 = extrude(plan1, 1650 mm)
+  sketch plan3 on xy(11500 mm) { outline = rect(3100 mm, 3100 mm, center: [0 mm, -1450 mm]) }
+  block4 = extrude(plan3, 250 mm)
+  sketch plan5 on xy(13100 mm) { outline = rect(3160 mm, 3160 mm, center: [0 mm, -1450 mm]) }
+  block6 = extrude(plan5, 220 mm)
+  sketch plan7 on xy(11350 mm) { outline = rect(4500 mm, 4500 mm, center: [0 mm, -1200 mm]) }
+  block8 = extrude(plan7, 210 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

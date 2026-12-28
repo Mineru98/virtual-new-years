@@ -1,0 +1,21 @@
+partdown 3
+part "White trim and door" {
+  material "Pine" (density: 520 kg/m3)
+  color "#fbf8f0"
+  made by saw
+
+  // 흰 모서리 판, 박공 테, 문틀.
+  sketch plan1 on xy(200 mm) { outline = rect(80 mm, 80 mm, center: [-980 mm, -1040 mm]) }
+  block2 = extrude(plan1, 1980 mm)
+  sketch plan3 on xy(200 mm) { outline = rect(80 mm, 80 mm, center: [980 mm, -1040 mm]) }
+  block4 = extrude(plan3, 1980 mm)
+  sketch plan5 on xz(1050 mm) { outline = polygon([[-1220 mm, 2020 mm], [-1100 mm, 1950 mm], [0 mm, 2840 mm], [1100 mm, 1950 mm], [1220 mm, 2020 mm], [0 mm, 3020 mm]]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xz(1040 mm) { whole = polygon([[-510 mm, 250 mm], [510 mm, 250 mm], [510 mm, 2050 mm], [-510 mm, 2050 mm]])
+    gaps = polygon([[-410 mm, 200 mm], [410 mm, 200 mm], [410 mm, 1950 mm], [-410 mm, 1950 mm]])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

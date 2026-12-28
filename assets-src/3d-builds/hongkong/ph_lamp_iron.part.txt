@@ -1,0 +1,15 @@
+partdown 3
+part "Lamp iron" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2c3134"
+  made by cast
+
+  // 등의 쇠.
+  sketch ring1 on xy(2490 mm) { outline = polygon([[130 mm, 0 mm], [65 mm, 112.58 mm], [-65 mm, 112.58 mm], [-130 mm, 0 mm], [-65 mm, -112.58 mm], [65 mm, -112.58 mm]]) }
+  sketch ring2 on xy(2620 mm) { outline = polygon([[20 mm, 0 mm], [10 mm, 17.32 mm], [-10 mm, 17.32 mm], [-20 mm, 0 mm], [-10 mm, -17.32 mm], [10 mm, -17.32 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(2600 mm) { outline = rect(20 mm, 20 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 240 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

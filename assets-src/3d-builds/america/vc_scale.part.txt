@@ -1,0 +1,12 @@
+partdown 3
+part "Fish-scale gable" {
+  material "Pine" (density: 520 kg/m3)
+  color "#c98a78"
+  made by cut
+
+  // 박공의 물고기 비늘 널.
+  sketch plan1 on xz(2400 mm) { outline = polygon([[-2280 mm, 6620 mm], [2280 mm, 6620 mm], [0 mm, 8800 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

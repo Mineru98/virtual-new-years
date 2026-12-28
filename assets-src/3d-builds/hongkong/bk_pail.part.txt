@@ -1,0 +1,13 @@
+partdown 3
+part "Flower pail" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ced0"
+  made by stamp
+
+  // 꽃을 담은 양철통.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  sketch ring2 on xy(240 mm) { outline = polygon([[135 mm, 0 mm], [95.46 mm, 95.46 mm], [0 mm, 135 mm], [-95.46 mm, 95.46 mm], [-135 mm, 0 mm], [-95.46 mm, -95.46 mm], [-0 mm, -135 mm], [95.46 mm, -95.46 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

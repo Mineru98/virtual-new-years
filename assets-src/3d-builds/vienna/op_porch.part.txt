@@ -1,0 +1,16 @@
+partdown 3
+part "Porch floor and steps" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cbbfa8"
+  made by carve
+
+  // 회랑 바닥(높이 0.45)과 앞 계단 세 단.
+  sketch plan1 on xy(-400 mm) { outline = rect(14000 mm, 1550 mm, center: [0 mm, -2275 mm]) }
+  block2 = extrude(plan1, 850 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(14640 mm, 1910 mm, center: [0 mm, -2455 mm]) }
+  block4 = extrude(plan3, 700 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(15280 mm, 2270 mm, center: [0 mm, -2635 mm]) }
+  block6 = extrude(plan5, 550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

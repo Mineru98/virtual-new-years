@@ -1,0 +1,25 @@
+partdown 3
+part "Stone bands" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#eee6d6"
+  made by carve
+
+  // 흰 돌 띠와 처마.
+  sketch plan1 on xy(3300 mm) { outline = rect(8760 mm, 5660 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on xy(6620 mm) { outline = rect(8720 mm, 5620 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 140 mm)
+  sketch ring5 on xy(9600 mm) { outline = rect(8640 mm, 5540 mm, center: [0 mm, 0 mm]) }
+  sketch ring6 on xy(9640 mm) { outline = rect(8800 mm, 5700 mm, center: [0 mm, 0 mm]) }
+  sketch ring7 on xy(9860 mm) { outline = rect(9240 mm, 6140 mm, center: [0 mm, 0 mm]) }
+  sketch ring8 on xy(9960 mm) { outline = rect(9240 mm, 6140 mm, center: [0 mm, 0 mm]) }
+  band9 = loft([ring5, ring6])
+  band10 = loft([ring6, ring7])
+  band11 = loft([ring7, ring8])
+  sketch plan12 on xy(420 mm) { outline = rect(520 mm, 260 mm, center: [-4080 mm, -2680 mm]) }
+  block13 = extrude(plan12, 9200 mm)
+  sketch plan14 on xy(420 mm) { outline = rect(520 mm, 260 mm, center: [4080 mm, -2680 mm]) }
+  block15 = extrude(plan14, 9200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

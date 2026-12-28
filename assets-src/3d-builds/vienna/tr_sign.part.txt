@@ -1,0 +1,12 @@
+partdown 3
+part "Blank route sign" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe6b4"
+  made by cast
+
+  // 글자 없는 행선지 판.
+  sketch plan1 on xy(30 mm) { outline = rect(1000 mm, 50 mm, center: [0 mm, -25 mm]) }
+  block2 = extrude(plan1, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

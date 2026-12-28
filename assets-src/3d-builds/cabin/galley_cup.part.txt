@@ -1,0 +1,19 @@
+partdown 3
+part "Cups" {
+  material "Paper" (density: 700 kg/m3)
+  color "#f4f0e6"
+  made by fold
+
+  // 컵 묶음.
+  sketch ring1 on xy(955 mm) { outline = polygon([[-770 mm, 3660 mm], [-778.79 mm, 3681.21 mm], [-800 mm, 3690 mm], [-821.21 mm, 3681.21 mm], [-830 mm, 3660 mm], [-821.21 mm, 3638.79 mm], [-800 mm, 3630 mm], [-778.79 mm, 3638.79 mm]]) }
+  sketch ring2 on xy(1115 mm) { outline = polygon([[-760 mm, 3660 mm], [-771.72 mm, 3688.28 mm], [-800 mm, 3700 mm], [-828.28 mm, 3688.28 mm], [-840 mm, 3660 mm], [-828.28 mm, 3631.72 mm], [-800 mm, 3620 mm], [-771.72 mm, 3631.72 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(955 mm) { outline = polygon([[-670 mm, 3740 mm], [-678.79 mm, 3761.21 mm], [-700 mm, 3770 mm], [-721.21 mm, 3761.21 mm], [-730 mm, 3740 mm], [-721.21 mm, 3718.79 mm], [-700 mm, 3710 mm], [-678.79 mm, 3718.79 mm]]) }
+  sketch ring5 on xy(1065 mm) { outline = polygon([[-660 mm, 3740 mm], [-671.72 mm, 3768.28 mm], [-700 mm, 3780 mm], [-728.28 mm, 3768.28 mm], [-740 mm, 3740 mm], [-728.28 mm, 3711.72 mm], [-700 mm, 3700 mm], [-671.72 mm, 3711.72 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(955 mm) { outline = polygon([[-770 mm, 3820 mm], [-778.79 mm, 3841.21 mm], [-800 mm, 3850 mm], [-821.21 mm, 3841.21 mm], [-830 mm, 3820 mm], [-821.21 mm, 3798.79 mm], [-800 mm, 3790 mm], [-778.79 mm, 3798.79 mm]]) }
+  sketch ring8 on xy(1155 mm) { outline = polygon([[-760 mm, 3820 mm], [-771.72 mm, 3848.28 mm], [-800 mm, 3860 mm], [-828.28 mm, 3848.28 mm], [-840 mm, 3820 mm], [-828.28 mm, 3791.72 mm], [-800 mm, 3780 mm], [-771.72 mm, 3791.72 mm]]) }
+  band9 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Leaves" {
+  material "Leaves" (density: 200 kg/m3)
+  color "#3f6b3c"
+  made by "growing"
+
+  // 동백 잎.
+  sketch ring1 on xy(1030 mm) { outline = polygon([[845 mm, -110 mm], [835 mm, -92.68 mm], [815 mm, -92.68 mm], [805 mm, -110 mm], [815 mm, -127.32 mm], [835 mm, -127.32 mm]]) }
+  sketch ring2 on xy(1070 mm) { outline = polygon([[885 mm, -110 mm], [855 mm, -58.04 mm], [795 mm, -58.04 mm], [765 mm, -110 mm], [795 mm, -161.96 mm], [855 mm, -161.96 mm]]) }
+  sketch ring3 on xy(1120 mm) { outline = polygon([[855 mm, -110 mm], [840 mm, -84.02 mm], [810 mm, -84.02 mm], [795 mm, -110 mm], [810 mm, -135.98 mm], [840 mm, -135.98 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Driver desk" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#4e8f8b"
+  made by bend then coat
+
+  // 운전대와 둥근 손잡이.
+  sketch plan1 on yz(-1200 mm) { outline = polygon([[-4860 mm, 700 mm], [-4860 mm, 1520 mm], [-4550 mm, 1440 mm], [-4500 mm, 1360 mm], [-4550 mm, 700 mm]]) }
+  block2 = extrude(plan1, 2400 mm)
+  sketch ring3 on xy(1440 mm) { outline = polygon([[600 mm, -4620 mm], [581.17 mm, -4580.91 mm], [538.87 mm, -4571.25 mm], [504.95 mm, -4598.31 mm], [504.95 mm, -4641.69 mm], [538.87 mm, -4668.75 mm], [581.17 mm, -4659.09 mm]]) }
+  sketch ring4 on xy(1550 mm) { outline = polygon([[595 mm, -4620 mm], [578.06 mm, -4584.82 mm], [539.99 mm, -4576.13 mm], [509.46 mm, -4600.48 mm], [509.46 mm, -4639.52 mm], [539.99 mm, -4663.87 mm], [578.06 mm, -4655.18 mm]]) }
+  sketch ring5 on xy(1580 mm) { outline = polygon([[610 mm, -4620 mm], [587.41 mm, -4573.09 mm], [536.65 mm, -4561.5 mm], [495.94 mm, -4593.97 mm], [495.94 mm, -4646.03 mm], [536.65 mm, -4678.5 mm], [587.41 mm, -4666.91 mm]]) }
+  band6 = loft([ring3, ring4])
+  band7 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Cabin door" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 선실 앞 가운데의 나무 문. 닫혀 있다.
+  sketch plan1 on xy(1920 mm) { outline = rect(540 mm, 100 mm, center: [-280 mm, -1500 mm]) }
+  block2 = extrude(plan1, 2030 mm)
+  edge3 = chamfer(edges(block2.front), 12 mm)
+  sketch plan4 on xy(1920 mm) { outline = rect(540 mm, 100 mm, center: [280 mm, -1500 mm]) }
+  block5 = extrude(plan4, 2030 mm)
+  edge6 = chamfer(edges(block5.front), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

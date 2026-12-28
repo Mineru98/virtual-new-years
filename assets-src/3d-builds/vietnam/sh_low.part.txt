@@ -1,0 +1,15 @@
+partdown 3
+part "Window shutter" {
+  material "Pine" (density: 520 kg/m3)
+  color "#3f7f78"
+  made by saw then "planing"
+
+  // 푸른 덧문: 틀 안에 가로 살이 있다. 경첩 쪽이 원점.
+  sketch plan1 on xz(0 mm) { whole = rect(370 mm, 1150 mm, center: [185 mm, 575 mm])
+    gaps = rect(250 mm, 1010 mm, center: [185 mm, 575 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

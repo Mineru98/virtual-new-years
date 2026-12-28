@@ -1,0 +1,14 @@
+partdown 3
+part "Sign ropes" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#d9c08a"
+  made by cut
+
+  // 간판을 매단 줄.
+  sketch plan1 on xy(2360 mm) { outline = rect(20 mm, 20 mm, center: [-600 mm, -1240 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  sketch plan3 on xy(2360 mm) { outline = rect(20 mm, 20 mm, center: [600 mm, -1240 mm]) }
+  block4 = extrude(plan3, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

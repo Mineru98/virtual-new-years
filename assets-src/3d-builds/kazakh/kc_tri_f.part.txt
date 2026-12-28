@@ -1,0 +1,20 @@
+partdown 3
+part "Gable window frame" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6f4527"
+  made by saw
+
+  // Gable window frame
+  sketch plan1 on xz(2300 mm) { whole = polygon([[-620 mm, 5130 mm], [-2660 mm, 3860 mm], [-620 mm, 3860 mm]])
+    gaps = polygon([[-750 mm, 4950 mm], [-2350 mm, 3950 mm], [-750 mm, 3950 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xz(2300 mm) { whole = polygon([[620 mm, 3860 mm], [2660 mm, 3860 mm], [620 mm, 5130 mm]])
+    gaps = polygon([[750 mm, 3950 mm], [2350 mm, 3950 mm], [750 mm, 4950 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

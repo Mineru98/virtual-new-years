@@ -1,0 +1,18 @@
+partdown 3
+part "Brass case frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a052"
+  made by saw then braze
+
+  // 유리 상자의 놋쇠 테. 유리는 비워 두었으니 게임에서 얇게 그려도 된다.
+  sketch plan1 on xy(875 mm) { outline = rect(22 mm, 22 mm, center: [-315 mm, -315 mm]) }
+  block2 = extrude(plan1, 825 mm)
+  sketch plan3 on xy(875 mm) { outline = rect(22 mm, 22 mm, center: [-315 mm, 315 mm]) }
+  block4 = extrude(plan3, 825 mm)
+  sketch plan5 on xy(875 mm) { outline = rect(22 mm, 22 mm, center: [315 mm, -315 mm]) }
+  block6 = extrude(plan5, 825 mm)
+  sketch plan7 on xy(875 mm) { outline = rect(22 mm, 22 mm, center: [315 mm, 315 mm]) }
+  block8 = extrude(plan7, 825 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

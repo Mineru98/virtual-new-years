@@ -1,0 +1,13 @@
+partdown 3
+part "Landing" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#b9ad9c"
+  made by carve
+
+  // 땅 쪽 끝의 돌 받침.
+  sketch plan1 on xy(-500 mm) { outline = rect(700 mm, 2720 mm, center: [9100 mm, 0 mm]) }
+  block2 = extrude(plan1, 930 mm)
+  edge3 = chamfer(edges(block2.top), 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Chest bands" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Chest bands
+  sketch plan1 on xy(70 mm) { outline = rect(80 mm, 15 mm, center: [-600 mm, 2042.5 mm]) }
+  block2 = extrude(plan1, 540 mm)
+  sketch plan3 on xy(70 mm) { outline = rect(80 mm, 15 mm, center: [0 mm, 2042.5 mm]) }
+  block4 = extrude(plan3, 540 mm)
+  sketch plan5 on xy(70 mm) { outline = rect(80 mm, 15 mm, center: [600 mm, 2042.5 mm]) }
+  block6 = extrude(plan5, 540 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

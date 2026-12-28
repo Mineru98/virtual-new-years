@@ -1,0 +1,23 @@
+partdown 3
+part "White trim" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f3ecdf"
+  made by cast
+
+  // 흰 띠와 박공 테, 모서리 기둥.
+  sketch plan1 on xy(6220 mm) { outline = rect(6040 mm, 5020 mm, center: [0 mm, 90 mm]) }
+  block2 = extrude(plan1, 240 mm)
+  sketch plan3 on xy(3050 mm) { outline = rect(5960 mm, 180 mm, center: [0 mm, -2290 mm]) }
+  block4 = extrude(plan3, 170 mm)
+  sketch plan5 on xz(2120 mm) { whole = polygon([[-3030.5 mm, 6300 mm], [3030.5 mm, 6300 mm], [3030.5 mm, 6850 mm], [2560.25 mm, 6950 mm], [2299 mm, 7450 mm], [1828.75 mm, 7850 mm], [1410.75 mm, 7950 mm], [1337.6 mm, 8550 mm], [888.25 mm, 9050 mm], [0 mm, 9450 mm], [-888.25 mm, 9050 mm], [-1337.6 mm, 8550 mm], [-1410.75 mm, 7950 mm], [-1828.75 mm, 7850 mm], [-2299 mm, 7450 mm], [-2560.25 mm, 6950 mm], [-3030.5 mm, 6850 mm]])
+    gaps = polygon([[-2755 mm, 6296 mm], [2755 mm, 6296 mm], [2755 mm, 6728 mm], [2327.5 mm, 6824 mm], [2090 mm, 7304 mm], [1662.5 mm, 7688 mm], [1282.5 mm, 7784 mm], [1216 mm, 8360 mm], [807.5 mm, 8840 mm], [0 mm, 9224 mm], [-807.5 mm, 8840 mm], [-1216 mm, 8360 mm], [-1282.5 mm, 7784 mm], [-1662.5 mm, 7688 mm], [-2090 mm, 7304 mm], [-2327.5 mm, 6824 mm], [-2755 mm, 6728 mm]])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 360 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(410 mm, 170 mm, center: [-2755 mm, -2285 mm]) }
+  block8 = extrude(plan7, 6700 mm)
+  sketch plan9 on xy(-400 mm) { outline = rect(410 mm, 170 mm, center: [2755 mm, -2285 mm]) }
+  block10 = extrude(plan9, 6700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

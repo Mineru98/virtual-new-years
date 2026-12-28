@@ -1,0 +1,14 @@
+partdown 3
+part "Tower body" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#9a8a70"
+  made by carve
+
+  // 검게 그을린 사암 탑. 앞뒤로 뾰족 아치 문길이 뚫려 있다.
+  sketch plan1 on xy(-500 mm) { outline = rect(7400 mm, 5800 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 13500 mm)
+  sketch gate_plan on xz(4000 mm) { outline = polygon([[-1850 mm, -0 mm], [1850 mm, -0 mm], [1850 mm, 2095.8 mm], [1723.93 mm, 3053.43 mm], [1354.29 mm, 3945.8 mm], [766.3 mm, 4712.1 mm], [0 mm, 5300.09 mm], [-766.3 mm, 4712.1 mm], [-1354.29 mm, 3945.8 mm], [-1723.93 mm, 3053.43 mm], [-1850 mm, 2095.8 mm]]) }
+  gateway = cut(gate_plan, depth: 8000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

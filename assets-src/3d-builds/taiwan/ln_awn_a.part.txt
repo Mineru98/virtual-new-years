@@ -1,0 +1,20 @@
+partdown 3
+part "Shop awning" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#2f8f7c"
+  made by cut then sew
+
+  // 가게 앞 줄무늬 차양.
+  sketch plan1 on yz(-2200 mm) { outline = polygon([[-1750 mm, 2620 mm], [-2700 mm, 2200 mm], [-2700 mm, 2020 mm], [-2712 mm, 2020 mm], [-2712 mm, 2215 mm], [-1750 mm, 2640 mm]]) }
+  block2 = extrude(plan1, 488.89 mm)
+  sketch plan3 on yz(-1222.22 mm) { outline = polygon([[-1750 mm, 2620 mm], [-2700 mm, 2200 mm], [-2700 mm, 2020 mm], [-2712 mm, 2020 mm], [-2712 mm, 2215 mm], [-1750 mm, 2640 mm]]) }
+  block4 = extrude(plan3, 488.89 mm)
+  sketch plan5 on yz(-244.44 mm) { outline = polygon([[-1750 mm, 2620 mm], [-2700 mm, 2200 mm], [-2700 mm, 2020 mm], [-2712 mm, 2020 mm], [-2712 mm, 2215 mm], [-1750 mm, 2640 mm]]) }
+  block6 = extrude(plan5, 488.89 mm)
+  sketch plan7 on yz(733.33 mm) { outline = polygon([[-1750 mm, 2620 mm], [-2700 mm, 2200 mm], [-2700 mm, 2020 mm], [-2712 mm, 2020 mm], [-2712 mm, 2215 mm], [-1750 mm, 2640 mm]]) }
+  block8 = extrude(plan7, 488.89 mm)
+  sketch plan9 on yz(1711.11 mm) { outline = polygon([[-1750 mm, 2620 mm], [-2700 mm, 2200 mm], [-2700 mm, 2020 mm], [-2712 mm, 2020 mm], [-2712 mm, 2215 mm], [-1750 mm, 2640 mm]]) }
+  block10 = extrude(plan9, 488.89 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

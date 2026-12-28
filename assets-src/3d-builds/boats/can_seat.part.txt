@@ -1,0 +1,18 @@
+partdown 3
+part "Canoe seats" {
+  material "Ash" (density: 680 kg/m3)
+  color "#c08a55"
+  made by saw then grind
+
+  // 앞뒤 두 자리와 가로대: 앉는 높이 0.24.
+  sketch plan1 on xy(215 mm) { outline = rect(710 mm, 300 mm, center: [0 mm, -750 mm]) }
+  block2 = extrude(plan1, 25 mm)
+  sketch plan3 on xy(215 mm) { outline = rect(710 mm, 300 mm, center: [0 mm, 750 mm]) }
+  block4 = extrude(plan3, 25 mm)
+  sketch plan5 on xy(340 mm) { outline = rect(900 mm, 60 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 35 mm)
+  sketch plan7 on xy(-115 mm) { outline = polygon([[-120 mm, -1300 mm], [120 mm, -1300 mm], [270 mm, 0 mm], [120 mm, 1300 mm], [-120 mm, 1300 mm], [-270 mm, 0 mm]]) }
+  block8 = extrude(plan7, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

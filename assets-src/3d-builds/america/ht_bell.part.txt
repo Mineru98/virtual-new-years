@@ -1,0 +1,23 @@
+partdown 3
+part "Bell" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 지붕 앞의 종.
+  sketch ring1 on xy(2520 mm) { outline = polygon([[100 mm, -2620 mm], [70.71 mm, -2549.29 mm], [0 mm, -2520 mm], [-70.71 mm, -2549.29 mm], [-100 mm, -2620 mm], [-70.71 mm, -2690.71 mm], [-0 mm, -2720 mm], [70.71 mm, -2690.71 mm]]) }
+  sketch ring2 on xy(2580 mm) { outline = polygon([[75 mm, -2620 mm], [53.03 mm, -2566.97 mm], [0 mm, -2545 mm], [-53.03 mm, -2566.97 mm], [-75 mm, -2620 mm], [-53.03 mm, -2673.03 mm], [-0 mm, -2695 mm], [53.03 mm, -2673.03 mm]]) }
+  sketch ring3 on xy(2680 mm) { outline = polygon([[55 mm, -2620 mm], [38.89 mm, -2581.11 mm], [0 mm, -2565 mm], [-38.89 mm, -2581.11 mm], [-55 mm, -2620 mm], [-38.89 mm, -2658.89 mm], [-0 mm, -2675 mm], [38.89 mm, -2658.89 mm]]) }
+  sketch ring4 on xy(2710 mm) { outline = polygon([[20 mm, -2620 mm], [14.14 mm, -2605.86 mm], [0 mm, -2600 mm], [-14.14 mm, -2605.86 mm], [-20 mm, -2620 mm], [-14.14 mm, -2634.14 mm], [-0 mm, -2640 mm], [14.14 mm, -2634.14 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch plan8 on xy(2700 mm) { outline = rect(260 mm, 30 mm, center: [0 mm, -2620 mm]) }
+  block9 = extrude(plan8, 30 mm)
+  sketch plan10 on xy(2440 mm) { outline = rect(30 mm, 30 mm, center: [-115 mm, -2620 mm]) }
+  block11 = extrude(plan10, 280 mm)
+  sketch plan12 on xy(2440 mm) { outline = rect(30 mm, 30 mm, center: [115 mm, -2620 mm]) }
+  block13 = extrude(plan12, 280 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

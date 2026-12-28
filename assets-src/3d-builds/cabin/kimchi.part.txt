@@ -1,0 +1,16 @@
+partdown 3
+part "Kimchi" {
+  material "Food" (density: 900 kg/m3)
+  color "#c8402a"
+  made by cut
+
+  // 김치.
+  sketch plan1 on xy(12 mm) { outline = rect(26 mm, 38 mm, center: [49 mm, -60 mm]) }
+  block2 = extrude(plan1, 14 mm)
+  edge3 = chamfer(edges(block2.top), 4 mm)
+  sketch plan4 on xy(12 mm) { outline = rect(24 mm, 32 mm, center: [72 mm, -60 mm]) }
+  block5 = extrude(plan4, 10 mm)
+  edge6 = chamfer(edges(block5.top), 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

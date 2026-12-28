@@ -1,0 +1,20 @@
+partdown 3
+part "Jars and boxes" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#d9573f"
+  made by mold
+
+  // 선반의 단지와 상자.
+  sketch plan1 on xy(1590 mm) { outline = rect(180 mm, 160 mm, center: [-1240 mm, -20 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  sketch plan3 on xy(910 mm) { outline = rect(200 mm, 200 mm, center: [-1240 mm, -220 mm]) }
+  block4 = extrude(plan3, 140 mm)
+  sketch plan5 on xy(1590 mm) { outline = rect(180 mm, 160 mm, center: [-190 mm, -20 mm]) }
+  block6 = extrude(plan5, 210 mm)
+  sketch plan7 on xy(910 mm) { outline = rect(200 mm, 200 mm, center: [-190 mm, -220 mm]) }
+  block8 = extrude(plan7, 140 mm)
+  sketch plan9 on xy(1590 mm) { outline = rect(180 mm, 160 mm, center: [860 mm, -20 mm]) }
+  block10 = extrude(plan9, 260 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

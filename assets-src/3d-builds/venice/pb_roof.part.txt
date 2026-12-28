@@ -1,0 +1,15 @@
+partdown 3
+part "Tile roof" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b5614a"
+  made by mold then "firing"
+
+  // 낮은 모임지붕.
+  sketch ring1 on xy(9960 mm) { outline = rect(9360 mm, 6260 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(10040 mm) { outline = rect(9360 mm, 6260 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(11200 mm) { outline = rect(3400 mm, 80 mm, center: [0 mm, 0 mm]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

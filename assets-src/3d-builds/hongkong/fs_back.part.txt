@@ -1,0 +1,12 @@
+partdown 3
+part "Golden back cloth" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#efcf92"
+  made by sew
+
+  // 뒤를 막은 금빛 천.
+  sketch plan1 on xy(100 mm) { outline = polygon([[-1600 mm, 740 mm], [-1280 mm, 770 mm], [-960 mm, 740 mm], [-640 mm, 770 mm], [-320 mm, 740 mm], [0 mm, 770 mm], [320 mm, 740 mm], [640 mm, 770 mm], [960 mm, 740 mm], [1280 mm, 770 mm], [1600 mm, 740 mm], [1600 mm, 752 mm], [1280 mm, 782 mm], [960 mm, 752 mm], [640 mm, 782 mm], [320 mm, 752 mm], [0 mm, 782 mm], [-320 mm, 752 mm], [-640 mm, 782 mm], [-960 mm, 752 mm], [-1280 mm, 782 mm], [-1600 mm, 752 mm]]) }
+  block2 = extrude(plan1, 2420 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

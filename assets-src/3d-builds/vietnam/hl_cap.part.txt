@@ -1,0 +1,18 @@
+partdown 3
+part "Lantern caps" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5b3a28"
+  made by saw then "planing"
+
+  // 등의 나무 꼭지와 거는 줄.
+  sketch ring1 on xy(-90 mm) { outline = polygon([[72 mm, 0 mm], [50.91 mm, 50.91 mm], [0 mm, 72 mm], [-50.91 mm, 50.91 mm], [-72 mm, 0 mm], [-50.91 mm, -50.91 mm], [-0 mm, -72 mm], [50.91 mm, -50.91 mm]]) }
+  sketch ring2 on xy(-54 mm) { outline = polygon([[43.2 mm, 0 mm], [30.55 mm, 30.55 mm], [0 mm, 43.2 mm], [-30.55 mm, 30.55 mm], [-43.2 mm, 0 mm], [-30.55 mm, -30.55 mm], [-0 mm, -43.2 mm], [30.55 mm, -30.55 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(-421.2 mm) { outline = polygon([[36 mm, 0 mm], [25.46 mm, 25.46 mm], [0 mm, 36 mm], [-25.46 mm, 25.46 mm], [-36 mm, 0 mm], [-25.46 mm, -25.46 mm], [-0 mm, -36 mm], [25.46 mm, -25.46 mm]]) }
+  sketch ring5 on xy(-392.4 mm) { outline = polygon([[50.4 mm, 0 mm], [35.64 mm, 35.64 mm], [0 mm, 50.4 mm], [-35.64 mm, 35.64 mm], [-50.4 mm, 0 mm], [-35.64 mm, -35.64 mm], [-0 mm, -50.4 mm], [35.64 mm, -35.64 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch plan7 on xy(-57.6 mm) { outline = rect(12 mm, 12 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 57.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

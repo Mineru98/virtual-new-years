@@ -1,0 +1,27 @@
+partdown 3
+part "Ski" {
+  material "Ash" (density: 680 kg/m3)
+  color "#e4702f"
+  made by saw then "laminating"
+
+  // 스키 한 짝: 길이 1.62, 폭 0.10. 앞이 들렸다. 원점은 신발 밑.
+  frame fr1 = place(origin: [-18 mm, -900 mm, 115 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [36 mm, 0 mm], [36 mm, -8 mm], [0 mm, -8 mm]]) }
+  frame fr3 = place(origin: [-45 mm, -840 mm, 70 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [90 mm, 0 mm], [90 mm, -10 mm], [0 mm, -10 mm]]) }
+  frame fr5 = place(origin: [-54 mm, -720 mm, 12 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [108 mm, 0 mm], [108 mm, -14 mm], [0 mm, -14 mm]]) }
+  frame fr7 = place(origin: [-43 mm, -50 mm, 0 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [86 mm, 0 mm], [86 mm, -22 mm], [0 mm, -22 mm]]) }
+  frame fr9 = place(origin: [-50 mm, 680 mm, 0 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring10 on fr9 { outline = polygon([[0 mm, 0 mm], [100 mm, 0 mm], [100 mm, -12 mm], [0 mm, -12 mm]]) }
+  frame fr11 = place(origin: [-40 mm, 720 mm, 4 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring12 on fr11 { outline = polygon([[0 mm, 0 mm], [80 mm, 0 mm], [80 mm, -10 mm], [0 mm, -10 mm]]) }
+  band13 = loft([ring2, ring4])
+  band14 = loft([ring4, ring6])
+  band15 = loft([ring6, ring8])
+  band16 = loft([ring8, ring10])
+  band17 = loft([ring10, ring12])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

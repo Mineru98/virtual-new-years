@@ -1,0 +1,13 @@
+partdown 3
+part "Platform paving" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#cfc5b4"
+  made by cut
+
+  // 승강장 바닥 돌.
+  sketch plan1 on xy(490 mm) { outline = rect(12060 mm, 3060 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 60 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

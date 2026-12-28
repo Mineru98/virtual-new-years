@@ -1,0 +1,14 @@
+partdown 3
+part "Pediment field" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#b7a88f"
+  made by carve
+
+  // 박공 안쪽 면과 둥근 장식.
+  sketch plan1 on xz(4775 mm) { outline = polygon([[-1850 mm, 9870 mm], [1850 mm, 9870 mm], [0 mm, 10600 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+  sketch plan3 on xz(4780 mm) { outline = polygon([[220 mm, 10150 mm], [155.56 mm, 10305.56 mm], [0 mm, 10370 mm], [-155.56 mm, 10305.56 mm], [-220 mm, 10150 mm], [-155.56 mm, 9994.44 mm], [-0 mm, 9930 mm], [155.56 mm, 9994.44 mm]]) }
+  block4 = extrude(plan3, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

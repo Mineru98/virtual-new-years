@@ -1,0 +1,15 @@
+partdown 3
+part "Fern tuft" {
+  material "Foam" (density: 60 kg/m3)
+  color "#6f9a4f"
+  made by "growing"
+
+  // 줄기에 붙어 자라는 풀 뭉치.
+  sketch ring1 on xy(0 mm) { outline = polygon([[260 mm, 0 mm], [80.34 mm, 247.27 mm], [-210.34 mm, 152.82 mm], [-210.34 mm, -152.82 mm], [80.34 mm, -247.27 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[420 mm, 0 mm], [129.79 mm, 399.44 mm], [-339.79 mm, 246.87 mm], [-339.79 mm, -246.87 mm], [129.79 mm, -399.44 mm]]) }
+  sketch ring3 on xy(360 mm) { outline = polygon([[80 mm, 0 mm], [24.72 mm, 76.08 mm], [-64.72 mm, 47.02 mm], [-64.72 mm, -47.02 mm], [24.72 mm, -76.08 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

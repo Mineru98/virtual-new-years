@@ -1,0 +1,26 @@
+partdown 3
+part "Light star inlay" {
+  material "Pine" (density: 520 kg/m3)
+  color "#d9ac72"
+  made by saw
+
+  // 별 가운데를 밝은 나무로 나눈 조각.
+  sketch plan1 on xy(-20 mm) { outline = polygon([[659.47 mm, 26.39 mm], [2799.91 mm, 22.4 mm], [959.29 mm, 375.05 mm]]) }
+  block2 = extrude(plan1, 31 mm)
+  sketch plan3 on xy(-20 mm) { outline = polygon([[447.65 mm, 484.98 mm], [1964 mm, 1995.67 mm], [413.12 mm, 943.52 mm]]) }
+  block4 = extrude(plan3, 31 mm)
+  sketch plan5 on xy(-20 mm) { outline = polygon([[-26.39 mm, 659.47 mm], [-22.4 mm, 2799.91 mm], [-375.05 mm, 959.29 mm]]) }
+  block6 = extrude(plan5, 31 mm)
+  sketch plan7 on xy(-20 mm) { outline = polygon([[-484.98 mm, 447.65 mm], [-1995.67 mm, 1964 mm], [-943.52 mm, 413.12 mm]]) }
+  block8 = extrude(plan7, 31 mm)
+  sketch plan9 on xy(-20 mm) { outline = polygon([[-659.47 mm, -26.39 mm], [-2799.91 mm, -22.4 mm], [-959.29 mm, -375.05 mm]]) }
+  block10 = extrude(plan9, 31 mm)
+  sketch plan11 on xy(-20 mm) { outline = polygon([[-447.65 mm, -484.98 mm], [-1964 mm, -1995.67 mm], [-413.12 mm, -943.52 mm]]) }
+  block12 = extrude(plan11, 31 mm)
+  sketch plan13 on xy(-20 mm) { outline = polygon([[26.39 mm, -659.47 mm], [22.4 mm, -2799.91 mm], [375.05 mm, -959.29 mm]]) }
+  block14 = extrude(plan13, 31 mm)
+  sketch plan15 on xy(-20 mm) { outline = polygon([[484.98 mm, -447.65 mm], [1995.67 mm, -1964 mm], [943.52 mm, -413.12 mm]]) }
+  block16 = extrude(plan15, 31 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

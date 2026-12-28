@@ -1,0 +1,18 @@
+partdown 3
+part "Arch stones" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#ece4d4"
+  made by carve
+
+  // 아치를 두른 흰 돌과 난간 아래 띠.
+  sketch plan1 on xz(1500 mm) { outline = polygon([[2750 mm, -300.91 mm], [2456.36 mm, 187.98 mm], [2076.83 mm, 613.67 mm], [1624.7 mm, 961.25 mm], [1115.75 mm, 1218.59 mm], [567.8 mm, 1376.68 mm], [0 mm, 1430 mm], [-567.8 mm, 1376.68 mm], [-1115.75 mm, 1218.59 mm], [-1624.7 mm, 961.25 mm], [-2076.83 mm, 613.67 mm], [-2456.36 mm, 187.98 mm], [-2750 mm, -300.91 mm], [-3107.5 mm, -129.43 mm], [-2775.68 mm, 423.02 mm], [-2346.82 mm, 904.04 mm], [-1835.91 mm, 1296.82 mm], [-1260.8 mm, 1587.61 mm], [-641.62 mm, 1766.25 mm], [0 mm, 1826.5 mm], [641.62 mm, 1766.25 mm], [1260.8 mm, 1587.61 mm], [1835.91 mm, 1296.82 mm], [2346.82 mm, 904.04 mm], [2775.68 mm, 423.02 mm], [3107.5 mm, -129.43 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(-1530 mm) { outline = polygon([[2750 mm, -300.91 mm], [2456.36 mm, 187.98 mm], [2076.83 mm, 613.67 mm], [1624.7 mm, 961.25 mm], [1115.75 mm, 1218.59 mm], [567.8 mm, 1376.68 mm], [0 mm, 1430 mm], [-567.8 mm, 1376.68 mm], [-1115.75 mm, 1218.59 mm], [-1624.7 mm, 961.25 mm], [-2076.83 mm, 613.67 mm], [-2456.36 mm, 187.98 mm], [-2750 mm, -300.91 mm], [-3107.5 mm, -129.43 mm], [-2775.68 mm, 423.02 mm], [-2346.82 mm, 904.04 mm], [-1835.91 mm, 1296.82 mm], [-1260.8 mm, 1587.61 mm], [-641.62 mm, 1766.25 mm], [0 mm, 1826.5 mm], [641.62 mm, 1766.25 mm], [1260.8 mm, 1587.61 mm], [1835.91 mm, 1296.82 mm], [2346.82 mm, 904.04 mm], [2775.68 mm, 423.02 mm], [3107.5 mm, -129.43 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(1280 mm) { outline = polygon([[-4660 mm, -20 mm], [-4660 mm, 100 mm], [-920 mm, 1980 mm], [920 mm, 1980 mm], [4660 mm, 100 mm], [4660 mm, -20 mm], [900 mm, 1860 mm], [-900 mm, 1860 mm]]) }
+  block6 = extrude(plan5, 260 mm)
+  sketch plan7 on xz(-1540 mm) { outline = polygon([[-4660 mm, -20 mm], [-4660 mm, 100 mm], [-920 mm, 1980 mm], [920 mm, 1980 mm], [4660 mm, 100 mm], [4660 mm, -20 mm], [900 mm, 1860 mm], [-900 mm, 1860 mm]]) }
+  block8 = extrude(plan7, 260 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

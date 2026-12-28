@@ -1,0 +1,16 @@
+partdown 3
+part "Pier lamps" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by cut then weld then coat
+
+  // 선착장 등 기둥 둘: 끝이 굽어 바닥을 비춘다.
+  frame start1 = place(origin: [-2380 mm, -10800 mm, 1750 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[38 mm, 0 mm], [19 mm, 32.91 mm], [-19 mm, 32.91 mm], [-38 mm, 0 mm], [-19 mm, -32.91 mm], [19 mm, -32.91 mm]]) }
+  run3 = sweep(cross2, along: [[-2380 mm, -10800 mm, 1750 mm], [-2380 mm, -10800 mm, 3650 mm], [-2260 mm, -10800 mm, 3880 mm], [-2000 mm, -10800 mm, 3960 mm], [-1830 mm, -10800 mm, 3920 mm]], bend: 0)
+  frame start4 = place(origin: [2380 mm, 4960 mm, 1750 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[38 mm, 0 mm], [19 mm, 32.91 mm], [-19 mm, 32.91 mm], [-38 mm, 0 mm], [-19 mm, -32.91 mm], [19 mm, -32.91 mm]]) }
+  run6 = sweep(cross5, along: [[2380 mm, 4960 mm, 1750 mm], [2380 mm, 4960 mm, 3650 mm], [2260 mm, 4960 mm, 3880 mm], [2000 mm, 4960 mm, 3960 mm], [1830 mm, 4960 mm, 3920 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Ear fin" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e8b23a"
+  made by cut
+
+  // 물결 모양 귀 지느러미.
+  sketch plan1 on xz(-12 mm) { outline = polygon([[0 mm, 0 mm], [120 mm, -100 mm], [360 mm, -60 mm], [260 mm, 40 mm], [440 mm, 140 mm], [280 mm, 180 mm], [360 mm, 340 mm], [180 mm, 280 mm], [60 mm, 200 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

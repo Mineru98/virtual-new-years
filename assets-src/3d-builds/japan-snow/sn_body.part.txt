@@ -1,0 +1,43 @@
+partdown 3
+part "Snow sheep body" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#f1f5fa"
+  made by carve
+
+  // 엎드린 커다란 양: 몽글몽글한 털 뭉치.
+  wool = sculpt([
+    ball([0, 0, 1829.0 mm], d: [3186.0 mm, 2478.0 mm, 2242.0 mm]),
+    ball([287.9 mm, 68.4 mm, 2821.4 mm], d: 1065.5 mm, blend: 82.6 mm),
+    ball([-466.1 mm, 169.9 mm, 2775.4 mm], d: 873.2 mm, blend: 82.6 mm),
+    ball([249.0 mm, -468.5 mm, 2729.3 mm], d: 911.0 mm, blend: 82.6 mm),
+    ball([266.7 mm, 554.6 mm, 2684.5 mm], d: 854.3 mm, blend: 82.6 mm),
+    ball([-765.8 mm, -303.3 mm, 2638.5 mm], d: 919.2 mm, blend: 82.6 mm),
+    ball([907.4 mm, -190.0 mm, 2592.5 mm], d: 955.8 mm, blend: 82.6 mm),
+    ball([-538.1 mm, 656.1 mm, 2546.4 mm], d: 1083.2 mm, blend: 82.6 mm),
+    ball([-190.0 mm, -808.3 mm, 2501.6 mm], d: 947.5 mm, blend: 82.6 mm),
+    ball([894.4 mm, 522.7 mm, 2455.6 mm], d: 879.1 mm, blend: 82.6 mm),
+    ball([-1165.8 mm, 82.6 mm, 2409.6 mm], d: 916.9 mm, blend: 82.6 mm),
+    ball([815.4 mm, -690.3 mm, 2364.7 mm], d: 1106.8 mm, blend: 82.6 mm),
+    ball([4.7 mm, 961.7 mm, 2318.7 mm], d: 866.1 mm, blend: 82.6 mm),
+    ball([-870.8 mm, -724.5 mm, 2272.7 mm], d: 1010.1 mm, blend: 82.6 mm),
+    ball([1308.6 mm, 83.8 mm, 2227.8 mm], d: 947.5 mm, blend: 82.6 mm),
+    ball([-1059.6 mm, 628.9 mm, 2181.8 mm], d: 1020.7 mm, blend: 82.6 mm),
+    ball([231.3 mm, -1030.1 mm, 2135.8 mm], d: 936.9 mm, blend: 82.6 mm),
+    ball([744.6 mm, 892.1 mm, 2089.8 mm], d: 1029.0 mm, blend: 82.6 mm),
+    ball([-1348.7 mm, -273.8 mm, 2044.9 mm], d: 978.2 mm, blend: 82.6 mm),
+    ball([1246.1 mm, -502.7 mm, 1998.9 mm], d: 1018.3 mm, blend: 82.6 mm),
+    ball([-480.3 mm, 1024.2 mm, 1952.9 mm], d: 1083.2 mm, blend: 82.6 mm),
+    ball([-548.7 mm, -1010.1 mm, 1908.1 mm], d: 1000.6 mm, blend: 82.6 mm),
+    ball([1294.5 mm, 461.4 mm, 1862.0 mm], d: 886.2 mm, blend: 82.6 mm),
+    ball([-1360.5 mm, 332.8 mm, 1816.0 mm], d: 866.1 mm, blend: 82.6 mm),
+    ball([709.2 mm, -949.9 mm, 1771.2 mm], d: 1095.0 mm, blend: 82.6 mm),
+    ball([310.3 mm, 1065.5 mm, 1725.2 mm], d: 977.0 mm, blend: 82.6 mm),
+    ball([-1158.8 mm, -620.7 mm, 1679.1 mm], d: 900.3 mm, blend: 82.6 mm),
+    ball([1388.9 mm, -142.8 mm, 1633.1 mm], d: 1095.0 mm, blend: 82.6 mm),
+    ball([-889.7 mm, 817.7 mm, 1588.3 mm], d: 999.5 mm, blend: 82.6 mm),
+    ball([-62.5 mm, -1051.4 mm, 1542.3 mm], d: 1038.4 mm, blend: 82.6 mm),
+    ball([955.8 mm, 731.6 mm, 1496.2 mm], d: 1078.5 mm, blend: 82.6 mm)
+  ], blend: 106.2 mm, detail: 88.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

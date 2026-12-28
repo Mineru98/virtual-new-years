@@ -1,0 +1,12 @@
+partdown 3
+part "Red carpet" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#9c2f2a"
+  made by "weaving"
+
+  // 바닥 전체를 덮은 붉은 양탄자. 바닥 높이 0.05.
+  sketch plan1 on xy(-50 mm) { outline = polygon([[0 mm, -2940 mm], [908.51 mm, -2796.11 mm], [1728.09 mm, -2378.51 mm], [2378.51 mm, -1728.09 mm], [2796.11 mm, -908.51 mm], [2940 mm, 0 mm], [2796.11 mm, 908.51 mm], [2378.51 mm, 1728.09 mm], [1728.09 mm, 2378.51 mm], [908.51 mm, 2796.11 mm], [0 mm, 2940 mm], [-908.51 mm, 2796.11 mm], [-1728.09 mm, 2378.51 mm], [-2378.51 mm, 1728.09 mm], [-2796.11 mm, 908.51 mm], [-2940 mm, 0 mm], [-2796.11 mm, -908.51 mm], [-2378.51 mm, -1728.09 mm], [-1728.09 mm, -2378.51 mm], [-908.51 mm, -2796.11 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

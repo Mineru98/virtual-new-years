@@ -1,0 +1,13 @@
+partdown 3
+part "Blank sign" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 글자 없는 간판: 차양 위.
+  sketch plan1 on xy(2810 mm) { outline = rect(3300 mm, 100 mm, center: [0 mm, -5230 mm]) }
+  block2 = extrude(plan1, 520 mm)
+  edge3 = chamfer(edges(block2.front), 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

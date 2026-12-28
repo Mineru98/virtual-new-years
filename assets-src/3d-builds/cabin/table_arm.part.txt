@@ -1,0 +1,14 @@
+partdown 3
+part "Table arms" {
+  material "6061-T6"
+  color "#8d9296"
+  made by machine
+
+  // 식탁 팔.
+  sketch plan1 on yz(-202 mm) { outline = polygon([[-20 mm, -50 mm], [-20 mm, -22 mm], [300 mm, -22 mm], [300 mm, -36 mm], [50 mm, -50 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+  sketch plan3 on yz(178 mm) { outline = polygon([[-20 mm, -50 mm], [-20 mm, -22 mm], [300 mm, -22 mm], [300 mm, -36 mm], [50 mm, -50 mm]]) }
+  block4 = extrude(plan3, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

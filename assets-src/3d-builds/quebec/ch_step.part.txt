@@ -1,0 +1,14 @@
+partdown 3
+part "Entrance steps" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b9b2a4"
+  made by carve
+
+  // Entrance steps
+  sketch plan1 on xy(-400 mm) { outline = rect(4400 mm, 800 mm, center: [0 mm, -6000 mm]) }
+  block2 = extrude(plan1, 700 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(5000 mm, 1150 mm, center: [0 mm, -6175 mm]) }
+  block4 = extrude(plan3, 550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

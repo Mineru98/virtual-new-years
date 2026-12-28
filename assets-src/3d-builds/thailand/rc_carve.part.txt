@@ -1,0 +1,26 @@
+partdown 3
+part "Gilded carving" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e6b045"
+  made by carve then coat
+
+  // 박공벽의 금빛 연꽃과 덩굴 무늬.
+  sketch plan1 on xz(4130 mm) { outline = polygon([[226.8 mm, 5349.23 mm], [94.45 mm, 5482.29 mm], [-93.23 mm, 5482.8 mm], [-226.29 mm, 5350.45 mm], [-226.8 mm, 5162.77 mm], [-94.45 mm, 5029.71 mm], [93.23 mm, 5029.2 mm], [226.29 mm, 5161.55 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xz(4130 mm) { outline = polygon([[-532.14 mm, 5090 mm], [-357.14 mm, 4930 mm], [-182.14 mm, 5090 mm], [-437.14 mm, 5430 mm]]) }
+  block4 = extrude(plan3, 40 mm)
+  sketch plan5 on xz(4130 mm) { outline = polygon([[-860.71 mm, 4967 mm], [-685.71 mm, 4807 mm], [-510.71 mm, 4967 mm], [-765.71 mm, 5247 mm]]) }
+  block6 = extrude(plan5, 40 mm)
+  sketch plan7 on xz(4130 mm) { outline = polygon([[-340 mm, 5563.5 mm], [-100 mm, 5666 mm], [-120 mm, 6158 mm]]) }
+  block8 = extrude(plan7, 40 mm)
+  sketch plan9 on xz(4130 mm) { outline = polygon([[182.14 mm, 5090 mm], [357.14 mm, 4930 mm], [532.14 mm, 5090 mm], [437.14 mm, 5430 mm]]) }
+  block10 = extrude(plan9, 40 mm)
+  sketch plan11 on xz(4130 mm) { outline = polygon([[510.71 mm, 4967 mm], [685.71 mm, 4807 mm], [860.71 mm, 4967 mm], [765.71 mm, 5247 mm]]) }
+  block12 = extrude(plan11, 40 mm)
+  sketch plan13 on xz(4130 mm) { outline = polygon([[100 mm, 5666 mm], [340 mm, 5563.5 mm], [120 mm, 6158 mm]]) }
+  block14 = extrude(plan13, 40 mm)
+  sketch plan15 on xy(4280 mm) { outline = rect(3000 mm, 60 mm, center: [0 mm, -4160 mm]) }
+  block16 = extrude(plan15, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

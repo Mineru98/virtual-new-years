@@ -1,0 +1,15 @@
+partdown 3
+part "Steamer band" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#a87b42"
+  made by bend
+
+  // 찜통을 두른 짙은 띠.
+  sketch plan1 on xy(20 mm) { whole = polygon([[140 mm, 0 mm], [117.78 mm, 75.69 mm], [58.16 mm, 127.35 mm], [-19.92 mm, 138.58 mm], [-91.68 mm, 105.8 mm], [-134.33 mm, 39.44 mm], [-134.33 mm, -39.44 mm], [-91.68 mm, -105.8 mm], [-19.92 mm, -138.58 mm], [58.16 mm, -127.35 mm], [117.78 mm, -75.69 mm]])
+    gaps = polygon([[130 mm, 0 mm], [109.36 mm, 70.28 mm], [54 mm, 118.25 mm], [-18.5 mm, 128.68 mm], [-85.13 mm, 98.25 mm], [-124.73 mm, 36.63 mm], [-124.73 mm, -36.63 mm], [-85.13 mm, -98.25 mm], [-18.5 mm, -128.68 mm], [54 mm, -118.25 mm], [109.36 mm, -70.28 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

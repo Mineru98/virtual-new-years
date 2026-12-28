@@ -1,0 +1,13 @@
+partdown 3
+part "Ridge bundle" {
+  material "Palm leaf" (density: 200 kg/m3)
+  color "#8f7046"
+  made by "tying"
+
+  // 용마루를 묶은 잎 다발.
+  frame start1 = place(origin: [-1000 mm, -100 mm, 4740 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[130 mm, 0 mm], [65 mm, 112.58 mm], [-65 mm, 112.58 mm], [-130 mm, 0 mm], [-65 mm, -112.58 mm], [65 mm, -112.58 mm]]) }
+  run3 = extrude(cross2, 2000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

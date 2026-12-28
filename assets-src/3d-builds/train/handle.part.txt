@@ -1,0 +1,16 @@
+partdown 3
+part "Handlebars" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d5"
+  made by bend then weld
+
+  // 손잡이 봉 두 개.
+  frame start1 = place(origin: [-560 mm, -380 mm, 1050 mm], z: [0.5710915448, -0.7787611975, 0.2595870658], x: [0.8064049959, 0.5913636636, -0])
+  sketch cross2 on start1 { outline = polygon([[15 mm, 0 mm], [4.64 mm, 14.27 mm], [-12.14 mm, 8.82 mm], [-12.14 mm, -8.82 mm], [4.64 mm, -14.27 mm]]) }
+  run3 = sweep(cross2, along: [[-560 mm, -380 mm, 1050 mm], [-450 mm, -530 mm, 1100 mm], [-210 mm, -530 mm, 1100 mm], [-100 mm, -380 mm, 1050 mm]], bend: 0)
+  frame start4 = place(origin: [100 mm, -380 mm, 1050 mm], z: [0.5710915448, -0.7787611975, 0.2595870658], x: [0.8064049959, 0.5913636636, -0])
+  sketch cross5 on start4 { outline = polygon([[15 mm, 0 mm], [4.64 mm, 14.27 mm], [-12.14 mm, 8.82 mm], [-12.14 mm, -8.82 mm], [4.64 mm, -14.27 mm]]) }
+  run6 = sweep(cross5, along: [[100 mm, -380 mm, 1050 mm], [210 mm, -530 mm, 1100 mm], [450 mm, -530 mm, 1100 mm], [560 mm, -380 mm, 1050 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

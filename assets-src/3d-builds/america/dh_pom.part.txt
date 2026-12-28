@@ -1,0 +1,15 @@
+partdown 3
+part "Red pompom" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e23b34"
+  made by "felting"
+
+  // 흔들리는 방울 술.
+  sketch ring1 on xy(-55 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[65 mm, 0 mm], [32.5 mm, 56.29 mm], [-32.5 mm, 56.29 mm], [-65 mm, 0 mm], [-32.5 mm, -56.29 mm], [32.5 mm, -56.29 mm]]) }
+  sketch ring3 on xy(55 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

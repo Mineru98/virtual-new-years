@@ -1,0 +1,18 @@
+partdown 3
+part "Pedals" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#3a3330"
+  made by mold
+
+  // 페달.
+  sketch plan1 on xy(785 mm) { outline = rect(95 mm, 80 mm, center: [-237.5 mm, -420 mm]) }
+  block2 = extrude(plan1, 25 mm)
+  sketch plan3 on xy(510 mm) { outline = rect(95 mm, 80 mm, center: [-422.5 mm, -420 mm]) }
+  block4 = extrude(plan3, 25 mm)
+  sketch plan5 on xy(785 mm) { outline = rect(95 mm, 80 mm, center: [422.5 mm, -420 mm]) }
+  block6 = extrude(plan5, 25 mm)
+  sketch plan7 on xy(510 mm) { outline = rect(95 mm, 80 mm, center: [237.5 mm, -420 mm]) }
+  block8 = extrude(plan7, 25 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

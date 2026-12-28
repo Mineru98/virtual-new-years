@@ -1,0 +1,20 @@
+partdown 3
+part "Balcony rail" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3d6f62"
+  made by bend then weld
+
+  // 이층의 초록 쇠 난간과 좁은 발코니.
+  sketch plan1 on xy(2860 mm) { outline = rect(4200 mm, 550 mm, center: [0 mm, -1975 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(3720 mm) { outline = rect(4200 mm, 40 mm, center: [0 mm, -2230 mm]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on xy(3080 mm) { outline = rect(4200 mm, 30 mm, center: [0 mm, -2230 mm]) }
+  block6 = extrude(plan5, 30 mm)
+  sketch plan7 on xy(3720 mm) { outline = rect(40 mm, 550 mm, center: [-2080 mm, -1975 mm]) }
+  block8 = extrude(plan7, 50 mm)
+  sketch plan9 on xy(3720 mm) { outline = rect(40 mm, 550 mm, center: [2080 mm, -1975 mm]) }
+  block10 = extrude(plan9, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

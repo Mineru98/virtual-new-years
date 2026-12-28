@@ -1,0 +1,22 @@
+partdown 3
+part "Stair walls" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#efe8d8"
+  made by carve
+
+  // 계단 옆 막이: 끝이 둥글게 말린다.
+  sketch plan1 on yz(-1120 mm) { outline = polygon([[-9200 mm, -400 mm], [-9200 mm, 550 mm], [-7100 mm, 2950 mm], [-6900 mm, 2950 mm], [-6900 mm, -400 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on yz(-1120 mm) { outline = polygon([[-7000 mm, 2400 mm], [-7000 mm, 2950 mm], [-5600 mm, 5600 mm], [-5400 mm, 5600 mm], [-5400 mm, 2400 mm]]) }
+  block4 = extrude(plan3, 180 mm)
+  sketch plan5 on yz(-1120 mm) { outline = polygon([[-5550 mm, 5000 mm], [-5550 mm, 5600 mm], [-4300 mm, 8300 mm], [-4100 mm, 8300 mm], [-4100 mm, 5000 mm]]) }
+  block6 = extrude(plan5, 180 mm)
+  sketch plan7 on yz(940 mm) { outline = polygon([[-9200 mm, -400 mm], [-9200 mm, 550 mm], [-7100 mm, 2950 mm], [-6900 mm, 2950 mm], [-6900 mm, -400 mm]]) }
+  block8 = extrude(plan7, 180 mm)
+  sketch plan9 on yz(940 mm) { outline = polygon([[-7000 mm, 2400 mm], [-7000 mm, 2950 mm], [-5600 mm, 5600 mm], [-5400 mm, 5600 mm], [-5400 mm, 2400 mm]]) }
+  block10 = extrude(plan9, 180 mm)
+  sketch plan11 on yz(940 mm) { outline = polygon([[-5550 mm, 5000 mm], [-5550 mm, 5600 mm], [-4300 mm, 8300 mm], [-4100 mm, 8300 mm], [-4100 mm, 5000 mm]]) }
+  block12 = extrude(plan11, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Mast" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f3f0ea"
+  made by weld
+
+  // 돛대와 가로대, 레이더.
+  sketch ring1 on xy(4600 mm) { outline = polygon([[70 mm, -200 mm], [35 mm, -139.38 mm], [-35 mm, -139.38 mm], [-70 mm, -200 mm], [-35 mm, -260.62 mm], [35 mm, -260.62 mm]]) }
+  sketch ring2 on xy(6700 mm) { outline = polygon([[35 mm, -200 mm], [17.5 mm, -169.69 mm], [-17.5 mm, -169.69 mm], [-35 mm, -200 mm], [-17.5 mm, -230.31 mm], [17.5 mm, -230.31 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(5750 mm) { outline = rect(1500 mm, 60 mm, center: [0 mm, -200 mm]) }
+  block5 = extrude(plan4, 50 mm)
+  sketch plan6 on xy(5050 mm) { outline = rect(900 mm, 100 mm, center: [0 mm, -270 mm]) }
+  block7 = extrude(plan6, 120 mm)
+  frame start8 = place(origin: [0 mm, -200 mm, 6400 mm], z: [0, 0.7110460026, -0.7031454915], x: [-0, 0.7031454915, 0.7110460026])
+  sketch cross9 on start8 { outline = polygon([[18 mm, 0 mm], [-9 mm, 15.59 mm], [-9 mm, -15.59 mm]]) }
+  run10 = extrude(cross9, 2531.48 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

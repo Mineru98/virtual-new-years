@@ -1,0 +1,13 @@
+partdown 3
+part "Gas lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd38a"
+  made by mold
+
+  // 벽에 단 가스등 불빛.
+  sketch ring1 on xy(0 mm) { outline = polygon([[75 mm, 0 mm], [37.5 mm, 64.95 mm], [-37.5 mm, 64.95 mm], [-75 mm, 0 mm], [-37.5 mm, -64.95 mm], [37.5 mm, -64.95 mm]]) }
+  sketch ring2 on xy(260 mm) { outline = polygon([[120 mm, 0 mm], [60 mm, 103.92 mm], [-60 mm, 103.92 mm], [-120 mm, 0 mm], [-60 mm, -103.92 mm], [60 mm, -103.92 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

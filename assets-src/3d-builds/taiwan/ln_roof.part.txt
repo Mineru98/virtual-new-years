@@ -1,0 +1,12 @@
+partdown 3
+part "Corrugated roof" {
+  material "Sheet metal" (density: 7000 kg/m3)
+  color "#7f8a88"
+  made by form
+
+  // 뒤로 기운 골함석 지붕과 물탱크.
+  sketch plan1 on xz(-2150 mm) { outline = polygon([[-2450 mm, 5280 mm], [-2100 mm, 5330 mm], [-1750 mm, 5280 mm], [-1400 mm, 5330 mm], [-1050 mm, 5280 mm], [-700 mm, 5330 mm], [-350 mm, 5280 mm], [0 mm, 5330 mm], [350 mm, 5280 mm], [700 mm, 5330 mm], [1050 mm, 5280 mm], [1400 mm, 5330 mm], [1750 mm, 5280 mm], [2100 mm, 5330 mm], [2450 mm, 5280 mm], [2450 mm, 5250 mm], [2100 mm, 5300 mm], [1750 mm, 5250 mm], [1400 mm, 5300 mm], [1050 mm, 5250 mm], [700 mm, 5300 mm], [350 mm, 5250 mm], [0 mm, 5300 mm], [-350 mm, 5250 mm], [-700 mm, 5300 mm], [-1050 mm, 5250 mm], [-1400 mm, 5300 mm], [-1750 mm, 5250 mm], [-2100 mm, 5300 mm], [-2450 mm, 5250 mm]]) }
+  block2 = extrude(plan1, 3850 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Church steps" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b9ac92"
+  made by carve
+
+  // Church steps
+  sketch plan1 on xy(-400 mm) { outline = rect(4400 mm, 1000 mm, center: [0 mm, -5700 mm]) }
+  block2 = extrude(plan1, 700 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(5000 mm, 1350 mm, center: [0 mm, -5875 mm]) }
+  block4 = extrude(plan3, 550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

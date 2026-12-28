@@ -1,0 +1,12 @@
+partdown 3
+part "Coloured plate" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#7e3b33"
+  made by "painting"
+
+  // Coloured plate
+  sketch plan1 on xz(65 mm) { outline = polygon([[170 mm, 550 mm], [170 mm, 270 mm], [0 mm, 100 mm], [-170 mm, 270 mm], [-170 mm, 550 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

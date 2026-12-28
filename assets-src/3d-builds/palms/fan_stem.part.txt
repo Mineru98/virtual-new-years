@@ -1,0 +1,13 @@
+partdown 3
+part "Leaf stalk" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#8aa15a"
+  made by "growing"
+
+  // 잎자루.
+  frame start1 = place(origin: [0 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-20 mm, -12 mm], [20 mm, -12 mm], [0 mm, 22 mm]]) }
+  run3 = extrude(cross2, 740 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Velvet drape" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#8f2030"
+  made by sew
+
+  // 붉은 벨벳 커튼: 허리에서 묶여 옆으로 젖혀졌다.
+  sketch plan1 on xz(0 mm) { outline = polygon([[782 mm, 0 mm], [825.2 mm, 866.4 mm], [755 mm, 1368 mm], [674 mm, 1824 mm], [620 mm, 2280 mm], [890 mm, 2280 mm], [890 mm, 1824 mm], [890 mm, 1368 mm], [890 mm, 866.4 mm], [890 mm, 0 mm]]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[674 mm, 0 mm], [760.4 mm, 866.4 mm], [620 mm, 1368 mm], [458 mm, 1824 mm], [350 mm, 2280 mm], [620 mm, 2280 mm], [674 mm, 1824 mm], [755 mm, 1368 mm], [825.2 mm, 866.4 mm], [782 mm, 0 mm]]) }
+  block4 = extrude(plan3, 120 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[566 mm, 0 mm], [695.6 mm, 866.4 mm], [485 mm, 1368 mm], [242 mm, 1824 mm], [80 mm, 2280 mm], [350 mm, 2280 mm], [458 mm, 1824 mm], [620 mm, 1368 mm], [760.4 mm, 866.4 mm], [674 mm, 0 mm]]) }
+  block6 = extrude(plan5, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

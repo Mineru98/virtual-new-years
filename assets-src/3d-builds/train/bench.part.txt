@@ -1,0 +1,34 @@
+partdown 3
+part "Platform bench" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw then grind
+
+  // 나무 의자 둘: 앉는 높이 0.42, 선로를 바라본다.
+  sketch plan1 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [-1450 mm, 570 mm]) }
+  block2 = extrude(plan1, 35 mm)
+  sketch plan3 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [-1450 mm, 685 mm]) }
+  block4 = extrude(plan3, 35 mm)
+  sketch plan5 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [-1450 mm, 800 mm]) }
+  block6 = extrude(plan5, 35 mm)
+  sketch plan7 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [-1450 mm, 915 mm]) }
+  block8 = extrude(plan7, 35 mm)
+  sketch plan9 on xy(1130 mm) { outline = rect(1900 mm, 35 mm, center: [-1450 mm, 1017.5 mm]) }
+  block10 = extrude(plan9, 120 mm)
+  sketch plan11 on xy(1280 mm) { outline = rect(1900 mm, 35 mm, center: [-1450 mm, 1017.5 mm]) }
+  block12 = extrude(plan11, 120 mm)
+  sketch plan13 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [1450 mm, 570 mm]) }
+  block14 = extrude(plan13, 35 mm)
+  sketch plan15 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [1450 mm, 685 mm]) }
+  block16 = extrude(plan15, 35 mm)
+  sketch plan17 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [1450 mm, 800 mm]) }
+  block18 = extrude(plan17, 35 mm)
+  sketch plan19 on xy(935 mm) { outline = rect(1900 mm, 100 mm, center: [1450 mm, 915 mm]) }
+  block20 = extrude(plan19, 35 mm)
+  sketch plan21 on xy(1130 mm) { outline = rect(1900 mm, 35 mm, center: [1450 mm, 1017.5 mm]) }
+  block22 = extrude(plan21, 120 mm)
+  sketch plan23 on xy(1280 mm) { outline = rect(1900 mm, 35 mm, center: [1450 mm, 1017.5 mm]) }
+  block24 = extrude(plan23, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

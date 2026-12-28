@@ -1,0 +1,24 @@
+partdown 3
+part "Ridge tiles" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#d08a63"
+  made by mold
+
+  // 용마루와 귀마루의 기와.
+  sketch plan1 on xy(6140 mm) { outline = rect(3160 mm, 180 mm, center: [0 mm, 550 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  frame start3 = place(origin: [-1530 mm, 550 mm, 6220 mm], z: [-0.6663824961, -0.6663824961, -0.3344678428], x: [0.7071067812, -0.7071067812, 0])
+  sketch cross4 on start3 { outline = polygon([[-85 mm, -50 mm], [85 mm, -50 mm], [50 mm, 75 mm], [-50 mm, 75 mm]]) }
+  run5 = extrude(cross4, 3916.67 mm)
+  frame start6 = place(origin: [-1530 mm, 550 mm, 6220 mm], z: [-0.6663824961, 0.6663824961, -0.3344678428], x: [-0.7071067812, -0.7071067812, 0])
+  sketch cross7 on start6 { outline = polygon([[-85 mm, -50 mm], [85 mm, -50 mm], [50 mm, 75 mm], [-50 mm, 75 mm]]) }
+  run8 = extrude(cross7, 3916.67 mm)
+  frame start9 = place(origin: [1530 mm, 550 mm, 6220 mm], z: [0.6663824961, -0.6663824961, -0.3344678428], x: [0.7071067812, 0.7071067812, -0])
+  sketch cross10 on start9 { outline = polygon([[-85 mm, -50 mm], [85 mm, -50 mm], [50 mm, 75 mm], [-50 mm, 75 mm]]) }
+  run11 = extrude(cross10, 3916.67 mm)
+  frame start12 = place(origin: [1530 mm, 550 mm, 6220 mm], z: [0.6663824961, 0.6663824961, -0.3344678428], x: [-0.7071067812, 0.7071067812, 0])
+  sketch cross13 on start12 { outline = polygon([[-85 mm, -50 mm], [85 mm, -50 mm], [50 mm, 75 mm], [-50 mm, 75 mm]]) }
+  run14 = extrude(cross13, 3916.67 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Workshop table" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a6244"
+  made by saw
+
+  // 나무 작업대: 상판, 다리, 서랍.
+  sketch plan1 on xy(700 mm) { outline = rect(1600 mm, 800 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 50 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+  sketch plan4 on xy(0 mm) { outline = rect(70 mm, 70 mm, center: [-720 mm, -330 mm]) }
+  block5 = extrude(plan4, 710 mm)
+  sketch plan6 on xy(0 mm) { outline = rect(70 mm, 70 mm, center: [-720 mm, 330 mm]) }
+  block7 = extrude(plan6, 710 mm)
+  sketch plan8 on xy(0 mm) { outline = rect(70 mm, 70 mm, center: [720 mm, -330 mm]) }
+  block9 = extrude(plan8, 710 mm)
+  sketch plan10 on xy(0 mm) { outline = rect(70 mm, 70 mm, center: [720 mm, 330 mm]) }
+  block11 = extrude(plan10, 710 mm)
+  sketch plan12 on xy(580 mm) { outline = rect(1440 mm, 30 mm, center: [0 mm, -335 mm]) }
+  block13 = extrude(plan12, 120 mm)
+  sketch plan14 on xy(580 mm) { outline = rect(1440 mm, 30 mm, center: [0 mm, 335 mm]) }
+  block15 = extrude(plan14, 120 mm)
+  sketch plan16 on xy(580 mm) { outline = rect(30 mm, 660 mm, center: [-720 mm, 0 mm]) }
+  block17 = extrude(plan16, 120 mm)
+  sketch plan18 on xy(580 mm) { outline = rect(30 mm, 660 mm, center: [720 mm, 0 mm]) }
+  block19 = extrude(plan18, 120 mm)
+  sketch plan20 on xy(160 mm) { outline = rect(1440 mm, 40 mm, center: [0 mm, 0 mm]) }
+  block21 = extrude(plan20, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Jade drop" {
+  material "Jade" (density: 3000 kg/m3)
+  color "#4f9f76"
+  made by carve then "polishing"
+
+  // 굽은 물방울 모양의 옥.
+  frame spot1 = place(origin: [0 mm, 0 mm, 0 mm], z: [0.3713906764, 0, -0.9284766909], x: [-0.9284766909, 0, -0.3713906764])
+  sketch ring2 on spot1 { outline = polygon([[6 mm, 0 mm], [1.85 mm, 5.71 mm], [-4.85 mm, 3.53 mm], [-4.85 mm, -3.53 mm], [1.85 mm, -5.71 mm]]) }
+  frame spot1b = place(origin: [4 mm, 0 mm, -10 mm], z: [0.3713906764, 0, -0.9284766909], x: [-0.9284766909, 0, -0.3713906764])
+  sketch ring3 on spot1b { outline = polygon([[8.5 mm, 0 mm], [2.63 mm, 8.08 mm], [-6.88 mm, 5 mm], [-6.88 mm, -5 mm], [2.63 mm, -8.08 mm]]) }
+  bead4 = loft([ring2, ring3])
+  frame spot5 = place(origin: [4 mm, 0 mm, -10 mm], z: [-0.242535625, 0, -0.9701425001], x: [-0.9701425001, 0, 0.242535625])
+  sketch ring6 on spot5 { outline = polygon([[8.5 mm, 0 mm], [2.63 mm, 8.08 mm], [-6.88 mm, 5 mm], [-6.88 mm, -5 mm], [2.63 mm, -8.08 mm]]) }
+  frame spot5b = place(origin: [1 mm, 0 mm, -22 mm], z: [-0.242535625, 0, -0.9701425001], x: [-0.9701425001, 0, 0.242535625])
+  sketch ring7 on spot5b { outline = polygon([[6.5 mm, 0 mm], [2.01 mm, 6.18 mm], [-5.26 mm, 3.82 mm], [-5.26 mm, -3.82 mm], [2.01 mm, -6.18 mm]]) }
+  bead8 = loft([ring6, ring7])
+  frame spot9 = place(origin: [1 mm, 0 mm, -22 mm], z: [-0.7893522174, 0, -0.6139406135], x: [-0.6139406135, 0, 0.7893522174])
+  sketch ring10 on spot9 { outline = polygon([[6.5 mm, 0 mm], [2.01 mm, 6.18 mm], [-5.26 mm, 3.82 mm], [-5.26 mm, -3.82 mm], [2.01 mm, -6.18 mm]]) }
+  frame spot9b = place(origin: [-8 mm, 0 mm, -29 mm], z: [-0.7893522174, 0, -0.6139406135], x: [-0.6139406135, 0, 0.7893522174])
+  sketch ring11 on spot9b { outline = polygon([[2.5 mm, 0 mm], [0.77 mm, 2.38 mm], [-2.02 mm, 1.47 mm], [-2.02 mm, -1.47 mm], [0.77 mm, -2.38 mm]]) }
+  bead12 = loft([ring10, ring11])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

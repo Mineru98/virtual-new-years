@@ -1,0 +1,15 @@
+partdown 3
+part "Turret cone roof" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#5f9a83"
+  made by "roofing"
+
+  // Turret cone roof
+  sketch ring1 on xy(15400 mm) { outline = polygon([[1750 mm, 0 mm], [1415.78 mm, 1028.62 mm], [540.78 mm, 1664.35 mm], [-540.78 mm, 1664.35 mm], [-1415.78 mm, 1028.62 mm], [-1750 mm, 0 mm], [-1415.78 mm, -1028.62 mm], [-540.78 mm, -1664.35 mm], [540.78 mm, -1664.35 mm], [1415.78 mm, -1028.62 mm]]) }
+  sketch ring2 on xy(17600 mm) { outline = polygon([[950 mm, 0 mm], [768.57 mm, 558.4 mm], [293.57 mm, 903.5 mm], [-293.57 mm, 903.5 mm], [-768.57 mm, 558.4 mm], [-950 mm, 0 mm], [-768.57 mm, -558.4 mm], [-293.57 mm, -903.5 mm], [293.57 mm, -903.5 mm], [768.57 mm, -558.4 mm]]) }
+  sketch ring3 on xy(20600 mm) { outline = polygon([[50 mm, 0 mm], [40.45 mm, 29.39 mm], [15.45 mm, 47.55 mm], [-15.45 mm, 47.55 mm], [-40.45 mm, 29.39 mm], [-50 mm, 0 mm], [-40.45 mm, -29.39 mm], [-15.45 mm, -47.55 mm], [15.45 mm, -47.55 mm], [40.45 mm, -29.39 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

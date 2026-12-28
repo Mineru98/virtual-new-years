@@ -1,0 +1,28 @@
+partdown 3
+part "Leaf ornaments" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#7fae9a"
+  made by glue
+
+  // 층마다 둘러선 도자기 잎.
+  frame spot1 = place(origin: [-1533.6 mm, -2497.61 mm, 13300 mm], z: [0, -0.9542371009, -0.2990510914], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [907.2 mm, 0 mm], [843.7 mm, 461.1 mm], [63.5 mm, 461.1 mm]]) }
+  leaf3 = extrude(shape2, 4 mm)
+  frame spot4 = place(origin: [-1470.1 mm, -2635.5 mm, 13742 mm], z: [0, -0.9538467755, -0.3002937378], x: [1, 0, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [780.19 mm, 0 mm], [390.1 mm, 459.19 mm]]) }
+  leaf6 = extrude(shape5, 4 mm)
+  frame spot7 = place(origin: [-453.6 mm, -2497.61 mm, 13300 mm], z: [0, -0.9542371009, -0.2990510914], x: [1, 0, 0])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [907.2 mm, 0 mm], [843.7 mm, 461.1 mm], [63.5 mm, 461.1 mm]]) }
+  leaf9 = extrude(shape8, 4 mm)
+  frame spot10 = place(origin: [-390.1 mm, -2635.5 mm, 13742 mm], z: [0, -0.9538467755, -0.3002937378], x: [1, 0, 0])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [780.19 mm, 0 mm], [390.1 mm, 459.19 mm]]) }
+  leaf12 = extrude(shape11, 4 mm)
+  frame spot13 = place(origin: [626.4 mm, -2497.61 mm, 13300 mm], z: [0, -0.9542371009, -0.2990510914], x: [1, 0, 0])
+  sketch shape14 on spot13 { outline = polygon([[0 mm, 0 mm], [907.2 mm, 0 mm], [843.7 mm, 461.1 mm], [63.5 mm, 461.1 mm]]) }
+  leaf15 = extrude(shape14, 4 mm)
+  frame spot16 = place(origin: [689.9 mm, -2635.5 mm, 13742 mm], z: [0, -0.9538467755, -0.3002937378], x: [1, 0, 0])
+  sketch shape17 on spot16 { outline = polygon([[0 mm, 0 mm], [780.19 mm, 0 mm], [390.1 mm, 459.19 mm]]) }
+  leaf18 = extrude(shape17, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

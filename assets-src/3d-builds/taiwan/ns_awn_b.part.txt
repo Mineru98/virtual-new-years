@@ -1,0 +1,18 @@
+partdown 3
+part "Stall roof" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f6ecd6"
+  made by cut then sew
+
+  // 줄무늬 지붕 천과 물결 자락.
+  sketch plan1 on yz(-1026.67 mm) { outline = polygon([[720 mm, 2020 mm], [720 mm, 2160 mm], [0 mm, 2500 mm], [-800 mm, 2180 mm], [-800 mm, 2030 mm], [-790 mm, 2030 mm], [-790 mm, 2165 mm], [0 mm, 2480 mm], [710 mm, 2145 mm], [710 mm, 2020 mm]]) }
+  block2 = extrude(plan1, 293.33 mm)
+  sketch plan3 on yz(-440 mm) { outline = polygon([[720 mm, 2020 mm], [720 mm, 2160 mm], [0 mm, 2500 mm], [-800 mm, 2180 mm], [-800 mm, 2030 mm], [-790 mm, 2030 mm], [-790 mm, 2165 mm], [0 mm, 2480 mm], [710 mm, 2145 mm], [710 mm, 2020 mm]]) }
+  block4 = extrude(plan3, 293.33 mm)
+  sketch plan5 on yz(146.67 mm) { outline = polygon([[720 mm, 2020 mm], [720 mm, 2160 mm], [0 mm, 2500 mm], [-800 mm, 2180 mm], [-800 mm, 2030 mm], [-790 mm, 2030 mm], [-790 mm, 2165 mm], [0 mm, 2480 mm], [710 mm, 2145 mm], [710 mm, 2020 mm]]) }
+  block6 = extrude(plan5, 293.33 mm)
+  sketch plan7 on yz(733.33 mm) { outline = polygon([[720 mm, 2020 mm], [720 mm, 2160 mm], [0 mm, 2500 mm], [-800 mm, 2180 mm], [-800 mm, 2030 mm], [-790 mm, 2030 mm], [-790 mm, 2165 mm], [0 mm, 2480 mm], [710 mm, 2145 mm], [710 mm, 2020 mm]]) }
+  block8 = extrude(plan7, 293.33 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

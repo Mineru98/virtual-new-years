@@ -1,0 +1,17 @@
+partdown 3
+part "Small vase" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#8fb0b4"
+  made by mold
+
+  // Small vase
+  sketch ring1 on xy(0 mm) { outline = polygon([[22 mm, 0 mm], [13.72 mm, 17.2 mm], [-4.9 mm, 21.45 mm], [-19.82 mm, 9.55 mm], [-19.82 mm, -9.55 mm], [-4.9 mm, -21.45 mm], [13.72 mm, -17.2 mm]]) }
+  sketch ring2 on xy(30 mm) { outline = polygon([[28 mm, 0 mm], [17.46 mm, 21.89 mm], [-6.23 mm, 27.3 mm], [-25.23 mm, 12.15 mm], [-25.23 mm, -12.15 mm], [-6.23 mm, -27.3 mm], [17.46 mm, -21.89 mm]]) }
+  sketch ring3 on xy(75 mm) { outline = polygon([[12 mm, 0 mm], [7.48 mm, 9.38 mm], [-2.67 mm, 11.7 mm], [-10.81 mm, 5.21 mm], [-10.81 mm, -5.21 mm], [-2.67 mm, -11.7 mm], [7.48 mm, -9.38 mm]]) }
+  sketch ring4 on xy(90 mm) { outline = polygon([[15 mm, 0 mm], [9.35 mm, 11.73 mm], [-3.34 mm, 14.62 mm], [-13.51 mm, 6.51 mm], [-13.51 mm, -6.51 mm], [-3.34 mm, -14.62 mm], [9.35 mm, -11.73 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

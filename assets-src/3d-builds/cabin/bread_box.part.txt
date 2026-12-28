@@ -1,0 +1,12 @@
+partdown 3
+part "Bread basket" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by "weaving"
+
+  // 빵 바구니.
+  sketch plan1 on xz(-330 mm) { outline = polygon([[-140 mm, 90 mm], [-120 mm, 0 mm], [120 mm, 0 mm], [140 mm, 90 mm]]) }
+  block2 = extrude(plan1, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

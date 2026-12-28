@@ -1,0 +1,15 @@
+partdown 3
+part "Band edges" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#f4cd6a"
+  made by cut then "hammering"
+
+  sketch low1 on xy(1013 mm) { outline = polygon([[177 mm, 0 mm], [166.33 mm, 60.54 mm], [135.59 mm, 113.77 mm], [88.5 mm, 153.29 mm], [30.74 mm, 174.31 mm], [-30.74 mm, 174.31 mm], [-88.5 mm, 153.29 mm], [-135.59 mm, 113.77 mm], [-166.33 mm, 60.54 mm], [-177 mm, 0 mm], [-166.33 mm, -60.54 mm], [-135.59 mm, -113.77 mm], [-88.5 mm, -153.29 mm], [-30.74 mm, -174.31 mm], [30.74 mm, -174.31 mm], [88.5 mm, -153.29 mm], [135.59 mm, -113.77 mm], [166.33 mm, -60.54 mm]]) }
+  sketch high2 on xy(1022 mm) { outline = polygon([[177 mm, 0 mm], [166.33 mm, 60.54 mm], [135.59 mm, 113.77 mm], [88.5 mm, 153.29 mm], [30.74 mm, 174.31 mm], [-30.74 mm, 174.31 mm], [-88.5 mm, 153.29 mm], [-135.59 mm, 113.77 mm], [-166.33 mm, 60.54 mm], [-177 mm, 0 mm], [-166.33 mm, -60.54 mm], [-135.59 mm, -113.77 mm], [-88.5 mm, -153.29 mm], [-30.74 mm, -174.31 mm], [30.74 mm, -174.31 mm], [88.5 mm, -153.29 mm], [135.59 mm, -113.77 mm], [166.33 mm, -60.54 mm]]) }
+  sketch ilow3 on xy(1012 mm) { outline = polygon([[165 mm, 0 mm], [155.05 mm, 56.43 mm], [126.4 mm, 106.06 mm], [82.5 mm, 142.89 mm], [28.65 mm, 162.49 mm], [-28.65 mm, 162.49 mm], [-82.5 mm, 142.89 mm], [-126.4 mm, 106.06 mm], [-155.05 mm, 56.43 mm], [-165 mm, 0 mm], [-155.05 mm, -56.43 mm], [-126.4 mm, -106.06 mm], [-82.5 mm, -142.89 mm], [-28.65 mm, -162.49 mm], [28.65 mm, -162.49 mm], [82.5 mm, -142.89 mm], [126.4 mm, -106.06 mm], [155.05 mm, -56.43 mm]]) }
+  sketch ihigh4 on xy(1023 mm) { outline = polygon([[165 mm, 0 mm], [155.05 mm, 56.43 mm], [126.4 mm, 106.06 mm], [82.5 mm, 142.89 mm], [28.65 mm, 162.49 mm], [-28.65 mm, 162.49 mm], [-82.5 mm, 142.89 mm], [-126.4 mm, 106.06 mm], [-155.05 mm, 56.43 mm], [-165 mm, 0 mm], [-155.05 mm, -56.43 mm], [-126.4 mm, -106.06 mm], [-82.5 mm, -142.89 mm], [-28.65 mm, -162.49 mm], [28.65 mm, -162.49 mm], [82.5 mm, -142.89 mm], [126.4 mm, -106.06 mm], [155.05 mm, -56.43 mm]]) }
+  ring5 = loft([low1, high2])
+  hollow6 = cut(loft: [ilow3, ihigh4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Chocolate cake slice" {
+  material "Bread" (density: 350 kg/m3)
+  color "#4a2618"
+  made by "baking"
+
+  // 초콜릿 케이크 한 조각과 크림.
+  sketch plan1 on xy(12 mm) { outline = polygon([[-55 mm, -30 mm], [65 mm, 0 mm], [-55 mm, 30 mm]]) }
+  block2 = extrude(plan1, 48 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Small balcony" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#eee6d6"
+  made by carve
+
+  // 작은 발코니 바닥과 받침.
+  sketch plan1 on xy(-120 mm) { outline = rect(1600 mm, 620 mm, center: [0 mm, -310 mm]) }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on yz(-630 mm) { outline = polygon([[0 mm, -400 mm], [0 mm, -110 mm], [-500 mm, -110 mm]]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on yz(470 mm) { outline = polygon([[0 mm, -400 mm], [0 mm, -110 mm], [-500 mm, -110 mm]]) }
+  block6 = extrude(plan5, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

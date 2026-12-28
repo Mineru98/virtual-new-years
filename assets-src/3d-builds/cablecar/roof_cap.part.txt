@@ -1,0 +1,15 @@
+partdown 3
+part "Roof cap" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 지붕 덮개와 매다는 자리.
+  sketch plan1 on xy(2300 mm) { outline = polygon([[525 mm, 245 mm], [487.49 mm, 385 mm], [385 mm, 487.49 mm], [245 mm, 525 mm], [-245 mm, 525 mm], [-385 mm, 487.49 mm], [-487.49 mm, 385 mm], [-525 mm, 245 mm], [-525 mm, -245 mm], [-487.49 mm, -385 mm], [-385 mm, -487.49 mm], [-245 mm, -525 mm], [245 mm, -525 mm], [385 mm, -487.49 mm], [487.49 mm, -385 mm], [525 mm, -245 mm]]) }
+  block2 = extrude(plan1, 55 mm)
+  sketch ring3 on xy(2340 mm) { outline = polygon([[240 mm, 0 mm], [169.71 mm, 169.71 mm], [0 mm, 240 mm], [-169.71 mm, 169.71 mm], [-240 mm, 0 mm], [-169.71 mm, -169.71 mm], [-0 mm, -240 mm], [169.71 mm, -169.71 mm]]) }
+  sketch ring4 on xy(2460 mm) { outline = polygon([[160 mm, 0 mm], [113.14 mm, 113.14 mm], [0 mm, 160 mm], [-113.14 mm, 113.14 mm], [-160 mm, 0 mm], [-113.14 mm, -113.14 mm], [-0 mm, -160 mm], [113.14 mm, -113.14 mm]]) }
+  band5 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

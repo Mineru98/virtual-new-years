@@ -1,0 +1,13 @@
+partdown 3
+part "Ceiling lamps" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 천장의 둥근 등: 밤에 빛난다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[240 mm, 0 mm], [207.85 mm, 120 mm], [120 mm, 207.85 mm], [0 mm, 240 mm], [-120 mm, 207.85 mm], [-207.85 mm, 120 mm], [-240 mm, 0 mm], [-207.85 mm, -120 mm], [-120 mm, -207.85 mm], [-0 mm, -240 mm], [120 mm, -207.85 mm], [207.85 mm, -120 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[240 mm, 0 mm], [207.85 mm, 120 mm], [120 mm, 207.85 mm], [0 mm, 240 mm], [-120 mm, 207.85 mm], [-207.85 mm, 120 mm], [-240 mm, 0 mm], [-207.85 mm, -120 mm], [-120 mm, -207.85 mm], [-0 mm, -240 mm], [120 mm, -207.85 mm], [207.85 mm, -120 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Funnel band" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f3bd68"
+  made by form then coat
+
+  // 굴뚝의 색 띠.
+  frame fr1 = place(origin: [904.57 mm, 8808.82 mm, 5950 mm], z: [0, 0, 1], x: [-0.1509191679, 0.9885461065, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [593.57 mm, -0 mm], [1096.61 mm, 177.11 mm], [1409.5 mm, 496.25 mm], [1470.25 mm, 894.21 mm], [1266.85 mm, 1292.17 mm], [839.57 mm, 1611.32 mm], [273.03 mm, 1788.43 mm], [-320.53 mm, 1788.43 mm], [-823.58 mm, 1611.32 mm], [-1136.46 mm, 1292.17 mm], [-1197.22 mm, 894.21 mm], [-993.81 mm, 496.25 mm], [-566.53 mm, 177.11 mm]]) }
+  frame fr3 = place(origin: [892.44 mm, 8852.94 mm, 6250 mm], z: [0, 0, 1], x: [-0.1514764762, 0.9884608627, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [583.45 mm, 0 mm], [1078.12 mm, 174.72 mm], [1386.03 mm, 489.55 mm], [1446.19 mm, 882.14 mm], [1246.69 mm, 1274.73 mm], [827.05 mm, 1589.57 mm], [270.37 mm, 1764.29 mm], [-313.09 mm, 1764.29 mm], [-807.75 mm, 1589.57 mm], [-1115.66 mm, 1274.73 mm], [-1175.82 mm, 882.14 mm], [-976.33 mm, 489.55 mm], [-556.68 mm, 174.72 mm]]) }
+  band5 = loft([ring2, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

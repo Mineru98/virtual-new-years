@@ -1,0 +1,15 @@
+partdown 3
+part "Cab wall" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f1e4c8"
+  made by saw then coat
+
+  // 객실 앞뒤의 칸막이: 유리 칸이 뚫려 있어 앞이 보인다.
+  sketch plan1 on xz(3960 mm) { whole = polygon([[1337.32 mm, 700 mm], [1337.32 mm, 1240 mm], [1334.33 mm, 2600 mm], [1277.44 mm, 2750 mm], [1047.9 mm, 2890 mm], [618.76 mm, 2980 mm], [259.48 mm, 3010 mm], [-259.48 mm, 3010 mm], [-618.76 mm, 2980 mm], [-1047.9 mm, 2890 mm], [-1277.44 mm, 2750 mm], [-1334.33 mm, 2600 mm], [-1337.32 mm, 1240 mm], [-1337.32 mm, 700 mm]])
+    gaps = (polygon([[-410 mm, 2440 mm], [-427.57 mm, 2482.43 mm], [-470 mm, 2500 mm], [-1130 mm, 2500 mm], [-1172.43 mm, 2482.43 mm], [-1190 mm, 2440 mm], [-1190 mm, 1680 mm], [-1172.43 mm, 1637.57 mm], [-1130 mm, 1620 mm], [-470 mm, 1620 mm], [-427.57 mm, 1637.57 mm], [-410 mm, 1680 mm]]) + polygon([[1190 mm, 2440 mm], [1172.43 mm, 2482.43 mm], [1130 mm, 2500 mm], [470 mm, 2500 mm], [427.57 mm, 2482.43 mm], [410 mm, 2440 mm], [410 mm, 1680 mm], [427.57 mm, 1637.57 mm], [470 mm, 1620 mm], [1130 mm, 1620 mm], [1172.43 mm, 1637.57 mm], [1190 mm, 1680 mm]]) + polygon([[230 mm, 2440 mm], [212.43 mm, 2482.43 mm], [170 mm, 2500 mm], [-170 mm, 2500 mm], [-212.43 mm, 2482.43 mm], [-230 mm, 2440 mm], [-230 mm, 1680 mm], [-212.43 mm, 1637.57 mm], [-170 mm, 1620 mm], [170 mm, 1620 mm], [212.43 mm, 1637.57 mm], [230 mm, 1680 mm]]))
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

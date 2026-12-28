@@ -1,0 +1,25 @@
+partdown 3
+part "Coffee cup" {
+  material "Porcelain" (density: 2400 kg/m3)
+  color "#fbf7ef"
+  made by mold
+
+  // 커피잔과 받침.
+  sketch ring1 on xy(0 mm) { outline = polygon([[45 mm, 0 mm], [38.97 mm, 22.5 mm], [22.5 mm, 38.97 mm], [0 mm, 45 mm], [-22.5 mm, 38.97 mm], [-38.97 mm, 22.5 mm], [-45 mm, 0 mm], [-38.97 mm, -22.5 mm], [-22.5 mm, -38.97 mm], [-0 mm, -45 mm], [22.5 mm, -38.97 mm], [38.97 mm, -22.5 mm]]) }
+  sketch ring2 on xy(12 mm) { outline = polygon([[78 mm, 0 mm], [67.55 mm, 39 mm], [39 mm, 67.55 mm], [0 mm, 78 mm], [-39 mm, 67.55 mm], [-67.55 mm, 39 mm], [-78 mm, 0 mm], [-67.55 mm, -39 mm], [-39 mm, -67.55 mm], [-0 mm, -78 mm], [39 mm, -67.55 mm], [67.55 mm, -39 mm]]) }
+  sketch ring3 on xy(16 mm) { outline = polygon([[78 mm, 0 mm], [67.55 mm, 39 mm], [39 mm, 67.55 mm], [0 mm, 78 mm], [-39 mm, 67.55 mm], [-67.55 mm, 39 mm], [-78 mm, 0 mm], [-67.55 mm, -39 mm], [-39 mm, -67.55 mm], [-0 mm, -78 mm], [39 mm, -67.55 mm], [67.55 mm, -39 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(12 mm) { outline = polygon([[22 mm, 0 mm], [17.8 mm, 12.93 mm], [6.8 mm, 20.92 mm], [-6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-22 mm, 0 mm], [-17.8 mm, -12.93 mm], [-6.8 mm, -20.92 mm], [6.8 mm, -20.92 mm], [17.8 mm, -12.93 mm]]) }
+  sketch ring7 on xy(35 mm) { outline = polygon([[36 mm, 0 mm], [29.12 mm, 21.16 mm], [11.12 mm, 34.24 mm], [-11.12 mm, 34.24 mm], [-29.12 mm, 21.16 mm], [-36 mm, 0 mm], [-29.12 mm, -21.16 mm], [-11.12 mm, -34.24 mm], [11.12 mm, -34.24 mm], [29.12 mm, -21.16 mm]]) }
+  sketch ring8 on xy(66 mm) { outline = polygon([[40 mm, 0 mm], [32.36 mm, 23.51 mm], [12.36 mm, 38.04 mm], [-12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-40 mm, 0 mm], [-32.36 mm, -23.51 mm], [-12.36 mm, -38.04 mm], [12.36 mm, -38.04 mm], [32.36 mm, -23.51 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(45 mm) { outline = polygon([[30 mm, 0 mm], [24.27 mm, 17.63 mm], [9.27 mm, 28.53 mm], [-9.27 mm, 28.53 mm], [-24.27 mm, 17.63 mm], [-30 mm, 0 mm], [-24.27 mm, -17.63 mm], [-9.27 mm, -28.53 mm], [9.27 mm, -28.53 mm], [24.27 mm, -17.63 mm]]) }
+  sketch ring12 on xy(70 mm) { outline = polygon([[36 mm, 0 mm], [29.12 mm, 21.16 mm], [11.12 mm, 34.24 mm], [-11.12 mm, 34.24 mm], [-29.12 mm, 21.16 mm], [-36 mm, 0 mm], [-29.12 mm, -21.16 mm], [-11.12 mm, -34.24 mm], [11.12 mm, -34.24 mm], [29.12 mm, -21.16 mm]]) }
+  hollow13 = cut(loft: [ring11, ring12])
+  sketch plan14 on xz(-4 mm) { outline = polygon([[36 mm, 28 mm], [60 mm, 30 mm], [64 mm, 50 mm], [38 mm, 56 mm], [38 mm, 48 mm], [54 mm, 45 mm], [52 mm, 36 mm], [37 mm, 36 mm]]) }
+  block15 = extrude(plan14, 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

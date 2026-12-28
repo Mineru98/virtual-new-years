@@ -1,0 +1,21 @@
+partdown 3
+part "Tower roof" {
+  material "6061-T6"
+  color "#e4702f"
+  made by spin then coat
+
+  // 탑의 주황 지붕과 끝 장식.
+  sketch ring1 on xy(7480 mm) { outline = polygon([[4150 mm, 1550 mm], [4042.82 mm, 1950 mm], [3750 mm, 2242.82 mm], [3350 mm, 2350 mm], [2950 mm, 2242.82 mm], [2657.18 mm, 1950 mm], [2550 mm, 1550 mm], [2657.18 mm, 1150 mm], [2950 mm, 857.18 mm], [3350 mm, 750 mm], [3750 mm, 857.18 mm], [4042.82 mm, 1150 mm]]) }
+  sketch ring2 on xy(7560 mm) { outline = polygon([[4110 mm, 1550 mm], [4008.18 mm, 1930 mm], [3730 mm, 2208.18 mm], [3350 mm, 2310 mm], [2970 mm, 2208.18 mm], [2691.82 mm, 1930 mm], [2590 mm, 1550 mm], [2691.82 mm, 1170 mm], [2970 mm, 891.82 mm], [3350 mm, 790 mm], [3730 mm, 891.82 mm], [4008.18 mm, 1170 mm]]) }
+  sketch ring3 on xy(7980 mm) { outline = polygon([[3730 mm, 1550 mm], [3679.09 mm, 1740 mm], [3540 mm, 1879.09 mm], [3350 mm, 1930 mm], [3160 mm, 1879.09 mm], [3020.91 mm, 1740 mm], [2970 mm, 1550 mm], [3020.91 mm, 1360 mm], [3160 mm, 1220.91 mm], [3350 mm, 1170 mm], [3540 mm, 1220.91 mm], [3679.09 mm, 1360 mm]]) }
+  sketch ring4 on xy(8220 mm) { outline = polygon([[3420 mm, 1550 mm], [3410.62 mm, 1585 mm], [3385 mm, 1610.62 mm], [3350 mm, 1620 mm], [3315 mm, 1610.62 mm], [3289.38 mm, 1585 mm], [3280 mm, 1550 mm], [3289.38 mm, 1515 mm], [3315 mm, 1489.38 mm], [3350 mm, 1480 mm], [3385 mm, 1489.38 mm], [3410.62 mm, 1515 mm]]) }
+  sketch ring5 on xy(8300 mm) { outline = polygon([[3450 mm, 1550 mm], [3436.6 mm, 1600 mm], [3400 mm, 1636.6 mm], [3350 mm, 1650 mm], [3300 mm, 1636.6 mm], [3263.4 mm, 1600 mm], [3250 mm, 1550 mm], [3263.4 mm, 1500 mm], [3300 mm, 1463.4 mm], [3350 mm, 1450 mm], [3400 mm, 1463.4 mm], [3436.6 mm, 1500 mm]]) }
+  sketch ring6 on xy(8620 mm) { outline = polygon([[3370 mm, 1550 mm], [3367.32 mm, 1560 mm], [3360 mm, 1567.32 mm], [3350 mm, 1570 mm], [3340 mm, 1567.32 mm], [3332.68 mm, 1560 mm], [3330 mm, 1550 mm], [3332.68 mm, 1540 mm], [3340 mm, 1532.68 mm], [3350 mm, 1530 mm], [3360 mm, 1532.68 mm], [3367.32 mm, 1540 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

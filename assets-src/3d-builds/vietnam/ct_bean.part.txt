@@ -1,0 +1,13 @@
+partdown 3
+part "Mung bean filling" {
+  material "Food" (density: 900 kg/m3)
+  color "#e8c04e"
+  made by mold
+
+  // 노란 녹두 소.
+  sketch plan1 on xy(30 mm) { outline = rect(90 mm, 90 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 20 mm)
+  edge3 = chamfer(edges(block2.top), 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

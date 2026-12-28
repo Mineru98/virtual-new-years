@@ -1,0 +1,14 @@
+partdown 3
+part "Closet handles" {
+  material "6061-T6"
+  color "#cfd2d4"
+  made by cast
+
+  // 옷장 손잡이.
+  sketch plan1 on xy(850 mm) { outline = rect(24 mm, 30 mm, center: [1020 mm, 3385 mm]) }
+  block2 = extrude(plan1, 200 mm)
+  sketch plan3 on xy(850 mm) { outline = rect(24 mm, 30 mm, center: [1120 mm, 3385 mm]) }
+  block4 = extrude(plan3, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

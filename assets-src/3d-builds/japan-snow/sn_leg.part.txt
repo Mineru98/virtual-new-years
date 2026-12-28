@@ -1,0 +1,11 @@
+partdown 3
+part "Folded legs" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#eef3f8"
+  made by carve
+
+  // 앞으로 모은 두 다리.
+  legs = sculpt([limb([[-448.4 mm, 0, 200.6 mm], [-495.6 mm, -849.6 mm, 188.8 mm]], d: 424.8 mm), limb([[448.4 mm, 0, 200.6 mm], [401.2 mm, -849.6 mm, 188.8 mm]], d: 424.8 mm)], blend: 23.6 mm, detail: 70.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

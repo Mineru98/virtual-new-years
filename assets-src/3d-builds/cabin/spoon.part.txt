@@ -1,0 +1,18 @@
+partdown 3
+part "Spoon and chopsticks" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd2d4"
+  made by forge
+
+  // 숟가락과 젓가락.
+  sketch plan1 on xy(0 mm) { outline = rect(5 mm, 210 mm, center: [-10 mm, -10 mm]) }
+  block2 = extrude(plan1, 5 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(5 mm, 210 mm, center: [0 mm, -10 mm]) }
+  block4 = extrude(plan3, 5 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(6 mm, 165 mm, center: [13 mm, -32.5 mm]) }
+  block6 = extrude(plan5, 4 mm)
+  sketch plan7 on xy(0 mm) { outline = polygon([[27 mm, 75 mm], [22.9 mm, 84.9 mm], [13 mm, 89 mm], [3.1 mm, 84.9 mm], [-1 mm, 75 mm], [-1 mm, 61 mm], [3.1 mm, 51.1 mm], [13 mm, 47 mm], [22.9 mm, 51.1 mm], [27 mm, 61 mm]]) }
+  block8 = extrude(plan7, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

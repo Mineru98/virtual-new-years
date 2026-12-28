@@ -1,0 +1,14 @@
+partdown 3
+part "Rain gutter" {
+  material "6061-T6"
+  color "#8f979b"
+  made by form
+
+  // 지붕 아래 빗물 띠.
+  sketch plan1 on xy(2795 mm) { outline = rect(50 mm, 9100 mm, center: [-1430 mm, 0 mm]) }
+  block2 = extrude(plan1, 35 mm)
+  sketch plan3 on xy(2795 mm) { outline = rect(50 mm, 9100 mm, center: [1430 mm, 0 mm]) }
+  block4 = extrude(plan3, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

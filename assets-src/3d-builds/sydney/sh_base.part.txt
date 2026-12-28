@@ -1,0 +1,21 @@
+partdown 3
+part "Podium" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cfae94"
+  made by cast
+
+  // 분홍빛 화강암 단: 물가에서 두 번 물러나며 올라간다. 윗면 높이 3.0.
+  sketch ring1 on xy(-1500 mm) { outline = rect(30000 mm, 17000 mm, center: [0 mm, 500 mm]) }
+  sketch ring2 on xy(500 mm) { outline = rect(30000 mm, 17000 mm, center: [0 mm, 500 mm]) }
+  sketch ring3 on xy(550 mm) { outline = rect(29200 mm, 16200 mm, center: [0 mm, 500 mm]) }
+  sketch ring4 on xy(2800 mm) { outline = rect(29200 mm, 16200 mm, center: [0 mm, 500 mm]) }
+  sketch ring5 on xy(2820 mm) { outline = rect(29700 mm, 16700 mm, center: [0 mm, 500 mm]) }
+  sketch ring6 on xy(3000 mm) { outline = rect(29700 mm, 16700 mm, center: [0 mm, 500 mm]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

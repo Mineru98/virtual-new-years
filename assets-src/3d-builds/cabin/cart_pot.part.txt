@@ -1,0 +1,22 @@
+partdown 3
+part "Tea pot" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d4d7d9"
+  made by spin
+
+  // 차 주전자.
+  sketch ring1 on xy(0 mm) { outline = polygon([[55 mm, 0 mm], [42.13 mm, 35.35 mm], [9.55 mm, 54.16 mm], [-27.5 mm, 47.63 mm], [-51.68 mm, 18.81 mm], [-51.68 mm, -18.81 mm], [-27.5 mm, -47.63 mm], [9.55 mm, -54.16 mm], [42.13 mm, -35.35 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[65 mm, 0 mm], [49.79 mm, 41.78 mm], [11.29 mm, 64.01 mm], [-32.5 mm, 56.29 mm], [-61.08 mm, 22.23 mm], [-61.08 mm, -22.23 mm], [-32.5 mm, -56.29 mm], [11.29 mm, -64.01 mm], [49.79 mm, -41.78 mm]]) }
+  sketch ring3 on xy(130 mm) { outline = polygon([[50 mm, 0 mm], [38.3 mm, 32.14 mm], [8.68 mm, 49.24 mm], [-25 mm, 43.3 mm], [-46.98 mm, 17.1 mm], [-46.98 mm, -17.1 mm], [-25 mm, -43.3 mm], [8.68 mm, -49.24 mm], [38.3 mm, -32.14 mm]]) }
+  sketch ring4 on xy(155 mm) { outline = polygon([[22 mm, 0 mm], [16.85 mm, 14.14 mm], [3.82 mm, 21.67 mm], [-11 mm, 19.05 mm], [-20.67 mm, 7.52 mm], [-20.67 mm, -7.52 mm], [-11 mm, -19.05 mm], [3.82 mm, -21.67 mm], [16.85 mm, -14.14 mm]]) }
+  sketch ring5 on xy(170 mm) { outline = polygon([[8 mm, 0 mm], [6.13 mm, 5.14 mm], [1.39 mm, 7.88 mm], [-4 mm, 6.93 mm], [-7.52 mm, 2.74 mm], [-7.52 mm, -2.74 mm], [-4 mm, -6.93 mm], [1.39 mm, -7.88 mm], [6.13 mm, -5.14 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  frame start10 = place(origin: [50 mm, 0 mm, 120 mm], z: [0.9838699101, 0, -0.1788854382], x: [-0.1788854382, 0, -0.9838699101])
+  sketch cross11 on start10 { outline = polygon([[-7 mm, -7 mm], [7 mm, -7 mm], [7 mm, 7 mm], [-7 mm, 7 mm]]) }
+  run12 = sweep(cross11, along: [[50 mm, 0 mm, 120 mm], [105 mm, 0 mm, 110 mm], [100 mm, 0 mm, 40 mm], [60 mm, 0 mm, 30 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

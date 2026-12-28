@@ -1,0 +1,16 @@
+partdown 3
+part "Belt line" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 차체를 두르는 주황 줄과 지붕 빗물 띠.
+  sketch plan1 on xy(1250 mm) { outline = rect(22 mm, 9100 mm, center: [1451 mm, 0 mm]) }
+  block2 = extrude(plan1, 45 mm)
+  sketch plan3 on xy(1250 mm) { outline = rect(22 mm, 9100 mm, center: [-1451 mm, 0 mm]) }
+  block4 = extrude(plan3, 45 mm)
+  sketch hole5 on xy(1350 mm) { outline = rect(300 mm, 1240 mm, center: [-1450 mm, 0 mm]) }
+  gap6 = cut(hole5, depth: 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

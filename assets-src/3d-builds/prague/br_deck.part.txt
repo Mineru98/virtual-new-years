@@ -1,0 +1,12 @@
+partdown 3
+part "Cobbled deck" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#8d8375"
+  made by "paving"
+
+  // 돌을 깐 걷는 길과 가운데 밝은 줄.
+  sketch plan1 on xy(450 mm) { outline = rect(24000 mm, 6100 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

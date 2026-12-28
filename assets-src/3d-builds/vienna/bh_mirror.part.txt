@@ -1,0 +1,19 @@
+partdown 3
+part "Mirror frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 둥근 머리의 금테 거울과 가는 살.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-930 mm, -90 mm], [930 mm, -90 mm], [930 mm, 2000 mm], [805.4 mm, 2465 mm], [465 mm, 2805.4 mm], [0 mm, 2930 mm], [-465 mm, 2805.4 mm], [-805.4 mm, 2465 mm], [-930 mm, 2000 mm]])
+    gaps = polygon([[-840 mm, 0 mm], [840 mm, 0 mm], [840 mm, 2000 mm], [727.46 mm, 2420 mm], [420 mm, 2727.46 mm], [0 mm, 2840 mm], [-420 mm, 2727.46 mm], [-727.46 mm, 2420 mm], [-840 mm, 2000 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(24 mm, 30 mm, center: [0 mm, -15 mm]) }
+  block4 = extrude(plan3, 2830 mm)
+  sketch plan5 on xy(1338 mm) { outline = rect(1700 mm, 30 mm, center: [0 mm, -15 mm]) }
+  block6 = extrude(plan5, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

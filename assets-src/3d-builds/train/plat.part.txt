@@ -1,0 +1,12 @@
+partdown 3
+part "Platform" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#b9ae9e"
+  made by cast
+
+  // 승강장 12 x 3: 윗면 0.55, 앞(-Y)이 선로 쪽. 땅 아래로 0.4.
+  sketch plan1 on xy(-400 mm) { outline = rect(12000 mm, 3000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 890 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Feather eye" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf6a"
+  made by cut
+
+  // 빛나는 눈 무늬.
+  sketch plan1 on xz(16 mm) { outline = polygon([[145 mm, 1820 mm], [111.08 mm, 1913.2 mm], [25.18 mm, 1962.8 mm], [-72.5 mm, 1945.57 mm], [-136.26 mm, 1869.59 mm], [-136.26 mm, 1770.41 mm], [-72.5 mm, 1694.43 mm], [25.18 mm, 1677.2 mm], [111.08 mm, 1726.8 mm]]) }
+  block2 = extrude(plan1, 14 mm)
+  sketch plan3 on xz(-30 mm) { outline = polygon([[145 mm, 1820 mm], [111.08 mm, 1913.2 mm], [25.18 mm, 1962.8 mm], [-72.5 mm, 1945.57 mm], [-136.26 mm, 1869.59 mm], [-136.26 mm, 1770.41 mm], [-72.5 mm, 1694.43 mm], [25.18 mm, 1677.2 mm], [111.08 mm, 1726.8 mm]]) }
+  block4 = extrude(plan3, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

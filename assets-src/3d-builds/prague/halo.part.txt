@@ -1,0 +1,20 @@
+partdown 3
+part "Star halo" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 머리 뒤의 별 고리.
+  sketch plan1 on xz(-50 mm) { outline = polygon([[211.42 mm, 1557.33 mm], [173.22 mm, 1554.91 mm], [202.7 mm, 1530.5 mm], [193.2 mm, 1493.42 mm], [225.53 mm, 1513.92 mm], [257.85 mm, 1493.42 mm], [248.35 mm, 1530.5 mm], [277.83 mm, 1554.91 mm], [239.63 mm, 1557.33 mm], [225.53 mm, 1592.92 mm]]) }
+  block2 = extrude(plan1, 15 mm)
+  sketch plan3 on xz(-50 mm) { outline = polygon([[182.49 mm, 1777.07 mm], [144.29 mm, 1774.65 mm], [173.77 mm, 1750.24 mm], [164.27 mm, 1713.16 mm], [196.6 mm, 1733.66 mm], [228.92 mm, 1713.16 mm], [219.42 mm, 1750.24 mm], [248.9 mm, 1774.65 mm], [210.7 mm, 1777.07 mm], [196.6 mm, 1812.66 mm]]) }
+  block4 = extrude(plan3, 15 mm)
+  sketch plan5 on xz(-50 mm) { outline = polygon([[-14.11 mm, 1879.42 mm], [-52.31 mm, 1877 mm], [-22.83 mm, 1852.58 mm], [-32.33 mm, 1815.5 mm], [0 mm, 1836 mm], [32.33 mm, 1815.5 mm], [22.83 mm, 1852.58 mm], [52.31 mm, 1877 mm], [14.11 mm, 1879.42 mm], [0 mm, 1915 mm]]) }
+  block6 = extrude(plan5, 15 mm)
+  sketch plan7 on xz(-50 mm) { outline = polygon([[-210.7 mm, 1777.07 mm], [-248.9 mm, 1774.65 mm], [-219.42 mm, 1750.24 mm], [-228.92 mm, 1713.16 mm], [-196.6 mm, 1733.66 mm], [-164.27 mm, 1713.16 mm], [-173.77 mm, 1750.24 mm], [-144.29 mm, 1774.65 mm], [-182.49 mm, 1777.07 mm], [-196.6 mm, 1812.66 mm]]) }
+  block8 = extrude(plan7, 15 mm)
+  sketch plan9 on xz(-50 mm) { outline = polygon([[-239.63 mm, 1557.33 mm], [-277.83 mm, 1554.91 mm], [-248.35 mm, 1530.5 mm], [-257.85 mm, 1493.42 mm], [-225.53 mm, 1513.92 mm], [-193.2 mm, 1493.42 mm], [-202.7 mm, 1530.5 mm], [-173.22 mm, 1554.91 mm], [-211.42 mm, 1557.33 mm], [-225.53 mm, 1592.92 mm]]) }
+  block10 = extrude(plan9, 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

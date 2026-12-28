@@ -1,0 +1,20 @@
+partdown 3
+part "Board rods" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#aab0b4"
+  made by cut
+
+  // 매다는 봉과 위 판.
+  frame start1 = place(origin: [-800 mm, 0 mm, -470 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[18 mm, 0 mm], [9 mm, 15.59 mm], [-9 mm, 15.59 mm], [-18 mm, 0 mm], [-9 mm, -15.59 mm], [9 mm, -15.59 mm]]) }
+  run3 = extrude(cross2, 470 mm)
+  sketch plan4 on xy(-20 mm) { outline = rect(120 mm, 120 mm, center: [-800 mm, 0 mm]) }
+  block5 = extrude(plan4, 20 mm)
+  frame start6 = place(origin: [800 mm, 0 mm, -470 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross7 on start6 { outline = polygon([[18 mm, 0 mm], [9 mm, 15.59 mm], [-9 mm, 15.59 mm], [-18 mm, 0 mm], [-9 mm, -15.59 mm], [9 mm, -15.59 mm]]) }
+  run8 = extrude(cross7, 470 mm)
+  sketch plan9 on xy(-20 mm) { outline = rect(120 mm, 120 mm, center: [800 mm, 0 mm]) }
+  block10 = extrude(plan9, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Rail wheels" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6d7276"
+  made by forge then turn
+
+  // 쇠바퀴: 반지름 0.17, 선로 위를 구른다.
+  sketch ring1 on xy(-50 mm) { outline = polygon([[200 mm, 0 mm], [173.21 mm, 100 mm], [100 mm, 173.21 mm], [0 mm, 200 mm], [-100 mm, 173.21 mm], [-173.21 mm, 100 mm], [-200 mm, 0 mm], [-173.21 mm, -100 mm], [-100 mm, -173.21 mm], [-0 mm, -200 mm], [100 mm, -173.21 mm], [173.21 mm, -100 mm]]) }
+  sketch ring2 on xy(-30 mm) { outline = polygon([[200 mm, 0 mm], [173.21 mm, 100 mm], [100 mm, 173.21 mm], [0 mm, 200 mm], [-100 mm, 173.21 mm], [-173.21 mm, 100 mm], [-200 mm, 0 mm], [-173.21 mm, -100 mm], [-100 mm, -173.21 mm], [-0 mm, -200 mm], [100 mm, -173.21 mm], [173.21 mm, -100 mm]]) }
+  sketch ring3 on xy(-20 mm) { outline = polygon([[170 mm, 0 mm], [147.22 mm, 85 mm], [85 mm, 147.22 mm], [0 mm, 170 mm], [-85 mm, 147.22 mm], [-147.22 mm, 85 mm], [-170 mm, 0 mm], [-147.22 mm, -85 mm], [-85 mm, -147.22 mm], [-0 mm, -170 mm], [85 mm, -147.22 mm], [147.22 mm, -85 mm]]) }
+  sketch ring4 on xy(50 mm) { outline = polygon([[170 mm, 0 mm], [147.22 mm, 85 mm], [85 mm, 147.22 mm], [0 mm, 170 mm], [-85 mm, 147.22 mm], [-147.22 mm, 85 mm], [-170 mm, 0 mm], [-147.22 mm, -85 mm], [-85 mm, -147.22 mm], [-0 mm, -170 mm], [85 mm, -147.22 mm], [147.22 mm, -85 mm]]) }
+  sketch ring5 on xy(52 mm) { outline = polygon([[60 mm, 0 mm], [51.96 mm, 30 mm], [30 mm, 51.96 mm], [0 mm, 60 mm], [-30 mm, 51.96 mm], [-51.96 mm, 30 mm], [-60 mm, 0 mm], [-51.96 mm, -30 mm], [-30 mm, -51.96 mm], [-0 mm, -60 mm], [30 mm, -51.96 mm], [51.96 mm, -30 mm]]) }
+  sketch ring6 on xy(75 mm) { outline = polygon([[50 mm, 0 mm], [43.3 mm, 25 mm], [25 mm, 43.3 mm], [0 mm, 50 mm], [-25 mm, 43.3 mm], [-43.3 mm, 25 mm], [-50 mm, 0 mm], [-43.3 mm, -25 mm], [-25 mm, -43.3 mm], [-0 mm, -50 mm], [25 mm, -43.3 mm], [43.3 mm, -25 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

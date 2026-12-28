@@ -1,0 +1,14 @@
+partdown 3
+part "Lamp case" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by spin
+
+  // 앞등 통과 종.
+  sketch plan1 on xz(900 mm) { outline = polygon([[85 mm, 620 mm], [68.77 mm, 669.96 mm], [26.27 mm, 700.84 mm], [-26.27 mm, 700.84 mm], [-68.77 mm, 669.96 mm], [-85 mm, 620 mm], [-68.77 mm, 570.04 mm], [-26.27 mm, 539.16 mm], [26.27 mm, 539.16 mm], [68.77 mm, 570.04 mm]]) }
+  block2 = extrude(plan1, 110 mm)
+  sketch plan3 on xy(460 mm) { outline = rect(50 mm, 50 mm, center: [0 mm, -925 mm]) }
+  block4 = extrude(plan3, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

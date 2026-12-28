@@ -1,0 +1,14 @@
+partdown 3
+part "Blank frames" {
+  material "Paper" (density: 700 kg/m3)
+  color "#fbf6ea"
+  made by cut
+
+  // 벽의 빈 액자 두 개.
+  sketch plan1 on xy(1750 mm) { outline = rect(20 mm, 260 mm, center: [-1328 mm, -800 mm]) }
+  block2 = extrude(plan1, 400 mm)
+  sketch plan3 on xy(1750 mm) { outline = rect(20 mm, 260 mm, center: [-1328 mm, 800 mm]) }
+  block4 = extrude(plan3, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,34 @@
+partdown 3
+part "Gangway rails" {
+  material "6061-T6"
+  color "#d9dcde"
+  made by bend then weld
+
+  // 다리 난간: 높이 0.82.
+  frame start1 = place(origin: [-630 mm, -120 mm, 0 mm], z: [0, 0, 1], x: [0, -1, 0])
+  sketch cross2 on start1 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run3 = sweep(cross2, along: [[-630 mm, -120 mm, 0 mm], [-630 mm, -120 mm, 820 mm], [-630 mm, -4880 mm, 820 mm], [-630 mm, -4880 mm, 0 mm]], bend: 0)
+  frame start4 = place(origin: [-630 mm, -120 mm, 420 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[-12 mm, -12 mm], [12 mm, -12 mm], [12 mm, 12 mm], [-12 mm, 12 mm]]) }
+  run6 = extrude(cross5, 4760 mm)
+  sketch plan7 on xy(0 mm) { outline = rect(32 mm, 32 mm, center: [-630 mm, -1300 mm]) }
+  block8 = extrude(plan7, 820 mm)
+  sketch plan9 on xy(0 mm) { outline = rect(32 mm, 32 mm, center: [-630 mm, -2500 mm]) }
+  block10 = extrude(plan9, 820 mm)
+  sketch plan11 on xy(0 mm) { outline = rect(32 mm, 32 mm, center: [-630 mm, -3700 mm]) }
+  block12 = extrude(plan11, 820 mm)
+  frame start13 = place(origin: [630 mm, -120 mm, 0 mm], z: [0, 0, 1], x: [0, -1, 0])
+  sketch cross14 on start13 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run15 = sweep(cross14, along: [[630 mm, -120 mm, 0 mm], [630 mm, -120 mm, 820 mm], [630 mm, -4880 mm, 820 mm], [630 mm, -4880 mm, 0 mm]], bend: 0)
+  frame start16 = place(origin: [630 mm, -120 mm, 420 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross17 on start16 { outline = polygon([[-12 mm, -12 mm], [12 mm, -12 mm], [12 mm, 12 mm], [-12 mm, 12 mm]]) }
+  run18 = extrude(cross17, 4760 mm)
+  sketch plan19 on xy(0 mm) { outline = rect(32 mm, 32 mm, center: [630 mm, -1300 mm]) }
+  block20 = extrude(plan19, 820 mm)
+  sketch plan21 on xy(0 mm) { outline = rect(32 mm, 32 mm, center: [630 mm, -2500 mm]) }
+  block22 = extrude(plan21, 820 mm)
+  sketch plan23 on xy(0 mm) { outline = rect(32 mm, 32 mm, center: [630 mm, -3700 mm]) }
+  block24 = extrude(plan23, 820 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

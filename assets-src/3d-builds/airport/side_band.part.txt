@@ -1,0 +1,14 @@
+partdown 3
+part "Outer band" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 바깥 벽 아래의 남색 띠.
+  sketch plan1 on xy(100 mm) { outline = rect(60 mm, 8040 mm, center: [-7510 mm, 0 mm]) }
+  block2 = extrude(plan1, 650 mm)
+  sketch plan3 on xy(100 mm) { outline = rect(60 mm, 8040 mm, center: [7510 mm, 0 mm]) }
+  block4 = extrude(plan3, 650 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

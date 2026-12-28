@@ -1,0 +1,25 @@
+partdown 3
+part "Camellia" {
+  material "Flower" (density: 200 kg/m3)
+  color "#d2413c"
+  made by "growing"
+
+  // 동백꽃 세 송이와 잎.
+  sketch ring1 on xy(1100 mm) { outline = polygon([[812 mm, -140 mm], [806 mm, -129.61 mm], [794 mm, -129.61 mm], [788 mm, -140 mm], [794 mm, -150.39 mm], [806 mm, -150.39 mm]]) }
+  sketch ring2 on xy(1124 mm) { outline = polygon([[838 mm, -140 mm], [819 mm, -107.09 mm], [781 mm, -107.09 mm], [762 mm, -140 mm], [781 mm, -172.91 mm], [819 mm, -172.91 mm]]) }
+  sketch ring3 on xy(1146 mm) { outline = polygon([[822 mm, -140 mm], [811 mm, -120.95 mm], [789 mm, -120.95 mm], [778 mm, -140 mm], [789 mm, -159.05 mm], [811 mm, -159.05 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(1130 mm) { outline = polygon([[872 mm, -100 mm], [866 mm, -89.61 mm], [854 mm, -89.61 mm], [848 mm, -100 mm], [854 mm, -110.39 mm], [866 mm, -110.39 mm]]) }
+  sketch ring7 on xy(1154 mm) { outline = polygon([[898 mm, -100 mm], [879 mm, -67.09 mm], [841 mm, -67.09 mm], [822 mm, -100 mm], [841 mm, -132.91 mm], [879 mm, -132.91 mm]]) }
+  sketch ring8 on xy(1176 mm) { outline = polygon([[882 mm, -100 mm], [871 mm, -80.95 mm], [849 mm, -80.95 mm], [838 mm, -100 mm], [849 mm, -119.05 mm], [871 mm, -119.05 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(1070 mm) { outline = polygon([[832 mm, -70 mm], [826 mm, -59.61 mm], [814 mm, -59.61 mm], [808 mm, -70 mm], [814 mm, -80.39 mm], [826 mm, -80.39 mm]]) }
+  sketch ring12 on xy(1094 mm) { outline = polygon([[858 mm, -70 mm], [839 mm, -37.09 mm], [801 mm, -37.09 mm], [782 mm, -70 mm], [801 mm, -102.91 mm], [839 mm, -102.91 mm]]) }
+  sketch ring13 on xy(1116 mm) { outline = polygon([[842 mm, -70 mm], [831 mm, -50.95 mm], [809 mm, -50.95 mm], [798 mm, -70 mm], [809 mm, -89.05 mm], [831 mm, -89.05 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

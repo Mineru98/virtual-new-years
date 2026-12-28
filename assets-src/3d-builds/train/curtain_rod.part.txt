@@ -1,0 +1,19 @@
+partdown 3
+part "Curtain rod" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by turn
+
+  // 커튼 봉과 묶는 끈.
+  frame start1 = place(origin: [1285 mm, -3900 mm, 2630 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[12 mm, 0 mm], [3.71 mm, 11.41 mm], [-9.71 mm, 7.05 mm], [-9.71 mm, -7.05 mm], [3.71 mm, -11.41 mm]]) }
+  run3 = extrude(cross2, 7800 mm)
+  sketch plan4 on xy(1705 mm) { outline = rect(63 mm, 124 mm, center: [1293.5 mm, -2000 mm]) }
+  block5 = extrude(plan4, 30 mm)
+  sketch plan6 on xy(1705 mm) { outline = rect(63 mm, 124 mm, center: [1293.5 mm, 0 mm]) }
+  block7 = extrude(plan6, 30 mm)
+  sketch plan8 on xy(1705 mm) { outline = rect(63 mm, 124 mm, center: [1293.5 mm, 2000 mm]) }
+  block9 = extrude(plan8, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

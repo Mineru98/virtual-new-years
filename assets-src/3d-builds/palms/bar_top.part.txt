@@ -1,0 +1,17 @@
+partdown 3
+part "Counter top" {
+  material "Pine" (density: 520 kg/m3)
+  color "#9a6a40"
+  made by saw then "planing"
+
+  // 두툼한 나무 상판.
+  sketch plan1 on xy(1000 mm) { outline = rect(3900 mm, 700 mm, center: [0 mm, -1070 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  edge3 = fillet(edges(block2.top), 20 mm)
+  sketch plan4 on xy(900 mm) { outline = rect(3400 mm, 350 mm, center: [0 mm, 1125 mm]) }
+  block5 = extrude(plan4, 50 mm)
+  sketch plan6 on xy(1420 mm) { outline = rect(3400 mm, 250 mm, center: [0 mm, 1175 mm]) }
+  block7 = extrude(plan6, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

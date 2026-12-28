@@ -1,0 +1,15 @@
+partdown 3
+part "Muse with folded hands" {
+  material "Bronze" (density: 8800 kg/m3)
+  color "#6d8f80"
+  made by cast
+
+  // 옷자락을 늘어뜨린 사람 모양 조각상. 특정 인물이 아니다.
+  body = sculpt([
+    limb([[0, 0, 0], [0, 0, 520 mm], [0, 10 mm, 900 mm], [0, 0, 1180 mm]], d: [440 mm, 330 mm, 250 mm, 300 mm]),
+    ball([0, -10 mm, 1440 mm], d: [170 mm, 190 mm, 220 mm], blend: 30 mm),
+    limb([[120 mm, 0, 1180 mm], [230 mm, -110 mm, 980 mm], [60 mm, -250 mm, 1060 mm]], d: 90 mm), limb([[-120 mm, 0, 1180 mm], [-240 mm, -100 mm, 930 mm], [-60 mm, -250 mm, 960 mm]], d: 90 mm)
+  ], blend: 60 mm, detail: 45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

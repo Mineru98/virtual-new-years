@@ -1,0 +1,34 @@
+partdown 3
+part "Grand piano" {
+  material "Pine" (density: 520 kg/m3)
+  color "#17161a"
+  made by saw
+
+  // 검은 그랜드 피아노: 몸통, 다리, 열린 뚜껑.
+  sketch plan1 on xy(620 mm) { outline = polygon([[-720 mm, 0 mm], [720 mm, 0 mm], [720 mm, 620 mm], [620 mm, 980 mm], [420 mm, 1240 mm], [300 mm, 1620 mm], [20 mm, 1880 mm], [-420 mm, 1900 mm], [-720 mm, 1700 mm]]) }
+  block2 = extrude(plan1, 300 mm)
+  sketch ring3 on xy(0 mm) { outline = polygon([[-540 mm, 250 mm], [-567.64 mm, 288.04 mm], [-612.36 mm, 273.51 mm], [-612.36 mm, 226.49 mm], [-567.64 mm, 211.96 mm]]) }
+  sketch ring4 on xy(640 mm) { outline = polygon([[-510 mm, 250 mm], [-558.37 mm, 316.57 mm], [-636.63 mm, 291.14 mm], [-636.63 mm, 208.86 mm], [-558.37 mm, 183.43 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(0 mm) { outline = polygon([[620 mm, 250 mm], [592.36 mm, 288.04 mm], [547.64 mm, 273.51 mm], [547.64 mm, 226.49 mm], [592.36 mm, 211.96 mm]]) }
+  sketch ring7 on xy(640 mm) { outline = polygon([[650 mm, 250 mm], [601.63 mm, 316.57 mm], [523.37 mm, 291.14 mm], [523.37 mm, 208.86 mm], [601.63 mm, 183.43 mm]]) }
+  band8 = loft([ring6, ring7])
+  sketch ring9 on xy(0 mm) { outline = polygon([[-160 mm, 1550 mm], [-187.64 mm, 1588.04 mm], [-232.36 mm, 1573.51 mm], [-232.36 mm, 1526.49 mm], [-187.64 mm, 1511.96 mm]]) }
+  sketch ring10 on xy(640 mm) { outline = polygon([[-130 mm, 1550 mm], [-178.37 mm, 1616.57 mm], [-256.63 mm, 1591.14 mm], [-256.63 mm, 1508.86 mm], [-178.37 mm, 1483.43 mm]]) }
+  band11 = loft([ring9, ring10])
+  sketch plan12 on xy(620 mm) { outline = rect(1480 mm, 200 mm, center: [0 mm, -80 mm]) }
+  block13 = extrude(plan12, 100 mm)
+  sketch plan14 on xy(900 mm) { outline = rect(700 mm, 20 mm, center: [0 mm, 190 mm]) }
+  block15 = extrude(plan14, 220 mm)
+  sketch plan16 on xy(380 mm) { outline = rect(840 mm, 320 mm, center: [0 mm, -620 mm]) }
+  block17 = extrude(plan16, 70 mm)
+  sketch plan18 on xy(0 mm) { outline = rect(60 mm, 160 mm, center: [-330 mm, -620 mm]) }
+  block19 = extrude(plan18, 400 mm)
+  sketch plan20 on xy(0 mm) { outline = rect(60 mm, 160 mm, center: [330 mm, -620 mm]) }
+  block21 = extrude(plan20, 400 mm)
+  frame lid_at = place(origin: [-720 mm, 300 mm, 930 mm], z: [-0.6, 0, 0.8], x: [0.8, 0, 0.6])
+  sketch lid_plan on lid_at { outline = polygon([[0 mm, 0 mm], [1440 mm, 0 mm], [1440 mm, 320 mm], [1300 mm, 720 mm], [1100 mm, 1000 mm], [980 mm, 1340 mm], [700 mm, 1560 mm], [280 mm, 1580 mm], [0 mm, 1400 mm]]) }
+  lid = extrude(lid_plan, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

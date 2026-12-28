@@ -1,0 +1,15 @@
+partdown 3
+part "Red rose" {
+  material "Foam" (density: 60 kg/m3)
+  color "#c22f3c"
+  made by "growing"
+
+  // Red rose
+  sketch ring1 on xy(128 mm) { outline = polygon([[10 mm, 0 mm], [6.23 mm, 7.82 mm], [-2.23 mm, 9.75 mm], [-9.01 mm, 4.34 mm], [-9.01 mm, -4.34 mm], [-2.23 mm, -9.75 mm], [6.23 mm, -7.82 mm]]) }
+  sketch ring2 on xy(145 mm) { outline = polygon([[26 mm, 0 mm], [16.21 mm, 20.33 mm], [-5.79 mm, 25.35 mm], [-23.43 mm, 11.28 mm], [-23.43 mm, -11.28 mm], [-5.79 mm, -25.35 mm], [16.21 mm, -20.33 mm]]) }
+  sketch ring3 on xy(166 mm) { outline = polygon([[16 mm, 0 mm], [9.98 mm, 12.51 mm], [-3.56 mm, 15.6 mm], [-14.42 mm, 6.94 mm], [-14.42 mm, -6.94 mm], [-3.56 mm, -15.6 mm], [9.98 mm, -12.51 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

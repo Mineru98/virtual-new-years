@@ -1,0 +1,14 @@
+partdown 3
+part "Brass edges" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a052"
+  made by saw then braze
+
+  // 상자 위아래의 놋쇠 테.
+  sketch plan1 on xy(878 mm) { outline = rect(652 mm, 22 mm, center: [0 mm, -315 mm]) }
+  block2 = extrude(plan1, 22 mm)
+  sketch plan3 on xy(1678 mm) { outline = rect(652 mm, 22 mm, center: [0 mm, -315 mm]) }
+  block4 = extrude(plan3, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

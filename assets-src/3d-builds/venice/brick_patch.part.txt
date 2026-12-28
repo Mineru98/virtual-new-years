@@ -1,0 +1,12 @@
+partdown 3
+part "Bare brick patch" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#a2604a"
+  made by mold
+
+  // 회벽이 벗겨져 드러난 벽돌.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-750 mm, 0 mm], [620 mm, 0 mm], [800 mm, 340 mm], [520 mm, 620 mm], [580 mm, 950 mm], [160 mm, 800 mm], [-100 mm, 1180 mm], [-460 mm, 920 mm], [-520 mm, 550 mm], [-860 mm, 400 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

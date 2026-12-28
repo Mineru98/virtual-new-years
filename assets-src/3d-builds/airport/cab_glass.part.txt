@@ -1,0 +1,13 @@
+partdown 3
+part "Tower glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#38566b"
+  made by cut
+
+  // 관제실 유리: 위로 벌어진다. 밤에 은은하게 빛난다.
+  sketch ring1 on xy(6850 mm) { outline = polygon([[10861.91 mm, 2143.41 mm], [10093.41 mm, 2911.91 mm], [9006.59 mm, 2911.91 mm], [8238.09 mm, 2143.41 mm], [8238.09 mm, 1056.59 mm], [9006.59 mm, 288.09 mm], [10093.41 mm, 288.09 mm], [10861.91 mm, 1056.59 mm]]) }
+  sketch ring2 on xy(8020 mm) { outline = polygon([[11139.07 mm, 2258.22 mm], [10208.22 mm, 3189.07 mm], [8891.78 mm, 3189.07 mm], [7960.93 mm, 2258.22 mm], [7960.93 mm, 941.78 mm], [8891.78 mm, 10.93 mm], [10208.22 mm, 10.93 mm], [11139.07 mm, 941.78 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

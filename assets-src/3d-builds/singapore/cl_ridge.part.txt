@@ -1,0 +1,12 @@
+partdown 3
+part "Swallowtail ridge" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#e6d3ae"
+  made by mold
+
+  // 양 끝이 제비 꼬리처럼 솟은 용마루.
+  sketch plan1 on xz(-520 mm) { outline = polygon([[5600 mm, 7270 mm], [5200 mm, 7346.29 mm], [4400 mm, 7002.06 mm], [3200 mm, 6741.29 mm], [1600 mm, 6646.33 mm], [0 mm, 6640 mm], [-1600 mm, 6646.33 mm], [-3200 mm, 6741.29 mm], [-4400 mm, 7002.06 mm], [-5200 mm, 7346.29 mm], [-5600 mm, 7270 mm], [-5600 mm, 6690 mm], [-5200 mm, 6523.25 mm], [-4400 mm, 6287.73 mm], [-3200 mm, 6109.3 mm], [-1600 mm, 6044.33 mm], [0 mm, 6040 mm], [1600 mm, 6044.33 mm], [3200 mm, 6109.3 mm], [4400 mm, 6287.73 mm], [5200 mm, 6523.25 mm], [5600 mm, 6690 mm]]) }
+  block2 = extrude(plan1, 340 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Windsock cloth" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e4702f"
+  made by cut then sew
+
+  // 바람 자루 천: 주황과 흰 줄이 번갈아 나온다. +X로 날린다.
+  frame fr1 = place(origin: [80 mm, 260 mm, 4000 mm], z: [1, 0, 0], x: [0, -0.3420201433, 0.9396926208])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [177.85 mm, 0 mm], [314.09 mm, 114.32 mm], [344.98 mm, 289.47 mm], [256.05 mm, 443.49 mm], [88.93 mm, 504.32 mm], [-78.2 mm, 443.49 mm], [-167.12 mm, 289.47 mm], [-136.24 mm, 114.32 mm]]) }
+  frame fr3 = place(origin: [480 mm, 235 mm, 3990 mm], z: [1, 0, 0], x: [0, -0.3420201433, 0.9396926208])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [160.75 mm, 0 mm], [283.89 mm, 103.33 mm], [311.8 mm, 261.64 mm], [231.43 mm, 400.85 mm], [80.37 mm, 455.83 mm], [-70.68 mm, 400.85 mm], [-151.06 mm, 261.64 mm], [-123.14 mm, 103.33 mm]]) }
+  band5 = loft([ring2, ring4])
+  frame fr6 = place(origin: [880 mm, 210 mm, 3950 mm], z: [1, 0, 0], x: [0, -0.3420201433, 0.9396926208])
+  sketch ring7 on fr6 { outline = polygon([[0 mm, 0 mm], [143.65 mm, 0 mm], [253.69 mm, 92.34 mm], [278.63 mm, 233.8 mm], [206.81 mm, 358.2 mm], [71.82 mm, 407.34 mm], [-63.16 mm, 358.2 mm], [-134.99 mm, 233.8 mm], [-110.04 mm, 92.34 mm]]) }
+  frame fr8 = place(origin: [1280 mm, 180 mm, 3880 mm], z: [1, 0, 0], x: [0, -0.3420201433, 0.9396926208])
+  sketch ring9 on fr8 { outline = polygon([[0 mm, 0 mm], [123.13 mm, 0 mm], [217.45 mm, 79.14 mm], [238.83 mm, 200.4 mm], [177.27 mm, 307.03 mm], [61.56 mm, 349.14 mm], [-54.14 mm, 307.03 mm], [-115.7 mm, 200.4 mm], [-94.32 mm, 79.14 mm]]) }
+  band10 = loft([ring7, ring9])
+  frame fr11 = place(origin: [1680 mm, 150 mm, 3780 mm], z: [1, 0, 0], x: [0, -0.3420201433, 0.9396926208])
+  sketch ring12 on fr11 { outline = polygon([[0 mm, 0 mm], [102.61 mm, 0 mm], [181.21 mm, 65.95 mm], [199.02 mm, 167 mm], [147.72 mm, 255.86 mm], [51.3 mm, 290.95 mm], [-45.12 mm, 255.86 mm], [-96.42 mm, 167 mm], [-78.6 mm, 65.95 mm]]) }
+  frame fr13 = place(origin: [2060 mm, 120 mm, 3660 mm], z: [1, 0, 0], x: [0, -0.3420201433, 0.9396926208])
+  sketch ring14 on fr13 { outline = polygon([[0 mm, 0 mm], [82.08 mm, -0 mm], [144.97 mm, 52.76 mm], [159.22 mm, 133.6 mm], [118.18 mm, 204.69 mm], [41.04 mm, 232.76 mm], [-36.09 mm, 204.69 mm], [-77.13 mm, 133.6 mm], [-62.88 mm, 52.76 mm]]) }
+  band15 = loft([ring12, ring14])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

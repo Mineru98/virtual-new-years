@@ -1,0 +1,12 @@
+partdown 3
+part "Maple leaf sign" {
+  material "Pine" (density: 520 kg/m3)
+  color "#c8431f"
+  made by saw
+
+  // 단풍잎 모양 나무 장식.
+  sketch plan1 on xz(0 mm) { outline = polygon([[0 mm, -300 mm], [20 mm, -120 mm], [150 mm, -150 mm], [130 mm, -90 mm], [280 mm, 20 mm], [240 mm, 50 mm], [270 mm, 150 mm], [170 mm, 140 mm], [140 mm, 190 mm], [80 mm, 100 mm], [100 mm, 260 mm], [50 mm, 240 mm], [0 mm, 350 mm], [-50 mm, 240 mm], [-100 mm, 260 mm], [-80 mm, 100 mm], [-140 mm, 190 mm], [-170 mm, 140 mm], [-270 mm, 150 mm], [-240 mm, 50 mm], [-280 mm, 20 mm], [-130 mm, -90 mm], [-150 mm, -150 mm], [-20 mm, -120 mm]]) }
+  block2 = extrude(plan1, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

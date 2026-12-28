@@ -1,0 +1,14 @@
+partdown 3
+part "Wall over the door" {
+  material "Wool felt" (density: 300 kg/m3)
+  color "#f1e8d6"
+  made by "felting"
+
+  // Wall over the door
+  sketch plan1 on xy(1860 mm) { outline = polygon([[0 mm, -3000 mm], [927.05 mm, -2853.17 mm], [911.6 mm, -2805.62 mm], [0 mm, -2950 mm]]) }
+  block2 = extrude(plan1, 90 mm)
+  sketch plan3 on xy(1860 mm) { outline = polygon([[-927.05 mm, -2853.17 mm], [-0 mm, -3000 mm], [-0 mm, -2950 mm], [-911.6 mm, -2805.62 mm]]) }
+  block4 = extrude(plan3, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

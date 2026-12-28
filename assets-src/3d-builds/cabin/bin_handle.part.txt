@@ -1,0 +1,13 @@
+partdown 3
+part "Bin handle" {
+  material "6061-T6"
+  color "#a9adb0"
+  made by cast
+
+  // 짐칸 손잡이.
+  sketch plan1 on xy(1795 mm) { outline = rect(35 mm, 180 mm, center: [1002.5 mm, 0 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  edge3 = chamfer(edges(block2.left), 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

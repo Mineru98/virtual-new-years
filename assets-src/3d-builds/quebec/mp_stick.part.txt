@@ -1,0 +1,12 @@
+partdown 3
+part "Taffy stick" {
+  material "Pine" (density: 520 kg/m3)
+  color "#ead2a2"
+  made by saw
+
+  // 막대.
+  sketch plan1 on xy(12 mm) { outline = rect(18 mm, 200 mm, center: [0 mm, -200 mm]) }
+  block2 = extrude(plan1, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

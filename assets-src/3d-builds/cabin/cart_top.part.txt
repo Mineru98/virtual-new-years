@@ -1,0 +1,14 @@
+partdown 3
+part "Cart top" {
+  material "PLA"
+  color "#f4f0e6"
+  made by thermoform
+
+  // 턱이 있는 윗판.
+  sketch plan1 on xy(900 mm) { outline = rect(400 mm, 760 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 45 mm)
+  sketch hole3 on xy(945 mm) { outline = rect(364 mm, 724 mm, center: [0 mm, 0 mm]) }
+  gap4 = cut(hole3, depth: 27 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

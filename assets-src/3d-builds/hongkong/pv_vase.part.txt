@@ -1,0 +1,19 @@
+partdown 3
+part "Tall vase" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#dfe6ea"
+  made by mold
+
+  // 흰 바탕에 푸른 띠 꽃병.
+  sketch ring1 on xy(0 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  sketch ring2 on xy(180 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  sketch ring3 on xy(360 mm) { outline = polygon([[130 mm, 0 mm], [91.92 mm, 91.92 mm], [0 mm, 130 mm], [-91.92 mm, 91.92 mm], [-130 mm, 0 mm], [-91.92 mm, -91.92 mm], [-0 mm, -130 mm], [91.92 mm, -91.92 mm]]) }
+  sketch ring4 on xy(440 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  sketch ring5 on xy(500 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

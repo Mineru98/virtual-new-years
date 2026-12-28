@@ -1,0 +1,28 @@
+partdown 3
+part "Lit windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a6"
+  made by cut
+
+  // 창: 밤에 따뜻하게 빛난다.
+  sketch plan1 on xy(1000 mm) { outline = rect(2600 mm, 45 mm, center: [2750 mm, -3002.5 mm]) }
+  block2 = extrude(plan1, 1450 mm)
+  sketch plan3 on xy(1180 mm) { outline = rect(1850 mm, 45 mm, center: [-2675 mm, -3002.5 mm]) }
+  block4 = extrude(plan3, 1020 mm)
+  sketch plan5 on xy(1100 mm) { outline = rect(1600 mm, 45 mm, center: [-3000 mm, 3002.5 mm]) }
+  block6 = extrude(plan5, 1300 mm)
+  sketch plan7 on xy(1100 mm) { outline = rect(1600 mm, 45 mm, center: [0 mm, 3002.5 mm]) }
+  block8 = extrude(plan7, 1300 mm)
+  sketch plan9 on xy(1140 mm) { outline = rect(150 mm, 1060 mm, center: [-4500 mm, -1600 mm]) }
+  block10 = extrude(plan9, 1220 mm)
+  sketch plan11 on xy(1140 mm) { outline = rect(150 mm, 1060 mm, center: [-4500 mm, 300 mm]) }
+  block12 = extrude(plan11, 1220 mm)
+  sketch plan13 on xy(1140 mm) { outline = rect(150 mm, 1060 mm, center: [-4500 mm, 2000 mm]) }
+  block14 = extrude(plan13, 1220 mm)
+  sketch plan15 on xy(1140 mm) { outline = rect(150 mm, 1060 mm, center: [4500 mm, -1600 mm]) }
+  block16 = extrude(plan15, 1220 mm)
+  sketch plan17 on xy(1140 mm) { outline = rect(150 mm, 1060 mm, center: [4500 mm, 300 mm]) }
+  block18 = extrude(plan17, 1220 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

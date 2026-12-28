@@ -1,0 +1,15 @@
+partdown 3
+part "Round window" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f4ead4"
+  made by saw
+
+  // Round window
+  sketch plan1 on xz(0 mm) { whole = polygon([[400 mm, 0 mm], [346.41 mm, 200 mm], [200 mm, 346.41 mm], [0 mm, 400 mm], [-200 mm, 346.41 mm], [-346.41 mm, 200 mm], [-400 mm, 0 mm], [-346.41 mm, -200 mm], [-200 mm, -346.41 mm], [-0 mm, -400 mm], [200 mm, -346.41 mm], [346.41 mm, -200 mm]])
+    gaps = polygon([[280 mm, 0 mm], [242.49 mm, 140 mm], [140 mm, 242.49 mm], [0 mm, 280 mm], [-140 mm, 242.49 mm], [-242.49 mm, 140 mm], [-280 mm, 0 mm], [-242.49 mm, -140 mm], [-140 mm, -242.49 mm], [-0 mm, -280 mm], [140 mm, -242.49 mm], [242.49 mm, -140 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

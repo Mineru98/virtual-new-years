@@ -1,0 +1,16 @@
+partdown 3
+part "House body" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#e3a79a"
+  made by "plastering"
+
+  // 앞벽 위가 물결 모양 박공인 집.
+  sketch plan1 on xy(-400 mm) { outline = rect(5800 mm, 4800 mm, center: [0 mm, 100 mm]) }
+  block2 = extrude(plan1, 6800 mm)
+  sketch plan3 on xz(-2500 mm) { outline = polygon([[-2900 mm, 6300 mm], [2900 mm, 6300 mm], [0 mm, 9000 mm]]) }
+  block4 = extrude(plan3, 4500 mm)
+  sketch plan5 on xz(2100 mm) { outline = polygon([[-2900 mm, 6300 mm], [2900 mm, 6300 mm], [2900 mm, 6750 mm], [2450 mm, 6850 mm], [2200 mm, 7350 mm], [1750 mm, 7750 mm], [1350 mm, 7850 mm], [1280 mm, 8450 mm], [850 mm, 8950 mm], [0 mm, 9350 mm], [-850 mm, 8950 mm], [-1280 mm, 8450 mm], [-1350 mm, 7850 mm], [-1750 mm, 7750 mm], [-2200 mm, 7350 mm], [-2450 mm, 6850 mm], [-2900 mm, 6750 mm]]) }
+  block6 = extrude(plan5, 340 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

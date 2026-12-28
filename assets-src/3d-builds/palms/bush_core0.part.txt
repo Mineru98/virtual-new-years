@@ -1,0 +1,17 @@
+partdown 3
+part "Bush" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#3f6b3a"
+  made by "growing"
+
+  // 잎이 빽빽한 덤불 속.
+  sketch ring1 on xy(-35 mm) { outline = polygon([[350 mm, 0 mm], [175 mm, 303.11 mm], [-175 mm, 303.11 mm], [-350 mm, 0 mm], [-175 mm, -303.11 mm], [175 mm, -303.11 mm]]) }
+  sketch ring2 on xy(440 mm) { outline = polygon([[490 mm, 0 mm], [245 mm, 424.35 mm], [-245 mm, 424.35 mm], [-490 mm, 0 mm], [-245 mm, -424.35 mm], [245 mm, -424.35 mm]]) }
+  sketch ring3 on xy(770 mm) { outline = polygon([[340 mm, 0 mm], [170 mm, 294.45 mm], [-170 mm, 294.45 mm], [-340 mm, 0 mm], [-170 mm, -294.45 mm], [170 mm, -294.45 mm]]) }
+  sketch ring4 on xy(920 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

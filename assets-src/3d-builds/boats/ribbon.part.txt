@@ -1,0 +1,19 @@
+partdown 3
+part "Bow ribbons" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#d2413c"
+  made by cut
+
+  // 뱃머리에 묶은 색 천: 매듭과 늘어진 자락.
+  sketch ring1 on xy(1200 mm) { outline = polygon([[55 mm, -4520 mm], [38.89 mm, -4481.11 mm], [0 mm, -4465 mm], [-38.89 mm, -4481.11 mm], [-55 mm, -4520 mm], [-38.89 mm, -4558.89 mm], [-0 mm, -4575 mm], [38.89 mm, -4558.89 mm]]) }
+  sketch ring2 on xy(1270 mm) { outline = polygon([[85 mm, -4520 mm], [60.1 mm, -4459.9 mm], [0 mm, -4435 mm], [-60.1 mm, -4459.9 mm], [-85 mm, -4520 mm], [-60.1 mm, -4580.1 mm], [-0 mm, -4605 mm], [60.1 mm, -4580.1 mm]]) }
+  sketch ring3 on xy(1340 mm) { outline = polygon([[55 mm, -4520 mm], [38.89 mm, -4481.11 mm], [0 mm, -4465 mm], [-38.89 mm, -4481.11 mm], [-55 mm, -4520 mm], [-38.89 mm, -4558.89 mm], [-0 mm, -4575 mm], [38.89 mm, -4558.89 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch plan6 on yz(-91 mm) { outline = polygon([[-4500 mm, 1240 mm], [-4440 mm, 1250 mm], [-4320 mm, 620 mm], [-4400 mm, 600 mm]]) }
+  block7 = extrude(plan6, 12 mm)
+  sketch plan8 on yz(79 mm) { outline = polygon([[-4500 mm, 1240 mm], [-4440 mm, 1250 mm], [-4320 mm, 620 mm], [-4400 mm, 600 mm]]) }
+  block9 = extrude(plan8, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Cream trim" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f4ead4"
+  made by saw
+
+  // 크림색 띠, 모서리 판, 처마, 박공 테.
+  sketch plan1 on xy(3350 mm) { outline = polygon([[-2328 mm, -2450 mm], [-1690 mm, -3330 mm], [-150 mm, -3330 mm], [488 mm, -2450 mm]]) }
+  block2 = extrude(plan1, 220 mm)
+  sketch plan3 on xy(6050 mm) { outline = polygon([[-2379.2 mm, -2450 mm], [-1718 mm, -3362 mm], [-122 mm, -3362 mm], [539.2 mm, -2450 mm]]) }
+  block4 = extrude(plan3, 260 mm)
+  sketch plan5 on xy(900 mm) { outline = polygon([[-2289.6 mm, -2450 mm], [-1669 mm, -3306 mm], [-171 mm, -3306 mm], [449.6 mm, -2450 mm]]) }
+  block6 = extrude(plan5, 120 mm)
+  sketch plan7 on xy(6320 mm) { outline = rect(5120 mm, 5670 mm, center: [0 mm, 215 mm]) }
+  block8 = extrude(plan7, 280 mm)
+  sketch plan9 on xy(3400 mm) { outline = rect(5040 mm, 260 mm, center: [0 mm, -2430 mm]) }
+  block10 = extrude(plan9, 140 mm)
+  sketch plan11 on xy(900 mm) { outline = rect(140 mm, 160 mm, center: [-2390 mm, -2480 mm]) }
+  block12 = extrude(plan11, 5500 mm)
+  sketch plan13 on xy(900 mm) { outline = rect(140 mm, 160 mm, center: [2390 mm, -2480 mm]) }
+  block14 = extrude(plan13, 5500 mm)
+  sketch plan15 on xz(2450 mm) { outline = polygon([[-2900 mm, 6400 mm], [-2550 mm, 6400 mm], [0 mm, 8820 mm], [2550 mm, 6400 mm], [2900 mm, 6400 mm], [0 mm, 9160 mm]]) }
+  block16 = extrude(plan15, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

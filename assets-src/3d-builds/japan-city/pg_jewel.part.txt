@@ -1,0 +1,20 @@
+partdown 3
+part "Jewels" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#c9a24e"
+  made by cast
+
+  // 용차와 보주.
+  sketch ring1 on xy(17130 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  sketch ring2 on xy(17230 mm) { outline = polygon([[100 mm, 0 mm], [62.35 mm, 78.18 mm], [-22.25 mm, 97.49 mm], [-90.1 mm, 43.39 mm], [-90.1 mm, -43.39 mm], [-22.25 mm, -97.49 mm], [62.35 mm, -78.18 mm]]) }
+  sketch ring3 on xy(17360 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(17400 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  sketch ring7 on xy(17530 mm) { outline = polygon([[130 mm, 0 mm], [81.05 mm, 101.64 mm], [-28.93 mm, 126.74 mm], [-117.13 mm, 56.4 mm], [-117.13 mm, -56.4 mm], [-28.93 mm, -126.74 mm], [81.05 mm, -101.64 mm]]) }
+  sketch ring8 on xy(17699 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Velvet settee" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#92242f"
+  made by sew
+
+  // 두 사람이 앉는 붉은 벨벳 의자. 앉는 높이 0.42.
+  sketch plan1 on xy(260 mm) { outline = rect(1600 mm, 580 mm, center: [0 mm, -50 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+  sketch plan4 on xz(-270 mm) { outline = polygon([[-800 mm, 400 mm], [800 mm, 400 mm], [800 mm, 780 mm], [0 mm, 980 mm], [-800 mm, 780 mm]]) }
+  block5 = extrude(plan4, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

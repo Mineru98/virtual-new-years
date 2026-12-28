@@ -1,0 +1,12 @@
+partdown 3
+part "Red runner" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#8c2230"
+  made by "weaving"
+
+  // 입구에서 들어오는 붉은 양탄자.
+  sketch plan1 on xy(0 mm) { outline = rect(2300 mm, 3100 mm, center: [0 mm, -6850 mm]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

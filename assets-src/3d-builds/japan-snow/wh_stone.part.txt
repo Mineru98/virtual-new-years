@@ -1,0 +1,47 @@
+partdown 3
+part "Pale stone trim" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#cbbfae"
+  made by carve
+
+  // 밝은 돌 장식: 모서리 돌, 아치 테, 띠, 창턱.
+  sketch plan1 on xz(3360 mm) { outline = polygon([[-1110 mm, 1550 mm], [-1256.03 mm, 2095 mm], [-1655 mm, 2493.97 mm], [-2200 mm, 2640 mm], [-2745 mm, 2493.97 mm], [-3143.97 mm, 2095 mm], [-3290 mm, 1550 mm], [-3050 mm, 1550 mm], [-2936.12 mm, 1975 mm], [-2625 mm, 2286.12 mm], [-2200 mm, 2400 mm], [-1775 mm, 2286.12 mm], [-1463.88 mm, 1975 mm], [-1350 mm, 1550 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+  sketch plan3 on xz(3360 mm) { outline = polygon([[3290 mm, 1550 mm], [3143.97 mm, 2095 mm], [2745 mm, 2493.97 mm], [2200 mm, 2640 mm], [1655 mm, 2493.97 mm], [1256.03 mm, 2095 mm], [1110 mm, 1550 mm], [1350 mm, 1550 mm], [1463.88 mm, 1975 mm], [1775 mm, 2286.12 mm], [2200 mm, 2400 mm], [2625 mm, 2286.12 mm], [2936.12 mm, 1975 mm], [3050 mm, 1550 mm]]) }
+  block4 = extrude(plan3, 100 mm)
+  sketch plan5 on xz(3360 mm) { outline = polygon([[715 mm, 1950 mm], [619.21 mm, 2307.5 mm], [357.5 mm, 2569.21 mm], [0 mm, 2665 mm], [-357.5 mm, 2569.21 mm], [-619.21 mm, 2307.5 mm], [-715 mm, 1950 mm], [-475 mm, 1950 mm], [-411.36 mm, 2187.5 mm], [-237.5 mm, 2361.36 mm], [0 mm, 2425 mm], [237.5 mm, 2361.36 mm], [411.36 mm, 2187.5 mm], [475 mm, 1950 mm]]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xz(3360 mm) { whole = polygon([[600 mm, 3850 mm], [485.41 mm, 4202.67 mm], [185.41 mm, 4420.63 mm], [-185.41 mm, 4420.63 mm], [-485.41 mm, 4202.67 mm], [-600 mm, 3850 mm], [-485.41 mm, 3497.33 mm], [-185.41 mm, 3279.37 mm], [185.41 mm, 3279.37 mm], [485.41 mm, 3497.33 mm]])
+    gaps = polygon([[420 mm, 3850 mm], [339.79 mm, 4096.87 mm], [129.79 mm, 4249.44 mm], [-129.79 mm, 4249.44 mm], [-339.79 mm, 4096.87 mm], [-420 mm, 3850 mm], [-339.79 mm, 3603.13 mm], [-129.79 mm, 3450.56 mm], [129.79 mm, 3450.56 mm], [339.79 mm, 3603.13 mm]])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 100 mm)
+  sketch plan9 on xy(820 mm) { outline = rect(1300 mm, 100 mm, center: [0 mm, -3430 mm]) }
+  block10 = extrude(plan9, 130 mm)
+  sketch plan11 on xy(50 mm) { outline = rect(340 mm, 95 mm, center: [-4270 mm, -3397.5 mm]) }
+  block12 = extrude(plan11, 400 mm)
+  sketch plan13 on xy(630 mm) { outline = rect(500 mm, 95 mm, center: [-4190 mm, -3397.5 mm]) }
+  block14 = extrude(plan13, 400 mm)
+  sketch plan15 on xy(1210 mm) { outline = rect(340 mm, 95 mm, center: [-4270 mm, -3397.5 mm]) }
+  block16 = extrude(plan15, 400 mm)
+  sketch plan17 on xy(1790 mm) { outline = rect(500 mm, 95 mm, center: [-4190 mm, -3397.5 mm]) }
+  block18 = extrude(plan17, 400 mm)
+  sketch plan19 on xy(2370 mm) { outline = rect(340 mm, 95 mm, center: [-4270 mm, -3397.5 mm]) }
+  block20 = extrude(plan19, 400 mm)
+  sketch plan21 on xy(2950 mm) { outline = rect(500 mm, 95 mm, center: [-4190 mm, -3397.5 mm]) }
+  block22 = extrude(plan21, 400 mm)
+  sketch plan23 on xy(50 mm) { outline = rect(340 mm, 95 mm, center: [4270 mm, -3397.5 mm]) }
+  block24 = extrude(plan23, 400 mm)
+  sketch plan25 on xy(630 mm) { outline = rect(500 mm, 95 mm, center: [4190 mm, -3397.5 mm]) }
+  block26 = extrude(plan25, 400 mm)
+  sketch plan27 on xy(1210 mm) { outline = rect(340 mm, 95 mm, center: [4270 mm, -3397.5 mm]) }
+  block28 = extrude(plan27, 400 mm)
+  sketch plan29 on xy(1790 mm) { outline = rect(500 mm, 95 mm, center: [4190 mm, -3397.5 mm]) }
+  block30 = extrude(plan29, 400 mm)
+  sketch plan31 on xy(2370 mm) { outline = rect(340 mm, 95 mm, center: [4270 mm, -3397.5 mm]) }
+  block32 = extrude(plan31, 400 mm)
+  sketch plan33 on xy(2950 mm) { outline = rect(500 mm, 95 mm, center: [4190 mm, -3397.5 mm]) }
+  block34 = extrude(plan33, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

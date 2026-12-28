@@ -1,0 +1,17 @@
+partdown 3
+part "Mane tuft" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4e6cf"
+  made by "felting"
+
+  // 갈기와 턱수염 털 뭉치.
+  sketch ring1 on xy(0 mm) { outline = polygon([[75 mm, 0 mm], [23.18 mm, 71.33 mm], [-60.68 mm, 44.08 mm], [-60.68 mm, -44.08 mm], [23.18 mm, -71.33 mm]]) }
+  sketch ring2 on xy(70 mm) { outline = polygon([[85 mm, 0 mm], [26.27 mm, 80.84 mm], [-68.77 mm, 49.96 mm], [-68.77 mm, -49.96 mm], [26.27 mm, -80.84 mm]]) }
+  sketch ring3 on xy(180 mm) { outline = polygon([[60 mm, 0 mm], [18.54 mm, 57.06 mm], [-48.54 mm, 35.27 mm], [-48.54 mm, -35.27 mm], [18.54 mm, -57.06 mm]]) }
+  sketch ring4 on xy(290 mm) { outline = polygon([[20 mm, 0 mm], [6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-16.18 mm, -11.76 mm], [6.18 mm, -19.02 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

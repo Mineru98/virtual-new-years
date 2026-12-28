@@ -1,0 +1,14 @@
+partdown 3
+part "Low parapet" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#e4ddcc"
+  made by carve
+
+  // 단 끝의 낮은 난간.
+  sketch plan1 on xy(2430 mm) { outline = rect(4310 mm, 160 mm, center: [-3405 mm, -6592 mm]) }
+  block2 = extrude(plan1, 520 mm)
+  sketch plan3 on xy(2430 mm) { outline = rect(4310 mm, 160 mm, center: [3405 mm, -6592 mm]) }
+  block4 = extrude(plan3, 520 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

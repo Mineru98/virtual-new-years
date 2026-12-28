@@ -1,0 +1,15 @@
+partdown 3
+part "Woven head band" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c23b2e"
+  made by "weaving"
+
+  // 머리띠: 안지름 0.60.
+  sketch plan1 on xy(-45 mm) { whole = polygon([[315 mm, 0 mm], [291.02 mm, 120.55 mm], [222.74 mm, 222.74 mm], [120.55 mm, 291.02 mm], [0 mm, 315 mm], [-120.55 mm, 291.02 mm], [-222.74 mm, 222.74 mm], [-291.02 mm, 120.55 mm], [-315 mm, 0 mm], [-291.02 mm, -120.55 mm], [-222.74 mm, -222.74 mm], [-120.55 mm, -291.02 mm], [-0 mm, -315 mm], [120.55 mm, -291.02 mm], [222.74 mm, -222.74 mm], [291.02 mm, -120.55 mm]])
+    gaps = polygon([[300 mm, 0 mm], [277.16 mm, 114.81 mm], [212.13 mm, 212.13 mm], [114.81 mm, 277.16 mm], [0 mm, 300 mm], [-114.81 mm, 277.16 mm], [-212.13 mm, 212.13 mm], [-277.16 mm, 114.81 mm], [-300 mm, 0 mm], [-277.16 mm, -114.81 mm], [-212.13 mm, -212.13 mm], [-114.81 mm, -277.16 mm], [-0 mm, -300 mm], [114.81 mm, -277.16 mm], [212.13 mm, -212.13 mm], [277.16 mm, -114.81 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

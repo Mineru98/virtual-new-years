@@ -1,0 +1,18 @@
+partdown 3
+part "Gangway sides" {
+  material "6061-T6"
+  color "#23395d"
+  made by cut then weld then coat
+
+  // 다리 옆 뼈대.
+  sketch plan1 on xy(-160 mm) { outline = rect(70 mm, 5000 mm, center: [-630 mm, -2500 mm]) }
+  block2 = extrude(plan1, 210 mm)
+  sketch plan3 on xy(-160 mm) { outline = rect(70 mm, 5000 mm, center: [630 mm, -2500 mm]) }
+  block4 = extrude(plan3, 210 mm)
+  sketch plan5 on xy(-140 mm) { outline = rect(1200 mm, 60 mm, center: [0 mm, -30 mm]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xy(-140 mm) { outline = rect(1200 mm, 60 mm, center: [0 mm, -4970 mm]) }
+  block8 = extrude(plan7, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

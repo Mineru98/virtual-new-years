@@ -1,0 +1,13 @@
+partdown 3
+part "Service panel" {
+  material "PLA"
+  color "#d9d4c8"
+  made by thermoform
+
+  // 짐칸 밑의 바람구멍과 등 판.
+  sketch plan1 on xy(1662 mm) { outline = rect(460 mm, 260 mm, center: [1370 mm, 0 mm]) }
+  block2 = extrude(plan1, 30 mm)
+  edge3 = chamfer(edges(block2.bottom), 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

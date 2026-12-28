@@ -1,0 +1,30 @@
+partdown 3
+part "Green copper roofs" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#5f9a83"
+  made by "roofing"
+
+  // 푸른 녹이 슨 가파른 구리 지붕.
+  sketch ring1 on xy(12100 mm) { outline = rect(27600 mm, 9000 mm, center: [0 mm, 200 mm]) }
+  sketch ring2 on xy(14400 mm) { outline = rect(26400 mm, 6800 mm, center: [0 mm, 200 mm]) }
+  sketch ring3 on xy(18200 mm) { outline = rect(25200 mm, 900 mm, center: [0 mm, 200 mm]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(18450 mm) { outline = rect(9600 mm, 11000 mm, center: [0 mm, -300 mm]) }
+  sketch ring7 on xy(20800 mm) { outline = rect(7800 mm, 8800 mm, center: [0 mm, -300 mm]) }
+  sketch ring8 on xy(25400 mm) { outline = rect(4000 mm, 1000 mm, center: [0 mm, -300 mm]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(14300 mm) { outline = rect(5500 mm, 10600 mm, center: [-11800 mm, -50 mm]) }
+  sketch ring12 on xy(16400 mm) { outline = rect(4100 mm, 8500 mm, center: [-11800 mm, -50 mm]) }
+  sketch ring13 on xy(20200 mm) { outline = rect(700 mm, 3100 mm, center: [-11800 mm, -50 mm]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+  sketch ring16 on xy(14300 mm) { outline = rect(5500 mm, 10600 mm, center: [11800 mm, -50 mm]) }
+  sketch ring17 on xy(16400 mm) { outline = rect(4100 mm, 8500 mm, center: [11800 mm, -50 mm]) }
+  sketch ring18 on xy(20200 mm) { outline = rect(700 mm, 3100 mm, center: [11800 mm, -50 mm]) }
+  band19 = loft([ring16, ring17])
+  band20 = loft([ring17, ring18])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

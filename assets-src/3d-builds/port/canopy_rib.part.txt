@@ -1,0 +1,28 @@
+partdown 3
+part "Canopy ribs" {
+  material "6061-T6"
+  color "#f4ead6"
+  made by form then coat
+
+  // 차양의 크림색 줄.
+  sketch plan1 on yz(-4106.67 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block2 = extrude(plan1, 480 mm)
+  sketch plan3 on yz(-3140 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block4 = extrude(plan3, 480 mm)
+  sketch plan5 on yz(-2173.33 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block6 = extrude(plan5, 480 mm)
+  sketch plan7 on yz(-1206.67 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block8 = extrude(plan7, 480 mm)
+  sketch plan9 on yz(-240 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block10 = extrude(plan9, 480 mm)
+  sketch plan11 on yz(726.67 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block12 = extrude(plan11, 480 mm)
+  sketch plan13 on yz(1693.33 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block14 = extrude(plan13, 480 mm)
+  sketch plan15 on yz(2660 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block16 = extrude(plan15, 480 mm)
+  sketch plan17 on yz(3626.67 mm) { outline = polygon([[-3020 mm, 2790 mm], [-3020 mm, 2770 mm], [-4630 mm, 2450 mm], [-4630 mm, 2475 mm]]) }
+  block18 = extrude(plan17, 480 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

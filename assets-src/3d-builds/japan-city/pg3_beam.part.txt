@@ -1,0 +1,16 @@
+partdown 3
+part "Rails" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a9452f"
+  made by saw then "planing"
+
+  // 기둥을 잇는 가로대와 처마 도리.
+  sketch plan1 on xy(8260 mm) { outline = rect(2840 mm, 120 mm, center: [0 mm, -1430 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on xy(9200 mm) { outline = rect(2840 mm, 120 mm, center: [0 mm, -1430 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on xy(9574.84 mm) { outline = rect(4190 mm, 120 mm, center: [0 mm, -2095 mm]) }
+  block6 = extrude(plan5, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

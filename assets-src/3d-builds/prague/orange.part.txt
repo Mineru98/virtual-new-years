@@ -1,0 +1,12 @@
+partdown 3
+part "Orange slice" {
+  material "Bread" (density: 350 kg/m3)
+  color "#f0962e"
+  made by cut
+
+  // Orange slice
+  sketch plan1 on xy(280 mm) { outline = polygon([[55 mm, 0 mm], [34.29 mm, 43 mm], [-12.24 mm, 53.62 mm], [-49.55 mm, 23.86 mm], [-49.55 mm, -23.86 mm], [-12.24 mm, -53.62 mm], [34.29 mm, -43 mm]]) }
+  block2 = extrude(plan1, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

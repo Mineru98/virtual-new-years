@@ -1,0 +1,12 @@
+partdown 3
+part "Red carpet" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#a32f34"
+  made by sew
+
+  // 붉은 깔개.
+  sketch plan1 on xy(-65 mm) { outline = rect(440 mm, 1550 mm, center: [0 mm, -425 mm]) }
+  block2 = extrude(plan1, 13 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

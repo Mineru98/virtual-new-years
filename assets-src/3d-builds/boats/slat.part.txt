@@ -1,0 +1,20 @@
+partdown 3
+part "Sled slats" {
+  material "Ash" (density: 680 kg/m3)
+  color "#c08a55"
+  made by saw then grind
+
+  // 앉는 널 다섯: 윗면 0.30.
+  sketch plan1 on xy(275 mm) { outline = rect(104 mm, 1380 mm, center: [-240 mm, 70 mm]) }
+  block2 = extrude(plan1, 25 mm)
+  sketch plan3 on xy(275 mm) { outline = rect(104 mm, 1380 mm, center: [-120 mm, 70 mm]) }
+  block4 = extrude(plan3, 25 mm)
+  sketch plan5 on xy(275 mm) { outline = rect(104 mm, 1380 mm, center: [0 mm, 70 mm]) }
+  block6 = extrude(plan5, 25 mm)
+  sketch plan7 on xy(275 mm) { outline = rect(104 mm, 1380 mm, center: [120 mm, 70 mm]) }
+  block8 = extrude(plan7, 25 mm)
+  sketch plan9 on xy(275 mm) { outline = rect(104 mm, 1380 mm, center: [240 mm, 70 mm]) }
+  block10 = extrude(plan9, 25 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

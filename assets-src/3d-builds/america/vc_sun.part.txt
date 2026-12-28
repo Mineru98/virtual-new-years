@@ -1,0 +1,24 @@
+partdown 3
+part "Sunburst" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 박공의 금빛 해돋이 무늬.
+  sketch plan1 on xz(0 mm) { outline = polygon([[410.82 mm, 87.32 mm], [831.43 mm, 176.72 mm], [770.36 mm, 359.23 mm], [380.65 mm, 177.5 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[344.04 mm, 240.9 mm], [696.28 mm, 487.54 mm], [568.76 mm, 631.67 mm], [281.03 mm, 312.12 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[222.57 mm, 356.18 mm], [450.43 mm, 720.84 mm], [276.73 mm, 803.69 mm], [136.74 mm, 397.12 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+  sketch plan7 on xz(0 mm) { outline = polygon([[65.7 mm, 414.83 mm], [132.97 mm, 839.54 mm], [-59.29 mm, 847.93 mm], [-29.3 mm, 418.98 mm]]) }
+  block8 = extrude(plan7, 30 mm)
+  sketch plan9 on xz(0 mm) { outline = polygon([[-101.61 mm, 407.52 mm], [-205.63 mm, 824.75 mm], [-385.89 mm, 757.36 mm], [-190.68 mm, 374.22 mm]]) }
+  block10 = extrude(plan9, 30 mm)
+  sketch plan11 on xz(0 mm) { outline = polygon([[-252.76 mm, 335.43 mm], [-511.54 mm, 678.84 mm], [-651.14 mm, 546.37 mm], [-321.74 mm, 269.97 mm]]) }
+  block12 = extrude(plan11, 30 mm)
+  sketch plan13 on xz(0 mm) { outline = polygon([[-363.73 mm, 210 mm], [-736.12 mm, 425 mm], [-812.86 mm, 248.52 mm], [-401.65 mm, 122.8 mm]]) }
+  block14 = extrude(plan13, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Navy belt" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 허리의 남색 띠와 창 밑 턱.
+  sketch plan1 on xy(620 mm) { whole = polygon([[982.5 mm, 512.5 mm], [919.53 mm, 747.5 mm], [747.5 mm, 919.53 mm], [512.5 mm, 982.5 mm], [-512.5 mm, 982.5 mm], [-747.5 mm, 919.53 mm], [-919.53 mm, 747.5 mm], [-982.5 mm, 512.5 mm], [-982.5 mm, -512.5 mm], [-919.53 mm, -747.5 mm], [-747.5 mm, -919.53 mm], [-512.5 mm, -982.5 mm], [512.5 mm, -982.5 mm], [747.5 mm, -919.53 mm], [919.53 mm, -747.5 mm], [982.5 mm, -512.5 mm]])
+    gaps = polygon([[915 mm, 495 mm], [858.73 mm, 705 mm], [705 mm, 858.73 mm], [495 mm, 915 mm], [-495 mm, 915 mm], [-705 mm, 858.73 mm], [-858.73 mm, 705 mm], [-915 mm, 495 mm], [-915 mm, -495 mm], [-858.73 mm, -705 mm], [-705 mm, -858.73 mm], [-495 mm, -915 mm], [495 mm, -915 mm], [705 mm, -858.73 mm], [858.73 mm, -705 mm], [915 mm, -495 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

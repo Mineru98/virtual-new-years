@@ -1,0 +1,20 @@
+partdown 3
+part "Sled back rest" {
+  material "Ash" (density: 680 kg/m3)
+  color "#a87648"
+  made by "steam bending"
+
+  // 뒷자리의 낮은 등받이.
+  frame start1 = place(origin: [-240 mm, 700 mm, 290 mm], z: [0, 0.2940858488, 0.9557790087], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run3 = extrude(cross2, 408.04 mm)
+  frame start4 = place(origin: [240 mm, 700 mm, 290 mm], z: [0, 0.2940858488, 0.9557790087], x: [-1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run6 = extrude(cross5, 408.04 mm)
+  sketch plan7 on xy(500 mm) { outline = rect(540 mm, 30 mm, center: [0 mm, 790 mm]) }
+  block8 = extrude(plan7, 70 mm)
+  sketch plan9 on xy(620 mm) { outline = rect(540 mm, 30 mm, center: [0 mm, 820 mm]) }
+  block10 = extrude(plan9, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

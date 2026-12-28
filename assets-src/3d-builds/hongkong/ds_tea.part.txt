@@ -1,0 +1,13 @@
+partdown 3
+part "Tea" {
+  material "Food" (density: 900 kg/m3)
+  color "#b5702e"
+  made by "pouring"
+
+  // 차.
+  sketch ring1 on xy(30 mm) { outline = polygon([[26 mm, 0 mm], [18.38 mm, 18.38 mm], [0 mm, 26 mm], [-18.38 mm, 18.38 mm], [-26 mm, 0 mm], [-18.38 mm, -18.38 mm], [-0 mm, -26 mm], [18.38 mm, -18.38 mm]]) }
+  sketch ring2 on xy(36 mm) { outline = polygon([[31 mm, 0 mm], [21.92 mm, 21.92 mm], [0 mm, 31 mm], [-21.92 mm, 21.92 mm], [-31 mm, 0 mm], [-21.92 mm, -21.92 mm], [-0 mm, -31 mm], [21.92 mm, -21.92 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

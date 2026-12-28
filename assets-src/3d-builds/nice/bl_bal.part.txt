@@ -1,0 +1,19 @@
+partdown 3
+part "Baluster" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e9e3d6"
+  made by turn
+
+  // 난간 동자기둥.
+  sketch ring1 on xy(0 mm) { outline = polygon([[55.21 mm, 31.87 mm], [0 mm, 63.75 mm], [-55.21 mm, 31.88 mm], [-55.21 mm, -31.87 mm], [-0 mm, -63.75 mm], [55.21 mm, -31.87 mm]]) }
+  sketch ring2 on xy(66 mm) { outline = polygon([[40.49 mm, 23.38 mm], [0 mm, 46.75 mm], [-40.49 mm, 23.38 mm], [-40.49 mm, -23.37 mm], [-0 mm, -46.75 mm], [40.49 mm, -23.37 mm]]) }
+  sketch ring3 on xy(224.4 mm) { outline = polygon([[80.97 mm, 46.75 mm], [0 mm, 93.5 mm], [-80.97 mm, 46.75 mm], [-80.97 mm, -46.75 mm], [-0 mm, -93.5 mm], [80.97 mm, -46.75 mm]]) }
+  sketch ring4 on xy(501.6 mm) { outline = polygon([[35.33 mm, 20.4 mm], [0 mm, 40.8 mm], [-35.33 mm, 20.4 mm], [-35.33 mm, -20.4 mm], [-0 mm, -40.8 mm], [35.33 mm, -20.4 mm]]) }
+  sketch ring5 on xy(660 mm) { outline = polygon([[69.93 mm, 40.37 mm], [0 mm, 80.75 mm], [-69.93 mm, 40.38 mm], [-69.93 mm, -40.37 mm], [-0 mm, -80.75 mm], [69.93 mm, -40.37 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

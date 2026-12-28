@@ -1,0 +1,22 @@
+partdown 3
+part "Canopy poles" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d5"
+  made by bend
+
+  // 차양 기둥.
+  frame start1 = place(origin: [-620 mm, 600 mm, 460 mm], z: [0, -0.0260328408, 0.9996610882], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  run3 = extrude(cross2, 1920.65 mm)
+  frame start4 = place(origin: [-620 mm, -860 mm, 460 mm], z: [0, 0.0734849922, 0.997296323], x: [1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  run6 = extrude(cross5, 1905.15 mm)
+  frame start7 = place(origin: [620 mm, 600 mm, 460 mm], z: [0, -0.0260328408, 0.9996610882], x: [1, 0, -0])
+  sketch cross8 on start7 { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  run9 = extrude(cross8, 1920.65 mm)
+  frame start10 = place(origin: [620 mm, -860 mm, 460 mm], z: [0, 0.0734849922, 0.997296323], x: [1, 0, 0])
+  sketch cross11 on start10 { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  run12 = extrude(cross11, 1905.15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

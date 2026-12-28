@@ -1,0 +1,14 @@
+partdown 3
+part "Ice side wall" {
+  material "Ice" (density: 917 kg/m3)
+  color "#d8effa"
+  made by cut then "stacking"
+
+  // 미끄럼길 옆 얼음 턱.
+  sketch plan1 on yz(-1260 mm) { outline = polygon([[5600 mm, 4420 mm], [4900 mm, 4340 mm], [3600 mm, 3840 mm], [1000 mm, 2780 mm], [-1800 mm, 1640 mm], [-4400 mm, 840 mm], [-6400 mm, 580 mm], [-8400 mm, 540 mm], [-8400 mm, -400 mm], [5600 mm, -400 mm]]) }
+  block2 = extrude(plan1, 260 mm)
+  sketch plan3 on yz(1000 mm) { outline = polygon([[5600 mm, 4420 mm], [4900 mm, 4340 mm], [3600 mm, 3840 mm], [1000 mm, 2780 mm], [-1800 mm, 1640 mm], [-4400 mm, 840 mm], [-6400 mm, 580 mm], [-8400 mm, 540 mm], [-8400 mm, -400 mm], [5600 mm, -400 mm]]) }
+  block4 = extrude(plan3, 260 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

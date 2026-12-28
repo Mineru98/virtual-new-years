@@ -1,0 +1,34 @@
+partdown 3
+part "Canopy posts" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#8a5d3a"
+  made by saw
+
+  // 지붕 기둥 여섯과 가로대.
+  frame start1 = place(origin: [-640 mm, -1900 mm, 420 mm], z: [-0.0374736606, 0, 0.9992976157], x: [0.9992976157, -0, 0.0374736606])
+  sketch cross2 on start1 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run3 = extrude(cross2, 1601.12 mm)
+  frame start4 = place(origin: [640 mm, -1900 mm, 420 mm], z: [0.0374736606, 0, 0.9992976157], x: [0.9992976157, 0, -0.0374736606])
+  sketch cross5 on start4 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run6 = extrude(cross5, 1601.12 mm)
+  frame start7 = place(origin: [-640 mm, 350 mm, 420 mm], z: [-0.0374736606, 0, 0.9992976157], x: [0.9992976157, -0, 0.0374736606])
+  sketch cross8 on start7 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run9 = extrude(cross8, 1601.12 mm)
+  frame start10 = place(origin: [640 mm, 350 mm, 420 mm], z: [0.0374736606, 0, 0.9992976157], x: [0.9992976157, 0, -0.0374736606])
+  sketch cross11 on start10 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run12 = extrude(cross11, 1601.12 mm)
+  frame start13 = place(origin: [-640 mm, 2400 mm, 420 mm], z: [-0.0374736606, 0, 0.9992976157], x: [0.9992976157, -0, 0.0374736606])
+  sketch cross14 on start13 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run15 = extrude(cross14, 1601.12 mm)
+  frame start16 = place(origin: [640 mm, 2400 mm, 420 mm], z: [0.0374736606, 0, 0.9992976157], x: [0.9992976157, 0, -0.0374736606])
+  sketch cross17 on start16 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run18 = extrude(cross17, 1601.12 mm)
+  frame start19 = place(origin: [-700 mm, -2150 mm, 2020 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross20 on start19 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run21 = extrude(cross20, 4800 mm)
+  frame start22 = place(origin: [700 mm, -2150 mm, 2020 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross23 on start22 { outline = polygon([[24 mm, 0 mm], [7.42 mm, 22.83 mm], [-19.42 mm, 14.11 mm], [-19.42 mm, -14.11 mm], [7.42 mm, -22.83 mm]]) }
+  run24 = extrude(cross23, 4800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

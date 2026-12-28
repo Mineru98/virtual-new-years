@@ -1,0 +1,13 @@
+partdown 3
+part "Bamboo float" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d8b873"
+  made by cut
+
+  // 양옆의 대나무 균형대: 앞이 들려 있다.
+  frame start1 = place(origin: [0 mm, -3300 mm, 360 mm], z: [0, 0.9363291776, -0.3511234416], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[85 mm, 0 mm], [53 mm, 66.46 mm], [-18.91 mm, 82.87 mm], [-76.58 mm, 36.88 mm], [-76.58 mm, -36.88 mm], [-18.91 mm, -82.87 mm], [53 mm, -66.46 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, -3300 mm, 360 mm], [0 mm, -2500 mm, 60 mm], [0 mm, 2600 mm, 20 mm], [0 mm, 3100 mm, 100 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

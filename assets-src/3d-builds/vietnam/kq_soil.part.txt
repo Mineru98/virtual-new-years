@@ -1,0 +1,13 @@
+partdown 3
+part "Soil" {
+  material "Soil" (density: 1300 kg/m3)
+  color "#5b4636"
+  made by cast
+
+  // 흙.
+  sketch ring1 on xy(200 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  sketch ring2 on xy(235 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

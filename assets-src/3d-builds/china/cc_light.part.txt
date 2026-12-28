@@ -1,0 +1,15 @@
+partdown 3
+part "Case light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cc"
+  made by mold
+
+  // 상자 천장의 빛 띠.
+  sketch plan1 on xy(1680 mm) { whole = rect(600 mm, 600 mm)
+    gaps = rect(500 mm, 500 mm)
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

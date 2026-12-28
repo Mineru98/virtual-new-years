@@ -1,0 +1,15 @@
+partdown 3
+part "Peanuts" {
+  material "Food" (density: 900 kg/m3)
+  color "#b5562c"
+  made by cut
+
+  // 그릇에 담은 재료.
+  sketch ring1 on xy(44 mm) { outline = polygon([[58 mm, 0 mm], [36.16 mm, 45.35 mm], [-12.91 mm, 56.55 mm], [-52.26 mm, 25.17 mm], [-52.26 mm, -25.17 mm], [-12.91 mm, -56.55 mm], [36.16 mm, -45.35 mm]]) }
+  sketch ring2 on xy(62 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  sketch ring3 on xy(66 mm) { outline = polygon([[8 mm, 0 mm], [4.99 mm, 6.25 mm], [-1.78 mm, 7.8 mm], [-7.21 mm, 3.47 mm], [-7.21 mm, -3.47 mm], [-1.78 mm, -7.8 mm], [4.99 mm, -6.25 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

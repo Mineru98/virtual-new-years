@@ -1,0 +1,13 @@
+partdown 3
+part "Roof poles" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a8412f"
+  made by bend
+
+  // 안쪽의 붉은 서까래.
+  frame start1 = place(origin: [2835 mm, 0 mm, 1930 mm], z: [-0.4365980864, 0, 0.8996566628], x: [0, -1, 0])
+  sketch cross2 on start1 { outline = polygon([[-22 mm, -20 mm], [22 mm, -20 mm], [22 mm, 12 mm], [-22 mm, 12 mm]]) }
+  run3 = sweep(cross2, along: [[2835 mm, 0 mm, 1930 mm], [2670 mm, 0 mm, 2270 mm], [1890 mm, 0 mm, 2820 mm], [620 mm, 0 mm, 3400 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

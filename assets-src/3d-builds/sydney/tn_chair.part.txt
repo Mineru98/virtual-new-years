@@ -1,0 +1,32 @@
+partdown 3
+part "Umpire chair" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#2f5f8a"
+  made by weld
+
+  // 심판 의자: 사다리와 높은 자리.
+  sketch plan1 on yz(-350 mm) { outline = polygon([[420 mm, 0 mm], [480 mm, 0 mm], [240 mm, 1300 mm], [180 mm, 1300 mm]]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on yz(-350 mm) { outline = polygon([[-480 mm, 0 mm], [-420 mm, 0 mm], [-160 mm, 1300 mm], [-220 mm, 1300 mm]]) }
+  block4 = extrude(plan3, 60 mm)
+  sketch plan5 on yz(290 mm) { outline = polygon([[420 mm, 0 mm], [480 mm, 0 mm], [240 mm, 1300 mm], [180 mm, 1300 mm]]) }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on yz(290 mm) { outline = polygon([[-480 mm, 0 mm], [-420 mm, 0 mm], [-160 mm, 1300 mm], [-220 mm, 1300 mm]]) }
+  block8 = extrude(plan7, 60 mm)
+  sketch plan9 on xy(300 mm) { outline = rect(640 mm, 110 mm, center: [0 mm, -415 mm]) }
+  block10 = extrude(plan9, 40 mm)
+  sketch plan11 on xy(630 mm) { outline = rect(640 mm, 110 mm, center: [0 mm, -349 mm]) }
+  block12 = extrude(plan11, 40 mm)
+  sketch plan13 on xy(960 mm) { outline = rect(640 mm, 110 mm, center: [0 mm, -283 mm]) }
+  block14 = extrude(plan13, 40 mm)
+  sketch plan15 on xy(1280 mm) { outline = rect(760 mm, 580 mm, center: [0 mm, 10 mm]) }
+  block16 = extrude(plan15, 60 mm)
+  sketch plan17 on xy(1340 mm) { outline = rect(760 mm, 60 mm, center: [0 mm, 270 mm]) }
+  block18 = extrude(plan17, 580 mm)
+  sketch plan19 on xy(1580 mm) { outline = rect(50 mm, 500 mm, center: [-360 mm, 30 mm]) }
+  block20 = extrude(plan19, 40 mm)
+  sketch plan21 on xy(1580 mm) { outline = rect(50 mm, 500 mm, center: [360 mm, 30 mm]) }
+  block22 = extrude(plan21, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

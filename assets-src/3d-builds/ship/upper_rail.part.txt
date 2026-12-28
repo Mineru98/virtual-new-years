@@ -1,0 +1,54 @@
+partdown 3
+part "Upper rail" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d9dcde"
+  made by bend then weld
+
+  // 윗갑판 난간.
+  frame start1 = place(origin: [-3000 mm, 400 mm, 5320 mm], z: [-0.7399400734, 0.672672794, 0], x: [-0.672672794, -0.7399400734, 0])
+  sketch cross2 on start1 { outline = polygon([[-24 mm, -24 mm], [24 mm, -24 mm], [24 mm, 24 mm], [-24 mm, 24 mm]]) }
+  run3 = sweep(cross2, along: [[-3000 mm, 400 mm, 5320 mm], [-3550 mm, 900 mm, 5320 mm], [-3550 mm, 11800 mm, 5320 mm], [3550 mm, 11800 mm, 5320 mm], [3550 mm, 900 mm, 5320 mm], [3000 mm, 400 mm, 5320 mm]], bend: 0)
+  frame start4 = place(origin: [-3000 mm, 400 mm, 4950 mm], z: [-0.7399400734, 0.672672794, 0], x: [-0.672672794, -0.7399400734, 0])
+  sketch cross5 on start4 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run6 = sweep(cross5, along: [[-3000 mm, 400 mm, 4950 mm], [-3550 mm, 900 mm, 4950 mm], [-3550 mm, 11800 mm, 4950 mm], [3550 mm, 11800 mm, 4950 mm], [3550 mm, 900 mm, 4950 mm], [3000 mm, 400 mm, 4950 mm]], bend: 0)
+  sketch plan7 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 900 mm]) }
+  block8 = extrude(plan7, 810 mm)
+  sketch plan9 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 2720 mm]) }
+  block10 = extrude(plan9, 810 mm)
+  sketch plan11 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 4540 mm]) }
+  block12 = extrude(plan11, 810 mm)
+  sketch plan13 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 6360 mm]) }
+  block14 = extrude(plan13, 810 mm)
+  sketch plan15 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 8180 mm]) }
+  block16 = extrude(plan15, 810 mm)
+  sketch plan17 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 10000 mm]) }
+  block18 = extrude(plan17, 810 mm)
+  sketch plan19 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3550 mm, 11820 mm]) }
+  block20 = extrude(plan19, 810 mm)
+  sketch plan21 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 900 mm]) }
+  block22 = extrude(plan21, 810 mm)
+  sketch plan23 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 2720 mm]) }
+  block24 = extrude(plan23, 810 mm)
+  sketch plan25 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 4540 mm]) }
+  block26 = extrude(plan25, 810 mm)
+  sketch plan27 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 6360 mm]) }
+  block28 = extrude(plan27, 810 mm)
+  sketch plan29 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 8180 mm]) }
+  block30 = extrude(plan29, 810 mm)
+  sketch plan31 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 10000 mm]) }
+  block32 = extrude(plan31, 810 mm)
+  sketch plan33 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3550 mm, 11820 mm]) }
+  block34 = extrude(plan33, 810 mm)
+  sketch plan35 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-1780 mm, 11800 mm]) }
+  block36 = extrude(plan35, 810 mm)
+  sketch plan37 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [0 mm, 11800 mm]) }
+  block38 = extrude(plan37, 810 mm)
+  sketch plan39 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [1780 mm, 11800 mm]) }
+  block40 = extrude(plan39, 810 mm)
+  sketch plan41 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [-3000 mm, 400 mm]) }
+  block42 = extrude(plan41, 810 mm)
+  sketch plan43 on xy(4510 mm) { outline = rect(36 mm, 36 mm, center: [3000 mm, 400 mm]) }
+  block44 = extrude(plan43, 810 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

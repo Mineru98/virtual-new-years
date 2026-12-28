@@ -1,0 +1,15 @@
+partdown 3
+part "Half mask" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#f3ead9"
+  made by mold
+
+  // 작은 가면.
+  sketch plan1 on xz(0 mm) { whole = polygon([[0 mm, 61.2 mm], [31 mm, 84.96 mm], [74.4 mm, 99.36 mm], [124 mm, 102.24 mm], [162.44 mm, 86.4 mm], [162.44 mm, 43.2 mm], [145.7 mm, -7.2 mm], [114.7 mm, -44.64 mm], [74.4 mm, -61.2 mm], [43.4 mm, -51.84 mm], [26.04 mm, -72 mm], [0 mm, -66.24 mm], [-26.04 mm, -72 mm], [-43.4 mm, -51.84 mm], [-74.4 mm, -61.2 mm], [-114.7 mm, -44.64 mm], [-145.7 mm, -7.2 mm], [-162.44 mm, 43.2 mm], [-162.44 mm, 86.4 mm], [-124 mm, 102.24 mm], [-74.4 mm, 99.36 mm], [-31 mm, 84.96 mm]])
+    gaps = polygon([[27.9 mm, 1.44 mm], [46.5 mm, 24.48 mm], [77.5 mm, 31.68 mm], [105.4 mm, 18.72 mm], [93 mm, -8.64 mm], [62 mm, -17.28 mm], [40.3 mm, -12.96 mm]]) + polygon([[-27.9 mm, 1.44 mm], [-46.5 mm, 24.48 mm], [-77.5 mm, 31.68 mm], [-105.4 mm, 18.72 mm], [-93 mm, -8.64 mm], [-62 mm, -17.28 mm], [-40.3 mm, -12.96 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 7 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

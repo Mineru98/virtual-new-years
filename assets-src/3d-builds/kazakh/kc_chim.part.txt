@@ -1,0 +1,14 @@
+partdown 3
+part "Stone chimney" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#8f8a82"
+  made by "stacking"
+
+  // 돌 굴뚝.
+  sketch plan1 on xy(0 mm) { outline = rect(840 mm, 760 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 2700 mm)
+  sketch plan3 on xy(2450 mm) { outline = rect(1040 mm, 960 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 270 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

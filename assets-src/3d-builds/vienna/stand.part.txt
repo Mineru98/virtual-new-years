@@ -1,0 +1,17 @@
+partdown 3
+part "Music stand" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2c2a2b"
+  made by forge
+
+  // 악보대와 악보.
+  sketch ring1 on xy(0 mm) { outline = polygon([[170 mm, 0 mm], [0 mm, 170 mm], [-170 mm, 0 mm], [-0 mm, -170 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[20 mm, 0 mm], [0 mm, 20 mm], [-20 mm, 0 mm], [-0 mm, -20 mm]]) }
+  sketch ring3 on xy(860 mm) { outline = polygon([[15 mm, 0 mm], [0 mm, 15 mm], [-15 mm, 0 mm], [-0 mm, -15 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch plan6 on yz(-220 mm) { outline = polygon([[60 mm, 820 mm], [80 mm, 820 mm], [260 mm, 1120 mm], [240 mm, 1120 mm]]) }
+  block7 = extrude(plan6, 440 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

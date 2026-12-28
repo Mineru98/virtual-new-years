@@ -1,0 +1,22 @@
+partdown 3
+part "Bronze doors" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#5b4028"
+  made by cast
+
+  // 가운데 문의 청동 문살.
+  sketch plan1 on xy(50 mm) { outline = rect(80 mm, 50 mm, center: [0 mm, -4155 mm]) }
+  block2 = extrude(plan1, 2750 mm)
+  sketch plan3 on xy(50 mm) { outline = rect(1500 mm, 40 mm, center: [0 mm, -4150 mm]) }
+  block4 = extrude(plan3, 70 mm)
+  sketch plan5 on xy(1000 mm) { outline = rect(1500 mm, 40 mm, center: [0 mm, -4150 mm]) }
+  block6 = extrude(plan5, 70 mm)
+  sketch plan7 on xy(2070 mm) { outline = rect(1500 mm, 40 mm, center: [0 mm, -4150 mm]) }
+  block8 = extrude(plan7, 70 mm)
+  sketch plan9 on xy(1050 mm) { outline = rect(40 mm, 30 mm, center: [-400 mm, -4145 mm]) }
+  block10 = extrude(plan9, 1050 mm)
+  sketch plan11 on xy(1050 mm) { outline = rect(40 mm, 30 mm, center: [400 mm, -4145 mm]) }
+  block12 = extrude(plan11, 1050 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

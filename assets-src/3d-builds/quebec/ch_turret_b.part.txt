@@ -1,0 +1,25 @@
+partdown 3
+part "Turret bands" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#dccfb6"
+  made by carve
+
+  // Turret bands
+  sketch ring1 on xy(7100 mm) { outline = polygon([[1360 mm, 0 mm], [1100.26 mm, 799.39 mm], [420.26 mm, 1293.44 mm], [-420.26 mm, 1293.44 mm], [-1100.26 mm, 799.39 mm], [-1360 mm, 0 mm], [-1100.26 mm, -799.39 mm], [-420.26 mm, -1293.44 mm], [420.26 mm, -1293.44 mm], [1100.26 mm, -799.39 mm]]) }
+  sketch ring2 on xy(7200 mm) { outline = polygon([[1500 mm, 0 mm], [1213.53 mm, 881.68 mm], [463.53 mm, 1426.58 mm], [-463.53 mm, 1426.58 mm], [-1213.53 mm, 881.68 mm], [-1500 mm, 0 mm], [-1213.53 mm, -881.68 mm], [-463.53 mm, -1426.58 mm], [463.53 mm, -1426.58 mm], [1213.53 mm, -881.68 mm]]) }
+  sketch ring3 on xy(7400 mm) { outline = polygon([[1500 mm, 0 mm], [1213.53 mm, 881.68 mm], [463.53 mm, 1426.58 mm], [-463.53 mm, 1426.58 mm], [-1213.53 mm, 881.68 mm], [-1500 mm, 0 mm], [-1213.53 mm, -881.68 mm], [-463.53 mm, -1426.58 mm], [463.53 mm, -1426.58 mm], [1213.53 mm, -881.68 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(11200 mm) { outline = polygon([[1360 mm, 0 mm], [1100.26 mm, 799.39 mm], [420.26 mm, 1293.44 mm], [-420.26 mm, 1293.44 mm], [-1100.26 mm, 799.39 mm], [-1360 mm, 0 mm], [-1100.26 mm, -799.39 mm], [-420.26 mm, -1293.44 mm], [420.26 mm, -1293.44 mm], [1100.26 mm, -799.39 mm]]) }
+  sketch ring7 on xy(11300 mm) { outline = polygon([[1500 mm, 0 mm], [1213.53 mm, 881.68 mm], [463.53 mm, 1426.58 mm], [-463.53 mm, 1426.58 mm], [-1213.53 mm, 881.68 mm], [-1500 mm, 0 mm], [-1213.53 mm, -881.68 mm], [-463.53 mm, -1426.58 mm], [463.53 mm, -1426.58 mm], [1213.53 mm, -881.68 mm]]) }
+  sketch ring8 on xy(11500 mm) { outline = polygon([[1500 mm, 0 mm], [1213.53 mm, 881.68 mm], [463.53 mm, 1426.58 mm], [-463.53 mm, 1426.58 mm], [-1213.53 mm, 881.68 mm], [-1500 mm, 0 mm], [-1213.53 mm, -881.68 mm], [-463.53 mm, -1426.58 mm], [463.53 mm, -1426.58 mm], [1213.53 mm, -881.68 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(14900 mm) { outline = polygon([[1360 mm, 0 mm], [1100.26 mm, 799.39 mm], [420.26 mm, 1293.44 mm], [-420.26 mm, 1293.44 mm], [-1100.26 mm, 799.39 mm], [-1360 mm, 0 mm], [-1100.26 mm, -799.39 mm], [-420.26 mm, -1293.44 mm], [420.26 mm, -1293.44 mm], [1100.26 mm, -799.39 mm]]) }
+  sketch ring12 on xy(15250 mm) { outline = polygon([[1620 mm, 0 mm], [1310.61 mm, 952.21 mm], [500.61 mm, 1540.71 mm], [-500.61 mm, 1540.71 mm], [-1310.61 mm, 952.21 mm], [-1620 mm, 0 mm], [-1310.61 mm, -952.21 mm], [-500.61 mm, -1540.71 mm], [500.61 mm, -1540.71 mm], [1310.61 mm, -952.21 mm]]) }
+  sketch ring13 on xy(15450 mm) { outline = polygon([[1620 mm, 0 mm], [1310.61 mm, 952.21 mm], [500.61 mm, 1540.71 mm], [-500.61 mm, 1540.71 mm], [-1310.61 mm, 952.21 mm], [-1620 mm, 0 mm], [-1310.61 mm, -952.21 mm], [-500.61 mm, -1540.71 mm], [500.61 mm, -1540.71 mm], [1310.61 mm, -952.21 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

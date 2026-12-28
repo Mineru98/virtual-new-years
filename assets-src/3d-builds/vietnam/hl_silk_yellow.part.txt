@@ -1,0 +1,21 @@
+partdown 3
+part "Silk lantern, yellow" {
+  material "Silk" (density: 300 kg/m3)
+  color "#f2b63c"
+  made by sew then glue
+
+  // 비단을 씌운 양파 모양 등. 밤에 켜진다.
+  sketch ring1 on xy(-396 mm) { outline = polygon([[39.6 mm, 0 mm], [28 mm, 28 mm], [0 mm, 39.6 mm], [-28 mm, 28 mm], [-39.6 mm, 0 mm], [-28 mm, -28 mm], [-0 mm, -39.6 mm], [28 mm, -28 mm]]) }
+  sketch ring2 on xy(-360 mm) { outline = polygon([[86.4 mm, 0 mm], [61.09 mm, 61.09 mm], [0 mm, 86.4 mm], [-61.09 mm, 61.09 mm], [-86.4 mm, 0 mm], [-61.09 mm, -61.09 mm], [-0 mm, -86.4 mm], [61.09 mm, -61.09 mm]]) }
+  sketch ring3 on xy(-288 mm) { outline = polygon([[151.2 mm, 0 mm], [106.91 mm, 106.91 mm], [0 mm, 151.2 mm], [-106.91 mm, 106.91 mm], [-151.2 mm, 0 mm], [-106.91 mm, -106.91 mm], [-0 mm, -151.2 mm], [106.91 mm, -106.91 mm]]) }
+  sketch ring4 on xy(-223.2 mm) { outline = polygon([[169.2 mm, 0 mm], [119.64 mm, 119.64 mm], [0 mm, 169.2 mm], [-119.64 mm, 119.64 mm], [-169.2 mm, 0 mm], [-119.64 mm, -119.64 mm], [-0 mm, -169.2 mm], [119.64 mm, -119.64 mm]]) }
+  sketch ring5 on xy(-144 mm) { outline = polygon([[133.2 mm, 0 mm], [94.19 mm, 94.19 mm], [0 mm, 133.2 mm], [-94.19 mm, 94.19 mm], [-133.2 mm, 0 mm], [-94.19 mm, -94.19 mm], [-0 mm, -133.2 mm], [94.19 mm, -94.19 mm]]) }
+  sketch ring6 on xy(-79.2 mm) { outline = polygon([[61.2 mm, 0 mm], [43.27 mm, 43.27 mm], [0 mm, 61.2 mm], [-43.27 mm, 43.27 mm], [-61.2 mm, 0 mm], [-43.27 mm, -43.27 mm], [-0 mm, -61.2 mm], [43.27 mm, -43.27 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

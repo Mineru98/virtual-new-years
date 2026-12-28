@@ -1,0 +1,13 @@
+partdown 3
+part "Green tea" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#b9a040"
+  made by cast
+
+  // 녹차.
+  sketch ring1 on xy(46 mm) { outline = polygon([[26 mm, 0 mm], [18.38 mm, 18.38 mm], [0 mm, 26 mm], [-18.38 mm, 18.38 mm], [-26 mm, 0 mm], [-18.38 mm, -18.38 mm], [-0 mm, -26 mm], [18.38 mm, -18.38 mm]]) }
+  sketch ring2 on xy(52 mm) { outline = polygon([[27.5 mm, 0 mm], [19.45 mm, 19.45 mm], [0 mm, 27.5 mm], [-19.45 mm, 19.45 mm], [-27.5 mm, 0 mm], [-19.45 mm, -19.45 mm], [-0 mm, -27.5 mm], [19.45 mm, -19.45 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

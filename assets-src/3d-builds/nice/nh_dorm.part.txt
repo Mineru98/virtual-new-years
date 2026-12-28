@@ -1,0 +1,15 @@
+partdown 3
+part "Round dormer" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#fbf7ee"
+  made by cast
+
+  // 지붕의 둥근 창.
+  sketch plan1 on xz(-750 mm) { whole = polygon([[-575 mm, 0 mm], [575 mm, 0 mm], [575 mm, 825 mm], [497.96 mm, 1112.5 mm], [287.5 mm, 1322.96 mm], [0 mm, 1400 mm], [-287.5 mm, 1322.96 mm], [-497.96 mm, 1112.5 mm], [-575 mm, 825 mm]])
+    gaps = polygon([[-340 mm, 220 mm], [340 mm, 220 mm], [340 mm, 800 mm], [294.45 mm, 970 mm], [170 mm, 1094.45 mm], [0 mm, 1140 mm], [-170 mm, 1094.45 mm], [-294.45 mm, 970 mm], [-340 mm, 800 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 950 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

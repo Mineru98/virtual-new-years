@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3b3d40"
+  made by forge
+
+  // 바퀴 하나.
+  sketch plan1 on yz(-60 mm) { outline = polygon([[330 mm, 0 mm], [285.79 mm, 165 mm], [165 mm, 285.79 mm], [0 mm, 330 mm], [-165 mm, 285.79 mm], [-285.79 mm, 165 mm], [-330 mm, 0 mm], [-285.79 mm, -165 mm], [-165 mm, -285.79 mm], [-0 mm, -330 mm], [165 mm, -285.79 mm], [285.79 mm, -165 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

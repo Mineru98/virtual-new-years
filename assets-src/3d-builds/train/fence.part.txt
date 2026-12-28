@@ -1,0 +1,42 @@
+partdown 3
+part "Back fence" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7d5a3d"
+  made by saw then coat
+
+  // 승강장 뒤 울타리.
+  sketch plan1 on xy(850 mm) { outline = rect(2850 mm, 40 mm, center: [-4525 mm, 1380 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(1170 mm) { outline = rect(2850 mm, 40 mm, center: [-4525 mm, 1380 mm]) }
+  block4 = extrude(plan3, 80 mm)
+  sketch plan5 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [-5900 mm, 1395 mm]) }
+  block6 = extrude(plan5, 820 mm)
+  edge7 = chamfer(edges(block6.top), 15 mm)
+  sketch plan8 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [-4983.33 mm, 1395 mm]) }
+  block9 = extrude(plan8, 820 mm)
+  edge10 = chamfer(edges(block9.top), 15 mm)
+  sketch plan11 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [-4066.67 mm, 1395 mm]) }
+  block12 = extrude(plan11, 820 mm)
+  edge13 = chamfer(edges(block12.top), 15 mm)
+  sketch plan14 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [-3150 mm, 1395 mm]) }
+  block15 = extrude(plan14, 820 mm)
+  edge16 = chamfer(edges(block15.top), 15 mm)
+  sketch plan17 on xy(850 mm) { outline = rect(2850 mm, 40 mm, center: [4525 mm, 1380 mm]) }
+  block18 = extrude(plan17, 80 mm)
+  sketch plan19 on xy(1170 mm) { outline = rect(2850 mm, 40 mm, center: [4525 mm, 1380 mm]) }
+  block20 = extrude(plan19, 80 mm)
+  sketch plan21 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [3150 mm, 1395 mm]) }
+  block22 = extrude(plan21, 820 mm)
+  edge23 = chamfer(edges(block22.top), 15 mm)
+  sketch plan24 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [4066.67 mm, 1395 mm]) }
+  block25 = extrude(plan24, 820 mm)
+  edge26 = chamfer(edges(block25.top), 15 mm)
+  sketch plan27 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [4983.33 mm, 1395 mm]) }
+  block28 = extrude(plan27, 820 mm)
+  edge29 = chamfer(edges(block28.top), 15 mm)
+  sketch plan30 on xy(530 mm) { outline = rect(90 mm, 90 mm, center: [5900 mm, 1395 mm]) }
+  block31 = extrude(plan30, 820 mm)
+  edge32 = chamfer(edges(block31.top), 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Roof edge boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f3ead6"
+  made by saw then coat
+
+  // 지붕 끝의 크림색 널: 앞 처마는 톱니 무늬.
+  sketch plan1 on xz(975 mm) { outline = polygon([[-3750 mm, 2860 mm], [-3750 mm, 2700 mm], [-3600 mm, 2620 mm], [-3450 mm, 2700 mm], [-3300 mm, 2620 mm], [-3150 mm, 2700 mm], [-3000 mm, 2620 mm], [-2850 mm, 2700 mm], [-2700 mm, 2620 mm], [-2550 mm, 2700 mm], [-2400 mm, 2620 mm], [-2250 mm, 2700 mm], [-2100 mm, 2620 mm], [-1950 mm, 2700 mm], [-1800 mm, 2620 mm], [-1650 mm, 2700 mm], [-1500 mm, 2620 mm], [-1350 mm, 2700 mm], [-1200 mm, 2620 mm], [-1050 mm, 2700 mm], [-900 mm, 2620 mm], [-750 mm, 2700 mm], [-600 mm, 2620 mm], [-450 mm, 2700 mm], [-300 mm, 2620 mm], [-150 mm, 2700 mm], [-0 mm, 2620 mm], [150 mm, 2700 mm], [300 mm, 2620 mm], [450 mm, 2700 mm], [600 mm, 2620 mm], [750 mm, 2700 mm], [900 mm, 2620 mm], [1050 mm, 2700 mm], [1200 mm, 2620 mm], [1350 mm, 2700 mm], [1500 mm, 2620 mm], [1650 mm, 2700 mm], [1800 mm, 2620 mm], [1950 mm, 2700 mm], [2100 mm, 2620 mm], [2250 mm, 2700 mm], [2400 mm, 2620 mm], [2550 mm, 2700 mm], [2700 mm, 2620 mm], [2850 mm, 2700 mm], [3000 mm, 2620 mm], [3150 mm, 2700 mm], [3300 mm, 2620 mm], [3450 mm, 2700 mm], [3600 mm, 2620 mm], [3750 mm, 2700 mm], [3750 mm, 2860 mm]]) }
+  block2 = extrude(plan1, 25 mm)
+  sketch plan3 on yz(-3780 mm) { outline = polygon([[-980 mm, 2800 mm], [420 mm, 3420 mm], [1620 mm, 2880 mm], [1620 mm, 3000 mm], [420 mm, 3540 mm], [-980 mm, 2920 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on yz(3750 mm) { outline = polygon([[-980 mm, 2800 mm], [420 mm, 3420 mm], [1620 mm, 2880 mm], [1620 mm, 3000 mm], [420 mm, 3540 mm], [-980 mm, 2920 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

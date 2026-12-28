@@ -1,0 +1,12 @@
+partdown 3
+part "Lit rooms behind the loggia" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // Lit rooms behind the loggia
+  sketch plan1 on xy(20 mm) { outline = rect(4000 mm, 16 mm, center: [0 mm, -8 mm]) }
+  block2 = extrude(plan1, 2940 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

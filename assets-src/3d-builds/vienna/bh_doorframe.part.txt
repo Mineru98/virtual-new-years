@@ -1,0 +1,17 @@
+partdown 3
+part "Entrance frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 입구의 금테와 위 장식.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-1530 mm, 0 mm], [1530 mm, 0 mm], [1530 mm, 2370 mm], [1477.87 mm, 2765.99 mm], [1325.02 mm, 3135 mm], [1081.87 mm, 3451.87 mm], [765 mm, 3695.02 mm], [395.99 mm, 3847.87 mm], [0 mm, 3900 mm], [-395.99 mm, 3847.87 mm], [-765 mm, 3695.02 mm], [-1081.87 mm, 3451.87 mm], [-1325.02 mm, 3135 mm], [-1477.87 mm, 2765.99 mm], [-1530 mm, 2370 mm]])
+    gaps = polygon([[-1360 mm, -200 mm], [1360 mm, -200 mm], [1360 mm, 2370 mm], [1313.66 mm, 2721.99 mm], [1177.79 mm, 3050 mm], [961.67 mm, 3331.67 mm], [680 mm, 3547.79 mm], [351.99 mm, 3683.66 mm], [0 mm, 3730 mm], [-351.99 mm, 3683.66 mm], [-680 mm, 3547.79 mm], [-961.67 mm, 3331.67 mm], [-1177.79 mm, 3050 mm], [-1313.66 mm, 2721.99 mm], [-1360 mm, 2370 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[-300 mm, 3800 mm], [300 mm, 3800 mm], [200 mm, 4320 mm], [0 mm, 4440 mm], [-200 mm, 4320 mm]]) }
+  block4 = extrude(plan3, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

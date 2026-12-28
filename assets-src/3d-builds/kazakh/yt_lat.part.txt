@@ -1,0 +1,22 @@
+partdown 3
+part "Wall lattice" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a8412f"
+  made by saw
+
+  // 안쪽 벽의 마름모 나무 살(케레게).
+  sketch plan1 on xz(0 mm) { outline = polygon([[461.48 mm, 50 mm], [461.48 mm, 95 mm], [-461.48 mm, 715 mm], [-461.48 mm, 670 mm]]) }
+  block2 = extrude(plan1, 8 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[461.48 mm, 670 mm], [461.48 mm, 715 mm], [-461.48 mm, 1335 mm], [-461.48 mm, 1290 mm]]) }
+  block4 = extrude(plan3, 8 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[461.48 mm, 1290 mm], [461.48 mm, 1335 mm], [-461.48 mm, 1955 mm], [-461.48 mm, 1910 mm]]) }
+  block6 = extrude(plan5, 8 mm)
+  sketch plan7 on xz(0 mm) { outline = polygon([[461.48 mm, 670 mm], [461.48 mm, 715 mm], [-461.48 mm, 95 mm], [-461.48 mm, 50 mm]]) }
+  block8 = extrude(plan7, 16 mm)
+  sketch plan9 on xz(0 mm) { outline = polygon([[461.48 mm, 1290 mm], [461.48 mm, 1335 mm], [-461.48 mm, 715 mm], [-461.48 mm, 670 mm]]) }
+  block10 = extrude(plan9, 16 mm)
+  sketch plan11 on xz(0 mm) { outline = polygon([[461.48 mm, 1910 mm], [461.48 mm, 1955 mm], [-461.48 mm, 1335 mm], [-461.48 mm, 1290 mm]]) }
+  block12 = extrude(plan11, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

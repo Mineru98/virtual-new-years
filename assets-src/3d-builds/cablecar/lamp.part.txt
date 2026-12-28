@@ -1,0 +1,13 @@
+partdown 3
+part "Cabin lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 천장 등.
+  sketch ring1 on xy(2170 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  sketch ring2 on xy(2240 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

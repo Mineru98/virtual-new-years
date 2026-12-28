@@ -1,0 +1,15 @@
+partdown 3
+part "String bundle" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d8c48a"
+  made by cut
+
+  // 끈 묶음.
+  sketch plan1 on xy(0 mm) { whole = polygon([[55 mm, 0 mm], [38.89 mm, 38.89 mm], [0 mm, 55 mm], [-38.89 mm, 38.89 mm], [-55 mm, 0 mm], [-38.89 mm, -38.89 mm], [-0 mm, -55 mm], [38.89 mm, -38.89 mm]])
+    gaps = polygon([[36 mm, 0 mm], [25.46 mm, 25.46 mm], [0 mm, 36 mm], [-25.46 mm, 25.46 mm], [-36 mm, 0 mm], [-25.46 mm, -25.46 mm], [-0 mm, -36 mm], [25.46 mm, -25.46 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

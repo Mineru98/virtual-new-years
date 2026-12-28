@@ -1,0 +1,14 @@
+partdown 3
+part "Net tape and strap" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f7f6f0"
+  made by sew
+
+  // Net tape and strap
+  sketch plan1 on xy(740 mm) { outline = rect(40 mm, 10000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xy(40 mm) { outline = rect(30 mm, 70 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 720 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

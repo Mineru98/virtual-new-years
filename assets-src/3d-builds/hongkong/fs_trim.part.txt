@@ -1,0 +1,16 @@
+partdown 3
+part "Gold trim" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e6b04a"
+  made by sew
+
+  // 단마다 두른 금빛 술 띠.
+  sketch plan1 on xy(240 mm) { outline = rect(3010 mm, 20 mm, center: [0 mm, -955 mm]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xy(540 mm) { outline = rect(3010 mm, 20 mm, center: [0 mm, -435 mm]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on xy(840 mm) { outline = rect(3010 mm, 20 mm, center: [0 mm, 85 mm]) }
+  block6 = extrude(plan5, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

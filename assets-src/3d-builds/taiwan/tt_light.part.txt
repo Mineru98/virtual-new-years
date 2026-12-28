@@ -1,0 +1,13 @@
+partdown 3
+part "Night lights" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf7a"
+  made by mold
+
+  // 단마다 두른 빛 띠와 첨탑의 등.
+  sketch ring1 on xy(4150 mm) { outline = polygon([[4850.37 mm, 2009.09 mm], [2009.09 mm, 4850.37 mm], [-2009.09 mm, 4850.37 mm], [-4850.37 mm, 2009.09 mm], [-4850.37 mm, -2009.09 mm], [-2009.09 mm, -4850.37 mm], [2009.09 mm, -4850.37 mm], [4850.37 mm, -2009.09 mm]]) }
+  sketch ring2 on xy(4270 mm) { outline = polygon([[4822.65 mm, 1997.61 mm], [1997.61 mm, 4822.65 mm], [-1997.61 mm, 4822.65 mm], [-4822.65 mm, 1997.61 mm], [-4822.65 mm, -1997.61 mm], [-1997.61 mm, -4822.65 mm], [1997.61 mm, -4822.65 mm], [4822.65 mm, -1997.61 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

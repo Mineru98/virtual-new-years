@@ -1,0 +1,15 @@
+partdown 3
+part "Festival bird" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#1f8a96"
+  made by mold
+
+  // 장식차 위의 커다란 새: 목을 세우고 앞을 본다. 새로 디자인한 상상의 새다.
+  body = sculpt([
+    limb([[0 mm, 950.0 mm, 620.0 mm], [0 mm, 350.0 mm, 600.0 mm], [0 mm, -150.0 mm, 780.0 mm]], d: [420 mm, 780 mm, 560 mm]),
+    limb([[0 mm, -150.0 mm, 850.0 mm], [0 mm, -420.0 mm, 1350.0 mm], [0 mm, -300.0 mm, 1850.0 mm], [0 mm, -420.0 mm, 2120.0 mm]], d: [480 mm, 300 mm, 210 mm, 250 mm]),
+    ball([0 mm, -480.0 mm, 2160.0 mm], d: [300.0 mm, 360.0 mm, 300.0 mm], blend: 40 mm)
+  ], blend: 90 mm, detail: 55 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

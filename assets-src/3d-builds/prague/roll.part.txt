@@ -1,0 +1,22 @@
+partdown 3
+part "Chimney cake" {
+  material "Bread" (density: 350 kg/m3)
+  color "#c98a45"
+  made by "baking"
+
+  // 굴뚝 빵: 설탕을 묻혀 돌돌 말아 구운 빵.
+  sketch ring1 on xy(0 mm) { outline = polygon([[55 mm, 0 mm], [34.29 mm, 43 mm], [-12.24 mm, 53.62 mm], [-49.55 mm, 23.86 mm], [-49.55 mm, -23.86 mm], [-12.24 mm, -53.62 mm], [34.29 mm, -43 mm]]) }
+  sketch ring2 on xy(30 mm) { outline = polygon([[62 mm, 0 mm], [38.66 mm, 48.47 mm], [-13.8 mm, 60.45 mm], [-55.86 mm, 26.9 mm], [-55.86 mm, -26.9 mm], [-13.8 mm, -60.45 mm], [38.66 mm, -48.47 mm]]) }
+  sketch ring3 on xy(60 mm) { outline = polygon([[54 mm, 0 mm], [33.67 mm, 42.22 mm], [-12.02 mm, 52.65 mm], [-48.65 mm, 23.43 mm], [-48.65 mm, -23.43 mm], [-12.02 mm, -52.65 mm], [33.67 mm, -42.22 mm]]) }
+  sketch ring4 on xy(100 mm) { outline = polygon([[62 mm, 0 mm], [38.66 mm, 48.47 mm], [-13.8 mm, 60.45 mm], [-55.86 mm, 26.9 mm], [-55.86 mm, -26.9 mm], [-13.8 mm, -60.45 mm], [38.66 mm, -48.47 mm]]) }
+  sketch ring5 on xy(165 mm) { outline = polygon([[52 mm, 0 mm], [32.42 mm, 40.66 mm], [-11.57 mm, 50.7 mm], [-46.85 mm, 22.56 mm], [-46.85 mm, -22.56 mm], [-11.57 mm, -50.7 mm], [32.42 mm, -40.66 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch ring10 on xy(100 mm) { outline = polygon([[36 mm, 0 mm], [25.46 mm, 25.46 mm], [0 mm, 36 mm], [-25.46 mm, 25.46 mm], [-36 mm, 0 mm], [-25.46 mm, -25.46 mm], [-0 mm, -36 mm], [25.46 mm, -25.46 mm]]) }
+  sketch ring11 on xy(180 mm) { outline = polygon([[36 mm, 0 mm], [25.46 mm, 25.46 mm], [0 mm, 36 mm], [-25.46 mm, 25.46 mm], [-36 mm, 0 mm], [-25.46 mm, -25.46 mm], [-0 mm, -36 mm], [25.46 mm, -25.46 mm]]) }
+  hollow12 = cut(loft: [ring10, ring11])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Lobby" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cfc8ba"
+  made by cast
+
+  // 세 동을 잇는 아래층과 유리 앞면.
+  sketch plan1 on xy(-1000 mm) { outline = rect(40000 mm, 14200 mm, center: [0 mm, -300 mm]) }
+  block2 = extrude(plan1, 1600 mm)
+  sketch plan3 on xy(500 mm) { outline = rect(37000 mm, 11900 mm, center: [0 mm, -350 mm]) }
+  block4 = extrude(plan3, 3900 mm)
+  sketch plan5 on xy(4300 mm) { outline = rect(38800 mm, 13600 mm, center: [0 mm, -400 mm]) }
+  block6 = extrude(plan5, 500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

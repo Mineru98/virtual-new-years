@@ -1,0 +1,17 @@
+partdown 3
+part "Finial" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Finial
+  sketch ring1 on xy(0 mm) { outline = polygon([[40 mm, 0 mm], [12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-32.36 mm, -23.51 mm], [12.36 mm, -38.04 mm]]) }
+  sketch ring2 on xy(280 mm) { outline = polygon([[170 mm, 0 mm], [52.53 mm, 161.68 mm], [-137.53 mm, 99.92 mm], [-137.53 mm, -99.92 mm], [52.53 mm, -161.68 mm]]) }
+  sketch ring3 on xy(500 mm) { outline = polygon([[40 mm, 0 mm], [12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-32.36 mm, -23.51 mm], [12.36 mm, -38.04 mm]]) }
+  sketch ring4 on xy(1300 mm) { outline = polygon([[20 mm, 0 mm], [6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-16.18 mm, -11.76 mm], [6.18 mm, -19.02 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

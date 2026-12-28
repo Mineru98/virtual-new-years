@@ -1,0 +1,24 @@
+partdown 3
+part "Podium cornice" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#d8b36a"
+  made by cast
+
+  // 받침의 금빛 띠.
+  sketch ring1 on xy(2950 mm) { outline = polygon([[7391.04 mm, 3061.47 mm], [3061.47 mm, 7391.04 mm], [-3061.47 mm, 7391.04 mm], [-7391.04 mm, 3061.47 mm], [-7391.04 mm, -3061.47 mm], [-3061.47 mm, -7391.04 mm], [3061.47 mm, -7391.04 mm], [7391.04 mm, -3061.47 mm]]) }
+  sketch ring2 on xy(3050 mm) { outline = polygon([[7483.42 mm, 3099.74 mm], [3099.74 mm, 7483.42 mm], [-3099.74 mm, 7483.42 mm], [-7483.42 mm, 3099.74 mm], [-7483.42 mm, -3099.74 mm], [-3099.74 mm, -7483.42 mm], [3099.74 mm, -7483.42 mm], [7483.42 mm, -3099.74 mm]]) }
+  sketch ring3 on xy(3400 mm) { outline = polygon([[7437.23 mm, 3080.6 mm], [3080.6 mm, 7437.23 mm], [-3080.6 mm, 7437.23 mm], [-7437.23 mm, 3080.6 mm], [-7437.23 mm, -3080.6 mm], [-3080.6 mm, -7437.23 mm], [3080.6 mm, -7437.23 mm], [7437.23 mm, -3080.6 mm]]) }
+  sketch ring4 on xy(3500 mm) { outline = polygon([[6559.54 mm, 2717.05 mm], [2717.05 mm, 6559.54 mm], [-2717.05 mm, 6559.54 mm], [-6559.54 mm, 2717.05 mm], [-6559.54 mm, -2717.05 mm], [-2717.05 mm, -6559.54 mm], [2717.05 mm, -6559.54 mm], [6559.54 mm, -2717.05 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch ring8 on xy(9950 mm) { outline = polygon([[4573.2 mm, 1894.28 mm], [1894.28 mm, 4573.2 mm], [-1894.28 mm, 4573.2 mm], [-4573.2 mm, 1894.28 mm], [-4573.2 mm, -1894.28 mm], [-1894.28 mm, -4573.2 mm], [1894.28 mm, -4573.2 mm], [4573.2 mm, -1894.28 mm]]) }
+  sketch ring9 on xy(10050 mm) { outline = polygon([[4665.59 mm, 1932.55 mm], [1932.55 mm, 4665.59 mm], [-1932.55 mm, 4665.59 mm], [-4665.59 mm, 1932.55 mm], [-4665.59 mm, -1932.55 mm], [-1932.55 mm, -4665.59 mm], [1932.55 mm, -4665.59 mm], [4665.59 mm, -1932.55 mm]]) }
+  sketch ring10 on xy(10400 mm) { outline = polygon([[4619.4 mm, 1913.42 mm], [1913.42 mm, 4619.4 mm], [-1913.42 mm, 4619.4 mm], [-4619.4 mm, 1913.42 mm], [-4619.4 mm, -1913.42 mm], [-1913.42 mm, -4619.4 mm], [1913.42 mm, -4619.4 mm], [4619.4 mm, -1913.42 mm]]) }
+  sketch ring11 on xy(10500 mm) { outline = polygon([[3787.91 mm, 1569 mm], [1569 mm, 3787.91 mm], [-1569 mm, 3787.91 mm], [-3787.91 mm, 1569 mm], [-3787.91 mm, -1569 mm], [-1569 mm, -3787.91 mm], [1569 mm, -3787.91 mm], [3787.91 mm, -1569 mm]]) }
+  band12 = loft([ring8, ring9])
+  band13 = loft([ring9, ring10])
+  band14 = loft([ring10, ring11])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

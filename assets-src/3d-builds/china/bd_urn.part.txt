@@ -1,0 +1,19 @@
+partdown 3
+part "Stone urn" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#ddd1ba"
+  made by carve
+
+  // 난간 위의 돌 항아리.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [62.35 mm, 78.18 mm], [-22.25 mm, 97.49 mm], [-90.1 mm, 43.39 mm], [-90.1 mm, -43.39 mm], [-22.25 mm, -97.49 mm], [62.35 mm, -78.18 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[80 mm, 0 mm], [49.88 mm, 62.55 mm], [-17.8 mm, 77.99 mm], [-72.08 mm, 34.71 mm], [-72.08 mm, -34.71 mm], [-17.8 mm, -77.99 mm], [49.88 mm, -62.55 mm]]) }
+  sketch ring3 on xy(380 mm) { outline = polygon([[200 mm, 0 mm], [124.7 mm, 156.37 mm], [-44.5 mm, 194.99 mm], [-180.19 mm, 86.78 mm], [-180.19 mm, -86.78 mm], [-44.5 mm, -194.99 mm], [124.7 mm, -156.37 mm]]) }
+  sketch ring4 on xy(500 mm) { outline = polygon([[140 mm, 0 mm], [87.29 mm, 109.46 mm], [-31.15 mm, 136.49 mm], [-126.14 mm, 60.74 mm], [-126.14 mm, -60.74 mm], [-31.15 mm, -136.49 mm], [87.29 mm, -109.46 mm]]) }
+  sketch ring5 on xy(660 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Aisle carpet" {
+  material "Carpet" (density: 400 kg/m3)
+  color "#5b6470"
+  made by cut
+
+  // 통로 깔개.
+  sketch plan1 on xy(-10 mm) { outline = rect(600 mm, 8400 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

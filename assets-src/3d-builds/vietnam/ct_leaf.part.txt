@@ -1,0 +1,16 @@
+partdown 3
+part "Banana leaf" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#5c9a4e"
+  made by cut
+
+  // 넓은 바나나 잎: 가운데 줄기에서 양쪽으로 살짝 접힌다.
+  frame spot1 = place(origin: [297.06 mm, -0.57 mm, 0.06 mm], z: [-0.0000000522, 0.0955632906, 0.9954233559], x: [-0.9999999996, 0.0000268038, -0.0000026257])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [634.11 mm, -0 mm], [554.15 mm, 124.26 mm], [59.98 mm, 119.35 mm]]) }
+  leaf3 = extrude(shape2, 1.5 mm)
+  frame spot4 = place(origin: [-337.05 mm, 0.56 mm, 0.05 mm], z: [0.0000000544, -0.0995014993, 0.9950374122], x: [0.9999999996, 0.0000268038, 0.0000026257])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [634.11 mm, -0 mm], [574.13 mm, 119.35 mm], [79.96 mm, 124.25 mm]]) }
+  leaf6 = extrude(shape5, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

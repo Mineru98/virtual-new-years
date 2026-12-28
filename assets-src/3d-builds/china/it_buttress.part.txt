@@ -1,0 +1,18 @@
+partdown 3
+part "Ice pillar" {
+  material "Ice" (density: 917 kg/m3)
+  color "#cfeafa"
+  made by cut
+
+  // 모서리의 얼음 기둥과 뾰족한 끝.
+  sketch ring1 on xy(-300 mm) { outline = polygon([[169.71 mm, 169.71 mm], [-169.71 mm, 169.71 mm], [-169.71 mm, -169.71 mm], [169.71 mm, -169.71 mm]]) }
+  sketch ring2 on xy(4250 mm) { outline = polygon([[141.42 mm, 141.42 mm], [-141.42 mm, 141.42 mm], [-141.42 mm, -141.42 mm], [141.42 mm, -141.42 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(4200 mm) { outline = polygon([[190.92 mm, 190.92 mm], [-190.92 mm, 190.92 mm], [-190.92 mm, -190.92 mm], [190.92 mm, -190.92 mm]]) }
+  sketch ring5 on xy(4400 mm) { outline = polygon([[190.92 mm, 190.92 mm], [-190.92 mm, 190.92 mm], [-190.92 mm, -190.92 mm], [190.92 mm, -190.92 mm]]) }
+  sketch ring6 on xy(5200 mm) { outline = polygon([[14.14 mm, 14.14 mm], [-14.14 mm, 14.14 mm], [-14.14 mm, -14.14 mm], [14.14 mm, -14.14 mm]]) }
+  band7 = loft([ring4, ring5])
+  band8 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

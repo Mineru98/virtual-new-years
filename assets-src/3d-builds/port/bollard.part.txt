@@ -1,0 +1,25 @@
+partdown 3
+part "Bollards" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#23395d"
+  made by cast
+
+  // 밧줄을 매는 무쇠 기둥.
+  sketch ring1 on xy(0 mm) { outline = polygon([[170 mm, 0 mm], [137.53 mm, 99.92 mm], [52.53 mm, 161.68 mm], [-52.53 mm, 161.68 mm], [-137.53 mm, 99.92 mm], [-170 mm, 0 mm], [-137.53 mm, -99.92 mm], [-52.53 mm, -161.68 mm], [52.53 mm, -161.68 mm], [137.53 mm, -99.92 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring3 on xy(90 mm) { outline = polygon([[115 mm, 0 mm], [93.04 mm, 67.6 mm], [35.54 mm, 109.37 mm], [-35.54 mm, 109.37 mm], [-93.04 mm, 67.6 mm], [-115 mm, 0 mm], [-93.04 mm, -67.6 mm], [-35.54 mm, -109.37 mm], [35.54 mm, -109.37 mm], [93.04 mm, -67.6 mm]]) }
+  sketch ring4 on xy(340 mm) { outline = polygon([[115 mm, 0 mm], [93.04 mm, 67.6 mm], [35.54 mm, 109.37 mm], [-35.54 mm, 109.37 mm], [-93.04 mm, 67.6 mm], [-115 mm, 0 mm], [-93.04 mm, -67.6 mm], [-35.54 mm, -109.37 mm], [35.54 mm, -109.37 mm], [93.04 mm, -67.6 mm]]) }
+  sketch ring5 on xy(380 mm) { outline = polygon([[190 mm, 0 mm], [153.71 mm, 111.68 mm], [58.71 mm, 180.7 mm], [-58.71 mm, 180.7 mm], [-153.71 mm, 111.68 mm], [-190 mm, 0 mm], [-153.71 mm, -111.68 mm], [-58.71 mm, -180.7 mm], [58.71 mm, -180.7 mm], [153.71 mm, -111.68 mm]]) }
+  sketch ring6 on xy(440 mm) { outline = polygon([[200 mm, 0 mm], [161.8 mm, 117.56 mm], [61.8 mm, 190.21 mm], [-61.8 mm, 190.21 mm], [-161.8 mm, 117.56 mm], [-200 mm, 0 mm], [-161.8 mm, -117.56 mm], [-61.8 mm, -190.21 mm], [61.8 mm, -190.21 mm], [161.8 mm, -117.56 mm]]) }
+  sketch ring7 on xy(490 mm) { outline = polygon([[140 mm, 0 mm], [113.26 mm, 82.29 mm], [43.26 mm, 133.15 mm], [-43.26 mm, 133.15 mm], [-113.26 mm, 82.29 mm], [-140 mm, 0 mm], [-113.26 mm, -82.29 mm], [-43.26 mm, -133.15 mm], [43.26 mm, -133.15 mm], [113.26 mm, -82.29 mm]]) }
+  sketch ring8 on xy(510 mm) { outline = polygon([[20 mm, 0 mm], [16.18 mm, 11.76 mm], [6.18 mm, 19.02 mm], [-6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-20 mm, 0 mm], [-16.18 mm, -11.76 mm], [-6.18 mm, -19.02 mm], [6.18 mm, -19.02 mm], [16.18 mm, -11.76 mm]]) }
+  band9 = loft([ring1, ring2])
+  band10 = loft([ring2, ring3])
+  band11 = loft([ring3, ring4])
+  band12 = loft([ring4, ring5])
+  band13 = loft([ring5, ring6])
+  band14 = loft([ring6, ring7])
+  band15 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

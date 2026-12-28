@@ -1,0 +1,12 @@
+partdown 3
+part "Paper mat" {
+  material "Paper" (density: 700 kg/m3)
+  color "#f7f1e2"
+  made by cut
+
+  // 쟁반 종이.
+  sketch plan1 on xy(4 mm) { outline = rect(340 mm, 230 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

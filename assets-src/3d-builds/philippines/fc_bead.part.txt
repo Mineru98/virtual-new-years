@@ -1,0 +1,13 @@
+partdown 3
+part "Turquoise bead" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#3fb5b0"
+  made by mold
+
+  // Turquoise bead
+  sketch ring1 on xy(0 mm) { outline = polygon([[22 mm, 0 mm], [11 mm, 19.05 mm], [-11 mm, 19.05 mm], [-22 mm, 0 mm], [-11 mm, -19.05 mm], [11 mm, -19.05 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[12 mm, 0 mm], [6 mm, 10.39 mm], [-6 mm, 10.39 mm], [-12 mm, 0 mm], [-6 mm, -10.39 mm], [6 mm, -10.39 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,38 @@
+partdown 3
+part "Plaster trim" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#e7dcc6"
+  made by cast
+
+  // 흰 띠와 기둥: 층 사이 띠, 창틀, 지붕 난간 장식.
+  sketch plan1 on xy(2620 mm) { outline = rect(4960 mm, 150 mm, center: [0 mm, -1725 mm]) }
+  block2 = extrude(plan1, 300 mm)
+  sketch plan3 on xy(5180 mm) { outline = rect(5000 mm, 190 mm, center: [0 mm, -1745 mm]) }
+  block4 = extrude(plan3, 180 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(320 mm, 170 mm, center: [-2400 mm, -1685 mm]) }
+  block6 = extrude(plan5, 5650 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(320 mm, 170 mm, center: [2400 mm, -1685 mm]) }
+  block8 = extrude(plan7, 5650 mm)
+  sketch plan9 on xy(3200 mm) { outline = rect(70 mm, 60 mm, center: [-1765 mm, -1710 mm]) }
+  block10 = extrude(plan9, 1600 mm)
+  sketch plan11 on xy(3200 mm) { outline = rect(70 mm, 60 mm, center: [-735 mm, -1710 mm]) }
+  block12 = extrude(plan11, 1600 mm)
+  sketch plan13 on xy(4750 mm) { outline = rect(1240 mm, 90 mm, center: [-1250 mm, -1725 mm]) }
+  block14 = extrude(plan13, 120 mm)
+  sketch plan15 on xy(3130 mm) { outline = rect(1240 mm, 110 mm, center: [-1250 mm, -1735 mm]) }
+  block16 = extrude(plan15, 120 mm)
+  sketch plan17 on xy(3200 mm) { outline = rect(70 mm, 60 mm, center: [735 mm, -1710 mm]) }
+  block18 = extrude(plan17, 1600 mm)
+  sketch plan19 on xy(3200 mm) { outline = rect(70 mm, 60 mm, center: [1765 mm, -1710 mm]) }
+  block20 = extrude(plan19, 1600 mm)
+  sketch plan21 on xy(4750 mm) { outline = rect(1240 mm, 90 mm, center: [1250 mm, -1725 mm]) }
+  block22 = extrude(plan21, 120 mm)
+  sketch plan23 on xy(3130 mm) { outline = rect(1240 mm, 110 mm, center: [1250 mm, -1735 mm]) }
+  block24 = extrude(plan23, 120 mm)
+  sketch plan25 on xz(1640 mm) { outline = polygon([[-1300 mm, 5330 mm], [1300 mm, 5330 mm], [1150 mm, 5700 mm], [620 mm, 5760 mm], [450 mm, 6020 mm], [0 mm, 6140 mm], [-450 mm, 6020 mm], [-620 mm, 5760 mm], [-1150 mm, 5700 mm]]) }
+  block26 = extrude(plan25, 160 mm)
+  sketch plan27 on xy(5360 mm) { outline = rect(4900 mm, 180 mm, center: [0 mm, -1690 mm]) }
+  block28 = extrude(plan27, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

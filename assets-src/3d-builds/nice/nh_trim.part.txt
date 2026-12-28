@@ -1,0 +1,48 @@
+partdown 3
+part "Mouldings" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#fbf7ee"
+  made by cast
+
+  // 층 띠와 처마 돌림띠, 벽기둥.
+  sketch plan1 on xy(3450 mm) { outline = rect(20120 mm, 6920 mm, center: [-300 mm, 300 mm]) }
+  block2 = extrude(plan1, 240 mm)
+  sketch plan3 on xy(3450 mm) { outline = rect(5020 mm, 7620 mm, center: [7550 mm, 50 mm]) }
+  block4 = extrude(plan3, 240 mm)
+  sketch plan5 on xy(6350 mm) { outline = rect(20000 mm, 6800 mm, center: [-300 mm, 300 mm]) }
+  block6 = extrude(plan5, 240 mm)
+  sketch plan7 on xy(6350 mm) { outline = rect(4900 mm, 7500 mm, center: [7550 mm, 50 mm]) }
+  block8 = extrude(plan7, 240 mm)
+  sketch plan9 on xy(9000 mm) { outline = rect(20000 mm, 6800 mm, center: [-300 mm, 300 mm]) }
+  block10 = extrude(plan9, 240 mm)
+  sketch plan11 on xy(9000 mm) { outline = rect(4900 mm, 7500 mm, center: [7550 mm, 50 mm]) }
+  block12 = extrude(plan11, 240 mm)
+  sketch ring13 on xy(11000 mm) { outline = rect(19860 mm, 6660 mm, center: [-300 mm, 300 mm]) }
+  sketch ring14 on xy(11100 mm) { outline = rect(20040 mm, 6840 mm, center: [-300 mm, 300 mm]) }
+  sketch ring15 on xy(11500 mm) { outline = rect(20640 mm, 7440 mm, center: [-300 mm, 300 mm]) }
+  sketch ring16 on xy(11750 mm) { outline = rect(20640 mm, 7440 mm, center: [-300 mm, 300 mm]) }
+  sketch ring17 on xy(11800 mm) { outline = rect(19900 mm, 6700 mm, center: [-300 mm, 300 mm]) }
+  band18 = loft([ring13, ring14])
+  band19 = loft([ring14, ring15])
+  band20 = loft([ring15, ring16])
+  band21 = loft([ring16, ring17])
+  sketch ring22 on xy(11000 mm) { outline = rect(4760 mm, 7360 mm, center: [7550 mm, 50 mm]) }
+  sketch ring23 on xy(11100 mm) { outline = rect(4940 mm, 7540 mm, center: [7550 mm, 50 mm]) }
+  sketch ring24 on xy(11500 mm) { outline = rect(5540 mm, 8140 mm, center: [7550 mm, 50 mm]) }
+  sketch ring25 on xy(11750 mm) { outline = rect(5540 mm, 8140 mm, center: [7550 mm, 50 mm]) }
+  sketch ring26 on xy(11800 mm) { outline = rect(4800 mm, 7400 mm, center: [7550 mm, 50 mm]) }
+  band27 = loft([ring22, ring23])
+  band28 = loft([ring23, ring24])
+  band29 = loft([ring24, ring25])
+  band30 = loft([ring25, ring26])
+  sketch plan31 on xy(3600 mm) { outline = rect(340 mm, 220 mm, center: [-6150 mm, -3010 mm]) }
+  block32 = extrude(plan31, 7500 mm)
+  sketch plan33 on xy(3600 mm) { outline = rect(340 mm, 220 mm, center: [-3750 mm, -3010 mm]) }
+  block34 = extrude(plan33, 7500 mm)
+  sketch plan35 on xy(3600 mm) { outline = rect(340 mm, 820 mm, center: [5380 mm, -3310 mm]) }
+  block36 = extrude(plan35, 7500 mm)
+  sketch plan37 on xy(3600 mm) { outline = rect(340 mm, 820 mm, center: [9720 mm, -3310 mm]) }
+  block38 = extrude(plan37, 7500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

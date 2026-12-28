@@ -1,0 +1,14 @@
+partdown 3
+part "Doors" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7c2f22"
+  made by saw then "planing"
+
+  // 가운데 널문.
+  sketch plan1 on xy(860 mm) { outline = rect(472.8 mm, 80 mm, center: [-248.4 mm, -2010 mm]) }
+  block2 = extrude(plan1, 1920 mm)
+  sketch plan3 on xy(860 mm) { outline = rect(472.8 mm, 80 mm, center: [248.4 mm, -2010 mm]) }
+  block4 = extrude(plan3, 1920 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

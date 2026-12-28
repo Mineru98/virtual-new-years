@@ -1,0 +1,17 @@
+partdown 3
+part "Red lantern" {
+  material "Silk" (density: 300 kg/m3)
+  color "#e23a2c"
+  made by glue
+
+  // 둥근 붉은 등.
+  sketch ring1 on xy(-352 mm) { outline = polygon([[72 mm, 0 mm], [50.91 mm, 50.91 mm], [0 mm, 72 mm], [-50.91 mm, 50.91 mm], [-72 mm, 0 mm], [-50.91 mm, -50.91 mm], [-0 mm, -72 mm], [50.91 mm, -50.91 mm]]) }
+  sketch ring2 on xy(-272 mm) { outline = polygon([[176 mm, 0 mm], [124.45 mm, 124.45 mm], [0 mm, 176 mm], [-124.45 mm, 124.45 mm], [-176 mm, 0 mm], [-124.45 mm, -124.45 mm], [-0 mm, -176 mm], [124.45 mm, -124.45 mm]]) }
+  sketch ring3 on xy(-144 mm) { outline = polygon([[176 mm, 0 mm], [124.45 mm, 124.45 mm], [0 mm, 176 mm], [-124.45 mm, 124.45 mm], [-176 mm, 0 mm], [-124.45 mm, -124.45 mm], [-0 mm, -176 mm], [124.45 mm, -124.45 mm]]) }
+  sketch ring4 on xy(-64 mm) { outline = polygon([[72 mm, 0 mm], [50.91 mm, 50.91 mm], [0 mm, 72 mm], [-50.91 mm, 50.91 mm], [-72 mm, 0 mm], [-50.91 mm, -50.91 mm], [-0 mm, -72 mm], [50.91 mm, -50.91 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

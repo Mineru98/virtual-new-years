@@ -1,0 +1,15 @@
+partdown 3
+part "Tennis ball" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#d8e24a"
+  made by "felting"
+
+  // Tennis ball
+  sketch ring1 on xy(-30 mm) { outline = polygon([[18 mm, 0 mm], [9 mm, 15.59 mm], [-9 mm, 15.59 mm], [-18 mm, 0 mm], [-9 mm, -15.59 mm], [9 mm, -15.59 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[35 mm, 0 mm], [17.5 mm, 30.31 mm], [-17.5 mm, 30.31 mm], [-35 mm, 0 mm], [-17.5 mm, -30.31 mm], [17.5 mm, -30.31 mm]]) }
+  sketch ring3 on xy(30 mm) { outline = polygon([[18 mm, 0 mm], [9 mm, 15.59 mm], [-9 mm, 15.59 mm], [-18 mm, 0 mm], [-9 mm, -15.59 mm], [9 mm, -15.59 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

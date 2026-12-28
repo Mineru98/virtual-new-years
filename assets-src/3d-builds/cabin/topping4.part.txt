@@ -1,0 +1,12 @@
+partdown 3
+part "Bibimbap topping" {
+  material "Food" (density: 900 kg/m3)
+  color "#7a4a2c"
+  made by cut
+
+  // 비빔밥 고명 한 가지: 밥, 당근, 시금치, 콩나물, 고기, 오이 순서.
+  sketch plan1 on xy(35 mm) { outline = polygon([[-0 mm, -12 mm], [-34.97 mm, -65.22 mm], [-0 mm, -74 mm], [34.97 mm, -65.22 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Upper deck" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#efe6d2"
+  made by cut then weld then coat
+
+  // 선실 지붕이자 윗갑판.
+  sketch plan1 on xy(4400 mm) { outline = polygon([[3780 mm, 11500 mm], [3686.22 mm, 11850 mm], [3430 mm, 12106.22 mm], [3080 mm, 12200 mm], [-3080 mm, 12200 mm], [-3430 mm, 12106.22 mm], [-3686.22 mm, 11850 mm], [-3780 mm, 11500 mm], [-3780 mm, -1250 mm], [-3686.22 mm, -1600 mm], [-3430 mm, -1856.22 mm], [-3080 mm, -1950 mm], [3080 mm, -1950 mm], [3430 mm, -1856.22 mm], [3686.22 mm, -1600 mm], [3780 mm, -1250 mm]]) }
+  block2 = extrude(plan1, 130 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Candle light inside" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffc06a"
+  made by mold
+
+  // 집 안의 불빛.
+  sketch plan1 on xy(0 mm) { outline = rect(1800 mm, 50 mm, center: [1000 mm, -525 mm]) }
+  block2 = extrude(plan1, 1950 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

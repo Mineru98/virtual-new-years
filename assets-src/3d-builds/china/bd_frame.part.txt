@@ -1,0 +1,18 @@
+partdown 3
+part "Window surround" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#ddd1ba"
+  made by carve
+
+  // 창 둘레 돌과 창살.
+  sketch plan1 on xy(-50 mm) { outline = rect(140 mm, 100 mm, center: [-450 mm, -50 mm]) }
+  block2 = extrude(plan1, 1900 mm)
+  sketch plan3 on xy(-50 mm) { outline = rect(140 mm, 100 mm, center: [450 mm, -50 mm]) }
+  block4 = extrude(plan3, 1900 mm)
+  sketch plan5 on xy(1800 mm) { outline = rect(1200 mm, 170 mm, center: [0 mm, -85 mm]) }
+  block6 = extrude(plan5, 160 mm)
+  sketch plan7 on xy(-180 mm) { outline = rect(1160 mm, 170 mm, center: [0 mm, -85 mm]) }
+  block8 = extrude(plan7, 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Fried noodles" {
+  material "Food" (density: 900 kg/m3)
+  color "#dd9a45"
+  made by cut then "stir-frying"
+
+  // 볶음 쌀국수.
+  sketch ring1 on xy(850 mm) { outline = polygon([[145 mm, 0 mm], [111.08 mm, 93.2 mm], [25.18 mm, 142.8 mm], [-72.5 mm, 125.57 mm], [-136.26 mm, 49.59 mm], [-136.26 mm, -49.59 mm], [-72.5 mm, -125.57 mm], [25.18 mm, -142.8 mm], [111.08 mm, -93.2 mm]]) }
+  sketch ring2 on xy(872 mm) { outline = polygon([[130 mm, 0 mm], [99.59 mm, 83.56 mm], [22.57 mm, 128.03 mm], [-65 mm, 112.58 mm], [-122.16 mm, 44.46 mm], [-122.16 mm, -44.46 mm], [-65 mm, -112.58 mm], [22.57 mm, -128.03 mm], [99.59 mm, -83.56 mm]]) }
+  sketch ring3 on xy(892 mm) { outline = polygon([[70 mm, 0 mm], [53.62 mm, 45 mm], [12.16 mm, 68.94 mm], [-35 mm, 60.62 mm], [-65.78 mm, 23.94 mm], [-65.78 mm, -23.94 mm], [-35 mm, -60.62 mm], [12.16 mm, -68.94 mm], [53.62 mm, -45 mm]]) }
+  sketch ring4 on xy(898 mm) { outline = polygon([[12 mm, 0 mm], [9.19 mm, 7.71 mm], [2.08 mm, 11.82 mm], [-6 mm, 10.39 mm], [-11.28 mm, 4.1 mm], [-11.28 mm, -4.1 mm], [-6 mm, -10.39 mm], [2.08 mm, -11.82 mm], [9.19 mm, -7.71 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

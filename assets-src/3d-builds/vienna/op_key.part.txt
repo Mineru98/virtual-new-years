@@ -1,0 +1,12 @@
+partdown 3
+part "Keystone" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#f4ead4"
+  made by carve
+
+  // Keystone
+  sketch plan1 on xz(0 mm) { outline = polygon([[-130 mm, -100 mm], [130 mm, -100 mm], [200 mm, 420 mm], [-200 mm, 420 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

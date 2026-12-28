@@ -1,0 +1,13 @@
+partdown 3
+part "Pile" {
+  material "Larch" (density: 590 kg/m3)
+  color "#6b4c34"
+  made by saw
+
+  // 물속으로 박힌 말뚝.
+  sketch ring1 on xy(-2600 mm) { outline = polygon([[170 mm, 0 mm], [130.23 mm, 109.27 mm], [29.52 mm, 167.42 mm], [-85 mm, 147.22 mm], [-159.75 mm, 58.14 mm], [-159.75 mm, -58.14 mm], [-85 mm, -147.22 mm], [29.52 mm, -167.42 mm], [130.23 mm, -109.27 mm]]) }
+  sketch ring2 on xy(800 mm) { outline = polygon([[185 mm, 0 mm], [141.72 mm, 118.92 mm], [32.12 mm, 182.19 mm], [-92.5 mm, 160.21 mm], [-173.84 mm, 63.27 mm], [-173.84 mm, -63.27 mm], [-92.5 mm, -160.21 mm], [32.12 mm, -182.19 mm], [141.72 mm, -118.92 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

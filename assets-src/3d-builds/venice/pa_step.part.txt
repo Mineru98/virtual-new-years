@@ -1,0 +1,18 @@
+partdown 3
+part "Water steps" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#d8d0c0"
+  made by carve
+
+  // 물로 내려가는 돌계단.
+  sketch plan1 on xy(-550 mm) { outline = rect(2700 mm, 500 mm, center: [0 mm, -2950 mm]) }
+  block2 = extrude(plan1, 990 mm)
+  sketch plan3 on xy(-550 mm) { outline = rect(2940 mm, 820 mm, center: [0 mm, -3110 mm]) }
+  block4 = extrude(plan3, 820 mm)
+  sketch plan5 on xy(-550 mm) { outline = rect(3180 mm, 1140 mm, center: [0 mm, -3270 mm]) }
+  block6 = extrude(plan5, 650 mm)
+  sketch plan7 on xy(-550 mm) { outline = rect(3420 mm, 1460 mm, center: [0 mm, -3430 mm]) }
+  block8 = extrude(plan7, 480 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

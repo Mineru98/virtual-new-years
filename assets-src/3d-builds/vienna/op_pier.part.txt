@@ -1,0 +1,14 @@
+partdown 3
+part "Pier facing" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#efe3c9"
+  made by carve
+
+  // 아치 사이 기둥의 받침과 머리, 이맛돌.
+  sketch plan1 on xy(0 mm) { outline = rect(720 mm, 100 mm, center: [0 mm, -50 mm]) }
+  block2 = extrude(plan1, 550 mm)
+  sketch plan3 on xy(2520 mm) { outline = rect(720 mm, 100 mm, center: [0 mm, -50 mm]) }
+  block4 = extrude(plan3, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

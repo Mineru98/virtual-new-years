@@ -1,0 +1,13 @@
+partdown 3
+part "Bronze finial" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#7d8a72"
+  made by cast
+
+  // 상륜: 노반, 복발, 앙화, 아홉 고리, 수연, 보주.
+  sketch plan1 on xy(12620 mm) { outline = rect(720 mm, 720 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 420 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

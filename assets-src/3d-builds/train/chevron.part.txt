@@ -1,0 +1,12 @@
+partdown 3
+part "Front chevron" {
+  material "6061-T6"
+  color "#f3ead6"
+  made by form then coat
+
+  // 앞머리의 크림색 화살 무늬와 주황 줄.
+  sketch plan1 on xz(5000 mm) { outline = polygon([[-1180 mm, 1220 mm], [0 mm, 860 mm], [1180 mm, 1220 mm], [1180 mm, 1040 mm], [0 mm, 640 mm], [-1180 mm, 1040 mm]]) }
+  block2 = extrude(plan1, 42 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

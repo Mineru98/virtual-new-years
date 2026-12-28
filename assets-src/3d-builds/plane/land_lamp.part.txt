@@ -1,0 +1,13 @@
+partdown 3
+part "Landing lamps" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 날개 뿌리의 착륙등.
+  sketch plan1 on xy(-70 mm) { outline = rect(260 mm, 160 mm, center: [0 mm, 20 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  edge3 = chamfer(edges(block2.front), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

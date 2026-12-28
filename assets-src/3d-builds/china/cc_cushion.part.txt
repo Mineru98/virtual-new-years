@@ -1,0 +1,17 @@
+partdown 3
+part "Velvet cushion" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#7a2036"
+  made by sew
+
+  // 붉은 벨벳 받침.
+  sketch ring1 on xy(880 mm) { outline = polygon([[245 mm, 0 mm], [220.74 mm, 106.3 mm], [152.76 mm, 191.55 mm], [54.52 mm, 238.86 mm], [-54.52 mm, 238.86 mm], [-152.76 mm, 191.55 mm], [-220.74 mm, 106.3 mm], [-245 mm, 0 mm], [-220.74 mm, -106.3 mm], [-152.76 mm, -191.55 mm], [-54.52 mm, -238.86 mm], [54.52 mm, -238.86 mm], [152.76 mm, -191.55 mm], [220.74 mm, -106.3 mm]]) }
+  sketch ring2 on xy(910 mm) { outline = polygon([[265 mm, 0 mm], [238.76 mm, 114.98 mm], [165.22 mm, 207.19 mm], [58.97 mm, 258.36 mm], [-58.97 mm, 258.36 mm], [-165.22 mm, 207.19 mm], [-238.76 mm, 114.98 mm], [-265 mm, 0 mm], [-238.76 mm, -114.98 mm], [-165.22 mm, -207.19 mm], [-58.97 mm, -258.36 mm], [58.97 mm, -258.36 mm], [165.22 mm, -207.19 mm], [238.76 mm, -114.98 mm]]) }
+  sketch ring3 on xy(945 mm) { outline = polygon([[245 mm, 0 mm], [220.74 mm, 106.3 mm], [152.76 mm, 191.55 mm], [54.52 mm, 238.86 mm], [-54.52 mm, 238.86 mm], [-152.76 mm, 191.55 mm], [-220.74 mm, 106.3 mm], [-245 mm, 0 mm], [-220.74 mm, -106.3 mm], [-152.76 mm, -191.55 mm], [-54.52 mm, -238.86 mm], [54.52 mm, -238.86 mm], [152.76 mm, -191.55 mm], [220.74 mm, -106.3 mm]]) }
+  sketch ring4 on xy(955 mm) { outline = polygon([[170 mm, 0 mm], [153.16 mm, 73.76 mm], [105.99 mm, 132.91 mm], [37.83 mm, 165.74 mm], [-37.83 mm, 165.74 mm], [-105.99 mm, 132.91 mm], [-153.16 mm, 73.76 mm], [-170 mm, 0 mm], [-153.16 mm, -73.76 mm], [-105.99 mm, -132.91 mm], [-37.83 mm, -165.74 mm], [37.83 mm, -165.74 mm], [105.99 mm, -132.91 mm], [153.16 mm, -73.76 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

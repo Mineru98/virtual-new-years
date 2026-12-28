@@ -1,0 +1,12 @@
+partdown 3
+part "Funnel chimney" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#c98a6a"
+  made by mold
+
+  // 베네치아 굴뚝: 위가 넓은 깔때기 모양.
+  sketch plan1 on xy(0 mm) { outline = rect(520 mm, 520 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 1500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

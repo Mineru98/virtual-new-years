@@ -1,0 +1,12 @@
+partdown 3
+part "Grand steps" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#dcc2ab"
+  made by cast
+
+  // 앞의 넓은 계단: 한 단 0.25, 열두 단.
+  sketch plan1 on yz(-6000 mm) { outline = polygon([[-11400 mm, -500 mm], [-11070 mm, 0 mm], [-11070 mm, 250 mm], [-10750 mm, 250 mm], [-10750 mm, 500 mm], [-10430 mm, 500 mm], [-10430 mm, 750 mm], [-10110 mm, 750 mm], [-10110 mm, 1000 mm], [-9790 mm, 1000 mm], [-9790 mm, 1250 mm], [-9470 mm, 1250 mm], [-9470 mm, 1500 mm], [-9150 mm, 1500 mm], [-9150 mm, 1750 mm], [-8830 mm, 1750 mm], [-8830 mm, 2000 mm], [-8510 mm, 2000 mm], [-8510 mm, 2250 mm], [-8190 mm, 2250 mm], [-8190 mm, 2500 mm], [-7870 mm, 2500 mm], [-7870 mm, 2750 mm], [-7550 mm, 2750 mm], [-7550 mm, 3000 mm], [-7500 mm, 3000 mm], [-7500 mm, -500 mm]]) }
+  block2 = extrude(plan1, 12000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

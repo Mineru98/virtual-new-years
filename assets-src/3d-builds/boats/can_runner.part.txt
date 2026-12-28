@@ -1,0 +1,16 @@
+partdown 3
+part "Ice runners" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#aab0b4"
+  made by bend
+
+  // 얼음 위를 미끄러지는 밑날 둘.
+  frame start1 = place(origin: [-120 mm, -1750 mm, -135 mm], z: [-0.0456398324, 0.9983713344, -0.0342298743], x: [-0.9989567369, -0.0456665937, 0])
+  sketch cross2 on start1 { outline = polygon([[-14 mm, -14 mm], [14 mm, -14 mm], [14 mm, 14 mm], [-14 mm, 14 mm]]) }
+  run3 = sweep(cross2, along: [[-120 mm, -1750 mm, -135 mm], [-200 mm, 0 mm, -195 mm], [-120 mm, 1750 mm, -135 mm]], bend: 0)
+  frame start4 = place(origin: [120 mm, -1750 mm, -135 mm], z: [0.0456398324, 0.9983713344, -0.0342298743], x: [-0.9989567369, 0.0456665937, 0])
+  sketch cross5 on start4 { outline = polygon([[-14 mm, -14 mm], [14 mm, -14 mm], [14 mm, 14 mm], [-14 mm, 14 mm]]) }
+  run6 = sweep(cross5, along: [[120 mm, -1750 mm, -135 mm], [200 mm, 0 mm, -195 mm], [120 mm, 1750 mm, -135 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

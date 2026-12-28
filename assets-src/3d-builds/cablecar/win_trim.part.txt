@@ -1,0 +1,15 @@
+partdown 3
+part "Window trim" {
+  material "6061-T6"
+  color "#d5d9db"
+  made by form
+
+  // 창 테 네 개.
+  sketch plan1 on xz(885 mm) { whole = polygon([[-745.5 mm, 811.95 mm], [-661.5 mm, 727.55 mm], [661.5 mm, 727.55 mm], [745.5 mm, 811.95 mm], [703.5 mm, 1888.05 mm], [619.5 mm, 1972.45 mm], [-619.5 mm, 1972.45 mm], [-703.5 mm, 1888.05 mm]])
+    gaps = polygon([[-699.35 mm, 847.65 mm], [-620.55 mm, 768.85 mm], [620.55 mm, 768.85 mm], [699.35 mm, 847.65 mm], [659.95 mm, 1852.35 mm], [581.15 mm, 1931.15 mm], [-581.15 mm, 1931.15 mm], [-659.95 mm, 1852.35 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 95 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

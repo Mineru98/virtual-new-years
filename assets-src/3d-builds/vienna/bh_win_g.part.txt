@@ -1,0 +1,12 @@
+partdown 3
+part "Evening window glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#5f7fb0"
+  made by cast
+
+  // 창밖의 푸른 저녁빛.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-910 mm, 0 mm], [910 mm, 0 mm], [910 mm, 1920 mm], [788.08 mm, 2375 mm], [455 mm, 2708.08 mm], [0 mm, 2830 mm], [-455 mm, 2708.08 mm], [-788.08 mm, 2375 mm], [-910 mm, 1920 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

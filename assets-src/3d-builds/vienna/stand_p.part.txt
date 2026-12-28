@@ -1,0 +1,12 @@
+partdown 3
+part "Sheet music" {
+  material "Paper" (density: 700 kg/m3)
+  color "#fffaf0"
+  made by cut
+
+  // Sheet music
+  sketch plan1 on yz(-180 mm) { outline = polygon([[55 mm, 840 mm], [62 mm, 840 mm], [232 mm, 1100 mm], [225 mm, 1100 mm]]) }
+  block2 = extrude(plan1, 360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

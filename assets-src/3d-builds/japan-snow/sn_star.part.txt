@@ -1,0 +1,18 @@
+partdown 3
+part "Snow stars" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#dfe9f4"
+  made by carve
+
+  // 무대 앞의 별과 눈송이 조각.
+  sketch plan1 on xz(2480 mm) { outline = polygon([[-3000 mm, 580 mm], [-3058.78 mm, 420.9 mm], [-3228.25 mm, 414.16 mm], [-3095.11 mm, 309.1 mm], [-3141.07 mm, 145.84 mm], [-3000 mm, 240 mm], [-2858.93 mm, 145.84 mm], [-2904.89 mm, 309.1 mm], [-2771.75 mm, 414.16 mm], [-2941.22 mm, 420.9 mm]]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xz(2480 mm) { outline = polygon([[-1000 mm, 580 mm], [-1058.78 mm, 420.9 mm], [-1228.25 mm, 414.16 mm], [-1095.11 mm, 309.1 mm], [-1141.07 mm, 145.84 mm], [-1000 mm, 240 mm], [-858.93 mm, 145.84 mm], [-904.89 mm, 309.1 mm], [-771.75 mm, 414.16 mm], [-941.22 mm, 420.9 mm]]) }
+  block4 = extrude(plan3, 70 mm)
+  sketch plan5 on xz(2480 mm) { outline = polygon([[1000 mm, 580 mm], [941.22 mm, 420.9 mm], [771.75 mm, 414.16 mm], [904.89 mm, 309.1 mm], [858.93 mm, 145.84 mm], [1000 mm, 240 mm], [1141.07 mm, 145.84 mm], [1095.11 mm, 309.1 mm], [1228.25 mm, 414.16 mm], [1058.78 mm, 420.9 mm]]) }
+  block6 = extrude(plan5, 70 mm)
+  sketch plan7 on xz(2480 mm) { outline = polygon([[3000 mm, 580 mm], [2941.22 mm, 420.9 mm], [2771.75 mm, 414.16 mm], [2904.89 mm, 309.1 mm], [2858.93 mm, 145.84 mm], [3000 mm, 240 mm], [3141.07 mm, 145.84 mm], [3095.11 mm, 309.1 mm], [3228.25 mm, 414.16 mm], [3058.78 mm, 420.9 mm]]) }
+  block8 = extrude(plan7, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

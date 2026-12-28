@@ -1,0 +1,16 @@
+partdown 3
+part "Sound hole, bridge, fingerboard" {
+  material "Pine" (density: 520 kg/m3)
+  color "#33201a"
+  made by saw
+
+  // Sound hole, bridge, fingerboard
+  sketch plan1 on xz(28 mm) { outline = polygon([[30 mm, 40 mm], [25.98 mm, 55 mm], [15 mm, 65.98 mm], [0 mm, 70 mm], [-15 mm, 65.98 mm], [-25.98 mm, 55 mm], [-30 mm, 40 mm], [-25.98 mm, 25 mm], [-15 mm, 14.02 mm], [-0 mm, 10 mm], [15 mm, 14.02 mm], [25.98 mm, 25 mm]]) }
+  block2 = extrude(plan1, 4 mm)
+  sketch plan3 on xy(-78 mm) { outline = rect(72 mm, 12 mm, center: [0 mm, -34 mm]) }
+  block4 = extrude(plan3, 16 mm)
+  sketch plan5 on xy(75 mm) { outline = rect(34 mm, 11 mm, center: [0 mm, -35.5 mm]) }
+  block6 = extrude(plan5, 270 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

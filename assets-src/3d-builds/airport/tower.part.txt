@@ -1,0 +1,19 @@
+partdown 3
+part "Control tower" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#f4f0e6"
+  made by cast then coat
+
+  // 관제탑 몸체: 여덟 모, 위로 조금 가늘어진다.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[10889.63 mm, 2154.89 mm], [10104.89 mm, 2939.63 mm], [8995.11 mm, 2939.63 mm], [8210.37 mm, 2154.89 mm], [8210.37 mm, 1045.11 mm], [8995.11 mm, 260.37 mm], [10104.89 mm, 260.37 mm], [10889.63 mm, 1045.11 mm]]) }
+  sketch ring2 on xy(400 mm) { outline = polygon([[10824.95 mm, 2128.1 mm], [10078.1 mm, 2874.95 mm], [9021.9 mm, 2874.95 mm], [8275.05 mm, 2128.1 mm], [8275.05 mm, 1071.9 mm], [9021.9 mm, 325.05 mm], [10078.1 mm, 325.05 mm], [10824.95 mm, 1071.9 mm]]) }
+  sketch ring3 on xy(6000 mm) { outline = polygon([[10520.07 mm, 2001.82 mm], [9951.82 mm, 2570.07 mm], [9148.18 mm, 2570.07 mm], [8579.93 mm, 2001.82 mm], [8579.93 mm, 1198.18 mm], [9148.18 mm, 629.93 mm], [9951.82 mm, 629.93 mm], [10520.07 mm, 1198.18 mm]]) }
+  sketch ring4 on xy(6620 mm) { outline = polygon([[11046.68 mm, 2219.95 mm], [10169.95 mm, 3096.68 mm], [8930.05 mm, 3096.68 mm], [8053.32 mm, 2219.95 mm], [8053.32 mm, 980.05 mm], [8930.05 mm, 103.32 mm], [10169.95 mm, 103.32 mm], [11046.68 mm, 980.05 mm]]) }
+  sketch ring5 on xy(6850 mm) { outline = polygon([[11046.68 mm, 2219.95 mm], [10169.95 mm, 3096.68 mm], [8930.05 mm, 3096.68 mm], [8053.32 mm, 2219.95 mm], [8053.32 mm, 980.05 mm], [8930.05 mm, 103.32 mm], [10169.95 mm, 103.32 mm], [11046.68 mm, 980.05 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

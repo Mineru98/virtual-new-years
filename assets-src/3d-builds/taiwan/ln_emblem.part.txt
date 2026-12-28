@@ -1,0 +1,12 @@
+partdown 3
+part "Round ornament" {
+  material "Tile" (density: 2200 kg/m3)
+  color "#3f8a80"
+  made by glue
+
+  // 박공의 둥근 옥색 장식.
+  sketch plan1 on xz(1800 mm) { outline = polygon([[210 mm, 5720 mm], [169.89 mm, 5843.43 mm], [64.89 mm, 5919.72 mm], [-64.89 mm, 5919.72 mm], [-169.89 mm, 5843.43 mm], [-210 mm, 5720 mm], [-169.89 mm, 5596.57 mm], [-64.89 mm, 5520.28 mm], [64.89 mm, 5520.28 mm], [169.89 mm, 5596.57 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

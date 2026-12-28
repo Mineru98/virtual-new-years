@@ -1,0 +1,17 @@
+partdown 3
+part "Figure holding a book" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#6d6557"
+  made by carve
+
+  // 오래된 사암 조각상. 옷자락이 흐르는 사람 모양이고 특정 인물이 아니다.
+  body = sculpt([
+    limb([[0, 0, 0], [-30 mm, 0, 480 mm], [20 mm, 10 mm, 980 mm], [0, 0, 1330 mm]], d: [520 mm, 400 mm, 300 mm, 360 mm]),
+    ball([-15 mm, -20 mm, 1610 mm], d: [185 mm, 205 mm, 240 mm], blend: 30 mm),
+    limb([[140 mm, 0, 1330 mm], [270 mm, -90 mm, 1080 mm], [80 mm, -270 mm, 1150 mm]], d: 105 mm),
+    limb([[-140 mm, 0, 1330 mm], [-280 mm, -80 mm, 1060 mm], [-80 mm, -270 mm, 1080 mm]], d: 105 mm),
+    slab(rect(260 mm, 190 mm), 60 mm, on: xz, round: 15 mm, at: [0, -300 mm, 1190 mm], blend: 10 mm)
+  ], blend: 55 mm, detail: 42 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

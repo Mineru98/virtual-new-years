@@ -1,0 +1,18 @@
+partdown 3
+part "Deck girders" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6c7a80"
+  made by weld
+
+  // Deck girders
+  sketch plan1 on xy(6200 mm) { outline = rect(70000 mm, 300 mm, center: [0 mm, -4000 mm]) }
+  block2 = extrude(plan1, 950 mm)
+  sketch plan3 on xy(6200 mm) { outline = rect(70000 mm, 300 mm, center: [0 mm, 4000 mm]) }
+  block4 = extrude(plan3, 950 mm)
+  sketch plan5 on xy(7750 mm) { outline = rect(70000 mm, 80 mm, center: [0 mm, -4060 mm]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xy(7750 mm) { outline = rect(70000 mm, 80 mm, center: [0 mm, 4060 mm]) }
+  block8 = extrude(plan7, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

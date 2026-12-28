@@ -1,0 +1,20 @@
+partdown 3
+part "Gate moulding" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#c4b596"
+  made by carve
+
+  // 문길을 두른 돌테 두 겹.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-2250 mm, 0 mm], [2250 mm, 0 mm], [2250 mm, 1953 mm], [2096.67 mm, 3117.69 mm], [1647.11 mm, 4203 mm], [931.98 mm, 5134.98 mm], [0 mm, 5850.11 mm], [-931.98 mm, 5134.98 mm], [-1647.11 mm, 4203 mm], [-2096.67 mm, 3117.69 mm], [-2250 mm, 1953 mm]])
+    gaps = polygon([[-2010 mm, -200 mm], [2010 mm, -200 mm], [2010 mm, 2018.68 mm], [1873.02 mm, 3059.13 mm], [1471.42 mm, 4028.68 mm], [832.57 mm, 4861.25 mm], [0 mm, 5500.1 mm], [-832.57 mm, 4861.25 mm], [-1471.42 mm, 4028.68 mm], [-1873.02 mm, 3059.13 mm], [-2010 mm, 2018.68 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 220 mm)
+  sketch plan3 on xz(0 mm) { whole = polygon([[-2025 mm, 0 mm], [2025 mm, 0 mm], [2025 mm, 2042.7 mm], [1887 mm, 3090.92 mm], [1482.4 mm, 4067.7 mm], [838.78 mm, 4906.48 mm], [0 mm, 5550.1 mm], [-838.78 mm, 4906.48 mm], [-1482.4 mm, 4067.7 mm], [-1887 mm, 3090.92 mm], [-2025 mm, 2042.7 mm]])
+    gaps = polygon([[-1850 mm, -200 mm], [1850 mm, -200 mm], [1850 mm, 2095.8 mm], [1723.93 mm, 3053.43 mm], [1354.29 mm, 3945.8 mm], [766.3 mm, 4712.1 mm], [0 mm, 5300.09 mm], [-766.3 mm, 4712.1 mm], [-1354.29 mm, 3945.8 mm], [-1723.93 mm, 3053.43 mm], [-1850 mm, 2095.8 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

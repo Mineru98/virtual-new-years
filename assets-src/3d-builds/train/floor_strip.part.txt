@@ -1,0 +1,12 @@
+partdown 3
+part "Aisle floor" {
+  material "Linoleum" (density: 1200 kg/m3)
+  color "#7fa09a"
+  made by cut
+
+  // 통로의 회녹색 깔개.
+  sketch plan1 on xy(690 mm) { outline = rect(900 mm, 7840 mm, center: [-830 mm, 0 mm]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

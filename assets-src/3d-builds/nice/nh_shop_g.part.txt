@@ -1,0 +1,12 @@
+partdown 3
+part "Arcade door glass, lit" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // 유리판. 앞면만 쓴다.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-775 mm, 0 mm], [775 mm, 0 mm], [775 mm, 1775 mm], [671.17 mm, 2162.5 mm], [387.5 mm, 2446.17 mm], [0 mm, 2550 mm], [-387.5 mm, 2446.17 mm], [-671.17 mm, 2162.5 mm], [-775 mm, 1775 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

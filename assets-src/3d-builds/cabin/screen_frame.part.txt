@@ -1,0 +1,15 @@
+partdown 3
+part "Screen frame" {
+  material "PLA"
+  color "#d9d4c8"
+  made by injection_mold
+
+  // 지도 화면 틀.
+  sketch plan1 on xz(4115 mm) { whole = polygon([[710 mm, 2015 mm], [695.36 mm, 2050.36 mm], [660 mm, 2065 mm], [-660 mm, 2065 mm], [-695.36 mm, 2050.36 mm], [-710 mm, 2015 mm], [-710 mm, 1245 mm], [-695.36 mm, 1209.64 mm], [-660 mm, 1195 mm], [660 mm, 1195 mm], [695.36 mm, 1209.64 mm], [710 mm, 1245 mm]])
+    gaps = polygon([[650 mm, 1985 mm], [644.14 mm, 1999.14 mm], [630 mm, 2005 mm], [-630 mm, 2005 mm], [-644.14 mm, 1999.14 mm], [-650 mm, 1985 mm], [-650 mm, 1275 mm], [-644.14 mm, 1260.86 mm], [-630 mm, 1255 mm], [630 mm, 1255 mm], [644.14 mm, 1260.86 mm], [650 mm, 1275 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

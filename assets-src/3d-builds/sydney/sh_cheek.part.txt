@@ -1,0 +1,14 @@
+partdown 3
+part "Stair walls" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cfae94"
+  made by cast
+
+  // Stair walls
+  sketch plan1 on yz(-6500 mm) { outline = polygon([[-11700 mm, -500 mm], [-11700 mm, 750 mm], [-8200 mm, 3550 mm], [-7500 mm, 3550 mm], [-7500 mm, -500 mm]]) }
+  block2 = extrude(plan1, 500 mm)
+  sketch plan3 on yz(6000 mm) { outline = polygon([[-11700 mm, -500 mm], [-11700 mm, 750 mm], [-8200 mm, 3550 mm], [-7500 mm, 3550 mm], [-7500 mm, -500 mm]]) }
+  block4 = extrude(plan3, 500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

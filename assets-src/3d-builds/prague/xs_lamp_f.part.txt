@@ -1,0 +1,15 @@
+partdown 3
+part "Hanging lantern frame" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2e3336"
+  made by forge
+
+  // Hanging lantern frame
+  sketch ring1 on xy(190 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  sketch ring2 on xy(270 mm) { outline = polygon([[20 mm, 0 mm], [10 mm, 17.32 mm], [-10 mm, 17.32 mm], [-20 mm, 0 mm], [-10 mm, -17.32 mm], [10 mm, -17.32 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(260 mm) { outline = rect(16 mm, 16 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 240 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Lamp chain" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a2f2a"
+  made by forge
+
+  // Lamp chain
+  sketch plan1 on xy(2750 mm) { outline = rect(20 mm, 20 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 750 mm)
+  sketch ring3 on xy(2740 mm) { outline = polygon([[80 mm, 0 mm], [56.57 mm, 56.57 mm], [0 mm, 80 mm], [-56.57 mm, 56.57 mm], [-80 mm, 0 mm], [-56.57 mm, -56.57 mm], [-0 mm, -80 mm], [56.57 mm, -56.57 mm]]) }
+  sketch ring4 on xy(2820 mm) { outline = polygon([[20 mm, 0 mm], [14.14 mm, 14.14 mm], [0 mm, 20 mm], [-14.14 mm, 14.14 mm], [-20 mm, 0 mm], [-14.14 mm, -14.14 mm], [-0 mm, -20 mm], [14.14 mm, -14.14 mm]]) }
+  band5 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

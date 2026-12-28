@@ -1,0 +1,13 @@
+partdown 3
+part "Chandelier candle" {
+  material "Wax" (density: 900 kg/m3)
+  color "#fff6e2"
+  made by cast
+
+  // Chandelier candle
+  sketch ring1 on xy(0 mm) { outline = polygon([[26 mm, 0 mm], [0 mm, 26 mm], [-26 mm, 0 mm], [-0 mm, -26 mm]]) }
+  sketch ring2 on xy(170 mm) { outline = polygon([[26 mm, 0 mm], [0 mm, 26 mm], [-26 mm, 0 mm], [-0 mm, -26 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Seat base" {
+  material "Fiberglass" (density: 1850 kg/m3)
+  color "#f4ecdc"
+  made by layup
+
+  // 의자 받침.
+  sketch plan1 on xy(0 mm) { outline = rect(1320 mm, 600 mm, center: [0 mm, 540 mm]) }
+  block2 = extrude(plan1, 330 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

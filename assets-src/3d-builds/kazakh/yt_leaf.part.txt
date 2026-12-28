@@ -1,0 +1,12 @@
+partdown 3
+part "Carved door leaf" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a8412f"
+  made by carve
+
+  // 무늬를 새긴 문짝.
+  sketch plan1 on xy(80 mm) { outline = rect(800 mm, 60 mm, center: [400 mm, 0 mm]) }
+  block2 = extrude(plan1, 1760 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

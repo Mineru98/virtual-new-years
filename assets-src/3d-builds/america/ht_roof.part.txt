@@ -1,0 +1,20 @@
+partdown 3
+part "Roof" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5f6b62"
+  made by bend
+
+  // 지붕과 가운데 솟은 채광 지붕.
+  sketch ring1 on xy(2390 mm) { outline = rect(2120 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(2440 mm) { outline = rect(2120 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(2560 mm) { outline = rect(1240 mm, 5500 mm, center: [0 mm, 0 mm]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(2760 mm) { outline = rect(1240 mm, 4700 mm, center: [0 mm, 0 mm]) }
+  sketch ring7 on xy(2800 mm) { outline = rect(1240 mm, 4700 mm, center: [0 mm, 0 mm]) }
+  sketch ring8 on xy(2900 mm) { outline = rect(500 mm, 4200 mm, center: [0 mm, 0 mm]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

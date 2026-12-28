@@ -1,0 +1,36 @@
+partdown 3
+part "Bridge windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#23303e"
+  made by cut
+
+  // 조타실 앞과 옆의 어두운 창.
+  frame pane = place(origin: [0 mm, 210 mm, 5875 mm], z: [0, -0.956766529, -0.2908570248], x: [1, 0, 0])
+  sketch pane_plan on pane {
+    g0 = polygon([[-1500 mm, 380 mm], [-1523.43 mm, 436.57 mm], [-1580 mm, 460 mm], [-2340 mm, 460 mm], [-2396.57 mm, 436.57 mm], [-2420 mm, 380 mm], [-2420 mm, -380 mm], [-2396.57 mm, -436.57 mm], [-2340 mm, -460 mm], [-1580 mm, -460 mm], [-1523.43 mm, -436.57 mm], [-1500 mm, -380 mm]])
+    g1 = polygon([[-520 mm, 380 mm], [-543.43 mm, 436.57 mm], [-600 mm, 460 mm], [-1360 mm, 460 mm], [-1416.57 mm, 436.57 mm], [-1440 mm, 380 mm], [-1440 mm, -380 mm], [-1416.57 mm, -436.57 mm], [-1360 mm, -460 mm], [-600 mm, -460 mm], [-543.43 mm, -436.57 mm], [-520 mm, -380 mm]])
+    g2 = polygon([[460 mm, 380 mm], [436.57 mm, 436.57 mm], [380 mm, 460 mm], [-380 mm, 460 mm], [-436.57 mm, 436.57 mm], [-460 mm, 380 mm], [-460 mm, -380 mm], [-436.57 mm, -436.57 mm], [-380 mm, -460 mm], [380 mm, -460 mm], [436.57 mm, -436.57 mm], [460 mm, -380 mm]])
+    g3 = polygon([[1440 mm, 380 mm], [1416.57 mm, 436.57 mm], [1360 mm, 460 mm], [600 mm, 460 mm], [543.43 mm, 436.57 mm], [520 mm, 380 mm], [520 mm, -380 mm], [543.43 mm, -436.57 mm], [600 mm, -460 mm], [1360 mm, -460 mm], [1416.57 mm, -436.57 mm], [1440 mm, -380 mm]])
+    g4 = polygon([[2420 mm, 380 mm], [2396.57 mm, 436.57 mm], [2340 mm, 460 mm], [1580 mm, 460 mm], [1523.43 mm, 436.57 mm], [1500 mm, 380 mm], [1500 mm, -380 mm], [1523.43 mm, -436.57 mm], [1580 mm, -460 mm], [2340 mm, -460 mm], [2396.57 mm, -436.57 mm], [2420 mm, -380 mm]])
+    outline = g0 + g1 + g2 + g3 + g4
+  }
+  panes = extrude(pane_plan, 50 mm, both: true)
+  sketch plan1 on yz(-2785 mm) { outline = polygon([[1760 mm, 6230 mm], [1736.57 mm, 6286.57 mm], [1680 mm, 6310 mm], [820 mm, 6310 mm], [763.43 mm, 6286.57 mm], [740 mm, 6230 mm], [740 mm, 5530 mm], [763.43 mm, 5473.43 mm], [820 mm, 5450 mm], [1680 mm, 5450 mm], [1736.57 mm, 5473.43 mm], [1760 mm, 5530 mm]]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on yz(-2785 mm) { outline = polygon([[2960 mm, 6230 mm], [2936.57 mm, 6286.57 mm], [2880 mm, 6310 mm], [2020 mm, 6310 mm], [1963.43 mm, 6286.57 mm], [1940 mm, 6230 mm], [1940 mm, 5530 mm], [1963.43 mm, 5473.43 mm], [2020 mm, 5450 mm], [2880 mm, 5450 mm], [2936.57 mm, 5473.43 mm], [2960 mm, 5530 mm]]) }
+  block4 = extrude(plan3, 70 mm)
+  sketch plan5 on yz(-2785 mm) { outline = polygon([[4160 mm, 6230 mm], [4136.57 mm, 6286.57 mm], [4080 mm, 6310 mm], [3220 mm, 6310 mm], [3163.43 mm, 6286.57 mm], [3140 mm, 6230 mm], [3140 mm, 5530 mm], [3163.43 mm, 5473.43 mm], [3220 mm, 5450 mm], [4080 mm, 5450 mm], [4136.57 mm, 5473.43 mm], [4160 mm, 5530 mm]]) }
+  block6 = extrude(plan5, 70 mm)
+  sketch plan7 on yz(-2785 mm) { outline = polygon([[5310 mm, 6230 mm], [5286.57 mm, 6286.57 mm], [5230 mm, 6310 mm], [4370 mm, 6310 mm], [4313.43 mm, 6286.57 mm], [4290 mm, 6230 mm], [4290 mm, 5530 mm], [4313.43 mm, 5473.43 mm], [4370 mm, 5450 mm], [5230 mm, 5450 mm], [5286.57 mm, 5473.43 mm], [5310 mm, 5530 mm]]) }
+  block8 = extrude(plan7, 70 mm)
+  sketch plan9 on yz(2715 mm) { outline = polygon([[1760 mm, 6230 mm], [1736.57 mm, 6286.57 mm], [1680 mm, 6310 mm], [820 mm, 6310 mm], [763.43 mm, 6286.57 mm], [740 mm, 6230 mm], [740 mm, 5530 mm], [763.43 mm, 5473.43 mm], [820 mm, 5450 mm], [1680 mm, 5450 mm], [1736.57 mm, 5473.43 mm], [1760 mm, 5530 mm]]) }
+  block10 = extrude(plan9, 70 mm)
+  sketch plan11 on yz(2715 mm) { outline = polygon([[2960 mm, 6230 mm], [2936.57 mm, 6286.57 mm], [2880 mm, 6310 mm], [2020 mm, 6310 mm], [1963.43 mm, 6286.57 mm], [1940 mm, 6230 mm], [1940 mm, 5530 mm], [1963.43 mm, 5473.43 mm], [2020 mm, 5450 mm], [2880 mm, 5450 mm], [2936.57 mm, 5473.43 mm], [2960 mm, 5530 mm]]) }
+  block12 = extrude(plan11, 70 mm)
+  sketch plan13 on yz(2715 mm) { outline = polygon([[4160 mm, 6230 mm], [4136.57 mm, 6286.57 mm], [4080 mm, 6310 mm], [3220 mm, 6310 mm], [3163.43 mm, 6286.57 mm], [3140 mm, 6230 mm], [3140 mm, 5530 mm], [3163.43 mm, 5473.43 mm], [3220 mm, 5450 mm], [4080 mm, 5450 mm], [4136.57 mm, 5473.43 mm], [4160 mm, 5530 mm]]) }
+  block14 = extrude(plan13, 70 mm)
+  sketch plan15 on yz(2715 mm) { outline = polygon([[5310 mm, 6230 mm], [5286.57 mm, 6286.57 mm], [5230 mm, 6310 mm], [4370 mm, 6310 mm], [4313.43 mm, 6286.57 mm], [4290 mm, 6230 mm], [4290 mm, 5530 mm], [4313.43 mm, 5473.43 mm], [4370 mm, 5450 mm], [5230 mm, 5450 mm], [5286.57 mm, 5473.43 mm], [5310 mm, 5530 mm]]) }
+  block16 = extrude(plan15, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

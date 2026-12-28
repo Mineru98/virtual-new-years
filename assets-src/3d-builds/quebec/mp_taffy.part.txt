@@ -1,0 +1,12 @@
+partdown 3
+part "Maple taffy" {
+  material "Bread" (density: 350 kg/m3)
+  color "#c8741f"
+  made by "pouring"
+
+  // 눈 위에 길게 부은 호박빛 메이플 시럽.
+  sketch plan1 on xy(0 mm) { outline = polygon([[-55 mm, -170 mm], [0 mm, -200 mm], [52 mm, -160 mm], [45 mm, 20 mm], [58 mm, 150 mm], [0 mm, 190 mm], [-50 mm, 140 mm], [-42 mm, -20 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

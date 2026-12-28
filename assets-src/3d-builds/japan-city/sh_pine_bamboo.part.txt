@@ -1,0 +1,19 @@
+partdown 3
+part "New Year bamboo" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#7fa15a"
+  made by cut
+
+  // 정월 문 앞에 세우는 대나무 셋: 끝을 비스듬히 잘랐다.
+  sketch culm1 on xy(300 mm) { outline = polygon([[55 mm, -50 mm], [34.29 mm, -7 mm], [-12.24 mm, 3.62 mm], [-49.55 mm, -26.14 mm], [-49.55 mm, -73.86 mm], [-12.24 mm, -103.62 mm], [34.29 mm, -93 mm]]) }
+  sketch tip2 on place(origin: [0 mm, -50 mm, 1180 mm], z: [0, -0.6, 0.8], x: [1, 0, 0]) { outline = polygon([[55 mm, 0 mm], [34.29 mm, 53.75 mm], [-12.24 mm, 67.03 mm], [-49.55 mm, 29.83 mm], [-49.55 mm, -29.83 mm], [-12.24 mm, -67.03 mm], [34.29 mm, -53.75 mm]]) }
+  stalk2 = loft([culm1, tip2])
+  sketch culm3 on xy(300 mm) { outline = polygon([[-30 mm, 40 mm], [-50.71 mm, 83 mm], [-97.24 mm, 93.62 mm], [-134.55 mm, 63.86 mm], [-134.55 mm, 16.14 mm], [-97.24 mm, -13.62 mm], [-50.71 mm, -3 mm]]) }
+  sketch tip4 on place(origin: [-85 mm, 40 mm, 1020 mm], z: [0, -0.6, 0.8], x: [1, 0, 0]) { outline = polygon([[55 mm, 0 mm], [34.29 mm, 53.75 mm], [-12.24 mm, 67.03 mm], [-49.55 mm, 29.83 mm], [-49.55 mm, -29.83 mm], [-12.24 mm, -67.03 mm], [34.29 mm, -53.75 mm]]) }
+  stalk4 = loft([culm3, tip4])
+  sketch culm5 on xy(300 mm) { outline = polygon([[140 mm, 40 mm], [119.29 mm, 83 mm], [72.76 mm, 93.62 mm], [35.45 mm, 63.86 mm], [35.45 mm, 16.14 mm], [72.76 mm, -13.62 mm], [119.29 mm, -3 mm]]) }
+  sketch tip6 on place(origin: [85 mm, 40 mm, 900 mm], z: [0, -0.6, 0.8], x: [1, 0, 0]) { outline = polygon([[55 mm, 0 mm], [34.29 mm, 53.75 mm], [-12.24 mm, 67.03 mm], [-49.55 mm, 29.83 mm], [-49.55 mm, -29.83 mm], [-12.24 mm, -67.03 mm], [34.29 mm, -53.75 mm]]) }
+  stalk6 = loft([culm5, tip6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

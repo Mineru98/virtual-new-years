@@ -1,0 +1,22 @@
+partdown 3
+part "Slanted columns" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f7f3ea"
+  made by cut then weld then coat
+
+  // 지붕을 받치는 비스듬한 기둥.
+  frame start1 = place(origin: [-5400 mm, -4950 mm, 150 mm], z: [-0.2194489826, 0, 0.9756239768], x: [0.9756239768, -0, 0.2194489826])
+  sketch cross2 on start1 { outline = polygon([[75 mm, 0 mm], [46.76 mm, 58.64 mm], [-16.69 mm, 73.12 mm], [-67.57 mm, 32.54 mm], [-67.57 mm, -32.54 mm], [-16.69 mm, -73.12 mm], [46.76 mm, -58.64 mm]]) }
+  run3 = extrude(cross2, 4329.02 mm)
+  frame start4 = place(origin: [-5400 mm, -4950 mm, 150 mm], z: [0.2257072319, 0, 0.9741951783], x: [0.9741951783, 0, -0.2257072319])
+  sketch cross5 on start4 { outline = polygon([[75 mm, 0 mm], [46.76 mm, 58.64 mm], [-16.69 mm, 73.12 mm], [-67.57 mm, 32.54 mm], [-67.57 mm, -32.54 mm], [-16.69 mm, -73.12 mm], [46.76 mm, -58.64 mm]]) }
+  run6 = extrude(cross5, 4208.99 mm)
+  frame start7 = place(origin: [5400 mm, -4950 mm, 150 mm], z: [-0.2257072319, 0, 0.9741951783], x: [0.9741951783, -0, 0.2257072319])
+  sketch cross8 on start7 { outline = polygon([[75 mm, 0 mm], [46.76 mm, 58.64 mm], [-16.69 mm, 73.12 mm], [-67.57 mm, 32.54 mm], [-67.57 mm, -32.54 mm], [-16.69 mm, -73.12 mm], [46.76 mm, -58.64 mm]]) }
+  run9 = extrude(cross8, 4208.99 mm)
+  frame start10 = place(origin: [5400 mm, -4950 mm, 150 mm], z: [0.2194489826, 0, 0.9756239768], x: [0.9756239768, 0, -0.2194489826])
+  sketch cross11 on start10 { outline = polygon([[75 mm, 0 mm], [46.76 mm, 58.64 mm], [-16.69 mm, 73.12 mm], [-67.57 mm, 32.54 mm], [-67.57 mm, -32.54 mm], [-16.69 mm, -73.12 mm], [46.76 mm, -58.64 mm]]) }
+  run12 = extrude(cross11, 4329.02 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

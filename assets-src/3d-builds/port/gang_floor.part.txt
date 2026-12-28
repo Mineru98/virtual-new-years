@@ -1,0 +1,12 @@
+partdown 3
+part "Gangway floor" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw
+
+  // 다리 바닥: 원점(선착장 쪽 끝, 바닥 윗면)에서 -Y로 5 m, 폭 1.2.
+  sketch plan1 on xy(-45 mm) { outline = rect(1200 mm, 5000 mm, center: [0 mm, -2500 mm]) }
+  block2 = extrude(plan1, 45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

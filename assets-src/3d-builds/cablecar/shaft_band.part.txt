@@ -1,0 +1,16 @@
+partdown 3
+part "Tower bands" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 기둥의 주황 띠.
+  sketch ring1 on xy(8200 mm) { outline = polygon([[256.91 mm, 0 mm], [222.49 mm, 128.45 mm], [128.45 mm, 222.49 mm], [0 mm, 256.91 mm], [-128.45 mm, 222.49 mm], [-222.49 mm, 128.45 mm], [-256.91 mm, 0 mm], [-222.49 mm, -128.45 mm], [-128.45 mm, -222.49 mm], [-0 mm, -256.91 mm], [128.45 mm, -222.49 mm], [222.49 mm, -128.45 mm]]) }
+  sketch ring2 on xy(8500 mm) { outline = polygon([[252.22 mm, 0 mm], [218.43 mm, 126.11 mm], [126.11 mm, 218.43 mm], [0 mm, 252.22 mm], [-126.11 mm, 218.43 mm], [-218.43 mm, 126.11 mm], [-252.22 mm, 0 mm], [-218.43 mm, -126.11 mm], [-126.11 mm, -218.43 mm], [-0 mm, -252.22 mm], [126.11 mm, -218.43 mm], [218.43 mm, -126.11 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(8750 mm) { outline = polygon([[248.31 mm, 0 mm], [215.04 mm, 124.16 mm], [124.16 mm, 215.04 mm], [0 mm, 248.31 mm], [-124.16 mm, 215.04 mm], [-215.04 mm, 124.16 mm], [-248.31 mm, 0 mm], [-215.04 mm, -124.16 mm], [-124.16 mm, -215.04 mm], [-0 mm, -248.31 mm], [124.16 mm, -215.04 mm], [215.04 mm, -124.16 mm]]) }
+  sketch ring5 on xy(9050 mm) { outline = polygon([[243.62 mm, 0 mm], [210.99 mm, 121.81 mm], [121.81 mm, 210.99 mm], [0 mm, 243.62 mm], [-121.81 mm, 210.99 mm], [-210.99 mm, 121.81 mm], [-243.62 mm, 0 mm], [-210.99 mm, -121.81 mm], [-121.81 mm, -210.99 mm], [-0 mm, -243.62 mm], [121.81 mm, -210.99 mm], [210.99 mm, -121.81 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Fringe" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4e6cf"
+  made by sew
+
+  // 아래 가장자리의 술.
+  sketch plan1 on yz(-316 mm) { outline = polygon([[-700 mm, 1800 mm], [700 mm, 1800 mm], [700 mm, 1700 mm], [525 mm, 1600 mm], [350 mm, 1700 mm], [175 mm, 1600 mm], [0 mm, 1700 mm], [-175 mm, 1600 mm], [-350 mm, 1700 mm], [-525 mm, 1600 mm], [-700 mm, 1700 mm]]) }
+  block2 = extrude(plan1, 12 mm)
+  sketch plan3 on yz(304 mm) { outline = polygon([[-700 mm, 1800 mm], [700 mm, 1800 mm], [700 mm, 1700 mm], [525 mm, 1600 mm], [350 mm, 1700 mm], [175 mm, 1600 mm], [0 mm, 1700 mm], [-175 mm, 1600 mm], [-350 mm, 1700 mm], [-525 mm, 1600 mm], [-700 mm, 1700 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

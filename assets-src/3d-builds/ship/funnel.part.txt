@@ -1,0 +1,23 @@
+partdown 3
+part "Funnel" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by form then weld then coat
+
+  // 굴뚝: 남색 바탕, 검은 테.
+  frame fr1 = place(origin: [950 mm, 8600 mm, 4530 mm], z: [0, 0, 1], x: [-0.1478943738, 0.9890031619, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [636.13 mm, 0 mm], [1174.09 mm, 186.09 mm], [1507.34 mm, 521.41 mm], [1569.86 mm, 939.55 mm], [1349.29 mm, 1357.69 mm], [889.3 mm, 1693.02 mm], [281 mm, 1879.11 mm], [-355.13 mm, 1879.11 mm], [-893.09 mm, 1693.02 mm], [-1226.34 mm, 1357.69 mm], [-1288.86 mm, 939.55 mm], [-1068.29 mm, 521.41 mm], [-608.3 mm, 186.09 mm]]) }
+  frame fr3 = place(origin: [840 mm, 9000 mm, 7250 mm], z: [0, 0, 1], x: [-0.1528008844, 0.9882569958, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [544.41 mm, 0 mm], [1006.41 mm, 164.42 mm], [1294.51 mm, 460.69 mm], [1351.63 mm, 830.14 mm], [1166.47 mm, 1199.58 mm], [775.69 mm, 1495.85 mm], [256.71 mm, 1660.27 mm], [-287.7 mm, 1660.27 mm], [-749.71 mm, 1495.85 mm], [-1037.8 mm, 1199.58 mm], [-1094.92 mm, 830.14 mm], [-909.76 mm, 460.69 mm], [-518.99 mm, 164.42 mm]]) }
+  frame fr5 = place(origin: [860 mm, 9050 mm, 7600 mm], z: [0, 0, 1], x: [-0.1527449282, 0.9882656459, 0])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [557.58 mm, -0 mm], [1030.73 mm, 168.33 mm], [1325.76 mm, 471.66 mm], [1384.22 mm, 849.91 mm], [1194.54 mm, 1228.15 mm], [794.28 mm, 1531.48 mm], [262.72 mm, 1699.82 mm], [-294.85 mm, 1699.82 mm], [-768.01 mm, 1531.48 mm], [-1063.04 mm, 1228.15 mm], [-1121.5 mm, 849.91 mm], [-931.82 mm, 471.66 mm], [-531.56 mm, 168.33 mm]]) }
+  band7 = loft([ring2, ring4])
+  band8 = loft([ring4, ring6])
+  frame fr9 = place(origin: [720 mm, 9020 mm, 7350 mm], z: [0, 0, 1], x: [-0.1451735423, 0.9894062071, 0])
+  sketch ring10 on fr9 { outline = polygon([[0 mm, 0 mm], [491.15 mm, 0 mm], [905.73 mm, 141.09 mm], [1161.62 mm, 395.34 mm], [1208.14 mm, 712.37 mm], [1036.07 mm, 1029.41 mm], [679.5 mm, 1283.65 mm], [209.05 mm, 1424.74 mm], [-282.1 mm, 1424.74 mm], [-696.68 mm, 1283.65 mm], [-952.57 mm, 1029.41 mm], [-999.09 mm, 712.37 mm], [-827.02 mm, 395.34 mm], [-470.45 mm, 141.09 mm]]) }
+  frame fr11 = place(origin: [760 mm, 9050 mm, 7610 mm], z: [0, 0, 1], x: [-0.1466576218, 0.9891873139, 0])
+  sketch ring12 on fr11 { outline = polygon([[0 mm, 0 mm], [513.19 mm, 0 mm], [946.82 mm, 148.9 mm], [1214.99 mm, 417.21 mm], [1264.59 mm, 751.78 mm], [1085.81 mm, 1086.36 mm], [714.04 mm, 1354.67 mm], [222.92 mm, 1503.56 mm], [-290.27 mm, 1503.56 mm], [-723.9 mm, 1354.67 mm], [-992.07 mm, 1086.36 mm], [-1041.67 mm, 751.78 mm], [-862.89 mm, 417.21 mm], [-491.12 mm, 148.9 mm]]) }
+  hollow13 = cut(loft: [ring10, ring12])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

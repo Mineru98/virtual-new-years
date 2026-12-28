@@ -1,0 +1,12 @@
+partdown 3
+part "Ceiling rose" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f3d9b8"
+  made by cast
+
+  // 샹들리에를 다는 꽃 무늬.
+  sketch plan1 on xy(-30 mm) { outline = polygon([[950 mm, 0 mm], [1313.66 mm, 351.99 mm], [822.72 mm, 475 mm], [961.67 mm, 961.67 mm], [475 mm, 822.72 mm], [351.99 mm, 1313.66 mm], [0 mm, 950 mm], [-351.99 mm, 1313.66 mm], [-475 mm, 822.72 mm], [-961.67 mm, 961.67 mm], [-822.72 mm, 475 mm], [-1313.66 mm, 351.99 mm], [-950 mm, 0 mm], [-1313.66 mm, -351.99 mm], [-822.72 mm, -475 mm], [-961.67 mm, -961.67 mm], [-475 mm, -822.72 mm], [-351.99 mm, -1313.66 mm], [-0 mm, -950 mm], [351.99 mm, -1313.66 mm], [475 mm, -822.72 mm], [961.67 mm, -961.67 mm], [822.72 mm, -475 mm], [1313.66 mm, -351.99 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

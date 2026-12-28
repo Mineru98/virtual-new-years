@@ -1,0 +1,15 @@
+partdown 3
+part "Sticky rice" {
+  material "Food" (density: 900 kg/m3)
+  color "#f7f2e4"
+  made by "soaking"
+
+  // 그릇에 담긴 재료.
+  sketch ring1 on xy(64 mm) { outline = polygon([[108 mm, 0 mm], [76.37 mm, 76.37 mm], [0 mm, 108 mm], [-76.37 mm, 76.37 mm], [-108 mm, 0 mm], [-76.37 mm, -76.37 mm], [-0 mm, -108 mm], [76.37 mm, -76.37 mm]]) }
+  sketch ring2 on xy(98 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  sketch ring3 on xy(105 mm) { outline = polygon([[10 mm, 0 mm], [7.07 mm, 7.07 mm], [0 mm, 10 mm], [-7.07 mm, 7.07 mm], [-10 mm, 0 mm], [-7.07 mm, -7.07 mm], [-0 mm, -10 mm], [7.07 mm, -7.07 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

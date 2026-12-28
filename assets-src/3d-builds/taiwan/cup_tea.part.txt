@@ -1,0 +1,13 @@
+partdown 3
+part "Milk tea" {
+  material "Tea" (density: 1000 kg/m3)
+  color "#c99565"
+  made by "pouring"
+
+  // 컵에 담긴 밀크티: 아래에 검은 알갱이가 가라앉아 있다.
+  sketch ring1 on xy(35 mm) { outline = polygon([[44 mm, 0 mm], [27.43 mm, 34.4 mm], [-9.79 mm, 42.9 mm], [-39.64 mm, 19.09 mm], [-39.64 mm, -19.09 mm], [-9.79 mm, -42.9 mm], [27.43 mm, -34.4 mm]]) }
+  sketch ring2 on xy(135 mm) { outline = polygon([[55 mm, 0 mm], [34.29 mm, 43 mm], [-12.24 mm, 53.62 mm], [-49.55 mm, 23.86 mm], [-49.55 mm, -23.86 mm], [-12.24 mm, -53.62 mm], [34.29 mm, -43 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Glass doors" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 가운데 두 짝 유리문: 닫혀 있다.
+  sketch plan1 on xz(3000 mm) { whole = polygon([[-750 mm, 170 mm], [-10 mm, 170 mm], [-10 mm, 2250 mm], [-750 mm, 2250 mm]])
+    gaps = polygon([[-640 mm, 750 mm], [-120 mm, 750 mm], [-120 mm, 2120 mm], [-640 mm, 2120 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xz(3000 mm) { whole = polygon([[10 mm, 170 mm], [750 mm, 170 mm], [750 mm, 2250 mm], [10 mm, 2250 mm]])
+    gaps = polygon([[120 mm, 750 mm], [640 mm, 750 mm], [640 mm, 2120 mm], [120 mm, 2120 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Gold trims" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Gold trims
+  sketch plan1 on xy(-48 mm) { whole = polygon([[322 mm, 0 mm], [297.49 mm, 123.22 mm], [227.69 mm, 227.69 mm], [123.22 mm, 297.49 mm], [0 mm, 322 mm], [-123.22 mm, 297.49 mm], [-227.69 mm, 227.69 mm], [-297.49 mm, 123.22 mm], [-322 mm, 0 mm], [-297.49 mm, -123.22 mm], [-227.69 mm, -227.69 mm], [-123.22 mm, -297.49 mm], [-0 mm, -322 mm], [123.22 mm, -297.49 mm], [227.69 mm, -227.69 mm], [297.49 mm, -123.22 mm]])
+    gaps = polygon([[312 mm, 0 mm], [288.25 mm, 119.4 mm], [220.62 mm, 220.62 mm], [119.4 mm, 288.25 mm], [0 mm, 312 mm], [-119.4 mm, 288.25 mm], [-220.62 mm, 220.62 mm], [-288.25 mm, 119.4 mm], [-312 mm, 0 mm], [-288.25 mm, -119.4 mm], [-220.62 mm, -220.62 mm], [-119.4 mm, -288.25 mm], [-0 mm, -312 mm], [119.4 mm, -288.25 mm], [220.62 mm, -220.62 mm], [288.25 mm, -119.4 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 16 mm)
+  sketch plan3 on xy(34 mm) { whole = polygon([[322 mm, 0 mm], [297.49 mm, 123.22 mm], [227.69 mm, 227.69 mm], [123.22 mm, 297.49 mm], [0 mm, 322 mm], [-123.22 mm, 297.49 mm], [-227.69 mm, 227.69 mm], [-297.49 mm, 123.22 mm], [-322 mm, 0 mm], [-297.49 mm, -123.22 mm], [-227.69 mm, -227.69 mm], [-123.22 mm, -297.49 mm], [-0 mm, -322 mm], [123.22 mm, -297.49 mm], [227.69 mm, -227.69 mm], [297.49 mm, -123.22 mm]])
+    gaps = polygon([[312 mm, 0 mm], [288.25 mm, 119.4 mm], [220.62 mm, 220.62 mm], [119.4 mm, 288.25 mm], [0 mm, 312 mm], [-119.4 mm, 288.25 mm], [-220.62 mm, 220.62 mm], [-288.25 mm, 119.4 mm], [-312 mm, 0 mm], [-288.25 mm, -119.4 mm], [-220.62 mm, -220.62 mm], [-119.4 mm, -288.25 mm], [-0 mm, -312 mm], [119.4 mm, -288.25 mm], [220.62 mm, -220.62 mm], [288.25 mm, -119.4 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Hand rails" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 난간 손잡이와 가운데 가로대.
+  sketch plan1 on xy(1660 mm) { outline = rect(130 mm, 6150 mm, center: [-2380 mm, -9775 mm]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xy(1300 mm) { outline = rect(44 mm, 6150 mm, center: [-2380 mm, -9775 mm]) }
+  block4 = extrude(plan3, 70 mm)
+  sketch plan5 on xy(1660 mm) { outline = rect(130 mm, 17750 mm, center: [-2380 mm, 3975 mm]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on xy(1300 mm) { outline = rect(44 mm, 17750 mm, center: [-2380 mm, 3975 mm]) }
+  block8 = extrude(plan7, 70 mm)
+  sketch plan9 on xy(1660 mm) { outline = rect(130 mm, 6150 mm, center: [2380 mm, -9775 mm]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on xy(1300 mm) { outline = rect(44 mm, 6150 mm, center: [2380 mm, -9775 mm]) }
+  block12 = extrude(plan11, 70 mm)
+  sketch plan13 on xy(1660 mm) { outline = rect(130 mm, 17750 mm, center: [2380 mm, 3975 mm]) }
+  block14 = extrude(plan13, 50 mm)
+  sketch plan15 on xy(1300 mm) { outline = rect(44 mm, 17750 mm, center: [2380 mm, 3975 mm]) }
+  block16 = extrude(plan15, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

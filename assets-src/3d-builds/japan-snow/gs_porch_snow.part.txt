@@ -1,0 +1,23 @@
+partdown 3
+part "Porch snow" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#eef3f8"
+  made by "falling"
+
+  // 앞 처마에 쌓인 눈.
+  sketch rib1 on yz(-3820 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2414 mm], [-5000 mm, 2480 mm], [-4500 mm, 2760 mm], [-4080 mm, 2930 mm], [-4080 mm, 2700 mm]]) }
+  sketch rib2 on yz(-3600 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2435 mm], [-5000 mm, 2550 mm], [-4500 mm, 2830 mm], [-4080 mm, 3000 mm], [-4080 mm, 2700 mm]]) }
+  sketch rib3 on yz(-2000 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2456 mm], [-5000 mm, 2620 mm], [-4500 mm, 2900 mm], [-4080 mm, 3070 mm], [-4080 mm, 2700 mm]]) }
+  sketch rib4 on yz(0 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2441 mm], [-5000 mm, 2570 mm], [-4500 mm, 2850 mm], [-4080 mm, 3020 mm], [-4080 mm, 2700 mm]]) }
+  sketch rib5 on yz(1900 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2459 mm], [-5000 mm, 2630 mm], [-4500 mm, 2910 mm], [-4080 mm, 3080 mm], [-4080 mm, 2700 mm]]) }
+  sketch rib6 on yz(3600 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2435 mm], [-5000 mm, 2550 mm], [-4500 mm, 2830 mm], [-4080 mm, 3000 mm], [-4080 mm, 2700 mm]]) }
+  sketch rib7 on yz(3820 mm) { outline = polygon([[-5120 mm, 2300 mm], [-5150 mm, 2414 mm], [-5000 mm, 2480 mm], [-4500 mm, 2760 mm], [-4080 mm, 2930 mm], [-4080 mm, 2700 mm]]) }
+  hull8 = loft([rib1, rib2])
+  hull9 = loft([rib2, rib3])
+  hull10 = loft([rib3, rib4])
+  hull11 = loft([rib4, rib5])
+  hull12 = loft([rib5, rib6])
+  hull13 = loft([rib6, rib7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

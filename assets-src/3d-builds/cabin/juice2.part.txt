@@ -1,0 +1,17 @@
+partdown 3
+part "Berry juice" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#a83248"
+  made by mold
+
+  // 딸기 주스 병.
+  sketch ring1 on xy(0 mm) { outline = polygon([[40 mm, 0 mm], [28.28 mm, 28.28 mm], [0 mm, 40 mm], [-28.28 mm, 28.28 mm], [-40 mm, 0 mm], [-28.28 mm, -28.28 mm], [-0 mm, -40 mm], [28.28 mm, -28.28 mm]]) }
+  sketch ring2 on xy(130 mm) { outline = polygon([[40 mm, 0 mm], [28.28 mm, 28.28 mm], [0 mm, 40 mm], [-28.28 mm, 28.28 mm], [-40 mm, 0 mm], [-28.28 mm, -28.28 mm], [-0 mm, -40 mm], [28.28 mm, -28.28 mm]]) }
+  sketch ring3 on xy(180 mm) { outline = polygon([[18 mm, 0 mm], [12.73 mm, 12.73 mm], [0 mm, 18 mm], [-12.73 mm, 12.73 mm], [-18 mm, 0 mm], [-12.73 mm, -12.73 mm], [-0 mm, -18 mm], [12.73 mm, -12.73 mm]]) }
+  sketch ring4 on xy(210 mm) { outline = polygon([[18 mm, 0 mm], [12.73 mm, 12.73 mm], [0 mm, 18 mm], [-12.73 mm, 12.73 mm], [-18 mm, 0 mm], [-12.73 mm, -12.73 mm], [-0 mm, -18 mm], [12.73 mm, -12.73 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Net posts" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#2f4a3c"
+  made by cast
+
+  // Net posts
+  sketch ring1 on xy(-200 mm) { outline = polygon([[50 mm, -5050 mm], [25 mm, -5006.7 mm], [-25 mm, -5006.7 mm], [-50 mm, -5050 mm], [-25 mm, -5093.3 mm], [25 mm, -5093.3 mm]]) }
+  sketch ring2 on xy(840 mm) { outline = polygon([[50 mm, -5050 mm], [25 mm, -5006.7 mm], [-25 mm, -5006.7 mm], [-50 mm, -5050 mm], [-25 mm, -5093.3 mm], [25 mm, -5093.3 mm]]) }
+  sketch ring3 on xy(870 mm) { outline = polygon([[20 mm, -5050 mm], [10 mm, -5032.68 mm], [-10 mm, -5032.68 mm], [-20 mm, -5050 mm], [-10 mm, -5067.32 mm], [10 mm, -5067.32 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(-200 mm) { outline = polygon([[50 mm, 5050 mm], [25 mm, 5093.3 mm], [-25 mm, 5093.3 mm], [-50 mm, 5050 mm], [-25 mm, 5006.7 mm], [25 mm, 5006.7 mm]]) }
+  sketch ring7 on xy(840 mm) { outline = polygon([[50 mm, 5050 mm], [25 mm, 5093.3 mm], [-25 mm, 5093.3 mm], [-50 mm, 5050 mm], [-25 mm, 5006.7 mm], [25 mm, 5006.7 mm]]) }
+  sketch ring8 on xy(870 mm) { outline = polygon([[20 mm, 5050 mm], [10 mm, 5067.32 mm], [-10 mm, 5067.32 mm], [-20 mm, 5050 mm], [-10 mm, 5032.68 mm], [10 mm, 5032.68 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Suitcase" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#e4702f"
+  made by thermoform
+
+  // 여행 가방: 0.40 x 0.24 x 0.60, 모서리가 둥글다.
+  frame fr1 = place(origin: [180 mm, -120 mm, 580 mm], z: [-0, 1, -0], x: [-0.3826834324, 0, 0.9238795325])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [45.92 mm, 0 mm], [78.39 mm, -32.47 mm], [170.24 mm, -254.2 mm], [170.24 mm, -300.12 mm], [137.77 mm, -332.6 mm], [-268.74 mm, -500.98 mm], [-314.66 mm, -500.98 mm], [-347.13 mm, -468.51 mm], [-438.98 mm, -246.77 mm], [-438.98 mm, -200.85 mm], [-406.51 mm, -168.38 mm]]) }
+  frame fr3 = place(origin: [200 mm, -95 mm, 600 mm], z: [-0, 1, -0], x: [-0.3826834324, 0, 0.9238795325])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [45.92 mm, 0 mm], [78.39 mm, -32.47 mm], [185.55 mm, -291.16 mm], [185.55 mm, -337.08 mm], [153.07 mm, -369.55 mm], [-290.39 mm, -553.24 mm], [-336.31 mm, -553.24 mm], [-368.78 mm, -520.77 mm], [-475.93 mm, -262.08 mm], [-475.93 mm, -216.16 mm], [-443.46 mm, -183.69 mm]]) }
+  frame fr5 = place(origin: [200 mm, 95 mm, 600 mm], z: [-0, 1, -0], x: [-0.3826834324, 0, 0.9238795325])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [45.92 mm, 0 mm], [78.39 mm, -32.47 mm], [185.55 mm, -291.16 mm], [185.55 mm, -337.08 mm], [153.07 mm, -369.55 mm], [-290.39 mm, -553.24 mm], [-336.31 mm, -553.24 mm], [-368.78 mm, -520.77 mm], [-475.93 mm, -262.08 mm], [-475.93 mm, -216.16 mm], [-443.46 mm, -183.69 mm]]) }
+  frame fr7 = place(origin: [180 mm, 120 mm, 580 mm], z: [-0, 1, -0], x: [-0.3826834324, 0, 0.9238795325])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [45.92 mm, 0 mm], [78.39 mm, -32.47 mm], [170.24 mm, -254.2 mm], [170.24 mm, -300.12 mm], [137.77 mm, -332.6 mm], [-268.74 mm, -500.98 mm], [-314.66 mm, -500.98 mm], [-347.13 mm, -468.51 mm], [-438.98 mm, -246.77 mm], [-438.98 mm, -200.85 mm], [-406.51 mm, -168.38 mm]]) }
+  band9 = loft([ring2, ring4])
+  band10 = loft([ring4, ring6])
+  band11 = loft([ring6, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

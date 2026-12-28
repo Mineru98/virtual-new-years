@@ -1,0 +1,14 @@
+partdown 3
+part "Gold base lines" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#dba63c"
+  made by coat
+
+  // 기단의 금빛 띠.
+  sketch plan1 on xy(300 mm) { outline = rect(9260 mm, 8660 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(760 mm) { outline = rect(8460 mm, 7960 mm, center: [0 mm, 50 mm]) }
+  block4 = extrude(plan3, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

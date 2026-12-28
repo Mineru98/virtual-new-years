@@ -1,0 +1,13 @@
+partdown 3
+part "White roses" {
+  material "Foam" (density: 60 kg/m3)
+  color "#fff4ea"
+  made by "growing"
+
+  // 흰 장미와 분홍 장미.
+  sketch ring1 on xy(-30 mm) { outline = polygon([[85 mm, 0 mm], [26.27 mm, 80.84 mm], [-68.77 mm, 49.96 mm], [-68.77 mm, -49.96 mm], [26.27 mm, -80.84 mm]]) }
+  sketch ring2 on xy(70 mm) { outline = polygon([[50 mm, 0 mm], [15.45 mm, 47.55 mm], [-40.45 mm, 29.39 mm], [-40.45 mm, -29.39 mm], [15.45 mm, -47.55 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Arch frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f6f1e6"
+  made by bend
+
+  // 흰 아치 틀과 받침.
+  frame start1 = place(origin: [-2600 mm, 0 mm, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[60 mm, 0 mm], [18.54 mm, 57.06 mm], [-48.54 mm, 35.27 mm], [-48.54 mm, -35.27 mm], [18.54 mm, -57.06 mm]]) }
+  run3 = sweep(cross2, along: [[-2600 mm, 0 mm, 100 mm], [-2600 mm, 0 mm, 2300 mm], [-2472.75 mm, 0 mm, 3010.74 mm], [-2103.44 mm, 0 mm, 3651.91 mm], [-1528.24 mm, 0 mm, 4160.74 mm], [-803.44 mm, 0 mm, 4487.43 mm], [0 mm, 0 mm, 4600 mm], [803.44 mm, 0 mm, 4487.43 mm], [1528.24 mm, 0 mm, 4160.74 mm], [2103.44 mm, 0 mm, 3651.91 mm], [2472.75 mm, 0 mm, 3010.74 mm], [2600 mm, 0 mm, 2300 mm], [2600 mm, 0 mm, 100 mm]], bend: 0)
+  sketch plan4 on xy(-200 mm) { outline = rect(840 mm, 840 mm, center: [-2600 mm, 0 mm]) }
+  block5 = extrude(plan4, 420 mm)
+  edge6 = chamfer(edges(block5.top), 40 mm)
+  sketch plan7 on xy(-200 mm) { outline = rect(840 mm, 840 mm, center: [2600 mm, 0 mm]) }
+  block8 = extrude(plan7, 420 mm)
+  edge9 = chamfer(edges(block8.top), 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Portal frame" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#ddd0b3"
+  made by carve
+
+  // 창틀과 살. 벽에서 조금 나온다.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-1370 mm, 0 mm], [1370 mm, 0 mm], [1370 mm, 1347.16 mm], [1276.64 mm, 2056.32 mm], [1002.91 mm, 2717.16 mm], [567.47 mm, 3284.63 mm], [0 mm, 3720.07 mm], [-567.47 mm, 3284.63 mm], [-1002.91 mm, 2717.16 mm], [-1276.64 mm, 2056.32 mm], [-1370 mm, 1347.16 mm]])
+    gaps = polygon([[-950 mm, -200 mm], [950 mm, -200 mm], [950 mm, 1654.6 mm], [885.26 mm, 2146.36 mm], [695.45 mm, 2604.6 mm], [393.5 mm, 2998.1 mm], [0 mm, 3300.05 mm], [-393.5 mm, 2998.1 mm], [-695.45 mm, 2604.6 mm], [-885.26 mm, 2146.36 mm], [-950 mm, 1654.6 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 450 mm)
+  sketch plan3 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [0 mm, -22.5 mm]) }
+  block4 = extrude(plan3, 3250.64 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Handle" {
+  material "6061-T6"
+  color "#aab0b4"
+  made by bend
+
+  // 빼 올린 손잡이.
+  sketch plan1 on xy(640 mm) { outline = rect(18 mm, 20 mm, center: [-90 mm, 75 mm]) }
+  block2 = extrude(plan1, 280 mm)
+  sketch plan3 on xy(640 mm) { outline = rect(18 mm, 20 mm, center: [90 mm, 75 mm]) }
+  block4 = extrude(plan3, 280 mm)
+  sketch plan5 on xy(920 mm) { outline = rect(210 mm, 34 mm, center: [0 mm, 75 mm]) }
+  block6 = extrude(plan5, 30 mm)
+  edge7 = chamfer(edges(block6.top), 8 mm)
+  sketch plan8 on xy(655 mm) { outline = rect(140 mm, 40 mm, center: [0 mm, 0 mm]) }
+  block9 = extrude(plan8, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Coconut bowl" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6b4630"
+  made by saw then "planing"
+
+  // 코코넛 껍질 그릇.
+  sketch ring1 on xy(0 mm) { outline = polygon([[30 mm, 0 mm], [22.98 mm, 19.28 mm], [5.21 mm, 29.54 mm], [-15 mm, 25.98 mm], [-28.19 mm, 10.26 mm], [-28.19 mm, -10.26 mm], [-15 mm, -25.98 mm], [5.21 mm, -29.54 mm], [22.98 mm, -19.28 mm]]) }
+  sketch ring2 on xy(30 mm) { outline = polygon([[62 mm, 0 mm], [47.49 mm, 39.85 mm], [10.77 mm, 61.06 mm], [-31 mm, 53.69 mm], [-58.26 mm, 21.21 mm], [-58.26 mm, -21.21 mm], [-31 mm, -53.69 mm], [10.77 mm, -61.06 mm], [47.49 mm, -39.85 mm]]) }
+  sketch ring3 on xy(50 mm) { outline = polygon([[66 mm, 0 mm], [50.56 mm, 42.42 mm], [11.46 mm, 65 mm], [-33 mm, 57.16 mm], [-62.02 mm, 22.57 mm], [-62.02 mm, -22.57 mm], [-33 mm, -57.16 mm], [11.46 mm, -65 mm], [50.56 mm, -42.42 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

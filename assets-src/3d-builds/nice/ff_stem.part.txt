@@ -1,0 +1,17 @@
+partdown 3
+part "Flower stand" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4f7d4a"
+  made by "growing"
+
+  // Flower stand
+  frame start1 = place(origin: [0 mm, -2350 mm, 800 mm], z: [0, -0.1723803318, 0.9850304672], x: [0, -0.9850304672, -0.1723803318])
+  sketch cross2 on start1 { outline = polygon([[70 mm, 0 mm], [21.63 mm, 66.57 mm], [-56.63 mm, 41.14 mm], [-56.63 mm, -41.14 mm], [21.63 mm, -66.57 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, -2350 mm, 800 mm], [0 mm, -2420 mm, 1200 mm], [0 mm, -2500 mm, 1600 mm]], bend: 0)
+  sketch plan4 on xz(2360 mm) { outline = polygon([[-300 mm, 380 mm], [-720 mm, 420 mm], [-350 mm, 100 mm], [0 mm, 0 mm]]) }
+  block5 = extrude(plan4, 20 mm)
+  sketch plan6 on xz(2360 mm) { outline = polygon([[0 mm, 0 mm], [350 mm, 100 mm], [720 mm, 420 mm], [300 mm, 380 mm]]) }
+  block7 = extrude(plan6, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

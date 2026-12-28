@@ -1,0 +1,12 @@
+partdown 3
+part "Control desk" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e6dfd0"
+  made by bend then coat
+
+  // 뒤쪽 구석의 조작대.
+  sketch plan1 on yz(-3350 mm) { outline = polygon([[2600 mm, 400 mm], [2600 mm, 1450 mm], [2400 mm, 1360 mm], [2180 mm, 1240 mm], [2180 mm, 400 mm]]) }
+  block2 = extrude(plan1, 800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

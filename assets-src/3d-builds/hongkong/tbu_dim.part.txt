@@ -1,0 +1,13 @@
+partdown 3
+part "Dark windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#33475a"
+  made by cut
+
+  // 꺼진 창.
+  frame spot1 = place(origin: [-3370 mm, 0 mm, 46173.33 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [4440 mm, 0 mm], [4440 mm, 1520 mm], [0 mm, 1520 mm]]) }
+  leaf3 = extrude(shape2, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

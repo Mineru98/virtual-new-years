@@ -1,0 +1,13 @@
+partdown 3
+part "Clean snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f4f8fc"
+  made by "packing"
+
+  // 통에 다져 담은 깨끗한 눈.
+  sketch plan1 on xy(600 mm) { outline = rect(2180 mm, 600 mm, center: [0 mm, -60 mm]) }
+  block2 = extrude(plan1, 285 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

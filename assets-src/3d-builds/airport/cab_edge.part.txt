@@ -1,0 +1,13 @@
+partdown 3
+part "Tower roof edge" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 챙의 주황 띠.
+  sketch ring1 on xy(8070 mm) { outline = polygon([[11416.24 mm, 2373.02 mm], [10323.02 mm, 3466.24 mm], [8776.98 mm, 3466.24 mm], [7683.76 mm, 2373.02 mm], [7683.76 mm, 826.98 mm], [8776.98 mm, -266.24 mm], [10323.02 mm, -266.24 mm], [11416.24 mm, 826.98 mm]]) }
+  sketch ring2 on xy(8170 mm) { outline = polygon([[11416.24 mm, 2373.02 mm], [10323.02 mm, 3466.24 mm], [8776.98 mm, 3466.24 mm], [7683.76 mm, 2373.02 mm], [7683.76 mm, 826.98 mm], [8776.98 mm, -266.24 mm], [10323.02 mm, -266.24 mm], [11416.24 mm, 826.98 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

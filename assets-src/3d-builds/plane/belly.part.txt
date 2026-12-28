@@ -1,0 +1,27 @@
+partdown 3
+part "Belly fairing" {
+  material "6061-T6"
+  color "#d9d6cc"
+  made by form
+
+  // 날개가 붙는 배 쪽 덮개.
+  frame fr1 = place(origin: [0 mm, -3600 mm, 1500 mm], z: [-0, 1, -0], x: [0.9943052753, 0, 0.1065693182])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [251.43 mm, 0 mm], [441.2 mm, -53.28 mm], [518.47 mm, -145.58 mm], [462.52 mm, -252.15 mm], [288.35 mm, -344.44 mm], [42.63 mm, -397.72 mm], [-208.8 mm, -397.72 mm], [-398.58 mm, -344.44 mm], [-475.84 mm, -252.15 mm], [-419.89 mm, -145.58 mm], [-245.72 mm, -53.28 mm]]) }
+  frame fr3 = place(origin: [0 mm, -2700 mm, 1340 mm], z: [-0, 1, -0], x: [0.9941123138, 0, 0.1083545458])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [593.49 mm, 0 mm], [1041.9 mm, -127.86 mm], [1225.06 mm, -349.32 mm], [1093.91 mm, -605.03 mm], [683.58 mm, -826.49 mm], [104.02 mm, -954.35 mm], [-489.47 mm, -954.35 mm], [-937.88 mm, -826.49 mm], [-1121.04 mm, -605.03 mm], [-989.89 mm, -349.32 mm], [-579.56 mm, -127.86 mm]]) }
+  frame fr5 = place(origin: [0 mm, -1200 mm, 1270 mm], z: [-0, 1, -0], x: [0.9933336404, 0, 0.1152747974])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [714.76 mm, -0 mm], [1257.01 mm, -163.69 mm], [1481.43 mm, -447.21 mm], [1327.9 mm, -774.59 mm], [837.56 mm, -1058.11 mm], [141.79 mm, -1221.8 mm], [-572.98 mm, -1221.8 mm], [-1115.22 mm, -1058.11 mm], [-1339.64 mm, -774.59 mm], [-1186.11 mm, -447.21 mm], [-695.77 mm, -163.69 mm]]) }
+  frame fr7 = place(origin: [0 mm, 1000 mm, 1270 mm], z: [-0, 1, -0], x: [0.9933336404, 0, 0.1152747974])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [714.76 mm, -0 mm], [1257.01 mm, -163.69 mm], [1481.43 mm, -447.21 mm], [1327.9 mm, -774.59 mm], [837.56 mm, -1058.11 mm], [141.79 mm, -1221.8 mm], [-572.98 mm, -1221.8 mm], [-1115.22 mm, -1058.11 mm], [-1339.64 mm, -774.59 mm], [-1186.11 mm, -447.21 mm], [-695.77 mm, -163.69 mm]]) }
+  frame fr9 = place(origin: [0 mm, 2400 mm, 1360 mm], z: [-0, 1, -0], x: [0.9940572141, 0, 0.1088588774])
+  sketch ring10 on fr9 { outline = polygon([[0 mm, 0 mm], [578.44 mm, 0 mm], [1015.59 mm, -125.19 mm], [1194.33 mm, -342.02 mm], [1066.76 mm, -592.39 mm], [667.06 mm, -809.23 mm], [102.33 mm, -934.41 mm], [-476.11 mm, -934.41 mm], [-913.27 mm, -809.23 mm], [-1092 mm, -592.39 mm], [-964.43 mm, -342.02 mm], [-564.73 mm, -125.19 mm]]) }
+  frame fr11 = place(origin: [0 mm, 3500 mm, 1520 mm], z: [-0, 1, -0], x: [0.9936611228, 0, 0.1124169603])
+  sketch ring12 on fr11 { outline = polygon([[0 mm, 0 mm], [226.44 mm, 0 mm], [397.92 mm, -50.59 mm], [468.51 mm, -138.21 mm], [419.28 mm, -239.38 mm], [263.43 mm, -327 mm], [42.72 mm, -377.59 mm], [-183.72 mm, -377.59 mm], [-355.2 mm, -327 mm], [-425.79 mm, -239.38 mm], [-376.56 mm, -138.21 mm], [-220.71 mm, -50.59 mm]]) }
+  band13 = loft([ring2, ring4])
+  band14 = loft([ring4, ring6])
+  band15 = loft([ring6, ring8])
+  band16 = loft([ring8, ring10])
+  band17 = loft([ring10, ring12])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

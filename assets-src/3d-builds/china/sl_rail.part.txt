@@ -1,0 +1,14 @@
+partdown 3
+part "Platform parapet" {
+  material "Ice" (density: 917 kg/m3)
+  color "#d8effa"
+  made by cut
+
+  // 출발 단 옆의 낮은 얼음 벽.
+  sketch plan1 on xy(3950 mm) { outline = rect(260 mm, 2150 mm, center: [-1130 mm, 6575 mm]) }
+  block2 = extrude(plan1, 800 mm)
+  sketch plan3 on xy(3950 mm) { outline = rect(260 mm, 2150 mm, center: [1130 mm, 6575 mm]) }
+  block4 = extrude(plan3, 800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

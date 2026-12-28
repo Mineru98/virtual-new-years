@@ -1,0 +1,19 @@
+partdown 3
+part "Podium" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#3f6f6c"
+  made by cast
+
+  // 넓은 받침 건물: 팔각으로 좁아진다.
+  sketch ring1 on xy(-600 mm) { outline = polygon([[7575.81 mm, 3138 mm], [3138 mm, 7575.81 mm], [-3138 mm, 7575.81 mm], [-7575.81 mm, 3138 mm], [-7575.81 mm, -3138 mm], [-3138 mm, -7575.81 mm], [3138 mm, -7575.81 mm], [7575.81 mm, -3138 mm]]) }
+  sketch ring2 on xy(3000 mm) { outline = polygon([[7298.65 mm, 3023.2 mm], [3023.2 mm, 7298.65 mm], [-3023.2 mm, 7298.65 mm], [-7298.65 mm, 3023.2 mm], [-7298.65 mm, -3023.2 mm], [-3023.2 mm, -7298.65 mm], [3023.2 mm, -7298.65 mm], [7298.65 mm, -3023.2 mm]]) }
+  sketch ring3 on xy(3400 mm) { outline = polygon([[6374.77 mm, 2640.52 mm], [2640.52 mm, 6374.77 mm], [-2640.52 mm, 6374.77 mm], [-6374.77 mm, 2640.52 mm], [-6374.77 mm, -2640.52 mm], [-2640.52 mm, -6374.77 mm], [2640.52 mm, -6374.77 mm], [6374.77 mm, -2640.52 mm]]) }
+  sketch ring4 on xy(10000 mm) { outline = polygon([[4527.01 mm, 1875.15 mm], [1875.15 mm, 4527.01 mm], [-1875.15 mm, 4527.01 mm], [-4527.01 mm, 1875.15 mm], [-4527.01 mm, -1875.15 mm], [-1875.15 mm, -4527.01 mm], [1875.15 mm, -4527.01 mm], [4527.01 mm, -1875.15 mm]]) }
+  sketch ring5 on xy(10700 mm) { outline = polygon([[3880.29 mm, 1607.27 mm], [1607.27 mm, 3880.29 mm], [-1607.27 mm, 3880.29 mm], [-3880.29 mm, 1607.27 mm], [-3880.29 mm, -1607.27 mm], [-1607.27 mm, -3880.29 mm], [1607.27 mm, -3880.29 mm], [3880.29 mm, -1607.27 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

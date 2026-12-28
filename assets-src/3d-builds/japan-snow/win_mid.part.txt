@@ -1,0 +1,18 @@
+partdown 3
+part "Window bars" {
+  material "Pine" (density: 520 kg/m3)
+  color "#4d3a2d"
+  made by saw then "planing"
+
+  // 창살과 창틀.
+  sketch plan1 on xy(-50 mm) { outline = rect(50 mm, 50 mm, center: [-550 mm, -25 mm]) }
+  block2 = extrude(plan1, 1120 mm)
+  sketch plan3 on xy(-50 mm) { outline = rect(50 mm, 50 mm, center: [550 mm, -25 mm]) }
+  block4 = extrude(plan3, 1120 mm)
+  sketch plan5 on xy(1020 mm) { outline = rect(1050 mm, 50 mm, center: [0 mm, -25 mm]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on xy(-50 mm) { outline = rect(1050 mm, 50 mm, center: [0 mm, -25 mm]) }
+  block8 = extrude(plan7, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Awning" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f3c65a"
+  made by cut then sew
+
+  // 줄무늬 차양.
+  sketch plan1 on yz(-1400 mm) { outline = polygon([[950 mm, 2640 mm], [-1250 mm, 2360 mm], [-1250 mm, 2180 mm], [-1238 mm, 2180 mm], [-1238 mm, 2345 mm], [950 mm, 2622 mm]]) }
+  block2 = extrude(plan1, 400 mm)
+  sketch plan3 on yz(-600 mm) { outline = polygon([[950 mm, 2640 mm], [-1250 mm, 2360 mm], [-1250 mm, 2180 mm], [-1238 mm, 2180 mm], [-1238 mm, 2345 mm], [950 mm, 2622 mm]]) }
+  block4 = extrude(plan3, 400 mm)
+  sketch plan5 on yz(200 mm) { outline = polygon([[950 mm, 2640 mm], [-1250 mm, 2360 mm], [-1250 mm, 2180 mm], [-1238 mm, 2180 mm], [-1238 mm, 2345 mm], [950 mm, 2622 mm]]) }
+  block6 = extrude(plan5, 400 mm)
+  sketch plan7 on yz(1000 mm) { outline = polygon([[950 mm, 2640 mm], [-1250 mm, 2360 mm], [-1250 mm, 2180 mm], [-1238 mm, 2180 mm], [-1238 mm, 2345 mm], [950 mm, 2622 mm]]) }
+  block8 = extrude(plan7, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

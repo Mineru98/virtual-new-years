@@ -1,0 +1,13 @@
+partdown 3
+part "Heater" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f979b"
+  made by bend
+
+  // 벽 밑의 난방기 덮개.
+  sketch plan1 on xy(740 mm) { outline = rect(110 mm, 7600 mm, center: [1275 mm, 0 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  edge3 = chamfer(edges(block2.left), 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

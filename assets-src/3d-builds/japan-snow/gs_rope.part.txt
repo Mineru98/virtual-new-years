@@ -1,0 +1,18 @@
+partdown 3
+part "Thatch edge bands" {
+  material "Thatch" (density: 200 kg/m3)
+  color "#a48c66"
+  made by "thatching"
+
+  // 지붕 앞 끝에 드러난 짚단의 밝은 결.
+  sketch plan1 on xz(4950 mm) { outline = stroke([[-4039.2 mm, 2064.8 mm], [0 mm, 8458.4 mm], [4039.2 mm, 2064.8 mm]], width: 50 mm) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(-4980 mm) { outline = stroke([[-4039.2 mm, 2064.8 mm], [0 mm, 8458.4 mm], [4039.2 mm, 2064.8 mm]], width: 50 mm) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(4950 mm) { outline = stroke([[-4229.6 mm, 2112.4 mm], [0 mm, 8754.2 mm], [4229.6 mm, 2112.4 mm]], width: 50 mm) }
+  block6 = extrude(plan5, 30 mm)
+  sketch plan7 on xz(-4980 mm) { outline = stroke([[-4229.6 mm, 2112.4 mm], [0 mm, 8754.2 mm], [4229.6 mm, 2112.4 mm]], width: 50 mm) }
+  block8 = extrude(plan7, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

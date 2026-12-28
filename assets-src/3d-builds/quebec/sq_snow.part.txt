@@ -1,0 +1,22 @@
+partdown 3
+part "Roof snow" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // 지붕에 두껍게 쌓인 눈. 아래쪽은 군데군데 미끄러져 붉은 지붕이 보인다.
+  sketch plan1 on yz(-3400 mm) { outline = polygon([[-2695 mm, 4410 mm], [-2625 mm, 4510 mm], [100 mm, 7780 mm], [100 mm, 7500 mm], [-2645 mm, 4310 mm]]) }
+  block2 = extrude(plan1, 1100 mm)
+  sketch plan3 on yz(-2300 mm) { outline = polygon([[-2268 mm, 4914 mm], [-2198 mm, 5014 mm], [100 mm, 7780 mm], [100 mm, 7500 mm], [-2218 mm, 4814 mm]]) }
+  block4 = extrude(plan3, 1400 mm)
+  sketch plan5 on yz(-900 mm) { outline = polygon([[-2847.5 mm, 4230 mm], [-2777.5 mm, 4330 mm], [100 mm, 7780 mm], [100 mm, 7500 mm], [-2797.5 mm, 4130 mm]]) }
+  block6 = extrude(plan5, 1600 mm)
+  sketch plan7 on yz(700 mm) { outline = polygon([[-2085 mm, 5130 mm], [-2015 mm, 5230 mm], [100 mm, 7780 mm], [100 mm, 7500 mm], [-2035 mm, 5030 mm]]) }
+  block8 = extrude(plan7, 1400 mm)
+  sketch plan9 on yz(2100 mm) { outline = polygon([[-2634 mm, 4482 mm], [-2564 mm, 4582 mm], [100 mm, 7780 mm], [100 mm, 7500 mm], [-2584 mm, 4382 mm]]) }
+  block10 = extrude(plan9, 1300 mm)
+  sketch plan11 on yz(-3400 mm) { outline = polygon([[2950 mm, 4180 mm], [3050 mm, 4280 mm], [2950 mm, 4400 mm], [100 mm, 7780 mm], [100 mm, 7500 mm]]) }
+  block12 = extrude(plan11, 6800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

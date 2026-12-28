@@ -1,0 +1,15 @@
+partdown 3
+part "Baluster" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#fbf7ee"
+  made by cast
+
+  // 배가 부른 난간 기둥.
+  sketch ring1 on xy(100 mm) { outline = polygon([[35 mm, 0 mm], [10.82 mm, 33.29 mm], [-28.32 mm, 20.57 mm], [-28.32 mm, -20.57 mm], [10.82 mm, -33.29 mm]]) }
+  sketch ring2 on xy(260 mm) { outline = polygon([[58 mm, 0 mm], [17.92 mm, 55.16 mm], [-46.92 mm, 34.09 mm], [-46.92 mm, -34.09 mm], [17.92 mm, -55.16 mm]]) }
+  sketch ring3 on xy(620 mm) { outline = polygon([[30 mm, 0 mm], [9.27 mm, 28.53 mm], [-24.27 mm, 17.63 mm], [-24.27 mm, -17.63 mm], [9.27 mm, -28.53 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,33 @@
+partdown 3
+part "Hanger arm" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ced2"
+  made by bend then weld
+
+  // 줄을 무는 집게와 매다는 팔, 의자 틀.
+  sketch plan1 on xy(-60 mm) { outline = rect(100 mm, 320 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 130 mm)
+  frame start3 = place(origin: [0 mm, 0 mm, -50 mm], z: [0, 0.6, -0.8], x: [-0, 0.8, 0.6])
+  sketch cross4 on start3 { outline = polygon([[-28 mm, -28 mm], [28 mm, -28 mm], [28 mm, 28 mm], [-28 mm, 28 mm]]) }
+  run5 = sweep(cross4, along: [[0 mm, 0 mm, -50 mm], [0 mm, 300 mm, -450 mm], [0 mm, 340 mm, -1350 mm]], bend: 0)
+  sketch plan6 on xy(-1380 mm) { outline = rect(1360 mm, 60 mm, center: [0 mm, 340 mm]) }
+  block7 = extrude(plan6, 60 mm)
+  frame start8 = place(origin: [-660 mm, 340 mm, -1330 mm], z: [0, -0.0547124467, -0.9985021523], x: [0, 0.9985021523, -0.0547124467])
+  sketch cross9 on start8 { outline = polygon([[-28 mm, -28 mm], [28 mm, -28 mm], [28 mm, 28 mm], [-28 mm, 28 mm]]) }
+  run10 = sweep(cross9, along: [[-660 mm, 340 mm, -1330 mm], [-660 mm, 300 mm, -2060 mm], [-660 mm, -200 mm, -2100 mm]], bend: 0)
+  frame start11 = place(origin: [-660 mm, 310 mm, -1820 mm], z: [0, -0.9992887624, -0.0377090099], x: [0, 0.0377090099, -0.9992887624])
+  sketch cross12 on start11 { outline = polygon([[-20 mm, -20 mm], [20 mm, -20 mm], [20 mm, 20 mm], [-20 mm, 20 mm]]) }
+  run13 = extrude(cross12, 530.38 mm)
+  frame start14 = place(origin: [660 mm, 340 mm, -1330 mm], z: [0, -0.0547124467, -0.9985021523], x: [0, 0.9985021523, -0.0547124467])
+  sketch cross15 on start14 { outline = polygon([[-28 mm, -28 mm], [28 mm, -28 mm], [28 mm, 28 mm], [-28 mm, 28 mm]]) }
+  run16 = sweep(cross15, along: [[660 mm, 340 mm, -1330 mm], [660 mm, 300 mm, -2060 mm], [660 mm, -200 mm, -2100 mm]], bend: 0)
+  frame start17 = place(origin: [660 mm, 310 mm, -1820 mm], z: [0, -0.9992887624, -0.0377090099], x: [0, 0.0377090099, -0.9992887624])
+  sketch cross18 on start17 { outline = polygon([[-20 mm, -20 mm], [20 mm, -20 mm], [20 mm, 20 mm], [-20 mm, 20 mm]]) }
+  run19 = extrude(cross18, 530.38 mm)
+  sketch plan20 on xy(-2090 mm) { outline = rect(1320 mm, 50 mm, center: [0 mm, 285 mm]) }
+  block21 = extrude(plan20, 50 mm)
+  sketch plan22 on xy(-2130 mm) { outline = rect(1320 mm, 50 mm, center: [0 mm, -195 mm]) }
+  block23 = extrude(plan22, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

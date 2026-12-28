@@ -1,0 +1,12 @@
+partdown 3
+part "Ice slide" {
+  material "Ice" (density: 917 kg/m3)
+  color "#9fd6f2"
+  made by cut then "polishing"
+
+  // 반들반들한 얼음 미끄럼길. 둘이 나란히 앉아 내려온다.
+  sketch plan1 on yz(-1000 mm) { outline = polygon([[5600 mm, 4000 mm], [4900 mm, 3920 mm], [3600 mm, 3420 mm], [1000 mm, 2360 mm], [-1800 mm, 1220 mm], [-4400 mm, 420 mm], [-6400 mm, 160 mm], [-8400 mm, 120 mm], [-8400 mm, -400 mm], [5600 mm, -400 mm]]) }
+  block2 = extrude(plan1, 2000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Blue door" {
+  material "Pine" (density: 520 kg/m3)
+  color "#3f86a8"
+  made by saw
+
+  // 파란 문과 동그란 창.
+  sketch plan1 on xy(250 mm) { outline = rect(840 mm, 25 mm, center: [0 mm, -1052.5 mm]) }
+  block2 = extrude(plan1, 1710 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

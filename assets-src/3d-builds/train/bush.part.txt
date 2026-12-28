@@ -1,0 +1,17 @@
+partdown 3
+part "Camellia bush" {
+  material "Leaves" (density: 200 kg/m3)
+  color "#4f7a48"
+  made by "growing"
+
+  // 동백 덤불.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [62.35 mm, 78.18 mm], [-22.25 mm, 97.49 mm], [-90.1 mm, 43.39 mm], [-90.1 mm, -43.39 mm], [-22.25 mm, -97.49 mm], [62.35 mm, -78.18 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[190 mm, 0 mm], [118.46 mm, 148.55 mm], [-42.28 mm, 185.24 mm], [-171.18 mm, 82.44 mm], [-171.18 mm, -82.44 mm], [-42.28 mm, -185.24 mm], [118.46 mm, -148.55 mm]]) }
+  sketch ring3 on xy(260 mm) { outline = polygon([[170 mm, 0 mm], [105.99 mm, 132.91 mm], [-37.83 mm, 165.74 mm], [-153.16 mm, 73.76 mm], [-153.16 mm, -73.76 mm], [-37.83 mm, -165.74 mm], [105.99 mm, -132.91 mm]]) }
+  sketch ring4 on xy(360 mm) { outline = polygon([[70 mm, 0 mm], [43.64 mm, 54.73 mm], [-15.58 mm, 68.24 mm], [-63.07 mm, 30.37 mm], [-63.07 mm, -30.37 mm], [-15.58 mm, -68.24 mm], [43.64 mm, -54.73 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

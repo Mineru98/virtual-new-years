@@ -1,0 +1,18 @@
+partdown 3
+part "Green shutter" {
+  material "Pine" (density: 520 kg/m3)
+  color "#3f6b57"
+  made by saw
+
+  // 활짝 열린 초록 덧문. 가로 살이 보인다.
+  sketch plan1 on xy(0 mm) { outline = rect(420 mm, 38 mm, center: [0 mm, -31 mm]) }
+  block2 = extrude(plan1, 1420 mm)
+  sketch plan3 on xy(80 mm) { outline = rect(340 mm, 32 mm, center: [0 mm, -56 mm]) }
+  block4 = extrude(plan3, 360 mm)
+  sketch plan5 on xy(520 mm) { outline = rect(340 mm, 32 mm, center: [0 mm, -56 mm]) }
+  block6 = extrude(plan5, 360 mm)
+  sketch plan7 on xy(960 mm) { outline = rect(340 mm, 32 mm, center: [0 mm, -56 mm]) }
+  block8 = extrude(plan7, 360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

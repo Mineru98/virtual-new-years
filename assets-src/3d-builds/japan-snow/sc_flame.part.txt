@@ -1,0 +1,15 @@
+partdown 3
+part "Flame" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffb84a"
+  made by mold
+
+  // 촛불.
+  sketch ring1 on xy(92 mm) { outline = polygon([[4 mm, 0 mm], [1.24 mm, 3.8 mm], [-3.24 mm, 2.35 mm], [-3.24 mm, -2.35 mm], [1.24 mm, -3.8 mm]]) }
+  sketch ring2 on xy(118 mm) { outline = polygon([[20 mm, 0 mm], [6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-16.18 mm, -11.76 mm], [6.18 mm, -19.02 mm]]) }
+  sketch ring3 on xy(160 mm) { outline = polygon([[3 mm, 0 mm], [0.93 mm, 2.85 mm], [-2.43 mm, 1.76 mm], [-2.43 mm, -1.76 mm], [0.93 mm, -2.85 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

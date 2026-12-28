@@ -1,0 +1,30 @@
+partdown 3
+part "Dark timbers" {
+  material "Pine" (density: 520 kg/m3)
+  color "#4d3a2d"
+  made by saw then "planing"
+
+  // 짙은 나무 기둥과 가로대.
+  sketch plan1 on xy(300 mm) { outline = rect(220 mm, 160 mm, center: [-3350 mm, -4080 mm]) }
+  block2 = extrude(plan1, 2450 mm)
+  sketch plan3 on xy(300 mm) { outline = rect(220 mm, 160 mm, center: [-1120 mm, -4080 mm]) }
+  block4 = extrude(plan3, 2450 mm)
+  sketch plan5 on xy(300 mm) { outline = rect(220 mm, 160 mm, center: [1120 mm, -4080 mm]) }
+  block6 = extrude(plan5, 2450 mm)
+  sketch plan7 on xy(300 mm) { outline = rect(220 mm, 160 mm, center: [3350 mm, -4080 mm]) }
+  block8 = extrude(plan7, 2450 mm)
+  sketch plan9 on xy(320 mm) { outline = rect(6700 mm, 120 mm, center: [0 mm, -4110 mm]) }
+  block10 = extrude(plan9, 100 mm)
+  sketch plan11 on xy(2120 mm) { outline = rect(6700 mm, 120 mm, center: [0 mm, -4110 mm]) }
+  block12 = extrude(plan11, 100 mm)
+  sketch plan13 on xy(2620 mm) { outline = rect(6700 mm, 120 mm, center: [0 mm, -4110 mm]) }
+  block14 = extrude(plan13, 180 mm)
+  sketch plan15 on xy(4320 mm) { outline = rect(5314.47 mm, 140 mm, center: [0 mm, -4150 mm]) }
+  block16 = extrude(plan15, 140 mm)
+  sketch plan17 on xy(5920 mm) { outline = rect(3244.21 mm, 140 mm, center: [0 mm, -4150 mm]) }
+  block18 = extrude(plan17, 140 mm)
+  sketch plan19 on xy(7200 mm) { outline = rect(1588 mm, 140 mm, center: [0 mm, -4150 mm]) }
+  block20 = extrude(plan19, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

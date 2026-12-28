@@ -1,0 +1,60 @@
+partdown 3
+part "Net" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#26303a"
+  made by "knotting"
+
+  // 그물: 가로세로 줄. 높이 0.80.
+  sketch plan1 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -5000 mm]) }
+  block2 = extrude(plan1, 710 mm)
+  sketch plan3 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -4583.33 mm]) }
+  block4 = extrude(plan3, 710 mm)
+  sketch plan5 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -4166.67 mm]) }
+  block6 = extrude(plan5, 710 mm)
+  sketch plan7 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -3750 mm]) }
+  block8 = extrude(plan7, 710 mm)
+  sketch plan9 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -3333.33 mm]) }
+  block10 = extrude(plan9, 710 mm)
+  sketch plan11 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -2916.67 mm]) }
+  block12 = extrude(plan11, 710 mm)
+  sketch plan13 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -2500 mm]) }
+  block14 = extrude(plan13, 710 mm)
+  sketch plan15 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -2083.33 mm]) }
+  block16 = extrude(plan15, 710 mm)
+  sketch plan17 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -1666.67 mm]) }
+  block18 = extrude(plan17, 710 mm)
+  sketch plan19 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -1250 mm]) }
+  block20 = extrude(plan19, 710 mm)
+  sketch plan21 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -833.33 mm]) }
+  block22 = extrude(plan21, 710 mm)
+  sketch plan23 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, -416.67 mm]) }
+  block24 = extrude(plan23, 710 mm)
+  sketch plan25 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 0 mm]) }
+  block26 = extrude(plan25, 710 mm)
+  sketch plan27 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 416.67 mm]) }
+  block28 = extrude(plan27, 710 mm)
+  sketch plan29 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 833.33 mm]) }
+  block30 = extrude(plan29, 710 mm)
+  sketch plan31 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 1250 mm]) }
+  block32 = extrude(plan31, 710 mm)
+  sketch plan33 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 1666.67 mm]) }
+  block34 = extrude(plan33, 710 mm)
+  sketch plan35 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 2083.33 mm]) }
+  block36 = extrude(plan35, 710 mm)
+  sketch plan37 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 2500 mm]) }
+  block38 = extrude(plan37, 710 mm)
+  sketch plan39 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 2916.67 mm]) }
+  block40 = extrude(plan39, 710 mm)
+  sketch plan41 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 3333.33 mm]) }
+  block42 = extrude(plan41, 710 mm)
+  sketch plan43 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 3750 mm]) }
+  block44 = extrude(plan43, 710 mm)
+  sketch plan45 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 4166.67 mm]) }
+  block46 = extrude(plan45, 710 mm)
+  sketch plan47 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 4583.33 mm]) }
+  block48 = extrude(plan47, 710 mm)
+  sketch plan49 on xy(50 mm) { outline = rect(12 mm, 20 mm, center: [0 mm, 5000 mm]) }
+  block50 = extrude(plan49, 710 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

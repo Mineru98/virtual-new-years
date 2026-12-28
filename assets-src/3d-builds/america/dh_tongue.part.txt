@@ -1,0 +1,13 @@
+partdown 3
+part "Tongue" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#ef7a86"
+  made by mold
+
+  // 말려 올라간 혀.
+  body = sculpt([
+    limb([[0 mm, -100.0 mm, -200.0 mm], [0 mm, -450.0 mm, -200.0 mm], [0 mm, -700.0 mm, -160.0 mm], [0 mm, -820.0 mm, -80.0 mm]], d: [200.0 mm, 170.0 mm, 120.0 mm, 60.0 mm])
+  ], blend: 20 mm, detail: 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

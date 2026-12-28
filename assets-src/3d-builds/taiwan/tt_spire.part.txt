@@ -1,0 +1,15 @@
+partdown 3
+part "Spire" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e6e2d6"
+  made by weld
+
+  // 첨탑.
+  sketch ring1 on xy(50100 mm) { outline = polygon([[620 mm, 0 mm], [438.41 mm, 438.41 mm], [0 mm, 620 mm], [-438.41 mm, 438.41 mm], [-620 mm, 0 mm], [-438.41 mm, -438.41 mm], [-0 mm, -620 mm], [438.41 mm, -438.41 mm]]) }
+  sketch ring2 on xy(52200 mm) { outline = polygon([[300 mm, 0 mm], [212.13 mm, 212.13 mm], [0 mm, 300 mm], [-212.13 mm, 212.13 mm], [-300 mm, 0 mm], [-212.13 mm, -212.13 mm], [-0 mm, -300 mm], [212.13 mm, -212.13 mm]]) }
+  sketch ring3 on xy(60000 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

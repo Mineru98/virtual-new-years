@@ -1,0 +1,21 @@
+partdown 3
+part "Lantern caps and tassel" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#f0bb45"
+  made by glue
+
+  // 금빛 테와 술.
+  sketch ring1 on xy(-68.4 mm) { outline = polygon([[72 mm, 0 mm], [36 mm, 62.35 mm], [-36 mm, 62.35 mm], [-72 mm, 0 mm], [-36 mm, -62.35 mm], [36 mm, -62.35 mm]]) }
+  sketch ring2 on xy(-32.4 mm) { outline = polygon([[61.2 mm, 0 mm], [30.6 mm, 53 mm], [-30.6 mm, 53 mm], [-61.2 mm, 0 mm], [-30.6 mm, -53 mm], [30.6 mm, -53 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(-342 mm) { outline = polygon([[61.2 mm, 0 mm], [30.6 mm, 53 mm], [-30.6 mm, 53 mm], [-61.2 mm, 0 mm], [-30.6 mm, -53 mm], [30.6 mm, -53 mm]]) }
+  sketch ring5 on xy(-306 mm) { outline = polygon([[72 mm, 0 mm], [36 mm, 62.35 mm], [-36 mm, 62.35 mm], [-72 mm, 0 mm], [-36 mm, -62.35 mm], [36 mm, -62.35 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(-532.8 mm) { outline = polygon([[32.4 mm, 0 mm], [0 mm, 32.4 mm], [-32.4 mm, 0 mm], [-0 mm, -32.4 mm]]) }
+  sketch ring8 on xy(-338.4 mm) { outline = polygon([[14.4 mm, 0 mm], [0 mm, 14.4 mm], [-14.4 mm, 0 mm], [-0 mm, -14.4 mm]]) }
+  band9 = loft([ring7, ring8])
+  sketch plan10 on xy(-43.2 mm) { outline = rect(12 mm, 12 mm, center: [0 mm, 0 mm]) }
+  block11 = extrude(plan10, 63.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

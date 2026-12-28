@@ -1,0 +1,14 @@
+partdown 3
+part "Basket" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by "weaving"
+
+  // 뒤쪽 바구니.
+  sketch plan1 on xy(480 mm) { outline = rect(840 mm, 360 mm, center: [0 mm, 640 mm]) }
+  block2 = extrude(plan1, 240 mm)
+  sketch hole3 on xy(730 mm) { outline = rect(780 mm, 300 mm, center: [0 mm, 640 mm]) }
+  gap4 = cut(hole3, depth: 210 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

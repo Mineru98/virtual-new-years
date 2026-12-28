@@ -1,0 +1,13 @@
+partdown 3
+part "Flower arch" {
+  material "Foam" (density: 60 kg/m3)
+  color "#5f8a55"
+  made by "weaving"
+
+  // 두 사람 위로 넘어가는 꽃 아치.
+  frame start1 = place(origin: [-980 mm, 1750 mm, 900 mm], z: [-0.0319836286, 0, 0.9994883929], x: [0.9994883929, -0, 0.0319836286])
+  sketch cross2 on start1 { outline = polygon([[85 mm, 0 mm], [26.27 mm, 80.84 mm], [-68.77 mm, 49.96 mm], [-68.77 mm, -49.96 mm], [26.27 mm, -80.84 mm]]) }
+  run3 = sweep(cross2, along: [[-980 mm, 1750 mm, 900 mm], [-1020 mm, 1750 mm, 2150 mm], [-970.08 mm, 1750 mm, 2452.84 mm], [-825.2 mm, 1750 mm, 2726.03 mm], [-599.54 mm, 1750 mm, 2942.84 mm], [-315.2 mm, 1750 mm, 3082.04 mm], [0 mm, 1750 mm, 3130 mm], [315.2 mm, 1750 mm, 3082.04 mm], [599.54 mm, 1750 mm, 2942.84 mm], [825.2 mm, 1750 mm, 2726.03 mm], [970.08 mm, 1750 mm, 2452.84 mm], [1020 mm, 1750 mm, 2150 mm], [980 mm, 1750 mm, 900 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

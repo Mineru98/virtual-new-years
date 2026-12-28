@@ -1,0 +1,21 @@
+partdown 3
+part "Slim hull" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f4efe2"
+  made by saw
+
+  // 가늘고 긴 배 몸통: 앞뒤 끝이 들린다.
+  sketch ring1 on xz(4000 mm) { outline = polygon([[-17.5 mm, 420 mm], [17.5 mm, 420 mm], [50 mm, 728 mm], [50 mm, 980 mm], [-50 mm, 980 mm], [-50 mm, 728 mm]]) }
+  sketch ring2 on xz(3200 mm) { outline = polygon([[-70 mm, 20 mm], [70 mm, 20 mm], [200 mm, 427 mm], [200 mm, 760 mm], [-200 mm, 760 mm], [-200 mm, 427 mm]]) }
+  sketch ring3 on xz(1600 mm) { outline = polygon([[-126 mm, -220 mm], [126 mm, -220 mm], [360 mm, 231 mm], [360 mm, 600 mm], [-360 mm, 600 mm], [-360 mm, 231 mm]]) }
+  sketch ring4 on xz(-600 mm) { outline = polygon([[-133 mm, -240 mm], [133 mm, -240 mm], [380 mm, 200 mm], [380 mm, 560 mm], [-380 mm, 560 mm], [-380 mm, 200 mm]]) }
+  sketch ring5 on xz(-2600 mm) { outline = polygon([[-91 mm, -100 mm], [91 mm, -100 mm], [260 mm, 296 mm], [260 mm, 620 mm], [-260 mm, 620 mm], [-260 mm, 296 mm]]) }
+  sketch ring6 on xz(-3900 mm) { outline = polygon([[-17.5 mm, 340 mm], [17.5 mm, 340 mm], [50 mm, 615 mm], [50 mm, 840 mm], [-50 mm, 840 mm], [-50 mm, 615 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

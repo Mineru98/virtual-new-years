@@ -1,0 +1,22 @@
+partdown 3
+part "Arch chords" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#6c7a80"
+  made by weld
+
+  // 아치의 위 줄기와 아래 줄기. 두 면이 나란히 선다.
+  frame start1 = place(origin: [-28000 mm, -3100 mm, -400 mm], z: [0.6599629972, 0, 0.7512981048], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-300 mm, -350 mm], [300 mm, -350 mm], [300 mm, 350 mm], [-300 mm, 350 mm]]) }
+  run3 = sweep(cross2, along: [[-28000 mm, -3100 mm, -400 mm], [-24500 mm, -3100 mm, 3584.38 mm], [-21000 mm, -3100 mm, 7037.5 mm], [-17500 mm, -3100 mm, 9959.38 mm], [-14000 mm, -3100 mm, 12350 mm], [-10500 mm, -3100 mm, 14209.38 mm], [-7000 mm, -3100 mm, 15537.5 mm], [-3500 mm, -3100 mm, 16334.38 mm], [0 mm, -3100 mm, 16600 mm], [3500 mm, -3100 mm, 16334.38 mm], [7000 mm, -3100 mm, 15537.5 mm], [10500 mm, -3100 mm, 14209.38 mm], [14000 mm, -3100 mm, 12350 mm], [17500 mm, -3100 mm, 9959.38 mm], [21000 mm, -3100 mm, 7037.5 mm], [24500 mm, -3100 mm, 3584.38 mm], [28000 mm, -3100 mm, -400 mm]], bend: 0)
+  frame start4 = place(origin: [-28000 mm, -3100 mm, 4600 mm], z: [0.6807866838, 0, 0.7324817344], x: [0, 1, 0])
+  sketch cross5 on start4 { outline = polygon([[-280 mm, -300 mm], [280 mm, -300 mm], [280 mm, 300 mm], [-280 mm, 300 mm]]) }
+  run6 = sweep(cross5, along: [[-28000 mm, -3100 mm, 4600 mm], [-24500 mm, -3100 mm, 8365.77 mm], [-21000 mm, -3100 mm, 11583.15 mm], [-17500 mm, -3100 mm, 14260.57 mm], [-14000 mm, -3100 mm, 16407.82 mm], [-10500 mm, -3100 mm, 18036.7 mm], [-7000 mm, -3100 mm, 19162.1 mm], [-3500 mm, -3100 mm, 19804.55 mm], [0 mm, -3100 mm, 20000 mm], [3500 mm, -3100 mm, 19804.55 mm], [7000 mm, -3100 mm, 19162.1 mm], [10500 mm, -3100 mm, 18036.7 mm], [14000 mm, -3100 mm, 16407.82 mm], [17500 mm, -3100 mm, 14260.57 mm], [21000 mm, -3100 mm, 11583.15 mm], [24500 mm, -3100 mm, 8365.77 mm], [28000 mm, -3100 mm, 4600 mm]], bend: 0)
+  frame start7 = place(origin: [-28000 mm, 3100 mm, -400 mm], z: [0.6599629972, 0, 0.7512981048], x: [0, 1, 0])
+  sketch cross8 on start7 { outline = polygon([[-300 mm, -350 mm], [300 mm, -350 mm], [300 mm, 350 mm], [-300 mm, 350 mm]]) }
+  run9 = sweep(cross8, along: [[-28000 mm, 3100 mm, -400 mm], [-24500 mm, 3100 mm, 3584.38 mm], [-21000 mm, 3100 mm, 7037.5 mm], [-17500 mm, 3100 mm, 9959.38 mm], [-14000 mm, 3100 mm, 12350 mm], [-10500 mm, 3100 mm, 14209.38 mm], [-7000 mm, 3100 mm, 15537.5 mm], [-3500 mm, 3100 mm, 16334.38 mm], [0 mm, 3100 mm, 16600 mm], [3500 mm, 3100 mm, 16334.38 mm], [7000 mm, 3100 mm, 15537.5 mm], [10500 mm, 3100 mm, 14209.38 mm], [14000 mm, 3100 mm, 12350 mm], [17500 mm, 3100 mm, 9959.38 mm], [21000 mm, 3100 mm, 7037.5 mm], [24500 mm, 3100 mm, 3584.38 mm], [28000 mm, 3100 mm, -400 mm]], bend: 0)
+  frame start10 = place(origin: [-28000 mm, 3100 mm, 4600 mm], z: [0.6807866838, 0, 0.7324817344], x: [0, 1, 0])
+  sketch cross11 on start10 { outline = polygon([[-280 mm, -300 mm], [280 mm, -300 mm], [280 mm, 300 mm], [-280 mm, 300 mm]]) }
+  run12 = sweep(cross11, along: [[-28000 mm, 3100 mm, 4600 mm], [-24500 mm, 3100 mm, 8365.77 mm], [-21000 mm, 3100 mm, 11583.15 mm], [-17500 mm, 3100 mm, 14260.57 mm], [-14000 mm, 3100 mm, 16407.82 mm], [-10500 mm, 3100 mm, 18036.7 mm], [-7000 mm, 3100 mm, 19162.1 mm], [-3500 mm, 3100 mm, 19804.55 mm], [0 mm, 3100 mm, 20000 mm], [3500 mm, 3100 mm, 19804.55 mm], [7000 mm, 3100 mm, 19162.1 mm], [10500 mm, 3100 mm, 18036.7 mm], [14000 mm, 3100 mm, 16407.82 mm], [17500 mm, 3100 mm, 14260.57 mm], [21000 mm, 3100 mm, 11583.15 mm], [24500 mm, 3100 mm, 8365.77 mm], [28000 mm, 3100 mm, 4600 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

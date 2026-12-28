@@ -1,0 +1,12 @@
+partdown 3
+part "Giant petal" {
+  material "Foam" (density: 60 kg/m3)
+  color "#ee7fa2"
+  made by "papering"
+
+  // 앞머리의 커다란 꽃 한 송이 꽃잎.
+  sketch plan1 on xz(0 mm) { outline = polygon([[100 mm, 120 mm], [0 mm, 100 mm], [-100 mm, 120 mm], [-300 mm, 550 mm], [-260 mm, 860 mm], [0 mm, 980 mm], [260 mm, 860 mm], [300 mm, 550 mm]]) }
+  block2 = extrude(plan1, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

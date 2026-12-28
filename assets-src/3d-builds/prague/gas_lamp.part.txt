@@ -1,0 +1,27 @@
+partdown 3
+part "Gas lamp post" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2c3032"
+  made by cast
+
+  // 난간 위 가스등: 기둥, 가로대, 등 지붕.
+  sketch ring1 on xy(0 mm) { outline = polygon([[110 mm, 0 mm], [55 mm, 95.26 mm], [-55 mm, 95.26 mm], [-110 mm, 0 mm], [-55 mm, -95.26 mm], [55 mm, -95.26 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[90 mm, 0 mm], [45 mm, 77.94 mm], [-45 mm, 77.94 mm], [-90 mm, 0 mm], [-45 mm, -77.94 mm], [45 mm, -77.94 mm]]) }
+  sketch ring3 on xy(240 mm) { outline = polygon([[45 mm, 0 mm], [22.5 mm, 38.97 mm], [-22.5 mm, 38.97 mm], [-45 mm, 0 mm], [-22.5 mm, -38.97 mm], [22.5 mm, -38.97 mm]]) }
+  sketch ring4 on xy(1750 mm) { outline = polygon([[35 mm, 0 mm], [17.5 mm, 30.31 mm], [-17.5 mm, 30.31 mm], [-35 mm, 0 mm], [-17.5 mm, -30.31 mm], [17.5 mm, -30.31 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch plan8 on xy(1550 mm) { outline = rect(400 mm, 36 mm, center: [0 mm, 0 mm]) }
+  block9 = extrude(plan8, 35 mm)
+  sketch ring10 on xy(1740 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  sketch ring11 on xy(1820 mm) { outline = polygon([[115 mm, 0 mm], [57.5 mm, 99.59 mm], [-57.5 mm, 99.59 mm], [-115 mm, 0 mm], [-57.5 mm, -99.59 mm], [57.5 mm, -99.59 mm]]) }
+  band12 = loft([ring10, ring11])
+  sketch ring13 on xy(2200 mm) { outline = polygon([[235 mm, 0 mm], [117.5 mm, 203.52 mm], [-117.5 mm, 203.52 mm], [-235 mm, 0 mm], [-117.5 mm, -203.52 mm], [117.5 mm, -203.52 mm]]) }
+  sketch ring14 on xy(2360 mm) { outline = polygon([[70 mm, 0 mm], [35 mm, 60.62 mm], [-35 mm, 60.62 mm], [-70 mm, 0 mm], [-35 mm, -60.62 mm], [35 mm, -60.62 mm]]) }
+  sketch ring15 on xy(2460 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  band16 = loft([ring13, ring14])
+  band17 = loft([ring14, ring15])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

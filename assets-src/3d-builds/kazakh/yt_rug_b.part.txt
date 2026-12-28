@@ -1,0 +1,15 @@
+partdown 3
+part "Blue carpet ring" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#2f6f8f"
+  made by "weaving"
+
+  // Blue carpet ring
+  sketch plan1 on xy(0 mm) { whole = polygon([[1550 mm, 0 mm], [1474.14 mm, 478.98 mm], [1253.98 mm, 911.07 mm], [911.07 mm, 1253.98 mm], [478.98 mm, 1474.14 mm], [0 mm, 1550 mm], [-478.98 mm, 1474.14 mm], [-911.07 mm, 1253.98 mm], [-1253.98 mm, 911.07 mm], [-1474.14 mm, 478.98 mm], [-1550 mm, 0 mm], [-1474.14 mm, -478.98 mm], [-1253.98 mm, -911.07 mm], [-911.07 mm, -1253.98 mm], [-478.98 mm, -1474.14 mm], [-0 mm, -1550 mm], [478.98 mm, -1474.14 mm], [911.07 mm, -1253.98 mm], [1253.98 mm, -911.07 mm], [1474.14 mm, -478.98 mm]])
+    gaps = polygon([[1360 mm, 0 mm], [1293.44 mm, 420.26 mm], [1100.26 mm, 799.39 mm], [799.39 mm, 1100.26 mm], [420.26 mm, 1293.44 mm], [0 mm, 1360 mm], [-420.26 mm, 1293.44 mm], [-799.39 mm, 1100.26 mm], [-1100.26 mm, 799.39 mm], [-1293.44 mm, 420.26 mm], [-1360 mm, 0 mm], [-1293.44 mm, -420.26 mm], [-1100.26 mm, -799.39 mm], [-799.39 mm, -1100.26 mm], [-420.26 mm, -1293.44 mm], [-0 mm, -1360 mm], [420.26 mm, -1293.44 mm], [799.39 mm, -1100.26 mm], [1100.26 mm, -799.39 mm], [1293.44 mm, -420.26 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 55 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

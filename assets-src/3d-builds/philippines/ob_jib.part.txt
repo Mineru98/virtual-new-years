@@ -1,0 +1,12 @@
+partdown 3
+part "Sail" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f7f2e6"
+  made by sew
+
+  // 세모 돛. 바람에 부푼 모양은 Blender에서 만든다.
+  sketch plan1 on yz(-8 mm) { outline = polygon([[-680 mm, 5550 mm], [-3550 mm, 1220 mm], [-2400 mm, 1350 mm], [-720 mm, 1300 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

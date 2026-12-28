@@ -1,0 +1,14 @@
+partdown 3
+part "Hotel body" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f3ede1"
+  made by "plastering"
+
+  // 흰 회벽의 벨 에포크 호텔: 긴 본채와 오른쪽의 튀어나온 채.
+  sketch plan1 on xy(-400 mm) { outline = rect(19800 mm, 6600 mm, center: [-300 mm, 300 mm]) }
+  block2 = extrude(plan1, 11800 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(4700 mm, 7300 mm, center: [7550 mm, 50 mm]) }
+  block4 = extrude(plan3, 11800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

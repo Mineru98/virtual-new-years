@@ -1,0 +1,12 @@
+partdown 3
+part "Riders platform" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f3ede1"
+  made by saw
+
+  // 두 사람이 서서 꽃을 던지는 자리: 바닥 0.95.
+  sketch plan1 on xy(860 mm) { outline = rect(1700 mm, 3000 mm, center: [0 mm, 800 mm]) }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

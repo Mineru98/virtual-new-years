@@ -1,0 +1,14 @@
+partdown 3
+part "Cart stripes" {
+  material "PLA"
+  color "#e4702f"
+  made by cut
+
+  // 카트 옆의 주황 띠.
+  sketch plan1 on xy(600 mm) { outline = rect(10 mm, 700 mm, center: [-190 mm, 0 mm]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xy(600 mm) { outline = rect(10 mm, 700 mm, center: [190 mm, 0 mm]) }
+  block4 = extrude(plan3, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

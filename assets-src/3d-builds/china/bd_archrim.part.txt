@@ -1,0 +1,30 @@
+partdown 3
+part "Arch surrounds" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#ddd1ba"
+  made by carve
+
+  // 아치 테와 쐐기돌.
+  sketch plan1 on xz(3760 mm) { outline = polygon([[-4655 mm, 550 mm], [-4655 mm, 2100 mm], [-4754.81 mm, 2472.5 mm], [-5027.5 mm, 2745.19 mm], [-5400 mm, 2845 mm], [-5772.5 mm, 2745.19 mm], [-6045.19 mm, 2472.5 mm], [-6145 mm, 2100 mm], [-6145 mm, 550 mm], [-5975 mm, 550 mm], [-5975 mm, 2100 mm], [-5897.96 mm, 2387.5 mm], [-5687.5 mm, 2597.96 mm], [-5400 mm, 2675 mm], [-5112.5 mm, 2597.96 mm], [-4902.04 mm, 2387.5 mm], [-4825 mm, 2100 mm], [-4825 mm, 550 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+  sketch plan3 on xz(3760 mm) { outline = polygon([[-5520 mm, 2625 mm], [-5280 mm, 2625 mm], [-5230 mm, 3035 mm], [-5570 mm, 3035 mm]]) }
+  block4 = extrude(plan3, 170 mm)
+  sketch plan5 on xz(3760 mm) { outline = polygon([[-2855 mm, 550 mm], [-2855 mm, 2100 mm], [-2954.81 mm, 2472.5 mm], [-3227.5 mm, 2745.19 mm], [-3600 mm, 2845 mm], [-3972.5 mm, 2745.19 mm], [-4245.19 mm, 2472.5 mm], [-4345 mm, 2100 mm], [-4345 mm, 550 mm], [-4175 mm, 550 mm], [-4175 mm, 2100 mm], [-4097.96 mm, 2387.5 mm], [-3887.5 mm, 2597.96 mm], [-3600 mm, 2675 mm], [-3312.5 mm, 2597.96 mm], [-3102.04 mm, 2387.5 mm], [-3025 mm, 2100 mm], [-3025 mm, 550 mm]]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xz(3760 mm) { outline = polygon([[-3720 mm, 2625 mm], [-3480 mm, 2625 mm], [-3430 mm, 3035 mm], [-3770 mm, 3035 mm]]) }
+  block8 = extrude(plan7, 170 mm)
+  sketch plan9 on xz(3760 mm) { outline = polygon([[4345 mm, 550 mm], [4345 mm, 2100 mm], [4245.19 mm, 2472.5 mm], [3972.5 mm, 2745.19 mm], [3600 mm, 2845 mm], [3227.5 mm, 2745.19 mm], [2954.81 mm, 2472.5 mm], [2855 mm, 2100 mm], [2855 mm, 550 mm], [3025 mm, 550 mm], [3025 mm, 2100 mm], [3102.04 mm, 2387.5 mm], [3312.5 mm, 2597.96 mm], [3600 mm, 2675 mm], [3887.5 mm, 2597.96 mm], [4097.96 mm, 2387.5 mm], [4175 mm, 2100 mm], [4175 mm, 550 mm]]) }
+  block10 = extrude(plan9, 100 mm)
+  sketch plan11 on xz(3760 mm) { outline = polygon([[3480 mm, 2625 mm], [3720 mm, 2625 mm], [3770 mm, 3035 mm], [3430 mm, 3035 mm]]) }
+  block12 = extrude(plan11, 170 mm)
+  sketch plan13 on xz(3760 mm) { outline = polygon([[6145 mm, 550 mm], [6145 mm, 2100 mm], [6045.19 mm, 2472.5 mm], [5772.5 mm, 2745.19 mm], [5400 mm, 2845 mm], [5027.5 mm, 2745.19 mm], [4754.81 mm, 2472.5 mm], [4655 mm, 2100 mm], [4655 mm, 550 mm], [4825 mm, 550 mm], [4825 mm, 2100 mm], [4902.04 mm, 2387.5 mm], [5112.5 mm, 2597.96 mm], [5400 mm, 2675 mm], [5687.5 mm, 2597.96 mm], [5897.96 mm, 2387.5 mm], [5975 mm, 2100 mm], [5975 mm, 550 mm]]) }
+  block14 = extrude(plan13, 100 mm)
+  sketch plan15 on xz(3760 mm) { outline = polygon([[5280 mm, 2625 mm], [5520 mm, 2625 mm], [5570 mm, 3035 mm], [5230 mm, 3035 mm]]) }
+  block16 = extrude(plan15, 170 mm)
+  sketch plan17 on xz(4110 mm) { outline = polygon([[920 mm, 50 mm], [920 mm, 2100 mm], [796.74 mm, 2560 mm], [460 mm, 2896.74 mm], [0 mm, 3020 mm], [-460 mm, 2896.74 mm], [-796.74 mm, 2560 mm], [-920 mm, 2100 mm], [-920 mm, 50 mm], [-750 mm, 50 mm], [-750 mm, 2100 mm], [-649.52 mm, 2475 mm], [-375 mm, 2749.52 mm], [0 mm, 2850 mm], [375 mm, 2749.52 mm], [649.52 mm, 2475 mm], [750 mm, 2100 mm], [750 mm, 50 mm]]) }
+  block18 = extrude(plan17, 100 mm)
+  sketch plan19 on xz(4110 mm) { outline = polygon([[-120 mm, 2800 mm], [120 mm, 2800 mm], [170 mm, 3210 mm], [-170 mm, 3210 mm]]) }
+  block20 = extrude(plan19, 170 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Balustrade" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#f6f1e6"
+  made by cast
+
+  // 기둥 사이의 흰 난간.
+  sketch plan1 on xy(1070 mm) { outline = rect(1220 mm, 140 mm, center: [-2840 mm, -2720 mm]) }
+  block2 = extrude(plan1, 100 mm)
+  sketch plan3 on xy(470 mm) { outline = rect(1220 mm, 100 mm, center: [-2840 mm, -2720 mm]) }
+  block4 = extrude(plan3, 80 mm)
+  sketch plan5 on xy(1070 mm) { outline = rect(1130 mm, 140 mm, center: [-1465 mm, -2720 mm]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xy(470 mm) { outline = rect(1130 mm, 100 mm, center: [-1465 mm, -2720 mm]) }
+  block8 = extrude(plan7, 80 mm)
+  sketch plan9 on xy(1070 mm) { outline = rect(1130 mm, 140 mm, center: [1465 mm, -2720 mm]) }
+  block10 = extrude(plan9, 100 mm)
+  sketch plan11 on xy(470 mm) { outline = rect(1130 mm, 100 mm, center: [1465 mm, -2720 mm]) }
+  block12 = extrude(plan11, 80 mm)
+  sketch plan13 on xy(1070 mm) { outline = rect(1220 mm, 140 mm, center: [2840 mm, -2720 mm]) }
+  block14 = extrude(plan13, 100 mm)
+  sketch plan15 on xy(470 mm) { outline = rect(1220 mm, 100 mm, center: [2840 mm, -2720 mm]) }
+  block16 = extrude(plan15, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

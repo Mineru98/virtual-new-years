@@ -1,0 +1,21 @@
+partdown 3
+part "Platform lamps" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2f4f50"
+  made by cast
+
+  // 승강장 등 기둥.
+  sketch ring1 on xy(550 mm) { outline = polygon([[-5100 mm, 500 mm], [-5129.29 mm, 570.71 mm], [-5200 mm, 600 mm], [-5270.71 mm, 570.71 mm], [-5300 mm, 500 mm], [-5270.71 mm, 429.29 mm], [-5200 mm, 400 mm], [-5129.29 mm, 429.29 mm]]) }
+  sketch ring2 on xy(730 mm) { outline = polygon([[-5120 mm, 500 mm], [-5143.43 mm, 556.57 mm], [-5200 mm, 580 mm], [-5256.57 mm, 556.57 mm], [-5280 mm, 500 mm], [-5256.57 mm, 443.43 mm], [-5200 mm, 420 mm], [-5143.43 mm, 443.43 mm]]) }
+  sketch ring3 on xy(850 mm) { outline = polygon([[-5160 mm, 500 mm], [-5171.72 mm, 528.28 mm], [-5200 mm, 540 mm], [-5228.28 mm, 528.28 mm], [-5240 mm, 500 mm], [-5228.28 mm, 471.72 mm], [-5200 mm, 460 mm], [-5171.72 mm, 471.72 mm]]) }
+  sketch ring4 on xy(2800 mm) { outline = polygon([[-5165 mm, 500 mm], [-5175.25 mm, 524.75 mm], [-5200 mm, 535 mm], [-5224.75 mm, 524.75 mm], [-5235 mm, 500 mm], [-5224.75 mm, 475.25 mm], [-5200 mm, 465 mm], [-5175.25 mm, 475.25 mm]]) }
+  sketch ring5 on xy(2850 mm) { outline = polygon([[-5150 mm, 500 mm], [-5164.64 mm, 535.36 mm], [-5200 mm, 550 mm], [-5235.36 mm, 535.36 mm], [-5250 mm, 500 mm], [-5235.36 mm, 464.64 mm], [-5200 mm, 450 mm], [-5164.64 mm, 464.64 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch plan10 on xy(2790 mm) { outline = rect(600 mm, 30 mm, center: [-5200 mm, 500 mm]) }
+  block11 = extrude(plan10, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

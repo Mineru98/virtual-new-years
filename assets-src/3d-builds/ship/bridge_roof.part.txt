@@ -1,0 +1,12 @@
+partdown 3
+part "Bridge roof" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#efe6d2"
+  made by cut then weld then coat
+
+  // 조타실 지붕과 챙.
+  sketch plan1 on xy(6700 mm) { outline = polygon([[3050 mm, 5705 mm], [2947.49 mm, 5952.49 mm], [2700 mm, 6055 mm], [-2700 mm, 6055 mm], [-2947.49 mm, 5952.49 mm], [-3050 mm, 5705 mm], [-3050 mm, -145 mm], [-2947.49 mm, -392.49 mm], [-2700 mm, -495 mm], [2700 mm, -495 mm], [2947.49 mm, -392.49 mm], [3050 mm, -145 mm]]) }
+  block2 = extrude(plan1, 130 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

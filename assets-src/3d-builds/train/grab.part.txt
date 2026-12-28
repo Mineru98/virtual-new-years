@@ -1,0 +1,51 @@
+partdown 3
+part "Grab rail" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by turn then "polishing"
+
+  // 통로 위의 놋쇠 봉과 짐 선반 봉.
+  frame start1 = place(origin: [-620 mm, -3950 mm, 2580 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[16 mm, 0 mm], [8 mm, 13.86 mm], [-8 mm, 13.86 mm], [-16 mm, 0 mm], [-8 mm, -13.86 mm], [8 mm, -13.86 mm]]) }
+  run3 = extrude(cross2, 7900 mm)
+  sketch plan4 on xy(2580 mm) { outline = rect(20 mm, 20 mm, center: [-620 mm, -3400 mm]) }
+  block5 = extrude(plan4, 410 mm)
+  sketch plan6 on xy(2580 mm) { outline = rect(20 mm, 20 mm, center: [-620 mm, -1130 mm]) }
+  block7 = extrude(plan6, 410 mm)
+  sketch plan8 on xy(2580 mm) { outline = rect(20 mm, 20 mm, center: [-620 mm, 1130 mm]) }
+  block9 = extrude(plan8, 410 mm)
+  sketch plan10 on xy(2580 mm) { outline = rect(20 mm, 20 mm, center: [-620 mm, 3400 mm]) }
+  block11 = extrude(plan10, 410 mm)
+  frame start12 = place(origin: [-1020 mm, -3800 mm, 2600 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross13 on start12 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run14 = extrude(cross13, 3050 mm)
+  frame start15 = place(origin: [-1140 mm, -3800 mm, 2585 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross16 on start15 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run17 = extrude(cross16, 3050 mm)
+  frame start18 = place(origin: [-1260 mm, -3800 mm, 2575 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross19 on start18 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run20 = extrude(cross19, 3050 mm)
+  sketch plan21 on xz(3690 mm) { outline = polygon([[-1340 mm, 2500 mm], [-1340 mm, 2580 mm], [-1000 mm, 2625 mm], [-1000 mm, 2605 mm]]) }
+  block22 = extrude(plan21, 20 mm)
+  sketch plan23 on xz(2265 mm) { outline = polygon([[-1340 mm, 2500 mm], [-1340 mm, 2580 mm], [-1000 mm, 2625 mm], [-1000 mm, 2605 mm]]) }
+  block24 = extrude(plan23, 20 mm)
+  sketch plan25 on xz(840 mm) { outline = polygon([[-1340 mm, 2500 mm], [-1340 mm, 2580 mm], [-1000 mm, 2625 mm], [-1000 mm, 2605 mm]]) }
+  block26 = extrude(plan25, 20 mm)
+  frame start27 = place(origin: [-1020 mm, 750 mm, 2600 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross28 on start27 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run29 = extrude(cross28, 3050 mm)
+  frame start30 = place(origin: [-1140 mm, 750 mm, 2585 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross31 on start30 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run32 = extrude(cross31, 3050 mm)
+  frame start33 = place(origin: [-1260 mm, 750 mm, 2575 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross34 on start33 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run35 = extrude(cross34, 3050 mm)
+  sketch plan36 on xz(-860 mm) { outline = polygon([[-1340 mm, 2500 mm], [-1340 mm, 2580 mm], [-1000 mm, 2625 mm], [-1000 mm, 2605 mm]]) }
+  block37 = extrude(plan36, 20 mm)
+  sketch plan38 on xz(-2285 mm) { outline = polygon([[-1340 mm, 2500 mm], [-1340 mm, 2580 mm], [-1000 mm, 2625 mm], [-1000 mm, 2605 mm]]) }
+  block39 = extrude(plan38, 20 mm)
+  sketch plan40 on xz(-3710 mm) { outline = polygon([[-1340 mm, 2500 mm], [-1340 mm, 2580 mm], [-1000 mm, 2625 mm], [-1000 mm, 2605 mm]]) }
+  block41 = extrude(plan40, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

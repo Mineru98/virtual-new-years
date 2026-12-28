@@ -1,0 +1,13 @@
+partdown 3
+part "Bread plate" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#2f6f8f"
+  made by mold
+
+  // Bread plate
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [80.9 mm, 58.78 mm], [30.9 mm, 95.11 mm], [-30.9 mm, 95.11 mm], [-80.9 mm, 58.78 mm], [-100 mm, 0 mm], [-80.9 mm, -58.78 mm], [-30.9 mm, -95.11 mm], [30.9 mm, -95.11 mm], [80.9 mm, -58.78 mm]]) }
+  sketch ring2 on xy(22 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

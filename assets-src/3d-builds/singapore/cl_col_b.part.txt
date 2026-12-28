@@ -1,0 +1,15 @@
+partdown 3
+part "Column drum base" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#c9c0b0"
+  made by carve
+
+  // Column drum base
+  sketch ring1 on xy(580 mm) { outline = polygon([[270 mm, 0 mm], [218.43 mm, 158.7 mm], [83.43 mm, 256.79 mm], [-83.43 mm, 256.79 mm], [-218.43 mm, 158.7 mm], [-270 mm, 0 mm], [-218.43 mm, -158.7 mm], [-83.43 mm, -256.79 mm], [83.43 mm, -256.79 mm], [218.43 mm, -158.7 mm]]) }
+  sketch ring2 on xy(700 mm) { outline = polygon([[290 mm, 0 mm], [234.61 mm, 170.46 mm], [89.61 mm, 275.81 mm], [-89.61 mm, 275.81 mm], [-234.61 mm, 170.46 mm], [-290 mm, 0 mm], [-234.61 mm, -170.46 mm], [-89.61 mm, -275.81 mm], [89.61 mm, -275.81 mm], [234.61 mm, -170.46 mm]]) }
+  sketch ring3 on xy(880 mm) { outline = polygon([[200 mm, 0 mm], [161.8 mm, 117.56 mm], [61.8 mm, 190.21 mm], [-61.8 mm, 190.21 mm], [-161.8 mm, 117.56 mm], [-200 mm, 0 mm], [-161.8 mm, -117.56 mm], [-61.8 mm, -190.21 mm], [61.8 mm, -190.21 mm], [161.8 mm, -117.56 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

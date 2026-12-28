@@ -1,0 +1,20 @@
+partdown 3
+part "Table cloth stripe" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c23a2c"
+  made by cut then sew
+
+  // 흰 천의 붉은 세로 줄.
+  sketch plan1 on xy(100 mm) { outline = rect(300 mm, 10 mm, center: [-1200 mm, -1240 mm]) }
+  block2 = extrude(plan1, 520 mm)
+  sketch plan3 on xy(100 mm) { outline = rect(300 mm, 10 mm, center: [-600 mm, -1240 mm]) }
+  block4 = extrude(plan3, 520 mm)
+  sketch plan5 on xy(100 mm) { outline = rect(300 mm, 10 mm, center: [0 mm, -1240 mm]) }
+  block6 = extrude(plan5, 520 mm)
+  sketch plan7 on xy(100 mm) { outline = rect(300 mm, 10 mm, center: [600 mm, -1240 mm]) }
+  block8 = extrude(plan7, 520 mm)
+  sketch plan9 on xy(100 mm) { outline = rect(300 mm, 10 mm, center: [1200 mm, -1240 mm]) }
+  block10 = extrude(plan9, 520 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

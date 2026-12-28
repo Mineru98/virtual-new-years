@@ -1,0 +1,18 @@
+partdown 3
+part "Eye ring" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Eye ring
+  sketch ring1 on xy(-30 mm) { outline = polygon([[120 mm, 0 mm], [103.92 mm, 60 mm], [60 mm, 103.92 mm], [0 mm, 120 mm], [-60 mm, 103.92 mm], [-103.92 mm, 60 mm], [-120 mm, 0 mm], [-103.92 mm, -60 mm], [-60 mm, -103.92 mm], [-0 mm, -120 mm], [60 mm, -103.92 mm], [103.92 mm, -60 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[150 mm, 0 mm], [129.9 mm, 75 mm], [75 mm, 129.9 mm], [0 mm, 150 mm], [-75 mm, 129.9 mm], [-129.9 mm, 75 mm], [-150 mm, 0 mm], [-129.9 mm, -75 mm], [-75 mm, -129.9 mm], [-0 mm, -150 mm], [75 mm, -129.9 mm], [129.9 mm, -75 mm]]) }
+  sketch ring3 on xy(30 mm) { outline = polygon([[150 mm, 0 mm], [129.9 mm, 75 mm], [75 mm, 129.9 mm], [0 mm, 150 mm], [-75 mm, 129.9 mm], [-129.9 mm, 75 mm], [-150 mm, 0 mm], [-129.9 mm, -75 mm], [-75 mm, -129.9 mm], [-0 mm, -150 mm], [75 mm, -129.9 mm], [129.9 mm, -75 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [86.6 mm, 50 mm], [50 mm, 86.6 mm], [0 mm, 100 mm], [-50 mm, 86.6 mm], [-86.6 mm, 50 mm], [-100 mm, 0 mm], [-86.6 mm, -50 mm], [-50 mm, -86.6 mm], [-0 mm, -100 mm], [50 mm, -86.6 mm], [86.6 mm, -50 mm]]) }
+  sketch ring7 on xy(32 mm) { outline = polygon([[118 mm, 0 mm], [102.19 mm, 59 mm], [59 mm, 102.19 mm], [0 mm, 118 mm], [-59 mm, 102.19 mm], [-102.19 mm, 59 mm], [-118 mm, 0 mm], [-102.19 mm, -59 mm], [-59 mm, -102.19 mm], [-0 mm, -118 mm], [59 mm, -102.19 mm], [102.19 mm, -59 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

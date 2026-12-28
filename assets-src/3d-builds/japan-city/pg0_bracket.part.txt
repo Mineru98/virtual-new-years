@@ -1,0 +1,16 @@
+partdown 3
+part "Stepped brackets" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a9452f"
+  made by saw then "planing"
+
+  // 처마를 받치는 층층의 공포.
+  sketch plan1 on yz(-2110 mm) { outline = polygon([[-2020 mm, 2750.9 mm], [-2340 mm, 2750.9 mm], [-2891 mm, 2930.9 mm], [-2891 mm, 3070.9 mm], [-2020 mm, 3070.9 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on yz(-857.6 mm) { outline = polygon([[-2020 mm, 2750.9 mm], [-2340 mm, 2750.9 mm], [-2891 mm, 2930.9 mm], [-2891 mm, 3070.9 mm], [-2020 mm, 3070.9 mm]]) }
+  block4 = extrude(plan3, 180 mm)
+  sketch plan5 on yz(677.6 mm) { outline = polygon([[-2020 mm, 2750.9 mm], [-2340 mm, 2750.9 mm], [-2891 mm, 2930.9 mm], [-2891 mm, 3070.9 mm], [-2020 mm, 3070.9 mm]]) }
+  block6 = extrude(plan5, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

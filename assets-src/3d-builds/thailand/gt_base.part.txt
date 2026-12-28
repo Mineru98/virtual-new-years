@@ -1,0 +1,26 @@
+partdown 3
+part "White base" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#efe9dc"
+  made by cast
+
+  // 흰 기단 두 단과 앞 계단.
+  sketch plan1 on xy(-400 mm) { outline = rect(9200 mm, 8600 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 850 mm)
+  edge3 = chamfer(edges(block2.top), 50 mm)
+  sketch plan4 on xy(400 mm) { outline = rect(8400 mm, 7900 mm, center: [0 mm, 50 mm]) }
+  block5 = extrude(plan4, 500 mm)
+  edge6 = chamfer(edges(block5.top), 50 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(2600 mm, 1650 mm, center: [0 mm, -4625 mm]) }
+  block8 = extrude(plan7, 580 mm)
+  sketch plan9 on xy(0 mm) { outline = rect(2600 mm, 1380 mm, center: [0 mm, -4490 mm]) }
+  block10 = extrude(plan9, 360 mm)
+  sketch plan11 on xy(0 mm) { outline = rect(2600 mm, 1110 mm, center: [0 mm, -4355 mm]) }
+  block12 = extrude(plan11, 540 mm)
+  sketch plan13 on xy(0 mm) { outline = rect(2600 mm, 840 mm, center: [0 mm, -4220 mm]) }
+  block14 = extrude(plan13, 720 mm)
+  sketch plan15 on xy(0 mm) { outline = rect(2600 mm, 570 mm, center: [0 mm, -4085 mm]) }
+  block16 = extrude(plan15, 900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

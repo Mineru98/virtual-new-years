@@ -1,0 +1,58 @@
+{
+ "red_bridge": {
+  "name": "red-bridge",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "dragon_head": {
+  "name": "dragon-head",
+  "offset": [
+   0,
+   40,
+   0
+  ]
+ },
+ "dragon_body": {
+  "name": "dragon-body",
+  "offset": [
+   3,
+   40,
+   0
+  ]
+ },
+ "hill_tram": {
+  "name": "hill-tram",
+  "offset": [
+   8,
+   40,
+   0
+  ]
+ },
+ "victorian": {
+  "name": "victorian",
+  "offset": [
+   16,
+   40,
+   0
+  ]
+ },
+ "ukulele": {
+  "name": "ukulele",
+  "offset": [
+   24,
+   40,
+   0
+  ]
+ },
+ "lei": {
+  "name": "lei",
+  "offset": [
+   26,
+   40,
+   0
+  ]
+ }
+}

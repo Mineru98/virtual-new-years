@@ -1,0 +1,13 @@
+partdown 3
+part "Finial shaft" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#7d8a72"
+  made by cast
+
+  // 찰주: 고리를 꿰는 기둥.
+  sketch ring1 on xy(13520 mm) { outline = polygon([[55 mm, 0 mm], [17 mm, 52.31 mm], [-44.5 mm, 32.33 mm], [-44.5 mm, -32.33 mm], [17 mm, -52.31 mm]]) }
+  sketch ring2 on xy(17720 mm) { outline = polygon([[35 mm, 0 mm], [10.82 mm, 33.29 mm], [-28.32 mm, 20.57 mm], [-28.32 mm, -20.57 mm], [10.82 mm, -33.29 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

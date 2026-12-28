@@ -1,0 +1,18 @@
+partdown 3
+part "White balustrade" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#f6f1e6"
+  made by cast
+
+  // 바닷가 흰 난간 한 칸: 왼쪽 끝에 기둥이 있어 이어 붙이면 기둥이 4 m마다 온다.
+  sketch plan1 on xy(-300 mm) { outline = rect(4000 mm, 320 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 440 mm)
+  sketch plan3 on xy(780 mm) { outline = rect(4000 mm, 340 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 140 mm)
+  sketch plan5 on xy(-300 mm) { outline = rect(320 mm, 400 mm, center: [-1840 mm, 0 mm]) }
+  block6 = extrude(plan5, 1280 mm)
+  sketch plan7 on xy(970 mm) { outline = rect(400 mm, 480 mm, center: [-1840 mm, 0 mm]) }
+  block8 = extrude(plan7, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

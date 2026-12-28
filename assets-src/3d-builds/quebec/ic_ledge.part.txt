@@ -1,0 +1,20 @@
+partdown 3
+part "Snow ledge" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // 벽 위와 발치에 쌓인 눈.
+  sketch plan1 on xy(5550 mm) { outline = rect(2300 mm, 2300 mm, center: [-3750 mm, 0 mm]) }
+  block2 = extrude(plan1, 250 mm)
+  sketch plan3 on xy(5550 mm) { outline = rect(2300 mm, 2300 mm, center: [3750 mm, 0 mm]) }
+  block4 = extrude(plan3, 250 mm)
+  sketch plan5 on xy(6850 mm) { outline = rect(5100 mm, 2300 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 250 mm)
+  sketch plan7 on xz(1750 mm) { outline = polygon([[-2200 mm, 100 mm], [-3600 mm, 200 mm], [-5600 mm, 340 mm], [-7200 mm, 220 mm], [-7600 mm, -100 mm], [-1800 mm, -100 mm]]) }
+  block8 = extrude(plan7, 550 mm)
+  sketch plan9 on xz(1750 mm) { outline = polygon([[1800 mm, -100 mm], [7600 mm, -100 mm], [7200 mm, 220 mm], [5600 mm, 340 mm], [3600 mm, 200 mm], [2200 mm, 100 mm]]) }
+  block10 = extrude(plan9, 550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Tower windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a6"
+  made by cut
+
+  // 탑의 작은 창.
+  sketch plan1 on xz(-666.36 mm) { outline = polygon([[3520 mm, 4400 mm], [3473.14 mm, 4513.14 mm], [3360 mm, 4560 mm], [3340 mm, 4560 mm], [3226.86 mm, 4513.14 mm], [3180 mm, 4400 mm], [3180 mm, 4100 mm], [3226.86 mm, 3986.86 mm], [3340 mm, 3940 mm], [3360 mm, 3940 mm], [3473.14 mm, 3986.86 mm], [3520 mm, 4100 mm]]) }
+  block2 = extrude(plan1, 130 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

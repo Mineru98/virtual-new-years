@@ -1,0 +1,23 @@
+partdown 3
+part "Mast" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f0e6"
+  made by cut then weld
+
+  // 조타실 위 돛대와 가로대, 레이더 막대.
+  frame start1 = place(origin: [0 mm, 3600 mm, 6800 mm], z: [0, 0.1414213562, 0.9899494937], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[85 mm, 0 mm], [53 mm, 66.46 mm], [-18.91 mm, 82.87 mm], [-76.58 mm, 36.88 mm], [-76.58 mm, -36.88 mm], [-18.91 mm, -82.87 mm], [53 mm, -66.46 mm]]) }
+  run3 = extrude(cross2, 2828.43 mm)
+  frame start4 = place(origin: [0 mm, 5000 mm, 6800 mm], z: [0, -0.4307295862, 0.9024810378], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[45 mm, 0 mm], [13.91 mm, 42.8 mm], [-36.41 mm, 26.45 mm], [-36.41 mm, -26.45 mm], [13.91 mm, -42.8 mm]]) }
+  run6 = extrude(cross5, 2437.72 mm)
+  sketch plan7 on xy(8450 mm) { outline = rect(2200 mm, 80 mm, center: [0 mm, 3840 mm]) }
+  block8 = extrude(plan7, 70 mm)
+  sketch plan9 on xy(7750 mm) { outline = rect(1500 mm, 160 mm, center: [0 mm, 3380 mm]) }
+  block10 = extrude(plan9, 110 mm)
+  edge11 = chamfer(edges(block10.top), 30 mm)
+  sketch plan12 on xy(7600 mm) { outline = rect(200 mm, 520 mm, center: [0 mm, 3540 mm]) }
+  block13 = extrude(plan12, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

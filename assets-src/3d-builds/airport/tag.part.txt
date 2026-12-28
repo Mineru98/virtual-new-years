@@ -1,0 +1,12 @@
+partdown 3
+part "Luggage tag" {
+  material "Paper" (density: 700 kg/m3)
+  color "#f7f1e4"
+  made by cut
+
+  // 빈 이름표.
+  sketch plan1 on xy(550 mm) { outline = rect(50 mm, 10 mm, center: [95 mm, -45 mm]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

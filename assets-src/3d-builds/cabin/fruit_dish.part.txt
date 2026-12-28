@@ -1,0 +1,16 @@
+partdown 3
+part "Fruit dish" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#f6f2e8"
+  made by mold
+
+  // 과일 접시.
+  sketch ring1 on xy(0 mm) { outline = polygon([[36 mm, 0 mm], [29.12 mm, 21.16 mm], [11.12 mm, 34.24 mm], [-11.12 mm, 34.24 mm], [-29.12 mm, 21.16 mm], [-36 mm, 0 mm], [-29.12 mm, -21.16 mm], [-11.12 mm, -34.24 mm], [11.12 mm, -34.24 mm], [29.12 mm, -21.16 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[58 mm, 0 mm], [46.92 mm, 34.09 mm], [17.92 mm, 55.16 mm], [-17.92 mm, 55.16 mm], [-46.92 mm, 34.09 mm], [-58 mm, 0 mm], [-46.92 mm, -34.09 mm], [-17.92 mm, -55.16 mm], [17.92 mm, -55.16 mm], [46.92 mm, -34.09 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(9 mm) { outline = polygon([[40 mm, 0 mm], [32.36 mm, 23.51 mm], [12.36 mm, 38.04 mm], [-12.36 mm, 38.04 mm], [-32.36 mm, 23.51 mm], [-40 mm, 0 mm], [-32.36 mm, -23.51 mm], [-12.36 mm, -38.04 mm], [12.36 mm, -38.04 mm], [32.36 mm, -23.51 mm]]) }
+  sketch ring5 on xy(19 mm) { outline = polygon([[54 mm, 0 mm], [43.69 mm, 31.74 mm], [16.69 mm, 51.36 mm], [-16.69 mm, 51.36 mm], [-43.69 mm, 31.74 mm], [-54 mm, 0 mm], [-43.69 mm, -31.74 mm], [-16.69 mm, -51.36 mm], [16.69 mm, -51.36 mm], [43.69 mm, -31.74 mm]]) }
+  hollow6 = cut(loft: [ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

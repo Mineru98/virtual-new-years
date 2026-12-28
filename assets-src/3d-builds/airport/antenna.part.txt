@@ -1,0 +1,18 @@
+partdown 3
+part "Antenna" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#aab0b4"
+  made by cut then weld
+
+  // 안테나와 레이더 막대.
+  frame start1 = place(origin: [9550 mm, 1600 mm, 8400 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[35 mm, 0 mm], [17.5 mm, 30.31 mm], [-17.5 mm, 30.31 mm], [-35 mm, 0 mm], [-17.5 mm, -30.31 mm], [17.5 mm, -30.31 mm]]) }
+  run3 = extrude(cross2, 950 mm)
+  sketch plan4 on xy(8720 mm) { outline = rect(1100 mm, 100 mm, center: [9550 mm, 1600 mm]) }
+  block5 = extrude(plan4, 140 mm)
+  frame start6 = place(origin: [10250 mm, 1800 mm, 8400 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross7 on start6 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run8 = extrude(cross7, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

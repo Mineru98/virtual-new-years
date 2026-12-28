@@ -1,0 +1,18 @@
+partdown 3
+part "Drum sticks" {
+  material "Pine" (density: 520 kg/m3)
+  color "#e6cf9f"
+  made by turn
+
+  // 솜뭉치가 달린 북채 한 쌍.
+  sketch ring1 on xy(0 mm) { outline = polygon([[10 mm, 0 mm], [3.09 mm, 9.51 mm], [-8.09 mm, 5.88 mm], [-8.09 mm, -5.88 mm], [3.09 mm, -9.51 mm]]) }
+  sketch ring2 on xy(260 mm) { outline = polygon([[8 mm, 0 mm], [2.47 mm, 7.61 mm], [-6.47 mm, 4.7 mm], [-6.47 mm, -4.7 mm], [2.47 mm, -7.61 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(250 mm) { outline = polygon([[12 mm, 0 mm], [6 mm, 10.39 mm], [-6 mm, 10.39 mm], [-12 mm, 0 mm], [-6 mm, -10.39 mm], [6 mm, -10.39 mm]]) }
+  sketch ring5 on xy(280 mm) { outline = polygon([[28 mm, 0 mm], [14 mm, 24.25 mm], [-14 mm, 24.25 mm], [-28 mm, 0 mm], [-14 mm, -24.25 mm], [14 mm, -24.25 mm]]) }
+  sketch ring6 on xy(320 mm) { outline = polygon([[14 mm, 0 mm], [7 mm, 12.12 mm], [-7 mm, 12.12 mm], [-14 mm, 0 mm], [-7 mm, -12.12 mm], [7 mm, -12.12 mm]]) }
+  band7 = loft([ring4, ring5])
+  band8 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

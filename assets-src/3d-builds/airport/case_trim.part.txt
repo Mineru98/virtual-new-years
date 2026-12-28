@@ -1,0 +1,12 @@
+partdown 3
+part "Case trim" {
+  material "6061-T6"
+  color "#23395d"
+  made by form
+
+  // 가운데 지퍼 띠와 모서리.
+  sketch plan1 on xz(-12 mm) { outline = polygon([[206 mm, 600 mm], [186.67 mm, 646.67 mm], [140 mm, 666 mm], [-140 mm, 666 mm], [-186.67 mm, 646.67 mm], [-206 mm, 600 mm], [-206 mm, 120 mm], [-186.67 mm, 73.33 mm], [-140 mm, 54 mm], [140 mm, 54 mm], [186.67 mm, 73.33 mm], [206 mm, 120 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Gilded brackets" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 기둥 옆의 금빛 까치발.
+  sketch plan1 on xz(-50 mm) { outline = polygon([[0 mm, 0 mm], [0 mm, 620 mm], [720 mm, 620 mm], [660 mm, 440 mm], [400 mm, 360 mm], [300 mm, 160 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 3
+part "Hotel towers" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#d8d4cb"
+  made by cast
+
+  // 세 동의 건물: 아래로 갈수록 앞뒤로 벌어지는 다리 모양.
+  sketch ring1 on xy(-1000 mm) { outline = rect(8800 mm, 11836.2 mm, center: [-14500 mm, 0 mm]) }
+  sketch ring2 on xy(4000 mm) { outline = rect(8800 mm, 10381.01 mm, center: [-14500 mm, 0 mm]) }
+  sketch ring3 on xy(9000 mm) { outline = rect(8800 mm, 8527.49 mm, center: [-14500 mm, 0 mm]) }
+  sketch ring4 on xy(15000 mm) { outline = rect(8800 mm, 6963.78 mm, center: [-14500 mm, 0 mm]) }
+  sketch ring5 on xy(22000 mm) { outline = rect(8800 mm, 6200 mm, center: [-14500 mm, 0 mm]) }
+  sketch ring6 on xy(40037.04 mm) { outline = rect(8800 mm, 6200 mm, center: [-14500 mm, 0 mm]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+  sketch ring12 on xy(-1000 mm) { outline = rect(8800 mm, 11836.2 mm, center: [0 mm, 0 mm]) }
+  sketch ring13 on xy(4000 mm) { outline = rect(8800 mm, 10381.01 mm, center: [0 mm, 0 mm]) }
+  sketch ring14 on xy(9000 mm) { outline = rect(8800 mm, 8527.49 mm, center: [0 mm, 0 mm]) }
+  sketch ring15 on xy(15000 mm) { outline = rect(8800 mm, 6963.78 mm, center: [0 mm, 0 mm]) }
+  sketch ring16 on xy(22000 mm) { outline = rect(8800 mm, 6200 mm, center: [0 mm, 0 mm]) }
+  sketch ring17 on xy(41892.74 mm) { outline = rect(8800 mm, 6200 mm, center: [0 mm, 0 mm]) }
+  band18 = loft([ring12, ring13])
+  band19 = loft([ring13, ring14])
+  band20 = loft([ring14, ring15])
+  band21 = loft([ring15, ring16])
+  band22 = loft([ring16, ring17])
+  sketch ring23 on xy(-1000 mm) { outline = rect(8800 mm, 11836.2 mm, center: [14500 mm, 0 mm]) }
+  sketch ring24 on xy(4000 mm) { outline = rect(8800 mm, 10381.01 mm, center: [14500 mm, 0 mm]) }
+  sketch ring25 on xy(9000 mm) { outline = rect(8800 mm, 8527.49 mm, center: [14500 mm, 0 mm]) }
+  sketch ring26 on xy(15000 mm) { outline = rect(8800 mm, 6963.78 mm, center: [14500 mm, 0 mm]) }
+  sketch ring27 on xy(22000 mm) { outline = rect(8800 mm, 6200 mm, center: [14500 mm, 0 mm]) }
+  sketch ring28 on xy(39436.39 mm) { outline = rect(8800 mm, 6200 mm, center: [14500 mm, 0 mm]) }
+  band29 = loft([ring23, ring24])
+  band30 = loft([ring24, ring25])
+  band31 = loft([ring25, ring26])
+  band32 = loft([ring26, ring27])
+  band33 = loft([ring27, ring28])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

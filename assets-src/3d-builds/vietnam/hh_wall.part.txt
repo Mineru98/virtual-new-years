@@ -1,0 +1,21 @@
+partdown 3
+part "Yellow walls" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#e2a63c"
+  made by cast as "Plastering"
+
+  // 노란 회벽. 앞은 가게 문이 트여 있고 안쪽이 들어간다.
+  sketch plan1 on xz(1610 mm) { whole = rect(5700 mm, 4050 mm, center: [0, 2025 mm])
+    gaps = rect(3000 mm, 2250 mm, center: [0, 1275 mm]) + rect(760 mm, 1150 mm, center: [-2080 mm, 1500 mm]) + rect(760 mm, 1150 mm, center: [2080 mm, 1500 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on yz(-2850 mm) { outline = polygon([[-1750 mm, -350 mm], [2350 mm, -350 mm], [2350 mm, 4000 mm], [300 mm, 5220 mm], [-1750 mm, 4000 mm]]) }
+  block4 = extrude(plan3, 120 mm)
+  sketch plan5 on yz(2730 mm) { outline = polygon([[-1750 mm, -350 mm], [2350 mm, -350 mm], [2350 mm, 4000 mm], [300 mm, 5220 mm], [-1750 mm, 4000 mm]]) }
+  block6 = extrude(plan5, 120 mm)
+  sketch plan7 on xy(-350 mm) { outline = rect(5700 mm, 120 mm, center: [0 mm, 2290 mm]) }
+  block8 = extrude(plan7, 4350 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

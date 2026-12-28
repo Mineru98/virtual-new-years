@@ -1,0 +1,14 @@
+partdown 3
+part "Stone base" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#8f8a82"
+  made by "stacking"
+
+  // 돌을 쌓은 아래층과 앞 마루 받침.
+  sketch plan1 on xy(-400 mm) { outline = rect(7200 mm, 5300 mm, center: [0 mm, 250 mm]) }
+  block2 = extrude(plan1, 1400 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(8000 mm, 1300 mm, center: [0 mm, -2950 mm]) }
+  block4 = extrude(plan3, 820 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

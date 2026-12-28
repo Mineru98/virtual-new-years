@@ -1,0 +1,14 @@
+partdown 3
+part "Stair walls" {
+  material "Ice" (density: 917 kg/m3)
+  color "#d8effa"
+  made by cut
+
+  // 계단 옆 얼음 난간.
+  sketch plan1 on yz(-1240 mm) { outline = polygon([[7500 mm, -400 mm], [7500 mm, 4750 mm], [7700 mm, 4750 mm], [12200 mm, 620 mm], [12200 mm, -400 mm]]) }
+  block2 = extrude(plan1, 240 mm)
+  sketch plan3 on yz(1000 mm) { outline = polygon([[7500 mm, -400 mm], [7500 mm, 4750 mm], [7700 mm, 4750 mm], [12200 mm, 620 mm], [12200 mm, -400 mm]]) }
+  block4 = extrude(plan3, 240 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

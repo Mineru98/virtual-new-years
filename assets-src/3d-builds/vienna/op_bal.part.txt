@@ -1,0 +1,19 @@
+partdown 3
+part "Baluster" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e9e3d6"
+  made by turn
+
+  // 난간 동자기둥.
+  sketch ring1 on xy(0 mm) { outline = polygon([[37.12 mm, 37.12 mm], [-37.12 mm, 37.12 mm], [-37.12 mm, -37.12 mm], [37.12 mm, -37.12 mm]]) }
+  sketch ring2 on xy(52 mm) { outline = polygon([[27.22 mm, 27.22 mm], [-27.22 mm, 27.22 mm], [-27.22 mm, -27.22 mm], [27.22 mm, -27.22 mm]]) }
+  sketch ring3 on xy(176.8 mm) { outline = polygon([[54.45 mm, 54.45 mm], [-54.45 mm, 54.45 mm], [-54.45 mm, -54.45 mm], [54.45 mm, -54.45 mm]]) }
+  sketch ring4 on xy(395.2 mm) { outline = polygon([[23.76 mm, 23.76 mm], [-23.76 mm, 23.76 mm], [-23.76 mm, -23.76 mm], [23.76 mm, -23.76 mm]]) }
+  sketch ring5 on xy(520 mm) { outline = polygon([[47.02 mm, 47.02 mm], [-47.02 mm, 47.02 mm], [-47.02 mm, -47.02 mm], [47.02 mm, -47.02 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

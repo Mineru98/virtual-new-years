@@ -1,0 +1,24 @@
+partdown 3
+part "Trunk ring" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5b3f66"
+  made by bend
+
+  // 줄기를 묶는 보랏빛 쇠 테와 바닥 화단.
+  sketch ring1 on xy(3000 mm) { outline = polygon([[1130 mm, 0 mm], [978.61 mm, 565 mm], [565 mm, 978.61 mm], [0 mm, 1130 mm], [-565 mm, 978.61 mm], [-978.61 mm, 565 mm], [-1130 mm, 0 mm], [-978.61 mm, -565 mm], [-565 mm, -978.61 mm], [-0 mm, -1130 mm], [565 mm, -978.61 mm], [978.61 mm, -565 mm]]) }
+  sketch ring2 on xy(3160 mm) { outline = polygon([[1130 mm, 0 mm], [978.61 mm, 565 mm], [565 mm, 978.61 mm], [0 mm, 1130 mm], [-565 mm, 978.61 mm], [-978.61 mm, 565 mm], [-1130 mm, 0 mm], [-978.61 mm, -565 mm], [-565 mm, -978.61 mm], [-0 mm, -1130 mm], [565 mm, -978.61 mm], [978.61 mm, -565 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(6400 mm) { outline = polygon([[970 mm, 0 mm], [840.04 mm, 485 mm], [485 mm, 840.04 mm], [0 mm, 970 mm], [-485 mm, 840.04 mm], [-840.04 mm, 485 mm], [-970 mm, 0 mm], [-840.04 mm, -485 mm], [-485 mm, -840.04 mm], [-0 mm, -970 mm], [485 mm, -840.04 mm], [840.04 mm, -485 mm]]) }
+  sketch ring5 on xy(6560 mm) { outline = polygon([[970 mm, 0 mm], [840.04 mm, 485 mm], [485 mm, 840.04 mm], [0 mm, 970 mm], [-485 mm, 840.04 mm], [-840.04 mm, 485 mm], [-970 mm, 0 mm], [-840.04 mm, -485 mm], [-485 mm, -840.04 mm], [-0 mm, -970 mm], [485 mm, -840.04 mm], [840.04 mm, -485 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(9400 mm) { outline = polygon([[1030 mm, 0 mm], [892.01 mm, 515 mm], [515 mm, 892.01 mm], [0 mm, 1030 mm], [-515 mm, 892.01 mm], [-892.01 mm, 515 mm], [-1030 mm, 0 mm], [-892.01 mm, -515 mm], [-515 mm, -892.01 mm], [-0 mm, -1030 mm], [515 mm, -892.01 mm], [892.01 mm, -515 mm]]) }
+  sketch ring8 on xy(9560 mm) { outline = polygon([[1030 mm, 0 mm], [892.01 mm, 515 mm], [515 mm, 892.01 mm], [0 mm, 1030 mm], [-515 mm, 892.01 mm], [-892.01 mm, 515 mm], [-1030 mm, 0 mm], [-892.01 mm, -515 mm], [-515 mm, -892.01 mm], [-0 mm, -1030 mm], [515 mm, -892.01 mm], [892.01 mm, -515 mm]]) }
+  band9 = loft([ring7, ring8])
+  sketch ring10 on xy(-300 mm) { outline = polygon([[2500 mm, 0 mm], [2165.06 mm, 1250 mm], [1250 mm, 2165.06 mm], [0 mm, 2500 mm], [-1250 mm, 2165.06 mm], [-2165.06 mm, 1250 mm], [-2500 mm, 0 mm], [-2165.06 mm, -1250 mm], [-1250 mm, -2165.06 mm], [-0 mm, -2500 mm], [1250 mm, -2165.06 mm], [2165.06 mm, -1250 mm]]) }
+  sketch ring11 on xy(320 mm) { outline = polygon([[2500 mm, 0 mm], [2165.06 mm, 1250 mm], [1250 mm, 2165.06 mm], [0 mm, 2500 mm], [-1250 mm, 2165.06 mm], [-2165.06 mm, 1250 mm], [-2500 mm, 0 mm], [-2165.06 mm, -1250 mm], [-1250 mm, -2165.06 mm], [-0 mm, -2500 mm], [1250 mm, -2165.06 mm], [2165.06 mm, -1250 mm]]) }
+  sketch ring12 on xy(420 mm) { outline = polygon([[2300 mm, 0 mm], [1991.86 mm, 1150 mm], [1150 mm, 1991.86 mm], [0 mm, 2300 mm], [-1150 mm, 1991.86 mm], [-1991.86 mm, 1150 mm], [-2300 mm, 0 mm], [-1991.86 mm, -1150 mm], [-1150 mm, -1991.86 mm], [-0 mm, -2300 mm], [1150 mm, -1991.86 mm], [1991.86 mm, -1150 mm]]) }
+  band13 = loft([ring10, ring11])
+  band14 = loft([ring11, ring12])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Mast lamps" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 돛대 등.
+  sketch ring1 on xy(-80 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  sketch ring3 on xy(90 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

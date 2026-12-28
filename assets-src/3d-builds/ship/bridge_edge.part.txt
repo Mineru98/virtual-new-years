@@ -1,0 +1,12 @@
+partdown 3
+part "Roof stripe" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e4702f"
+  made by cut then coat
+
+  // 조타실 지붕의 주황 띠.
+  sketch plan1 on xy(6730 mm) { outline = polygon([[3075 mm, 5720 mm], [2969.56 mm, 5974.56 mm], [2715 mm, 6080 mm], [-2715 mm, 6080 mm], [-2969.56 mm, 5974.56 mm], [-3075 mm, 5720 mm], [-3075 mm, -160 mm], [-2969.56 mm, -414.56 mm], [-2715 mm, -520 mm], [2715 mm, -520 mm], [2969.56 mm, -414.56 mm], [3075 mm, -160 mm]]) }
+  block2 = extrude(plan1, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

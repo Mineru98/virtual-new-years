@@ -1,0 +1,12 @@
+partdown 3
+part "Scanner light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#8fe0b0"
+  made by mold
+
+  // 대면 켜지는 초록 불.
+  sketch plan1 on yz(-60 mm) { outline = polygon([[-275 mm, 950 mm], [-145 mm, 1008 mm], [-147 mm, 1014 mm], [-277 mm, 956 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

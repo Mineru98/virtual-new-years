@@ -1,0 +1,15 @@
+partdown 3
+part "Window frame" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f3ead6"
+  made by saw
+
+  // 창틀.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-230 mm, -50 mm], [230 mm, -50 mm], [230 mm, 1010 mm], [-230 mm, 1010 mm]])
+    gaps = polygon([[-180 mm, 0 mm], [180 mm, 0 mm], [180 mm, 960 mm], [-180 mm, 960 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 25 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

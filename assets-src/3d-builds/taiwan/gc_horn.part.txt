@@ -1,0 +1,50 @@
+partdown 3
+part "Goat horns" {
+  material "Paper" (density: 400 kg/m3)
+  color "#f0b13c"
+  made by glue
+
+  // 뒤로 휘어 넘어간 금빛 뿔.
+  frame spot1 = place(origin: [-47.5 mm, -370 mm, 1055.6 mm], z: [-0.4866768803, 0.5309202331, 0.6937357712], x: [-0.7371541402, -0.6757246285, 0])
+  sketch ring2 on spot1 { outline = polygon([[11.9 mm, 0 mm], [0 mm, 11.9 mm], [-11.9 mm, 0 mm], [-0 mm, -11.9 mm]]) }
+  frame spot1b = place(origin: [-75 mm, -340 mm, 1094.8 mm], z: [-0.4866768803, 0.5309202331, 0.6937357712], x: [-0.7371541402, -0.6757246285, 0])
+  sketch ring3 on spot1b { outline = polygon([[10.08 mm, 0 mm], [0 mm, 10.08 mm], [-10.08 mm, 0 mm], [-0 mm, -10.08 mm]]) }
+  horn4 = loft([ring2, ring3])
+  frame spot5 = place(origin: [-75 mm, -340 mm, 1094.8 mm], z: [-0.2849671581, 0.9363206623, 0.2051763538], x: [-0.9566738804, -0.2911616158, 0])
+  sketch ring6 on spot5 { outline = polygon([[10.08 mm, 0 mm], [0 mm, 10.08 mm], [-10.08 mm, 0 mm], [-0 mm, -10.08 mm]]) }
+  frame spot5b = place(origin: [-110 mm, -225 mm, 1120 mm], z: [-0.2849671581, 0.9363206623, 0.2051763538], x: [-0.9566738804, -0.2911616158, 0])
+  sketch ring7 on spot5b { outline = polygon([[8.12 mm, 0 mm], [0 mm, 8.12 mm], [-8.12 mm, 0 mm], [-0 mm, -8.12 mm]]) }
+  horn8 = loft([ring6, ring7])
+  frame spot9 = place(origin: [-110 mm, -225 mm, 1120 mm], z: [-0.2509115945, 0.9678018647, -0.0200729276], x: [-0.9679968982, -0.2509621588, 0])
+  sketch ring10 on spot9 { outline = polygon([[8.12 mm, 0 mm], [0 mm, 8.12 mm], [-8.12 mm, 0 mm], [-0 mm, -8.12 mm]]) }
+  frame spot9b = place(origin: [-145 mm, -90 mm, 1117.2 mm], z: [-0.2509115945, 0.9678018647, -0.0200729276], x: [-0.9679968982, -0.2509621588, 0])
+  sketch ring11 on spot9b { outline = polygon([[5.6 mm, 0 mm], [0 mm, 5.6 mm], [-5.6 mm, 0 mm], [-0 mm, -5.6 mm]]) }
+  horn12 = loft([ring10, ring11])
+  frame spot13 = place(origin: [-145 mm, -90 mm, 1117.2 mm], z: [-0.2340540814, 0.9362163254, -0.2621405711], x: [-0.9701425001, -0.242535625, 0])
+  sketch ring14 on spot13 { outline = polygon([[5.6 mm, 0 mm], [0 mm, 5.6 mm], [-5.6 mm, 0 mm], [-0 mm, -5.6 mm]]) }
+  frame spot13b = place(origin: [-165 mm, -10 mm, 1094.8 mm], z: [-0.2340540814, 0.9362163254, -0.2621405711], x: [-0.9701425001, -0.242535625, 0])
+  sketch ring15 on spot13b { outline = polygon([[2.52 mm, 0 mm], [0 mm, 2.52 mm], [-2.52 mm, 0 mm], [-0 mm, -2.52 mm]]) }
+  horn16 = loft([ring14, ring15])
+  frame spot17 = place(origin: [47.5 mm, -370 mm, 1055.6 mm], z: [0.4866768803, 0.5309202331, 0.6937357712], x: [-0.7371541402, 0.6757246285, 0])
+  sketch ring18 on spot17 { outline = polygon([[11.9 mm, 0 mm], [0 mm, 11.9 mm], [-11.9 mm, 0 mm], [-0 mm, -11.9 mm]]) }
+  frame spot17b = place(origin: [75 mm, -340 mm, 1094.8 mm], z: [0.4866768803, 0.5309202331, 0.6937357712], x: [-0.7371541402, 0.6757246285, 0])
+  sketch ring19 on spot17b { outline = polygon([[10.08 mm, 0 mm], [0 mm, 10.08 mm], [-10.08 mm, 0 mm], [-0 mm, -10.08 mm]]) }
+  horn20 = loft([ring18, ring19])
+  frame spot21 = place(origin: [75 mm, -340 mm, 1094.8 mm], z: [0.2849671581, 0.9363206623, 0.2051763538], x: [-0.9566738804, 0.2911616158, 0])
+  sketch ring22 on spot21 { outline = polygon([[10.08 mm, 0 mm], [0 mm, 10.08 mm], [-10.08 mm, 0 mm], [-0 mm, -10.08 mm]]) }
+  frame spot21b = place(origin: [110 mm, -225 mm, 1120 mm], z: [0.2849671581, 0.9363206623, 0.2051763538], x: [-0.9566738804, 0.2911616158, 0])
+  sketch ring23 on spot21b { outline = polygon([[8.12 mm, 0 mm], [0 mm, 8.12 mm], [-8.12 mm, 0 mm], [-0 mm, -8.12 mm]]) }
+  horn24 = loft([ring22, ring23])
+  frame spot25 = place(origin: [110 mm, -225 mm, 1120 mm], z: [0.2509115945, 0.9678018647, -0.0200729276], x: [-0.9679968982, 0.2509621588, 0])
+  sketch ring26 on spot25 { outline = polygon([[8.12 mm, 0 mm], [0 mm, 8.12 mm], [-8.12 mm, 0 mm], [-0 mm, -8.12 mm]]) }
+  frame spot25b = place(origin: [145 mm, -90 mm, 1117.2 mm], z: [0.2509115945, 0.9678018647, -0.0200729276], x: [-0.9679968982, 0.2509621588, 0])
+  sketch ring27 on spot25b { outline = polygon([[5.6 mm, 0 mm], [0 mm, 5.6 mm], [-5.6 mm, 0 mm], [-0 mm, -5.6 mm]]) }
+  horn28 = loft([ring26, ring27])
+  frame spot29 = place(origin: [145 mm, -90 mm, 1117.2 mm], z: [0.2340540814, 0.9362163254, -0.2621405711], x: [-0.9701425001, 0.242535625, 0])
+  sketch ring30 on spot29 { outline = polygon([[5.6 mm, 0 mm], [0 mm, 5.6 mm], [-5.6 mm, 0 mm], [-0 mm, -5.6 mm]]) }
+  frame spot29b = place(origin: [165 mm, -10 mm, 1094.8 mm], z: [0.2340540814, 0.9362163254, -0.2621405711], x: [-0.9701425001, 0.242535625, 0])
+  sketch ring31 on spot29b { outline = polygon([[2.52 mm, 0 mm], [0 mm, 2.52 mm], [-2.52 mm, 0 mm], [-0 mm, -2.52 mm]]) }
+  horn32 = loft([ring30, ring31])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

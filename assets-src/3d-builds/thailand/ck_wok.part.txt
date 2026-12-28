@@ -1,0 +1,28 @@
+partdown 3
+part "Wok" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#34373b"
+  made by spin
+
+  // 볶음 팬: 둥근 바닥과 손잡이 둘.
+  sketch ring1 on xy(808 mm) { outline = polygon([[75 mm, 0 mm], [67.57 mm, 32.54 mm], [46.76 mm, 58.64 mm], [16.69 mm, 73.12 mm], [-16.69 mm, 73.12 mm], [-46.76 mm, 58.64 mm], [-67.57 mm, 32.54 mm], [-75 mm, 0 mm], [-67.57 mm, -32.54 mm], [-46.76 mm, -58.64 mm], [-16.69 mm, -73.12 mm], [16.69 mm, -73.12 mm], [46.76 mm, -58.64 mm], [67.57 mm, -32.54 mm]]) }
+  sketch ring2 on xy(840 mm) { outline = polygon([[155 mm, 0 mm], [139.65 mm, 67.25 mm], [96.64 mm, 121.18 mm], [34.49 mm, 151.11 mm], [-34.49 mm, 151.11 mm], [-96.64 mm, 121.18 mm], [-139.65 mm, 67.25 mm], [-155 mm, 0 mm], [-139.65 mm, -67.25 mm], [-96.64 mm, -121.18 mm], [-34.49 mm, -151.11 mm], [34.49 mm, -151.11 mm], [96.64 mm, -121.18 mm], [139.65 mm, -67.25 mm]]) }
+  sketch ring3 on xy(905 mm) { outline = polygon([[212 mm, 0 mm], [191.01 mm, 91.98 mm], [132.18 mm, 165.75 mm], [47.17 mm, 206.68 mm], [-47.17 mm, 206.68 mm], [-132.18 mm, 165.75 mm], [-191.01 mm, 91.98 mm], [-212 mm, 0 mm], [-191.01 mm, -91.98 mm], [-132.18 mm, -165.75 mm], [-47.17 mm, -206.68 mm], [47.17 mm, -206.68 mm], [132.18 mm, -165.75 mm], [191.01 mm, -91.98 mm]]) }
+  sketch ring4 on xy(910 mm) { outline = polygon([[220 mm, 0 mm], [198.21 mm, 95.45 mm], [137.17 mm, 172 mm], [48.95 mm, 214.48 mm], [-48.95 mm, 214.48 mm], [-137.17 mm, 172 mm], [-198.21 mm, 95.45 mm], [-220 mm, 0 mm], [-198.21 mm, -95.45 mm], [-137.17 mm, -172 mm], [-48.95 mm, -214.48 mm], [48.95 mm, -214.48 mm], [137.17 mm, -172 mm], [198.21 mm, -95.45 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch ring8 on xy(822 mm) { outline = polygon([[70 mm, 0 mm], [63.07 mm, 30.37 mm], [43.64 mm, 54.73 mm], [15.58 mm, 68.24 mm], [-15.58 mm, 68.24 mm], [-43.64 mm, 54.73 mm], [-63.07 mm, 30.37 mm], [-70 mm, 0 mm], [-63.07 mm, -30.37 mm], [-43.64 mm, -54.73 mm], [-15.58 mm, -68.24 mm], [15.58 mm, -68.24 mm], [43.64 mm, -54.73 mm], [63.07 mm, -30.37 mm]]) }
+  sketch ring9 on xy(852 mm) { outline = polygon([[150 mm, 0 mm], [135.15 mm, 65.08 mm], [93.52 mm, 117.27 mm], [33.38 mm, 146.24 mm], [-33.38 mm, 146.24 mm], [-93.52 mm, 117.27 mm], [-135.15 mm, 65.08 mm], [-150 mm, 0 mm], [-135.15 mm, -65.08 mm], [-93.52 mm, -117.27 mm], [-33.38 mm, -146.24 mm], [33.38 mm, -146.24 mm], [93.52 mm, -117.27 mm], [135.15 mm, -65.08 mm]]) }
+  sketch ring10 on xy(912 mm) { outline = polygon([[208 mm, 0 mm], [187.4 mm, 90.25 mm], [129.69 mm, 162.62 mm], [46.28 mm, 202.79 mm], [-46.28 mm, 202.79 mm], [-129.69 mm, 162.62 mm], [-187.4 mm, 90.25 mm], [-208 mm, 0 mm], [-187.4 mm, -90.25 mm], [-129.69 mm, -162.62 mm], [-46.28 mm, -202.79 mm], [46.28 mm, -202.79 mm], [129.69 mm, -162.62 mm], [187.4 mm, -90.25 mm]]) }
+  hollow11 = cut(loft: [ring8, ring9])
+  hollow12 = cut(loft: [ring9, ring10])
+  frame start13 = place(origin: [-205 mm, -50 mm, 895 mm], z: [-0.9157882088, 0.2409968971, 0.3213291961], x: [-0.2544932993, -0.9670745373, 0])
+  sketch cross14 on start13 { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  run15 = sweep(cross14, along: [[-205 mm, -50 mm, 895 mm], [-262 mm, -35 mm, 915 mm], [-262 mm, 35 mm, 915 mm], [-205 mm, 50 mm, 895 mm]], bend: 0)
+  frame start16 = place(origin: [205 mm, -50 mm, 895 mm], z: [0.9157882088, 0.2409968971, 0.3213291961], x: [-0.2544932993, 0.9670745373, 0])
+  sketch cross17 on start16 { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  run18 = sweep(cross17, along: [[205 mm, -50 mm, 895 mm], [262 mm, -35 mm, 915 mm], [262 mm, 35 mm, 915 mm], [205 mm, 50 mm, 895 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

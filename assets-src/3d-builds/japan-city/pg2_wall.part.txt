@@ -1,0 +1,12 @@
+partdown 3
+part "Plaster walls" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#f0e8da"
+  made by cast as "Plastering"
+
+  // 흰 회벽.
+  sketch plan1 on xy(6120 mm) { outline = rect(3120 mm, 3120 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 1983.04 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Lucky bag" {
+  material "Paper" (density: 400 kg/m3)
+  color "#f6f0e4"
+  made by fold then glue
+
+  // 복주머니 종이 가방: 위가 조금 벌어진다.
+  sketch low on xy { outline = rect(230 mm, 130 mm) }
+  sketch high on xy(300 mm) { outline = rect(250 mm, 150 mm) }
+  bag = loft([low, high])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

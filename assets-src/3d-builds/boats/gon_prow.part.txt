@@ -1,0 +1,18 @@
+partdown 3
+part "Prow ornament" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d9dcde"
+  made by forge then "polishing"
+
+  // 뱃머리의 은빛 곡선 장식: 물결 세 갈래의 새 디자인.
+  sketch plan1 on yz(-18 mm) { outline = polygon([[-3920 mm, 600 mm], [-4130 mm, 920 mm], [-4180 mm, 1220 mm], [-4080 mm, 1420 mm], [-3920 mm, 1460 mm], [-3860 mm, 1380 mm], [-3980 mm, 1340 mm], [-4050 mm, 1200 mm], [-4000 mm, 980 mm], [-3800 mm, 760 mm]]) }
+  block2 = extrude(plan1, 36 mm)
+  sketch plan3 on yz(-16 mm) { outline = polygon([[-4120 mm, 860 mm], [-4270 mm, 890 mm], [-4300 mm, 935 mm], [-4120 mm, 920 mm]]) }
+  block4 = extrude(plan3, 32 mm)
+  sketch plan5 on yz(-16 mm) { outline = polygon([[-4120 mm, 1000 mm], [-4270 mm, 1030 mm], [-4300 mm, 1075 mm], [-4120 mm, 1060 mm]]) }
+  block6 = extrude(plan5, 32 mm)
+  sketch plan7 on yz(-16 mm) { outline = polygon([[-4120 mm, 1140 mm], [-4270 mm, 1170 mm], [-4300 mm, 1215 mm], [-4120 mm, 1200 mm]]) }
+  block8 = extrude(plan7, 32 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

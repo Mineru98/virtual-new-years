@@ -1,0 +1,16 @@
+partdown 3
+part "White stripe" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4efe6"
+  made by coat
+
+  // 뱃전을 두른 흰 띠.
+  frame start1 = place(origin: [-100 mm, -8000 mm, 2080 mm], z: [-0.7233642333, 0.675139951, -0.1446728467], x: [-0.6823182504, -0.7310552682, 0])
+  sketch cross2 on start1 { outline = polygon([[-45 mm, -130 mm], [45 mm, -130 mm], [45 mm, 60 mm], [-45 mm, 60 mm]]) }
+  run3 = sweep(cross2, along: [[-100 mm, -8000 mm, 2080 mm], [-850 mm, -7300 mm, 1930 mm], [-1550 mm, -6200 mm, 1700 mm], [-2020 mm, -4600 mm, 1500 mm], [-2200 mm, -2000 mm, 1340 mm], [-2200 mm, 3000 mm, 1300 mm], [-2080 mm, 6400 mm, 1380 mm], [-1750 mm, 7900 mm, 1500 mm]], bend: 0)
+  frame start4 = place(origin: [100 mm, -8000 mm, 2080 mm], z: [0.7233642333, 0.675139951, -0.1446728467], x: [-0.6823182504, 0.7310552682, 0])
+  sketch cross5 on start4 { outline = polygon([[-45 mm, -130 mm], [45 mm, -130 mm], [45 mm, 60 mm], [-45 mm, 60 mm]]) }
+  run6 = sweep(cross5, along: [[100 mm, -8000 mm, 2080 mm], [850 mm, -7300 mm, 1930 mm], [1550 mm, -6200 mm, 1700 mm], [2020 mm, -4600 mm, 1500 mm], [2200 mm, -2000 mm, 1340 mm], [2200 mm, 3000 mm, 1300 mm], [2080 mm, 6400 mm, 1380 mm], [1750 mm, 7900 mm, 1500 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

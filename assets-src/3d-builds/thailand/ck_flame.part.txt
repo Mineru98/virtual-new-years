@@ -1,0 +1,13 @@
+partdown 3
+part "Blue flame" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#69b7ff"
+  made by "burning"
+
+  // 푸른 가스불.
+  sketch ring1 on xy(785 mm) { outline = polygon([[75 mm, 0 mm], [60.68 mm, 44.08 mm], [23.18 mm, 71.33 mm], [-23.18 mm, 71.33 mm], [-60.68 mm, 44.08 mm], [-75 mm, 0 mm], [-60.68 mm, -44.08 mm], [-23.18 mm, -71.33 mm], [23.18 mm, -71.33 mm], [60.68 mm, -44.08 mm]]) }
+  sketch ring2 on xy(808 mm) { outline = polygon([[95 mm, 0 mm], [76.86 mm, 55.84 mm], [29.36 mm, 90.35 mm], [-29.36 mm, 90.35 mm], [-76.86 mm, 55.84 mm], [-95 mm, 0 mm], [-76.86 mm, -55.84 mm], [-29.36 mm, -90.35 mm], [29.36 mm, -90.35 mm], [76.86 mm, -55.84 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

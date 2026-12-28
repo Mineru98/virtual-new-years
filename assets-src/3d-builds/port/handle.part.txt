@@ -1,0 +1,14 @@
+partdown 3
+part "Door handles" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by cast
+
+  // 문손잡이.
+  sketch plan1 on xy(950 mm) { outline = rect(25 mm, 60 mm, center: [-62.5 mm, -3100 mm]) }
+  block2 = extrude(plan1, 400 mm)
+  sketch plan3 on xy(950 mm) { outline = rect(25 mm, 60 mm, center: [62.5 mm, -3100 mm]) }
+  block4 = extrude(plan3, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Desk front" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 앞의 세로 나무 살.
+  sketch plan1 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-880 mm, -270 mm]) }
+  block2 = extrude(plan1, 600 mm)
+  sketch plan3 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-754.3 mm, -270 mm]) }
+  block4 = extrude(plan3, 600 mm)
+  sketch plan5 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-628.6 mm, -270 mm]) }
+  block6 = extrude(plan5, 600 mm)
+  sketch plan7 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-502.9 mm, -270 mm]) }
+  block8 = extrude(plan7, 600 mm)
+  sketch plan9 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-377.2 mm, -270 mm]) }
+  block10 = extrude(plan9, 600 mm)
+  sketch plan11 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-251.5 mm, -270 mm]) }
+  block12 = extrude(plan11, 600 mm)
+  sketch plan13 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-125.8 mm, -270 mm]) }
+  block14 = extrude(plan13, 600 mm)
+  sketch plan15 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [-0.1 mm, -270 mm]) }
+  block16 = extrude(plan15, 600 mm)
+  sketch plan17 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [125.6 mm, -270 mm]) }
+  block18 = extrude(plan17, 600 mm)
+  sketch plan19 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [251.3 mm, -270 mm]) }
+  block20 = extrude(plan19, 600 mm)
+  sketch plan21 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [377 mm, -270 mm]) }
+  block22 = extrude(plan21, 600 mm)
+  sketch plan23 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [502.7 mm, -270 mm]) }
+  block24 = extrude(plan23, 600 mm)
+  sketch plan25 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [628.4 mm, -270 mm]) }
+  block26 = extrude(plan25, 600 mm)
+  sketch plan27 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [754.1 mm, -270 mm]) }
+  block28 = extrude(plan27, 600 mm)
+  sketch plan29 on xy(100 mm) { outline = rect(90 mm, 40 mm, center: [879.8 mm, -270 mm]) }
+  block30 = extrude(plan29, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Granite base" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#aaa296"
+  made by carve
+
+  // 화강암 기단과 앞 계단.
+  sketch plan1 on xy(-400 mm) { outline = rect(7900 mm, 5850 mm, center: [0 mm, -25 mm]) }
+  block2 = extrude(plan1, 850 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+  sketch plan4 on xy(-400 mm) { outline = rect(1900 mm, 570 mm, center: [0 mm, -3185 mm]) }
+  block5 = extrude(plan4, 550 mm)
+  sketch plan6 on xy(0 mm) { outline = rect(1900 mm, 300 mm, center: [0 mm, -3050 mm]) }
+  block7 = extrude(plan6, 300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

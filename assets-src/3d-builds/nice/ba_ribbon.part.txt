@@ -1,0 +1,18 @@
+partdown 3
+part "Ribbons" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e2546f"
+  made by sew
+
+  // 기둥의 리본.
+  sketch plan1 on xz(420 mm) { outline = polygon([[-2600 mm, 420 mm], [-2300 mm, 580 mm], [-2300 mm, 260 mm], [-2600 mm, 380 mm], [-2900 mm, 260 mm], [-2900 mm, 580 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on xz(430 mm) { outline = polygon([[-2780 mm, 20 mm], [-2640 mm, 50 mm], [-2560 mm, 50 mm], [-2420 mm, 20 mm], [-2550 mm, 400 mm], [-2650 mm, 400 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(420 mm) { outline = polygon([[2600 mm, 420 mm], [2900 mm, 580 mm], [2900 mm, 260 mm], [2600 mm, 380 mm], [2300 mm, 260 mm], [2300 mm, 580 mm]]) }
+  block6 = extrude(plan5, 40 mm)
+  sketch plan7 on xz(430 mm) { outline = polygon([[2420 mm, 20 mm], [2560 mm, 50 mm], [2640 mm, 50 mm], [2780 mm, 20 mm], [2650 mm, 400 mm], [2550 mm, 400 mm]]) }
+  block8 = extrude(plan7, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

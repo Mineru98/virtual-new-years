@@ -1,0 +1,12 @@
+partdown 3
+part "Platform edge" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#f0b04a"
+  made by cast then coat
+
+  // 선로 쪽 노란 줄.
+  sketch plan1 on xy(540 mm) { outline = rect(11900 mm, 120 mm, center: [0 mm, -1160 mm]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Bag handle" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e8c06a"
+  made by cut
+
+  // 끈 손잡이.
+  frame start1 = place(origin: [-60 mm, 0 mm, 290 mm], z: [0.1046847845, 0, 0.9945054529], x: [0.9945054529, 0, -0.1046847845])
+  sketch cross2 on start1 { outline = polygon([[9 mm, 0 mm], [-4.5 mm, 7.79 mm], [-4.5 mm, -7.79 mm]]) }
+  run3 = sweep(cross2, along: [[-60 mm, 0 mm, 290 mm], [-50 mm, 0 mm, 385 mm], [50 mm, 0 mm, 385 mm], [60 mm, 0 mm, 290 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

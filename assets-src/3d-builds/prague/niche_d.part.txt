@@ -1,0 +1,12 @@
+partdown 3
+part "Niche shadow" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#5c5142"
+  made by carve
+
+  // Niche shadow
+  sketch plan1 on xz(0 mm) { outline = polygon([[-390 mm, 0 mm], [390 mm, 0 mm], [390 mm, 1674.52 mm], [342.96 mm, 1941.3 mm], [207.51 mm, 2175.89 mm], [0 mm, 2350.02 mm], [-207.51 mm, 2175.89 mm], [-342.96 mm, 1941.3 mm], [-390 mm, 1674.52 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

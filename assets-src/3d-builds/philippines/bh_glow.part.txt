@@ -1,0 +1,12 @@
+partdown 3
+part "Warm light inside" {
+  material "Palm leaf" (density: 200 kg/m3)
+  color "#ffcf8a"
+  made by "weaving"
+
+  // 안쪽 벽에 비치는 불빛.
+  sketch plan1 on xy(920 mm) { outline = rect(3720 mm, 55 mm, center: [0 mm, 1627.5 mm]) }
+  block2 = extrude(plan1, 1930 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

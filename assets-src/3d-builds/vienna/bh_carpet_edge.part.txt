@@ -1,0 +1,16 @@
+partdown 3
+part "Runner edge" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Runner edge
+  sketch plan1 on xy(12 mm) { outline = rect(60 mm, 3040 mm, center: [-1030 mm, -6880 mm]) }
+  block2 = extrude(plan1, 10 mm)
+  sketch plan3 on xy(12 mm) { outline = rect(60 mm, 3040 mm, center: [1030 mm, -6880 mm]) }
+  block4 = extrude(plan3, 10 mm)
+  sketch plan5 on xy(12 mm) { outline = rect(2000 mm, 60 mm, center: [0 mm, -5390 mm]) }
+  block6 = extrude(plan5, 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

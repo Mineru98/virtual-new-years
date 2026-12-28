@@ -1,0 +1,62 @@
+partdown 3
+part "Corner stones" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#efe3c9"
+  made by carve
+
+  // Corner stones
+  sketch plan1 on xy(740 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block2 = extrude(plan1, 528.57 mm)
+  sketch plan3 on xy(740 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block4 = extrude(plan3, 528.57 mm)
+  sketch plan5 on xy(1308.57 mm) { outline = rect(600 mm, 390 mm, center: [-11750 mm, -2055 mm]) }
+  block6 = extrude(plan5, 528.57 mm)
+  sketch plan7 on xy(1308.57 mm) { outline = rect(600 mm, 390 mm, center: [11750 mm, -2055 mm]) }
+  block8 = extrude(plan7, 528.57 mm)
+  sketch plan9 on xy(1877.14 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block10 = extrude(plan9, 528.57 mm)
+  sketch plan11 on xy(1877.14 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block12 = extrude(plan11, 528.57 mm)
+  sketch plan13 on xy(2445.71 mm) { outline = rect(600 mm, 390 mm, center: [-11750 mm, -2055 mm]) }
+  block14 = extrude(plan13, 528.57 mm)
+  sketch plan15 on xy(2445.71 mm) { outline = rect(600 mm, 390 mm, center: [11750 mm, -2055 mm]) }
+  block16 = extrude(plan15, 528.57 mm)
+  sketch plan17 on xy(3014.29 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block18 = extrude(plan17, 528.57 mm)
+  sketch plan19 on xy(3014.29 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block20 = extrude(plan19, 528.57 mm)
+  sketch plan21 on xy(3582.86 mm) { outline = rect(600 mm, 390 mm, center: [-11750 mm, -2055 mm]) }
+  block22 = extrude(plan21, 528.57 mm)
+  sketch plan23 on xy(3582.86 mm) { outline = rect(600 mm, 390 mm, center: [11750 mm, -2055 mm]) }
+  block24 = extrude(plan23, 528.57 mm)
+  sketch plan25 on xy(4151.43 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block26 = extrude(plan25, 528.57 mm)
+  sketch plan27 on xy(4151.43 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block28 = extrude(plan27, 528.57 mm)
+  sketch plan29 on xy(4980 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block30 = extrude(plan29, 570 mm)
+  sketch plan31 on xy(4980 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block32 = extrude(plan31, 570 mm)
+  sketch plan33 on xy(5590 mm) { outline = rect(600 mm, 390 mm, center: [-11750 mm, -2055 mm]) }
+  block34 = extrude(plan33, 570 mm)
+  sketch plan35 on xy(5590 mm) { outline = rect(600 mm, 390 mm, center: [11750 mm, -2055 mm]) }
+  block36 = extrude(plan35, 570 mm)
+  sketch plan37 on xy(6200 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block38 = extrude(plan37, 570 mm)
+  sketch plan39 on xy(6200 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block40 = extrude(plan39, 570 mm)
+  sketch plan41 on xy(6810 mm) { outline = rect(600 mm, 390 mm, center: [-11750 mm, -2055 mm]) }
+  block42 = extrude(plan41, 570 mm)
+  sketch plan43 on xy(6810 mm) { outline = rect(600 mm, 390 mm, center: [11750 mm, -2055 mm]) }
+  block44 = extrude(plan43, 570 mm)
+  sketch plan45 on xy(7420 mm) { outline = rect(390 mm, 600 mm, center: [-11855 mm, -1950 mm]) }
+  block46 = extrude(plan45, 570 mm)
+  sketch plan47 on xy(7420 mm) { outline = rect(390 mm, 600 mm, center: [11855 mm, -1950 mm]) }
+  block48 = extrude(plan47, 570 mm)
+  sketch plan49 on xy(8030 mm) { outline = rect(600 mm, 390 mm, center: [-11750 mm, -2055 mm]) }
+  block50 = extrude(plan49, 570 mm)
+  sketch plan51 on xy(8030 mm) { outline = rect(600 mm, 390 mm, center: [11750 mm, -2055 mm]) }
+  block52 = extrude(plan51, 570 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

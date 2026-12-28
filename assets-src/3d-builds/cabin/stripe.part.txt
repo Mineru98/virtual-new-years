@@ -1,0 +1,12 @@
+partdown 3
+part "Wall stripe" {
+  material "PLA"
+  color "#e4702f"
+  made by cut
+
+  // 벽을 따라 가는 주황 띠와 바닥 굽도리.
+  sketch plan1 on xy(600 mm) { outline = rect(22 mm, 8400 mm, center: [1699 mm, 0 mm]) }
+  block2 = extrude(plan1, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Open rice cake" {
+  material "Food" (density: 900 kg/m3)
+  color "#f4eedd"
+  made by mold
+
+  // 싸다 만 떡: 흰 찹쌀 위에 노란 녹두가 있다.
+  sketch plan1 on xy(0 mm) { outline = rect(150 mm, 150 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 32 mm)
+  edge3 = chamfer(edges(block2.top), 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

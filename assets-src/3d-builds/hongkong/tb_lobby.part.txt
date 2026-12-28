@@ -1,0 +1,16 @@
+partdown 3
+part "Lobby light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffdca4"
+  made by cut
+
+  // 아래층 로비의 불빛.
+  frame spot1 = place(origin: [-4597.14 mm, -5030 mm, 300.9 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [9194.28 mm, 0 mm], [9194.28 mm, 2898.2 mm], [0 mm, 2898.2 mm]]) }
+  leaf3 = extrude(shape2, 4 mm)
+  frame spot4 = place(origin: [-4597.14 mm, 5030 mm, 300.9 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [9194.28 mm, 0 mm], [9194.28 mm, 2898.2 mm], [0 mm, 2898.2 mm]]) }
+  leaf6 = extrude(shape5, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Round tile row" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#c9683a"
+  made by mold then "firing"
+
+  // 수키와 한 줄: 처마 끝에 초록 막새가 있다.
+  frame start1 = place(origin: [0 mm, -4410 mm, 4320 mm], z: [0, 0.9674642615, 0.2530077126], x: [-1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[-85 mm, -30 mm], [-55 mm, 75 mm], [55 mm, 75 mm], [85 mm, -30 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, -4410 mm, 4320 mm], [0 mm, -3262.5 mm, 4620.09 mm], [0 mm, -2175 mm, 5084.97 mm], [0 mm, -1087.5 mm, 5642.41 mm], [0 mm, 0 mm, 6270 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

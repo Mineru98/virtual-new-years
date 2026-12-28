@@ -1,0 +1,19 @@
+partdown 3
+part "Roof units" {
+  material "6061-T6"
+  color "#c9c4b6"
+  made by form
+
+  // 지붕 위 환기 장치.
+  sketch plan1 on xy(3120 mm) { outline = rect(840 mm, 1100 mm, center: [0 mm, -2400 mm]) }
+  block2 = extrude(plan1, 220 mm)
+  edge3 = chamfer(edges(block2.top), 50 mm)
+  sketch plan4 on xy(3120 mm) { outline = rect(840 mm, 1100 mm, center: [0 mm, 200 mm]) }
+  block5 = extrude(plan4, 220 mm)
+  edge6 = chamfer(edges(block5.top), 50 mm)
+  sketch plan7 on xy(3120 mm) { outline = rect(840 mm, 1100 mm, center: [0 mm, 2800 mm]) }
+  block8 = extrude(plan7, 220 mm)
+  edge9 = chamfer(edges(block8.top), 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

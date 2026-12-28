@@ -1,0 +1,12 @@
+partdown 3
+part "Lit heart" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#f0476a"
+  made by mold
+
+  // 가운데에 매단 커다란 빛나는 하트.
+  sketch plan1 on xz(-60 mm) { outline = polygon([[-32.7 mm, 281.17 mm], [-206.31 mm, 423.3 mm], [-460.16 mm, 377.77 mm], [-583.53 mm, 145.88 mm], [-460.16 mm, -119.88 mm], [-206.31 mm, -350.36 mm], [-32.7 mm, -539.06 mm], [0 mm, -620 mm], [32.7 mm, -539.06 mm], [206.31 mm, -350.36 mm], [460.16 mm, -119.88 mm], [583.53 mm, 145.88 mm], [460.16 mm, 377.77 mm], [206.31 mm, 423.3 mm], [32.7 mm, 281.17 mm], [0 mm, 182.35 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

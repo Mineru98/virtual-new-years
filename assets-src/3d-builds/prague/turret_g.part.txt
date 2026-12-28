@@ -1,0 +1,12 @@
+partdown 3
+part "Turret slit" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // Turret slit
+  sketch plan1 on xz(515 mm) { outline = polygon([[-100 mm, 0 mm], [100 mm, 0 mm], [100 mm, 626.8 mm], [0 mm, 800.01 mm], [-100 mm, 626.8 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

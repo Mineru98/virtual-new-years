@@ -1,0 +1,16 @@
+partdown 3
+part "Lit shop inside" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#ffcf86"
+  made by cast
+
+  // 불 켜진 가게 안.
+  sketch plan1 on xy(120 mm) { outline = rect(3400 mm, 60 mm, center: [0 mm, 130 mm]) }
+  block2 = extrude(plan1, 2480 mm)
+  sketch plan3 on xy(120 mm) { outline = rect(60 mm, 1770 mm, center: [-1590 mm, -765 mm]) }
+  block4 = extrude(plan3, 2480 mm)
+  sketch plan5 on xy(120 mm) { outline = rect(60 mm, 1770 mm, center: [1590 mm, -765 mm]) }
+  block6 = extrude(plan5, 2480 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

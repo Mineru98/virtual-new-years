@@ -1,0 +1,67 @@
+partdown 3
+part "Vine leaves" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#5c8a48"
+  made by "growing"
+
+  // 벽을 타고 오른 덩굴 잎.
+  frame spot1 = place(origin: [2620.18 mm, -1900.02 mm, 3582.11 mm], z: [0.372236567, -0.8413071041, 0.3919723137], x: [-0.9139496963, -0.2586932663, 0.3126879382])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [230.94 mm, 0 mm], [114.34 mm, 199.34 mm]]) }
+  leaf3 = extrude(shape2, 1.5 mm)
+  frame spot4 = place(origin: [2970.48 mm, -1858.01 mm, 2859.99 mm], z: [0.1162277695, -0.9895723736, -0.0850742205], x: [0.0146959401, -0.08393195, 0.9963631151])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [151.09 mm, -0 mm], [74.8 mm, 130.41 mm]]) }
+  leaf6 = extrude(shape5, 1.5 mm)
+  frame spot7 = place(origin: [2521.09 mm, -1916.97 mm, 3209.97 mm], z: [-0.3979381164, -0.9150941777, 0.0651759271], x: [-0.7920741948, 0.3785484865, 0.4788731704])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [203.25 mm, -0 mm], [100.63 mm, 175.44 mm]]) }
+  leaf9 = extrude(shape8, 1.5 mm)
+  frame spot10 = place(origin: [2151.82 mm, -1960.68 mm, 3733.56 mm], z: [-0.4363186048, -0.8887744868, -0.1403780135], x: [-0.4830210587, 0.0997268628, 0.8699110355])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [166.63 mm, 0 mm], [82.49 mm, 143.83 mm]]) }
+  leaf12 = extrude(shape11, 1.5 mm)
+  frame spot13 = place(origin: [2351.23 mm, -1988.01 mm, 2826.01 mm], z: [0.383901583, -0.9182333167, 0.097299284], x: [0.8671073543, 0.3222797566, -0.3798165276])
+  sketch shape14 on spot13 { outline = polygon([[0 mm, 0 mm], [231.1 mm, -0 mm], [114.42 mm, 199.48 mm]]) }
+  leaf15 = extrude(shape14, 1.5 mm)
+  frame spot16 = place(origin: [2080.39 mm, -1866.44 mm, 3849.3 mm], z: [-0.352641145, -0.7937134466, 0.4956442146], x: [0.5685359342, -0.6024311505, -0.5602174581])
+  sketch shape17 on spot16 { outline = polygon([[0 mm, 0 mm], [153.77 mm, -0 mm], [76.13 mm, 132.73 mm]]) }
+  leaf18 = extrude(shape17, 1.5 mm)
+  frame spot19 = place(origin: [2230.21 mm, -1921.11 mm, 4102.86 mm], z: [0.2182204759, -0.9508309495, 0.2197733591], x: [0.3633392028, -0.1298514763, -0.922563395])
+  sketch shape20 on spot19 { outline = polygon([[0 mm, 0 mm], [176.18 mm, -0 mm], [87.22 mm, 152.07 mm]]) }
+  leaf21 = extrude(shape20, 1.5 mm)
+  frame spot22 = place(origin: [2262.99 mm, -1934.11 mm, 3678.65 mm], z: [-0.1243057725, -0.9102099837, 0.3950517188], x: [0.6897223325, -0.3654855296, -0.6250627422])
+  sketch shape23 on spot22 { outline = polygon([[0 mm, 0 mm], [175.3 mm, -0 mm], [86.79 mm, 151.31 mm]]) }
+  leaf24 = extrude(shape23, 1.5 mm)
+  frame spot25 = place(origin: [2880.66 mm, -1945.4 mm, 3077.42 mm], z: [0.3099787921, -0.9445140009, 0.1086574916], x: [-0.0208147158, 0.1075175445, 0.9939852741])
+  sketch shape26 on spot25 { outline = polygon([[0 mm, 0 mm], [224.05 mm, 0 mm], [110.93 mm, 193.39 mm]]) }
+  leaf27 = extrude(shape26, 1.5 mm)
+  frame spot28 = place(origin: [2464.28 mm, -1962.73 mm, 3405.57 mm], z: [0.1101222656, -0.889969713, 0.4425234418], x: [0.7506541885, 0.366293583, 0.5498611646])
+  sketch shape29 on spot28 { outline = polygon([[0 mm, 0 mm], [206.18 mm, -0 mm], [102.08 mm, 177.97 mm]]) }
+  leaf30 = extrude(shape29, 1.5 mm)
+  frame spot31 = place(origin: [2352.46 mm, -1879.49 mm, 3089.93 mm], z: [-0.1122454236, -0.9377138311, 0.3287761182], x: [-0.6430941388, -0.1836791517, -0.7434325106])
+  sketch shape32 on spot31 { outline = polygon([[0 mm, 0 mm], [202.13 mm, 0 mm], [100.07 mm, 174.47 mm]]) }
+  leaf33 = extrude(shape32, 1.5 mm)
+  frame spot34 = place(origin: [2639.55 mm, -1862.22 mm, 4088.41 mm], z: [0.2809715509, -0.8977017971, 0.3393913244], x: [-0.8692556199, -0.387925063, -0.3064454484])
+  sketch shape35 on spot34 { outline = polygon([[0 mm, 0 mm], [182.98 mm, -0 mm], [90.59 mm, 157.94 mm]]) }
+  leaf36 = extrude(shape35, 1.5 mm)
+  frame spot37 = place(origin: [2701.4 mm, -1928.75 mm, 3183.74 mm], z: [-0.1702790465, -0.8166648514, 0.5514195923], x: [-0.4010301252, 0.5685864907, 0.7182508206])
+  sketch shape38 on spot37 { outline = polygon([[0 mm, 0 mm], [183.88 mm, -0 mm], [91.04 mm, 158.72 mm]]) }
+  leaf39 = extrude(shape38, 1.5 mm)
+  frame spot40 = place(origin: [3025.34 mm, -2013.97 mm, 3054.91 mm], z: [-0.4245094659, -0.8720467147, 0.2435697864], x: [-0.2330064543, 0.3651699131, 0.9013095621])
+  sketch shape41 on spot40 { outline = polygon([[0 mm, 0 mm], [174.68 mm, -0 mm], [86.48 mm, 150.78 mm]]) }
+  leaf42 = extrude(shape41, 1.5 mm)
+  frame spot43 = place(origin: [2284.74 mm, -1914 mm, 3340.58 mm], z: [0.0291703004, -0.9766566636, 0.212816482], x: [0.686281444, 0.174364663, 0.7061265778])
+  sketch shape44 on spot43 { outline = polygon([[0 mm, 0 mm], [182.25 mm, -0 mm], [90.23 mm, 157.32 mm]]) }
+  leaf45 = extrude(shape44, 1.5 mm)
+  frame spot46 = place(origin: [2191.05 mm, -1893.9 mm, 3852.64 mm], z: [0.3318684751, -0.9430723688, -0.021859151], x: [0.2432192088, 0.063154249, 0.9679131972])
+  sketch shape47 on spot46 { outline = polygon([[0 mm, 0 mm], [176.65 mm, -0 mm], [87.46 mm, 152.48 mm]]) }
+  leaf48 = extrude(shape47, 1.5 mm)
+  frame spot49 = place(origin: [1945.24 mm, -1838.38 mm, 3832.45 mm], z: [0.2735596359, -0.8559605691, 0.4387443786], x: [-0.9369192404, -0.1339404639, 0.3228657447])
+  sketch shape50 on spot49 { outline = polygon([[0 mm, 0 mm], [208.5 mm, -0 mm], [103.23 mm, 179.97 mm]]) }
+  leaf51 = extrude(shape50, 1.5 mm)
+  frame spot52 = place(origin: [2194.25 mm, -1890.85 mm, 3613.87 mm], z: [0.1199797228, -0.9801860824, -0.1576074556], x: [0.1623477898, 0.1759885259, -0.9709125779])
+  sketch shape53 on spot52 { outline = polygon([[0 mm, 0 mm], [160.32 mm, -0 mm], [79.37 mm, 138.38 mm]]) }
+  leaf54 = extrude(shape53, 1.5 mm)
+  frame spot55 = place(origin: [2771.35 mm, -1892.06 mm, 3037.75 mm], z: [0.3659111803, -0.8915474759, 0.266930902], x: [-0.3650064052, -0.4013238627, -0.840065165])
+  sketch shape56 on spot55 { outline = polygon([[0 mm, 0 mm], [204.79 mm, -0 mm], [101.39 mm, 176.77 mm]]) }
+  leaf57 = extrude(shape56, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

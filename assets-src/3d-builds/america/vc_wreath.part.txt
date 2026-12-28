@@ -1,0 +1,15 @@
+partdown 3
+part "Door wreath" {
+  material "Foam" (density: 60 kg/m3)
+  color "#3f7048"
+  made by "weaving"
+
+  // Door wreath
+  sketch plan1 on xz(0 mm) { whole = polygon([[210 mm, 0 mm], [160.87 mm, 134.99 mm], [36.47 mm, 206.81 mm], [-105 mm, 181.87 mm], [-197.34 mm, 71.82 mm], [-197.34 mm, -71.82 mm], [-105 mm, -181.87 mm], [36.47 mm, -206.81 mm], [160.87 mm, -134.99 mm]])
+    gaps = polygon([[110 mm, 0 mm], [84.26 mm, 70.71 mm], [19.1 mm, 108.33 mm], [-55 mm, 95.26 mm], [-103.37 mm, 37.62 mm], [-103.37 mm, -37.62 mm], [-55 mm, -95.26 mm], [19.1 mm, -108.33 mm], [84.26 mm, -70.71 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

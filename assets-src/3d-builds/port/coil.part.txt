@@ -1,0 +1,20 @@
+partdown 3
+part "Rope coil" {
+  material "Rope" (density: 700 kg/m3)
+  color "#d8c39a"
+  made by "braiding"
+
+  // 둥글게 사려 둔 밧줄.
+  sketch plan1 on xy(0 mm) { whole = polygon([[300 mm, 0 mm], [270.29 mm, 130.17 mm], [187.05 mm, 234.55 mm], [66.76 mm, 292.48 mm], [-66.76 mm, 292.48 mm], [-187.05 mm, 234.55 mm], [-270.29 mm, 130.17 mm], [-300 mm, 0 mm], [-270.29 mm, -130.17 mm], [-187.05 mm, -234.55 mm], [-66.76 mm, -292.48 mm], [66.76 mm, -292.48 mm], [187.05 mm, -234.55 mm], [270.29 mm, -130.17 mm]])
+    gaps = polygon([[170 mm, 0 mm], [153.16 mm, 73.76 mm], [105.99 mm, 132.91 mm], [37.83 mm, 165.74 mm], [-37.83 mm, 165.74 mm], [-105.99 mm, 132.91 mm], [-153.16 mm, 73.76 mm], [-170 mm, 0 mm], [-153.16 mm, -73.76 mm], [-105.99 mm, -132.91 mm], [-37.83 mm, -165.74 mm], [37.83 mm, -165.74 mm], [105.99 mm, -132.91 mm], [153.16 mm, -73.76 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xy(55 mm) { whole = polygon([[285 mm, 0 mm], [256.78 mm, 123.66 mm], [177.69 mm, 222.82 mm], [63.42 mm, 277.85 mm], [-63.42 mm, 277.85 mm], [-177.69 mm, 222.82 mm], [-256.78 mm, 123.66 mm], [-285 mm, 0 mm], [-256.78 mm, -123.66 mm], [-177.69 mm, -222.82 mm], [-63.42 mm, -277.85 mm], [63.42 mm, -277.85 mm], [177.69 mm, -222.82 mm], [256.78 mm, -123.66 mm]])
+    gaps = polygon([[155 mm, 0 mm], [139.65 mm, 67.25 mm], [96.64 mm, 121.18 mm], [34.49 mm, 151.11 mm], [-34.49 mm, 151.11 mm], [-96.64 mm, 121.18 mm], [-139.65 mm, 67.25 mm], [-155 mm, 0 mm], [-139.65 mm, -67.25 mm], [-96.64 mm, -121.18 mm], [-34.49 mm, -151.11 mm], [34.49 mm, -151.11 mm], [96.64 mm, -121.18 mm], [139.65 mm, -67.25 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

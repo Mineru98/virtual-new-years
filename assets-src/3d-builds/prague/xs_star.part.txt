@@ -1,0 +1,12 @@
+partdown 3
+part "Lit star" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Lit star
+  sketch plan1 on xz(0 mm) { outline = polygon([[-76.41 mm, 105.17 mm], [-285.32 mm, 92.71 mm], [-123.64 mm, -40.17 mm], [-176.34 mm, -242.71 mm], [0 mm, -130 mm], [176.34 mm, -242.71 mm], [123.64 mm, -40.17 mm], [285.32 mm, 92.71 mm], [76.41 mm, 105.17 mm], [0 mm, 300 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Big leaf" {
+  material "Foam" (density: 60 kg/m3)
+  color "#3f8a5a"
+  made by "papering"
+
+  // 큰 잎.
+  sketch plan1 on xy(0 mm) { outline = polygon([[0 mm, 0 mm], [160 mm, 250 mm], [140 mm, 600 mm], [0 mm, 850 mm], [-140 mm, 600 mm], [-160 mm, 250 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 3
+part "Tram body" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b3242b"
+  made by bend then weld
+
+  // 전차 몸통: 아래는 붉은색, 창 둘레는 크림색.
+  sketch ring1 on xy(340 mm) { outline = polygon([[-1090 mm, -3876.41 mm], [-953.75 mm, -4592.06 mm], [-603.39 mm, -4930 mm], [603.39 mm, -4930 mm], [953.75 mm, -4592.06 mm], [1090 mm, -3876.41 mm], [1090 mm, 3876.41 mm], [953.75 mm, 4592.06 mm], [603.39 mm, 4930 mm], [-603.39 mm, 4930 mm], [-953.75 mm, 4592.06 mm], [-1090 mm, 3876.41 mm]]) }
+  sketch ring2 on xy(420 mm) { outline = polygon([[-1120 mm, -3900 mm], [-980 mm, -4620 mm], [-620 mm, -4960 mm], [620 mm, -4960 mm], [980 mm, -4620 mm], [1120 mm, -3900 mm], [1120 mm, 3900 mm], [980 mm, 4620 mm], [620 mm, 4960 mm], [-620 mm, 4960 mm], [-980 mm, 4620 mm], [-1120 mm, 3900 mm]]) }
+  sketch ring3 on xy(1220 mm) { outline = polygon([[-1120 mm, -3900 mm], [-980 mm, -4620 mm], [-620 mm, -4960 mm], [620 mm, -4960 mm], [980 mm, -4620 mm], [1120 mm, -3900 mm], [1120 mm, 3900 mm], [980 mm, 4620 mm], [620 mm, 4960 mm], [-620 mm, 4960 mm], [-980 mm, 4620 mm], [-1120 mm, 3900 mm]]) }
+  sketch ring4 on xy(1240 mm) { outline = polygon([[-1135 mm, -3911.79 mm], [-993.12 mm, -4633.97 mm], [-628.3 mm, -4975 mm], [628.3 mm, -4975 mm], [993.12 mm, -4633.97 mm], [1135 mm, -3911.79 mm], [1135 mm, 3911.79 mm], [993.12 mm, 4633.97 mm], [628.3 mm, 4975 mm], [-628.3 mm, 4975 mm], [-993.12 mm, 4633.97 mm], [-1135 mm, 3911.79 mm]]) }
+  sketch ring5 on xy(1310 mm) { outline = polygon([[-1135 mm, -3911.79 mm], [-993.12 mm, -4633.97 mm], [-628.3 mm, -4975 mm], [628.3 mm, -4975 mm], [993.12 mm, -4633.97 mm], [1135 mm, -3911.79 mm], [1135 mm, 3911.79 mm], [993.12 mm, 4633.97 mm], [628.3 mm, 4975 mm], [-628.3 mm, 4975 mm], [-993.12 mm, 4633.97 mm], [-1135 mm, 3911.79 mm]]) }
+  sketch ring6 on xy(1330 mm) { outline = polygon([[-1120 mm, -3900 mm], [-980 mm, -4620 mm], [-620 mm, -4960 mm], [620 mm, -4960 mm], [980 mm, -4620 mm], [1120 mm, -3900 mm], [1120 mm, 3900 mm], [980 mm, 4620 mm], [620 mm, 4960 mm], [-620 mm, 4960 mm], [-980 mm, 4620 mm], [-1120 mm, 3900 mm]]) }
+  sketch ring7 on xy(2620 mm) { outline = polygon([[-1080 mm, -3868.55 mm], [-945 mm, -4582.74 mm], [-597.86 mm, -4920 mm], [597.86 mm, -4920 mm], [945 mm, -4582.74 mm], [1080 mm, -3868.55 mm], [1080 mm, 3868.55 mm], [945 mm, 4582.74 mm], [597.86 mm, 4920 mm], [-597.86 mm, 4920 mm], [-945 mm, 4582.74 mm], [-1080 mm, 3868.55 mm]]) }
+  sketch ring8 on xy(2660 mm) { outline = polygon([[-1150 mm, -3923.59 mm], [-1006.25 mm, -4647.94 mm], [-636.61 mm, -4990 mm], [636.61 mm, -4990 mm], [1006.25 mm, -4647.94 mm], [1150 mm, -3923.59 mm], [1150 mm, 3923.59 mm], [1006.25 mm, 4647.94 mm], [636.61 mm, 4990 mm], [-636.61 mm, 4990 mm], [-1006.25 mm, 4647.94 mm], [-1150 mm, 3923.59 mm]]) }
+  sketch ring9 on xy(2760 mm) { outline = polygon([[-1150 mm, -3923.59 mm], [-1006.25 mm, -4647.94 mm], [-636.61 mm, -4990 mm], [636.61 mm, -4990 mm], [1006.25 mm, -4647.94 mm], [1150 mm, -3923.59 mm], [1150 mm, 3923.59 mm], [1006.25 mm, 4647.94 mm], [636.61 mm, 4990 mm], [-636.61 mm, 4990 mm], [-1006.25 mm, 4647.94 mm], [-1150 mm, 3923.59 mm]]) }
+  band10 = loft([ring1, ring2])
+  band11 = loft([ring2, ring3])
+  band12 = loft([ring3, ring4])
+  band13 = loft([ring4, ring5])
+  band14 = loft([ring5, ring6])
+  band15 = loft([ring6, ring7])
+  band16 = loft([ring7, ring8])
+  band17 = loft([ring8, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

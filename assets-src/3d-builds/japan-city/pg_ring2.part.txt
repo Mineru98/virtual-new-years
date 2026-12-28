@@ -1,0 +1,15 @@
+partdown 3
+part "Finial rings" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#7d8a72"
+  made by cast
+
+  // 아홉 고리.
+  sketch ring1 on xy(-50 mm) { outline = polygon([[232.9 mm, 0 mm], [164.69 mm, 164.69 mm], [0 mm, 232.9 mm], [-164.69 mm, 164.69 mm], [-232.9 mm, 0 mm], [-164.69 mm, -164.69 mm], [-0 mm, -232.9 mm], [164.69 mm, -164.69 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[274 mm, 0 mm], [193.75 mm, 193.75 mm], [0 mm, 274 mm], [-193.75 mm, 193.75 mm], [-274 mm, 0 mm], [-193.75 mm, -193.75 mm], [-0 mm, -274 mm], [193.75 mm, -193.75 mm]]) }
+  sketch ring3 on xy(50 mm) { outline = polygon([[232.9 mm, 0 mm], [164.69 mm, 164.69 mm], [0 mm, 232.9 mm], [-164.69 mm, 164.69 mm], [-232.9 mm, 0 mm], [-164.69 mm, -164.69 mm], [-0 mm, -232.9 mm], [164.69 mm, -164.69 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

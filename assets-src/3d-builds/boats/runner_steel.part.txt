@@ -1,0 +1,14 @@
+partdown 3
+part "Runner steel" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c3c8cb"
+  made by bend
+
+  // 날 밑의 쇠.
+  sketch plan1 on xy(0 mm) { outline = rect(36 mm, 1260 mm, center: [-250 mm, 160 mm]) }
+  block2 = extrude(plan1, 12 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(36 mm, 1260 mm, center: [250 mm, 160 mm]) }
+  block4 = extrude(plan3, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

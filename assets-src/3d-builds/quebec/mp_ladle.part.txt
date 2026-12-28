@@ -1,0 +1,13 @@
+partdown 3
+part "Ladle" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d6"
+  made by forge
+
+  // Ladle
+  frame start1 = place(origin: [50 mm, 0 mm, 220 mm], z: [0.4402254532, 0.1760901813, 0.8804509063], x: [-0.3713906764, 0.9284766909, 0])
+  sketch cross2 on start1 { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  run3 = extrude(cross2, 340.73 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

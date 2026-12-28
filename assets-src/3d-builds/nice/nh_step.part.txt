@@ -1,0 +1,14 @@
+partdown 3
+part "Terrace" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#d9d0be"
+  made by carve
+
+  // 앞 테라스 바닥(높이 0.25).
+  sketch plan1 on xy(-400 mm) { outline = rect(21100 mm, 8900 mm, center: [-350 mm, -750 mm]) }
+  block2 = extrude(plan1, 650 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(21100 mm, 450 mm, center: [-350 mm, -5325 mm]) }
+  block4 = extrude(plan3, 520 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

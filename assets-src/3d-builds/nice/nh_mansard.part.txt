@@ -1,0 +1,22 @@
+partdown 3
+part "Pink mansard roof" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#dd8f93"
+  made by "roofing"
+
+  // 분홍 비늘 기와의 꺾인 지붕.
+  sketch ring1 on xy(11750 mm) { outline = rect(19300 mm, 6000 mm, center: [-250 mm, 300 mm]) }
+  sketch ring2 on xy(13500 mm) { outline = rect(18400 mm, 4800 mm, center: [-200 mm, 300 mm]) }
+  sketch ring3 on xy(13600 mm) { outline = rect(18000 mm, 4400 mm, center: [-200 mm, 300 mm]) }
+  sketch ring4 on xy(14200 mm) { outline = rect(16000 mm, 1400 mm, center: [-200 mm, 300 mm]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch ring8 on xy(11750 mm) { outline = rect(4100 mm, 6700 mm, center: [7550 mm, 50 mm]) }
+  sketch ring9 on xy(13700 mm) { outline = rect(3200 mm, 5500 mm, center: [7550 mm, 50 mm]) }
+  sketch ring10 on xy(14400 mm) { outline = rect(1900 mm, 3200 mm, center: [7550 mm, 0 mm]) }
+  band11 = loft([ring8, ring9])
+  band12 = loft([ring9, ring10])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

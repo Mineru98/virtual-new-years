@@ -1,0 +1,15 @@
+partdown 3
+part "Name board frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Name board frame
+  sketch plan1 on xz(0 mm) { whole = polygon([[-1050 mm, -90 mm], [1050 mm, -90 mm], [1050 mm, 640 mm], [-1050 mm, 640 mm]])
+    gaps = polygon([[-930 mm, 20 mm], [930 mm, 20 mm], [930 mm, 530 mm], [-930 mm, 530 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

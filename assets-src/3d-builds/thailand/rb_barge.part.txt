@@ -1,0 +1,37 @@
+partdown 3
+part "Golden bargeboard" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0a93c"
+  made by carve then coat
+
+  // 지붕 앞 끝을 두른 금빛 널: 물결치며 내려온다.
+  frame start1 = place(origin: [-2500 mm, -2950 mm, 4837.35 mm], z: [0.8033729982, 0, 0.5954761337], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-50 mm, -170 mm], [50 mm, -170 mm], [50 mm, 100 mm], [-50 mm, 100 mm]]) }
+  run3 = sweep(cross2, along: [[-2500 mm, -2950 mm, 4837.35 mm], [-2000 mm, -2950 mm, 5207.96 mm], [-1500 mm, -2950 mm, 5676.53 mm], [-1000 mm, -2950 mm, 6243.06 mm], [-500 mm, -2950 mm, 6907.55 mm], [-0 mm, -2950 mm, 7670 mm]], bend: 0)
+  frame start4 = place(origin: [2500 mm, -2950 mm, 4837.35 mm], z: [-0.8033729982, 0, 0.5954761337], x: [0, -1, 0])
+  sketch cross5 on start4 { outline = polygon([[-50 mm, -170 mm], [50 mm, -170 mm], [50 mm, 100 mm], [-50 mm, 100 mm]]) }
+  run6 = sweep(cross5, along: [[2500 mm, -2950 mm, 4837.35 mm], [2000 mm, -2950 mm, 5207.96 mm], [1500 mm, -2950 mm, 5676.53 mm], [1000 mm, -2950 mm, 6243.06 mm], [500 mm, -2950 mm, 6907.55 mm], [0 mm, -2950 mm, 7670 mm]], bend: 0)
+  frame start7 = place(origin: [-2500 mm, -2950 mm, 4837.35 mm], z: [-0.9647638212, 0, -0.2631174058], x: [-0.2631174058, 0, 0.9647638212])
+  sketch cross8 on start7 { outline = polygon([[-40 mm, -70 mm], [40 mm, -70 mm], [40 mm, 70 mm], [-40 mm, 70 mm]]) }
+  run9 = sweep(cross8, along: [[-2500 mm, -2950 mm, 4837.35 mm], [-2720 mm, -2950 mm, 4777.35 mm], [-2900 mm, -2950 mm, 4917.35 mm], [-2920 mm, -2950 mm, 5157.35 mm]], bend: 0)
+  frame start10 = place(origin: [2500 mm, -2950 mm, 4837.35 mm], z: [0.9647638212, 0, -0.2631174058], x: [-0.2631174058, 0, -0.9647638212])
+  sketch cross11 on start10 { outline = polygon([[-40 mm, -70 mm], [40 mm, -70 mm], [40 mm, 70 mm], [-40 mm, 70 mm]]) }
+  run12 = sweep(cross11, along: [[2500 mm, -2950 mm, 4837.35 mm], [2720 mm, -2950 mm, 4777.35 mm], [2900 mm, -2950 mm, 4917.35 mm], [2920 mm, -2950 mm, 5157.35 mm]], bend: 0)
+  frame start13 = place(origin: [-4100 mm, -2950 mm, 3252.63 mm], z: [0.9261810296, 0, 0.3770791699], x: [0, 1, 0])
+  sketch cross14 on start13 { outline = polygon([[-50 mm, -170 mm], [50 mm, -170 mm], [50 mm, 100 mm], [-50 mm, 100 mm]]) }
+  run15 = sweep(cross14, along: [[-4100 mm, -2950 mm, 3252.63 mm], [-3500 mm, -2950 mm, 3496.91 mm], [-2900 mm, -2950 mm, 3819.37 mm], [-2300 mm, -2950 mm, 4220 mm]], bend: 0)
+  frame start16 = place(origin: [4100 mm, -2950 mm, 3252.63 mm], z: [-0.9261810296, 0, 0.3770791699], x: [0, -1, 0])
+  sketch cross17 on start16 { outline = polygon([[-50 mm, -170 mm], [50 mm, -170 mm], [50 mm, 100 mm], [-50 mm, 100 mm]]) }
+  run18 = sweep(cross17, along: [[4100 mm, -2950 mm, 3252.63 mm], [3500 mm, -2950 mm, 3496.91 mm], [2900 mm, -2950 mm, 3819.37 mm], [2300 mm, -2950 mm, 4220 mm]], bend: 0)
+  frame start19 = place(origin: [-4100 mm, -2950 mm, 3252.63 mm], z: [-0.9647638212, 0, -0.2631174058], x: [-0.2631174058, 0, 0.9647638212])
+  sketch cross20 on start19 { outline = polygon([[-40 mm, -70 mm], [40 mm, -70 mm], [40 mm, 70 mm], [-40 mm, 70 mm]]) }
+  run21 = sweep(cross20, along: [[-4100 mm, -2950 mm, 3252.63 mm], [-4320 mm, -2950 mm, 3192.63 mm], [-4500 mm, -2950 mm, 3332.63 mm], [-4520 mm, -2950 mm, 3572.63 mm]], bend: 0)
+  frame start22 = place(origin: [4100 mm, -2950 mm, 3252.63 mm], z: [0.9647638212, 0, -0.2631174058], x: [-0.2631174058, 0, -0.9647638212])
+  sketch cross23 on start22 { outline = polygon([[-40 mm, -70 mm], [40 mm, -70 mm], [40 mm, 70 mm], [-40 mm, 70 mm]]) }
+  run24 = sweep(cross23, along: [[4100 mm, -2950 mm, 3252.63 mm], [4320 mm, -2950 mm, 3192.63 mm], [4500 mm, -2950 mm, 3332.63 mm], [4520 mm, -2950 mm, 3572.63 mm]], bend: 0)
+  frame start25 = place(origin: [0 mm, -2930 mm, 7600 mm], z: [0, -0.2873478856, 0.9578262852], x: [0, -0.9578262852, -0.2873478856])
+  sketch cross26 on start25 { outline = polygon([[75 mm, 0 mm], [23.18 mm, 71.33 mm], [-60.68 mm, 44.08 mm], [-60.68 mm, -44.08 mm], [23.18 mm, -71.33 mm]]) }
+  run27 = sweep(cross26, along: [[0 mm, -2930 mm, 7600 mm], [0 mm, -3050 mm, 8000 mm], [0 mm, -3290 mm, 8270 mm], [0 mm, -3250 mm, 8600 mm], [0 mm, -3410 mm, 8830 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

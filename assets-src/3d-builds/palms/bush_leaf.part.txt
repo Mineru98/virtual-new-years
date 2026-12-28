@@ -1,0 +1,13 @@
+partdown 3
+part "Leaves" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#5c8f4a"
+  made by "growing"
+
+  // 바깥으로 삐져나온 잎.
+  frame spot1 = place(origin: [-52.99 mm, 0.37 mm, 2.19 mm], z: [0, -0.9863939238, 0.1643989873], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [105.98 mm, 0 mm], [52.99 mm, 177.26 mm]]) }
+  leaf3 = extrude(shape2, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

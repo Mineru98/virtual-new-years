@@ -1,0 +1,12 @@
+partdown 3
+part "Ridge tiles" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#e9dcc0"
+  made by mold
+
+  // 용마루의 흰 띠.
+  sketch plan1 on xz(200 mm) { outline = polygon([[-110 mm, 7530 mm], [110 mm, 7530 mm], [70 mm, 7770 mm], [-70 mm, 7770 mm]]) }
+  block2 = extrude(plan1, 2700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

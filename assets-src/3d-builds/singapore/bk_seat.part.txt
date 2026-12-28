@@ -1,0 +1,16 @@
+partdown 3
+part "Seat and grips" {
+  material "Leather" (density: 900 kg/m3)
+  color "#5a3a28"
+  made by sew
+
+  // Seat and grips
+  sketch plan1 on xy(740 mm) { outline = polygon([[-60 mm, -20 mm], [-60 mm, 20 mm], [-300 mm, 75 mm], [-300 mm, -75 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on xy(885 mm) { outline = rect(30 mm, 100 mm, center: [340 mm, -190 mm]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xy(885 mm) { outline = rect(30 mm, 100 mm, center: [340 mm, 190 mm]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

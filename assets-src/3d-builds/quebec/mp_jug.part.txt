@@ -1,0 +1,17 @@
+partdown 3
+part "Syrup jug" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#b86a1f"
+  made by mold
+
+  // 메이플 시럽 병.
+  sketch ring1 on xy(0 mm) { outline = polygon([[45 mm, 0 mm], [28.06 mm, 35.18 mm], [-10.01 mm, 43.87 mm], [-40.54 mm, 19.52 mm], [-40.54 mm, -19.52 mm], [-10.01 mm, -43.87 mm], [28.06 mm, -35.18 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[50 mm, 0 mm], [31.17 mm, 39.09 mm], [-11.13 mm, 48.75 mm], [-45.05 mm, 21.69 mm], [-45.05 mm, -21.69 mm], [-11.13 mm, -48.75 mm], [31.17 mm, -39.09 mm]]) }
+  sketch ring3 on xy(140 mm) { outline = polygon([[18 mm, 0 mm], [11.22 mm, 14.07 mm], [-4.01 mm, 17.55 mm], [-16.22 mm, 7.81 mm], [-16.22 mm, -7.81 mm], [-4.01 mm, -17.55 mm], [11.22 mm, -14.07 mm]]) }
+  sketch ring4 on xy(170 mm) { outline = polygon([[20 mm, 0 mm], [12.47 mm, 15.64 mm], [-4.45 mm, 19.5 mm], [-18.02 mm, 8.68 mm], [-18.02 mm, -8.68 mm], [-4.45 mm, -19.5 mm], [12.47 mm, -15.64 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

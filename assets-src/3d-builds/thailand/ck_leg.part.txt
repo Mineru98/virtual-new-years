@@ -1,0 +1,24 @@
+partdown 3
+part "Table legs" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7d5130"
+  made by saw then "planing"
+
+  // 상 다리와 가로대.
+  sketch plan1 on xy(-50 mm) { outline = rect(70 mm, 70 mm, center: [-720 mm, -300 mm]) }
+  block2 = extrude(plan1, 740 mm)
+  sketch plan3 on xy(-50 mm) { outline = rect(70 mm, 70 mm, center: [-720 mm, 300 mm]) }
+  block4 = extrude(plan3, 740 mm)
+  sketch plan5 on xy(-50 mm) { outline = rect(70 mm, 70 mm, center: [720 mm, -300 mm]) }
+  block6 = extrude(plan5, 740 mm)
+  sketch plan7 on xy(-50 mm) { outline = rect(70 mm, 70 mm, center: [720 mm, 300 mm]) }
+  block8 = extrude(plan7, 740 mm)
+  sketch plan9 on xy(220 mm) { outline = rect(1440 mm, 40 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on xy(220 mm) { outline = rect(40 mm, 560 mm, center: [-720 mm, 0 mm]) }
+  block12 = extrude(plan11, 60 mm)
+  sketch plan13 on xy(220 mm) { outline = rect(40 mm, 560 mm, center: [720 mm, 0 mm]) }
+  block14 = extrude(plan13, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

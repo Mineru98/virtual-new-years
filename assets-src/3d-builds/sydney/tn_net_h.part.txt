@@ -1,0 +1,20 @@
+partdown 3
+part "Net cords" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#26303a"
+  made by "knotting"
+
+  // Net cords
+  sketch plan1 on xy(72 mm) { outline = rect(8 mm, 10000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 16 mm)
+  sketch plan3 on xy(217 mm) { outline = rect(8 mm, 10000 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 16 mm)
+  sketch plan5 on xy(362 mm) { outline = rect(8 mm, 10000 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 16 mm)
+  sketch plan7 on xy(507 mm) { outline = rect(8 mm, 10000 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 16 mm)
+  sketch plan9 on xy(652 mm) { outline = rect(8 mm, 10000 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

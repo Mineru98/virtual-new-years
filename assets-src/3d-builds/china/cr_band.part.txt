@@ -1,0 +1,16 @@
+partdown 3
+part "Gold band" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e8b440"
+  made by cut then "hammering"
+
+  sketch low1 on xy(965 mm) { outline = polygon([[165 mm, 0 mm], [155.05 mm, 56.43 mm], [126.4 mm, 106.06 mm], [82.5 mm, 142.89 mm], [28.65 mm, 162.49 mm], [-28.65 mm, 162.49 mm], [-82.5 mm, 142.89 mm], [-126.4 mm, 106.06 mm], [-155.05 mm, 56.43 mm], [-165 mm, 0 mm], [-155.05 mm, -56.43 mm], [-126.4 mm, -106.06 mm], [-82.5 mm, -142.89 mm], [-28.65 mm, -162.49 mm], [28.65 mm, -162.49 mm], [82.5 mm, -142.89 mm], [126.4 mm, -106.06 mm], [155.05 mm, -56.43 mm]]) }
+  sketch high2 on xy(1020 mm) { outline = polygon([[173 mm, 0 mm], [162.57 mm, 59.17 mm], [132.53 mm, 111.2 mm], [86.5 mm, 149.82 mm], [30.04 mm, 170.37 mm], [-30.04 mm, 170.37 mm], [-86.5 mm, 149.82 mm], [-132.53 mm, 111.2 mm], [-162.57 mm, 59.17 mm], [-173 mm, 0 mm], [-162.57 mm, -59.17 mm], [-132.53 mm, -111.2 mm], [-86.5 mm, -149.82 mm], [-30.04 mm, -170.37 mm], [30.04 mm, -170.37 mm], [86.5 mm, -149.82 mm], [132.53 mm, -111.2 mm], [162.57 mm, -59.17 mm]]) }
+  sketch ilow3 on xy(964 mm) { outline = polygon([[159 mm, 0 mm], [149.41 mm, 54.38 mm], [121.8 mm, 102.2 mm], [79.5 mm, 137.7 mm], [27.61 mm, 156.58 mm], [-27.61 mm, 156.58 mm], [-79.5 mm, 137.7 mm], [-121.8 mm, 102.2 mm], [-149.41 mm, 54.38 mm], [-159 mm, 0 mm], [-149.41 mm, -54.38 mm], [-121.8 mm, -102.2 mm], [-79.5 mm, -137.7 mm], [-27.61 mm, -156.58 mm], [27.61 mm, -156.58 mm], [79.5 mm, -137.7 mm], [121.8 mm, -102.2 mm], [149.41 mm, -54.38 mm]]) }
+  sketch ihigh4 on xy(1021 mm) { outline = polygon([[167 mm, 0 mm], [156.93 mm, 57.12 mm], [127.93 mm, 107.35 mm], [83.5 mm, 144.63 mm], [29 mm, 164.46 mm], [-29 mm, 164.46 mm], [-83.5 mm, 144.63 mm], [-127.93 mm, 107.35 mm], [-156.93 mm, 57.12 mm], [-167 mm, 0 mm], [-156.93 mm, -57.12 mm], [-127.93 mm, -107.35 mm], [-83.5 mm, -144.63 mm], [-29 mm, -164.46 mm], [29 mm, -164.46 mm], [83.5 mm, -144.63 mm], [127.93 mm, -107.35 mm], [156.93 mm, -57.12 mm]]) }
+  ring5 = loft([low1, high2])
+  hollow6 = cut(loft: [ilow3, ihigh4])
+  // 금관의 둥근 띠.
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

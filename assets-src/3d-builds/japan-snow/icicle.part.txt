@@ -1,0 +1,13 @@
+partdown 3
+part "Icicle" {
+  material "Ice" (density: 917 kg/m3)
+  color "#d8ecf6"
+  made by "freezing"
+
+  // 고드름.
+  sketch ring1 on xy(-420 mm) { outline = polygon([[8 mm, 0 mm], [0 mm, 8 mm], [-8 mm, 0 mm], [-0 mm, -8 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

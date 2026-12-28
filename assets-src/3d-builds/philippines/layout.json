@@ -1,0 +1,34 @@
+{
+ "outrigger": {
+  "name": "outrigger",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "drum": {
+  "name": "drum",
+  "offset": [
+   8,
+   0,
+   0
+  ]
+ },
+ "feather_crown": {
+  "name": "feather-crown",
+  "offset": [
+   10,
+   0,
+   0
+  ]
+ },
+ "bamboo_hut": {
+  "name": "bamboo-hut",
+  "offset": [
+   14,
+   0,
+   0
+  ]
+ }
+}

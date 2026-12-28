@@ -1,0 +1,12 @@
+partdown 3
+part "Dormer roof" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#9c3b32"
+  made by bend
+
+  // Dormer roof
+  sketch plan1 on xz(-1800 mm) { outline = polygon([[-700 mm, 1240 mm], [700 mm, 1240 mm], [0 mm, 1920 mm]]) }
+  block2 = extrude(plan1, 1920 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

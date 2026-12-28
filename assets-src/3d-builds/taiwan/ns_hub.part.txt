@@ -1,0 +1,16 @@
+partdown 3
+part "Spokes" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ced0"
+  made by weld
+
+  // 바퀴살.
+  sketch plan1 on yz(-12 mm) { outline = polygon([[-200 mm, -12 mm], [200 mm, -12 mm], [200 mm, 12 mm], [-200 mm, 12 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+  sketch plan3 on yz(-12 mm) { outline = polygon([[-89.61 mm, -179.21 mm], [110.39 mm, 167.21 mm], [89.61 mm, 179.21 mm], [-110.39 mm, -167.21 mm]]) }
+  block4 = extrude(plan3, 24 mm)
+  sketch plan5 on yz(-12 mm) { outline = polygon([[110.39 mm, -167.21 mm], [-89.61 mm, 179.21 mm], [-110.39 mm, 167.21 mm], [89.61 mm, -179.21 mm]]) }
+  block6 = extrude(plan5, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

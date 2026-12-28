@@ -1,0 +1,15 @@
+partdown 3
+part "Corner spirelet" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cdbf9f"
+  made by carve
+
+  // 큰 뾰족탑을 둘러싼 작은 탑.
+  sketch ring1 on xy(17200 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  sketch ring2 on xy(18100 mm) { outline = polygon([[420 mm, 0 mm], [210 mm, 363.73 mm], [-210 mm, 363.73 mm], [-420 mm, 0 mm], [-210 mm, -363.73 mm], [210 mm, -363.73 mm]]) }
+  sketch ring3 on xy(19700 mm) { outline = polygon([[420 mm, 0 mm], [210 mm, 363.73 mm], [-210 mm, 363.73 mm], [-420 mm, 0 mm], [-210 mm, -363.73 mm], [210 mm, -363.73 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

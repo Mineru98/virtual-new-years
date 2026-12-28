@@ -1,0 +1,15 @@
+partdown 3
+part "Snow cap" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // Snow cap
+  sketch ring1 on xy(8020 mm) { outline = polygon([[1450 mm, 0 mm], [1025.3 mm, 1025.3 mm], [0 mm, 1450 mm], [-1025.3 mm, 1025.3 mm], [-1450 mm, 0 mm], [-1025.3 mm, -1025.3 mm], [-0 mm, -1450 mm], [1025.3 mm, -1025.3 mm]]) }
+  sketch ring2 on xy(8420 mm) { outline = polygon([[900 mm, 0 mm], [636.4 mm, 636.4 mm], [0 mm, 900 mm], [-636.4 mm, 636.4 mm], [-900 mm, 0 mm], [-636.4 mm, -636.4 mm], [-0 mm, -900 mm], [636.4 mm, -636.4 mm]]) }
+  sketch ring3 on xy(8600 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

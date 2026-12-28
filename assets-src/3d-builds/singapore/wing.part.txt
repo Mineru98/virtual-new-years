@@ -1,0 +1,16 @@
+partdown 3
+part "Wing" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#f0a83c"
+  made by cut
+
+  // 펼친 날개: 세 겹 깃.
+  sketch plan1 on xz(0 mm) { outline = polygon([[0 mm, 0 mm], [550 mm, 620 mm], [1020 mm, 780 mm], [860 mm, 400 mm], [340 mm, -120 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(20 mm) { outline = polygon([[0 mm, 0 mm], [550 mm, 460 mm], [900 mm, 500 mm], [760 mm, 180 mm], [340 mm, -160 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(40 mm) { outline = polygon([[0 mm, 0 mm], [550 mm, 300 mm], [780 mm, 220 mm], [660 mm, -40 mm], [340 mm, -200 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

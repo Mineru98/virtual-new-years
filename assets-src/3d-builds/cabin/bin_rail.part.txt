@@ -1,0 +1,12 @@
+partdown 3
+part "Bin rail" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form
+
+  // 짐칸 아래의 가는 주황 선.
+  sketch plan1 on xy(1708 mm) { outline = rect(20 mm, 8400 mm, center: [1065 mm, 0 mm]) }
+  block2 = extrude(plan1, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Ski binding" {
+  material "PLA"
+  color "#23395d"
+  made by injection_mold
+
+  // 신발을 잡는 앞뒤 물림쇠.
+  sketch plan1 on xy(15 mm) { outline = rect(72 mm, 80 mm, center: [0 mm, -130 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on xy(15 mm) { outline = rect(72 mm, 100 mm, center: [0 mm, 160 mm]) }
+  block4 = extrude(plan3, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

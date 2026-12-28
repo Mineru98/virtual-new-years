@@ -1,0 +1,15 @@
+partdown 3
+part "Box doorway frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 발코니 안쪽의 둥근 문틀.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-860 mm, 0 mm], [860 mm, 0 mm], [860 mm, 1760 mm], [744.78 mm, 2190 mm], [430 mm, 2504.78 mm], [0 mm, 2620 mm], [-430 mm, 2504.78 mm], [-744.78 mm, 2190 mm], [-860 mm, 1760 mm]])
+    gaps = polygon([[-770 mm, -220 mm], [770 mm, -220 mm], [770 mm, 1760 mm], [666.84 mm, 2145 mm], [385 mm, 2426.84 mm], [0 mm, 2530 mm], [-385 mm, 2426.84 mm], [-666.84 mm, 2145 mm], [-770 mm, 1760 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Bamboo battens" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d0a25a"
+  made by cut
+
+  // 돛을 가로지르는 대나무 활대.
+  frame start1 = place(origin: [20 mm, -5490 mm, 2200 mm], z: [0.111194259, 0.9937986903, 0], x: [-0.0199959512, 0.0022373092, 0.9997975577])
+  sketch cross2 on start1 { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  run3 = sweep(cross2, along: [[20 mm, -5490 mm, 2200 mm], [180 mm, -4060 mm, 2200 mm], [20 mm, -2630 mm, 2200 mm]], bend: 0)
+  frame start4 = place(origin: [20 mm, -5477.6 mm, 3030 mm], z: [0.1125879088, 0.993630516, 0.0047286922], x: [-0.0199959391, -0.0024923058, 0.9997969548])
+  sketch cross5 on start4 { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  run6 = sweep(cross5, along: [[20 mm, -5477.6 mm, 3030 mm], [180 mm, -4065.54 mm, 3036.72 mm], [20 mm, -2653.48 mm, 3043.44 mm]], bend: 0)
+  frame start7 = place(origin: [20 mm, -5465.2 mm, 3860 mm], z: [0.116515722, 0.9930416515, 0.0170986822], x: [-0.0199937912, -0.0148672344, 0.9996895586])
+  sketch cross8 on start7 { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  run9 = sweep(cross8, along: [[20 mm, -5465.2 mm, 3860 mm], [180 mm, -4101.55 mm, 3883.48 mm], [20 mm, -2737.9 mm, 3906.96 mm]], bend: 0)
+  frame start10 = place(origin: [20 mm, -5452.8 mm, 4690 mm], z: [0.1239801693, 0.9916553844, 0.0353343483], x: [-0.01998504, -0.03310643, 0.9992520015])
+  sketch cross11 on start10 { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  run12 = sweep(cross11, along: [[20 mm, -5452.8 mm, 4690 mm], [180 mm, -4173.04 mm, 4735.6 mm], [20 mm, -2893.28 mm, 4781.19 mm]], bend: 0)
+  frame start13 = place(origin: [20 mm, -5440.4 mm, 5520 mm], z: [0.1366920142, 0.9887189681, 0.0612380223], x: [-0.0199611009, -0.0590566135, 0.998055044])
+  sketch cross14 on start13 { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  run15 = sweep(cross14, along: [[20 mm, -5440.4 mm, 5520 mm], [180 mm, -4283.09 mm, 5591.68 mm], [20 mm, -3125.77 mm, 5663.37 mm]], bend: 0)
+  frame start16 = place(origin: [20 mm, -5428 mm, 6350 mm], z: [0.1581264688, 0.9823606872, 0.0998173334], x: [-0.0198999492, -0.0978981405, 0.9949974604])
+  sketch cross17 on start16 { outline = polygon([[35 mm, 0 mm], [0 mm, 35 mm], [-35 mm, 0 mm], [-0 mm, -35 mm]]) }
+  run18 = sweep(cross17, along: [[20 mm, -5428 mm, 6350 mm], [180 mm, -4434 mm, 6451 mm], [20 mm, -3440 mm, 6552 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

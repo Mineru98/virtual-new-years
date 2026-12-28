@@ -1,0 +1,20 @@
+partdown 3
+part "Half column" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#f4ead4"
+  made by turn
+
+  // 이층 아치 사이의 둥근 기둥.
+  sketch plan1 on xy(0 mm) { outline = rect(480 mm, 460 mm, center: [0 mm, -230 mm]) }
+  block2 = extrude(plan1, 750 mm)
+  sketch ring3 on xy(750 mm) { outline = polygon([[190 mm, -220 mm], [134.35 mm, -85.65 mm], [0 mm, -30 mm], [-134.35 mm, -85.65 mm], [-190 mm, -220 mm], [-134.35 mm, -354.35 mm], [-0 mm, -410 mm], [134.35 mm, -354.35 mm]]) }
+  sketch ring4 on xy(3620 mm) { outline = polygon([[160 mm, -220 mm], [113.14 mm, -106.86 mm], [0 mm, -60 mm], [-113.14 mm, -106.86 mm], [-160 mm, -220 mm], [-113.14 mm, -333.14 mm], [-0 mm, -380 mm], [113.14 mm, -333.14 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(3600 mm) { outline = polygon([[160 mm, -220 mm], [113.14 mm, -106.86 mm], [0 mm, -60 mm], [-113.14 mm, -106.86 mm], [-160 mm, -220 mm], [-113.14 mm, -333.14 mm], [-0 mm, -380 mm], [113.14 mm, -333.14 mm]]) }
+  sketch ring7 on xy(3920 mm) { outline = polygon([[270 mm, -220 mm], [190.92 mm, -29.08 mm], [0 mm, 50 mm], [-190.92 mm, -29.08 mm], [-270 mm, -220 mm], [-190.92 mm, -410.92 mm], [-0 mm, -490 mm], [190.92 mm, -410.92 mm]]) }
+  band8 = loft([ring6, ring7])
+  sketch plan9 on xy(3900 mm) { outline = rect(540 mm, 500 mm, center: [0 mm, -250 mm]) }
+  block10 = extrude(plan9, 280 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

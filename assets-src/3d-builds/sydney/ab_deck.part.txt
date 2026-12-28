@@ -1,0 +1,12 @@
+partdown 3
+part "Deck" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#56585b"
+  made by weld
+
+  // 차도(높이 7.0)와 옆 보.
+  sketch plan1 on xy(6550 mm) { outline = rect(70000 mm, 7800 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 450 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Fin" {
+  material "Fibreglass" (density: 1800 kg/m3)
+  color "#2f6f86"
+  made by layup
+
+  // Fin
+  sketch plan1 on yz(-8 mm) { outline = polygon([[760 mm, -140 mm], [840 mm, -160 mm], [780 mm, -20 mm], [620 mm, -20 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

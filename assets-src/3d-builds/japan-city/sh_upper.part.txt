@@ -1,0 +1,12 @@
+partdown 3
+part "Upper wall boards" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#f1e8d8"
+  made by cast
+
+  // 간판 자리 뒤의 벽.
+  sketch plan1 on xy(2600 mm) { outline = rect(4800 mm, 60 mm, center: [0 mm, -490 mm]) }
+  block2 = extrude(plan1, 720 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

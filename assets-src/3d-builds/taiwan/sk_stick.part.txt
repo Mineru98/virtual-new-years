@@ -1,0 +1,12 @@
+partdown 3
+part "Bamboo stick" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#dfc28a"
+  made by cut
+
+  // 대나무 꼬치.
+  sketch plan1 on xy(-100 mm) { outline = rect(8 mm, 8 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 390 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

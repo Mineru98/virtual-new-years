@@ -1,0 +1,12 @@
+partdown 3
+part "Snow lamb" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#f6f9fc"
+  made by carve
+
+  // 집 앞의 아기 양: 몸, 머리, 귀.
+  lamb = sculpt([ball([0, 0, 380 mm], d: [820 mm, 620 mm, 640 mm]), ball([-260 mm, -60 mm, 560 mm], d: 360 mm, blend: 40 mm), ball([240 mm, -40 mm, 600 mm], d: 380 mm, blend: 40 mm), ball([0, 160 mm, 640 mm], d: 400 mm, blend: 40 mm),
+    ball([-120 mm, -330 mm, 640 mm], d: [400 mm, 380 mm, 440 mm], blend: 60 mm), ball([-120 mm, -330 mm, 850 mm], d: [300 mm, 260 mm, 200 mm], blend: 40 mm), ball([-340 mm, -300 mm, 690 mm], d: [220 mm, 110 mm, 120 mm], blend: 40 mm), ball([100 mm, -300 mm, 690 mm], d: [220 mm, 110 mm, 120 mm], blend: 40 mm)], blend: 40 mm, detail: 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

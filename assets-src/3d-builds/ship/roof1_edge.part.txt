@@ -1,0 +1,12 @@
+partdown 3
+part "Deck edge stripe" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e4702f"
+  made by cut then coat
+
+  // 윗갑판 가장자리의 주황 띠.
+  sketch plan1 on xy(4430 mm) { outline = polygon([[3810 mm, 11510 mm], [3713.54 mm, 11870 mm], [3450 mm, 12133.54 mm], [3090 mm, 12230 mm], [-3090 mm, 12230 mm], [-3450 mm, 12133.54 mm], [-3713.54 mm, 11870 mm], [-3810 mm, 11510 mm], [-3810 mm, -1260 mm], [-3713.54 mm, -1620 mm], [-3450 mm, -1883.54 mm], [-3090 mm, -1980 mm], [3090 mm, -1980 mm], [3450 mm, -1883.54 mm], [3713.54 mm, -1620 mm], [3810 mm, -1260 mm]]) }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Sled posts" {
+  material "Ash" (density: 680 kg/m3)
+  color "#8a5d3a"
+  made by saw then grind
+
+  // 받침 기둥과 가로대.
+  sketch plan1 on xy(40 mm) { outline = rect(36 mm, 50 mm, center: [-250 mm, -420 mm]) }
+  block2 = extrude(plan1, 220 mm)
+  sketch plan3 on xy(40 mm) { outline = rect(36 mm, 50 mm, center: [250 mm, -420 mm]) }
+  block4 = extrude(plan3, 220 mm)
+  sketch plan5 on xy(240 mm) { outline = rect(600 mm, 56 mm, center: [0 mm, -420 mm]) }
+  block6 = extrude(plan5, 35 mm)
+  sketch plan7 on xy(40 mm) { outline = rect(36 mm, 50 mm, center: [-250 mm, 100 mm]) }
+  block8 = extrude(plan7, 220 mm)
+  sketch plan9 on xy(40 mm) { outline = rect(36 mm, 50 mm, center: [250 mm, 100 mm]) }
+  block10 = extrude(plan9, 220 mm)
+  sketch plan11 on xy(240 mm) { outline = rect(600 mm, 56 mm, center: [0 mm, 100 mm]) }
+  block12 = extrude(plan11, 35 mm)
+  sketch plan13 on xy(40 mm) { outline = rect(36 mm, 50 mm, center: [-250 mm, 620 mm]) }
+  block14 = extrude(plan13, 220 mm)
+  sketch plan15 on xy(40 mm) { outline = rect(36 mm, 50 mm, center: [250 mm, 620 mm]) }
+  block16 = extrude(plan15, 220 mm)
+  sketch plan17 on xy(240 mm) { outline = rect(600 mm, 56 mm, center: [0 mm, 620 mm]) }
+  block18 = extrude(plan17, 35 mm)
+  sketch plan19 on xy(375 mm) { outline = rect(540 mm, 40 mm, center: [0 mm, -760 mm]) }
+  block20 = extrude(plan19, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

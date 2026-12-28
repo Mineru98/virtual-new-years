@@ -1,0 +1,19 @@
+partdown 3
+part "Hand rail" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f3e9da"
+  made by bend then weld
+
+  // 손잡이. 다리 끝에서 둥글게 이어진다.
+  frame start1 = place(origin: [220 mm, -2880 mm, 3420 mm], z: [0.8003600872, 0.5333519585, -0.2737871786], x: [-0.5545407961, 0.8321565391, 0])
+  sketch cross2 on start1 { outline = polygon([[22.75 mm, 22.5 mm], [-22.5 mm, 22.75 mm], [-22.75 mm, -22.5 mm], [22.5 mm, -22.75 mm]]) }
+  run3 = sweep(cross2, along: [[220 mm, -2880 mm, 3420 mm], [1220 mm, -2213.61 mm, 3077.92 mm], [2220 mm, -1641.81 mm, 2758.61 mm], [3220 mm, -1190.13 mm, 2463.48 mm], [4220 mm, -876.88 mm, 2194.29 mm], [5220 mm, -710.64 mm, 1953.27 mm], [6220 mm, -688.87 mm, 1743.44 mm], [7220 mm, -797.68 mm, 1569.19 mm], [8220 mm, -1012.73 mm, 1438.03 mm], [9220 mm, -1300 mm, 1370 mm]], bend: 0)
+  frame start4 = place(origin: [220 mm, -1120 mm, 3420 mm], z: [0.7682747938, 0.5836814091, -0.2628114415], x: [-0.6049469809, 0.7962657535, 0])
+  sketch cross5 on start4 { outline = polygon([[22.75 mm, 22.5 mm], [-22.5 mm, 22.75 mm], [-22.75 mm, -22.5 mm], [22.5 mm, -22.75 mm]]) }
+  run6 = sweep(cross5, along: [[220 mm, -1120 mm, 3420 mm], [1220 mm, -360.27 mm, 3077.92 mm], [2220 mm, 304.86 mm, 2758.61 mm], [3220 mm, 849.87 mm, 2463.48 mm], [4220 mm, 1256.45 mm, 2194.29 mm], [5220 mm, 1516.02 mm, 1953.27 mm], [6220 mm, 1631.13 mm, 1743.44 mm], [7220 mm, 1615.65 mm, 1569.19 mm], [8220 mm, 1493.94 mm, 1438.03 mm], [9220 mm, 1300 mm, 1370 mm]], bend: 0)
+  frame start7 = place(origin: [220 mm, -2880 mm, 3420 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross8 on start7 { outline = polygon([[22.75 mm, 22.5 mm], [-22.5 mm, 22.75 mm], [-22.75 mm, -22.5 mm], [22.5 mm, -22.75 mm]]) }
+  run9 = extrude(cross8, 1760 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

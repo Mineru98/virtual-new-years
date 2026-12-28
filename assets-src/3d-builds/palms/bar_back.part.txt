@@ -1,0 +1,12 @@
+partdown 3
+part "Woven back wall" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c8ab72"
+  made by "weaving"
+
+  // 뒤를 막은 엮은 벽.
+  sketch plan1 on xy(120 mm) { outline = rect(3440 mm, 50 mm, center: [0 mm, 1345 mm]) }
+  block2 = extrude(plan1, 2360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Dome lantern" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a4"
+  made by mold
+
+  // Dome lantern
+  sketch ring1 on xy(15200 mm) { outline = polygon([[260 mm, 0 mm], [183.85 mm, 183.85 mm], [0 mm, 260 mm], [-183.85 mm, 183.85 mm], [-260 mm, 0 mm], [-183.85 mm, -183.85 mm], [-0 mm, -260 mm], [183.85 mm, -183.85 mm]]) }
+  sketch ring2 on xy(15720 mm) { outline = polygon([[260 mm, 0 mm], [183.85 mm, 183.85 mm], [0 mm, 260 mm], [-183.85 mm, 183.85 mm], [-260 mm, 0 mm], [-183.85 mm, -183.85 mm], [-0 mm, -260 mm], [183.85 mm, -183.85 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

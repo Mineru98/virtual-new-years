@@ -1,0 +1,15 @@
+partdown 3
+part "Orchid tuft" {
+  material "Foam" (density: 60 kg/m3)
+  color "#d65c9a"
+  made by "growing"
+
+  // Orchid tuft
+  sketch ring1 on xy(0 mm) { outline = polygon([[140 mm, 0 mm], [43.26 mm, 133.15 mm], [-113.26 mm, 82.29 mm], [-113.26 mm, -82.29 mm], [43.26 mm, -133.15 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[250 mm, 0 mm], [77.25 mm, 237.76 mm], [-202.25 mm, 146.95 mm], [-202.25 mm, -146.95 mm], [77.25 mm, -237.76 mm]]) }
+  sketch ring3 on xy(280 mm) { outline = polygon([[50 mm, 0 mm], [15.45 mm, 47.55 mm], [-40.45 mm, 29.39 mm], [-40.45 mm, -29.39 mm], [15.45 mm, -47.55 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

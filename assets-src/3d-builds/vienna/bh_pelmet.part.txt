@@ -1,0 +1,12 @@
+partdown 3
+part "Velvet pelmet" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#8f2030"
+  made by sew
+
+  // 커튼 위의 늘어진 천.
+  sketch plan1 on xz(60 mm) { outline = polygon([[-920 mm, 2220 mm], [-613.33 mm, 1920 mm], [-306.67 mm, 2220 mm], [0 mm, 1920 mm], [306.67 mm, 2220 mm], [613.33 mm, 1920 mm], [920 mm, 2220 mm], [920 mm, 2620 mm], [-920 mm, 2620 mm]]) }
+  block2 = extrude(plan1, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

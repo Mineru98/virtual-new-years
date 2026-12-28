@@ -1,0 +1,12 @@
+partdown 3
+part "Ceiling seam" {
+  material "PLA"
+  color "#d8cfbe"
+  made by thermoform
+
+  // 천장 판 사이의 이음새.
+  sketch plan1 on xz(-12 mm) { outline = polygon([[840 mm, 2306 mm], [420 mm, 2351 mm], [-420 mm, 2351 mm], [-840 mm, 2306 mm], [-840 mm, 2296 mm], [-420 mm, 2341 mm], [420 mm, 2341 mm], [840 mm, 2296 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

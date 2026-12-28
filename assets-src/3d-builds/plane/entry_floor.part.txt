@@ -1,0 +1,12 @@
+partdown 3
+part "Entry floor" {
+  material "Carpet" (density: 400 kg/m3)
+  color "#6d5a48"
+  made by cut
+
+  // 문 안쪽 바닥과 문턱.
+  sketch plan1 on xy(2150 mm) { outline = rect(1800 mm, 960 mm, center: [400 mm, -6220 mm]) }
+  block2 = extrude(plan1, 55 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

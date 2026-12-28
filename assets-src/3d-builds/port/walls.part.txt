@@ -1,0 +1,12 @@
+partdown 3
+part "Office walls" {
+  material "Plaster" (density: 1200 kg/m3)
+  color "#f1e9d8"
+  made by "plastering"
+
+  // 흰 벽.
+  sketch plan1 on xy(150 mm) { outline = rect(9000 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 2850 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

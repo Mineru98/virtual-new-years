@@ -1,0 +1,17 @@
+partdown 3
+part "Steamed bun" {
+  material "Food" (density: 900 kg/m3)
+  color "#fbf5e8"
+  made by fold then "steaming"
+
+  // 폭신한 흰 찐빵: 위가 꽃처럼 벌어졌다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[34 mm, 0 mm], [24.04 mm, 24.04 mm], [0 mm, 34 mm], [-24.04 mm, 24.04 mm], [-34 mm, 0 mm], [-24.04 mm, -24.04 mm], [-0 mm, -34 mm], [24.04 mm, -24.04 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[46 mm, 0 mm], [32.53 mm, 32.53 mm], [0 mm, 46 mm], [-32.53 mm, 32.53 mm], [-46 mm, 0 mm], [-32.53 mm, -32.53 mm], [-0 mm, -46 mm], [32.53 mm, -32.53 mm]]) }
+  sketch ring3 on xy(44 mm) { outline = polygon([[32 mm, 0 mm], [22.63 mm, 22.63 mm], [0 mm, 32 mm], [-22.63 mm, 22.63 mm], [-32 mm, 0 mm], [-22.63 mm, -22.63 mm], [-0 mm, -32 mm], [22.63 mm, -22.63 mm]]) }
+  sketch ring4 on xy(52 mm) { outline = polygon([[10 mm, 0 mm], [7.07 mm, 7.07 mm], [0 mm, 10 mm], [-7.07 mm, 7.07 mm], [-10 mm, 0 mm], [-7.07 mm, -7.07 mm], [-0 mm, -10 mm], [7.07 mm, -7.07 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

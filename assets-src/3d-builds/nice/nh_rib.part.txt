@@ -1,0 +1,44 @@
+partdown 3
+part "Dome ribs and lantern" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 돔의 금빛 골과 꼭대기 등롱.
+  frame start1 = place(origin: [2314.65 mm, 460.41 mm, 12800 mm], z: [-0.1690681832, -0.0336264808, 0.9850305626], x: [0.1950720645, -0.9807889119, 0])
+  sketch cross2 on start1 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run3 = sweep(cross2, along: [[2314.65 mm, 460.41 mm, 12800 mm], [2177.34 mm, 433.1 mm, 13600 mm], [1686.95 mm, 335.56 mm, 14420 mm], [941.55 mm, 187.29 mm, 14980 mm]], bend: 0)
+  frame start4 = place(origin: [1311.15 mm, 1962.27 mm, 12800 mm], z: [-0.0957695134, -0.1433341354, 0.9850297081], x: [0.8314784391, -0.5555570225, 0])
+  sketch cross5 on start4 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run6 = sweep(cross5, along: [[1311.15 mm, 1962.27 mm, 12800 mm], [1233.37 mm, 1845.86 mm, 13600 mm], [955.58 mm, 1430.13 mm, 14420 mm], [533.35 mm, 798.21 mm, 14980 mm]], bend: 0)
+  frame start7 = place(origin: [-460.41 mm, 2314.65 mm, 12800 mm], z: [0.0336264808, -0.1690681832, 0.9850305626], x: [0.9807889119, 0.1950720645, -0])
+  sketch cross8 on start7 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run9 = sweep(cross8, along: [[-460.41 mm, 2314.65 mm, 12800 mm], [-433.1 mm, 2177.34 mm, 13600 mm], [-335.56 mm, 1686.95 mm, 14420 mm], [-187.29 mm, 941.55 mm, 14980 mm]], bend: 0)
+  frame start10 = place(origin: [-1962.27 mm, 1311.15 mm, 12800 mm], z: [0.1433341354, -0.0957695134, 0.9850297081], x: [0.5555570225, 0.8314784391, -0])
+  sketch cross11 on start10 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run12 = sweep(cross11, along: [[-1962.27 mm, 1311.15 mm, 12800 mm], [-1845.86 mm, 1233.37 mm, 13600 mm], [-1430.13 mm, 955.58 mm, 14420 mm], [-798.21 mm, 533.35 mm, 14980 mm]], bend: 0)
+  frame start13 = place(origin: [-2314.65 mm, -460.41 mm, 12800 mm], z: [0.1690681832, 0.0336264808, 0.9850305626], x: [-0.1950720645, 0.9807889119, 0])
+  sketch cross14 on start13 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run15 = sweep(cross14, along: [[-2314.65 mm, -460.41 mm, 12800 mm], [-2177.34 mm, -433.1 mm, 13600 mm], [-1686.95 mm, -335.56 mm, 14420 mm], [-941.55 mm, -187.29 mm, 14980 mm]], bend: 0)
+  frame start16 = place(origin: [-1311.15 mm, -1962.27 mm, 12800 mm], z: [0.0957695134, 0.1433341354, 0.9850297081], x: [-0.8314784391, 0.5555570225, 0])
+  sketch cross17 on start16 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run18 = sweep(cross17, along: [[-1311.15 mm, -1962.27 mm, 12800 mm], [-1233.37 mm, -1845.86 mm, 13600 mm], [-955.58 mm, -1430.13 mm, 14420 mm], [-533.35 mm, -798.21 mm, 14980 mm]], bend: 0)
+  frame start19 = place(origin: [460.41 mm, -2314.65 mm, 12800 mm], z: [-0.0336264808, 0.1690681832, 0.9850305626], x: [-0.9807889119, -0.1950720645, 0])
+  sketch cross20 on start19 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run21 = sweep(cross20, along: [[460.41 mm, -2314.65 mm, 12800 mm], [433.1 mm, -2177.34 mm, 13600 mm], [335.56 mm, -1686.95 mm, 14420 mm], [187.29 mm, -941.55 mm, 14980 mm]], bend: 0)
+  frame start22 = place(origin: [1962.27 mm, -1311.15 mm, 12800 mm], z: [-0.1433341354, 0.0957695134, 0.9850297081], x: [-0.5555570225, -0.8314784391, 0])
+  sketch cross23 on start22 { outline = polygon([[-50 mm, -30 mm], [50 mm, -30 mm], [0 mm, 50 mm]]) }
+  run24 = sweep(cross23, along: [[1962.27 mm, -1311.15 mm, 12800 mm], [1845.86 mm, -1233.37 mm, 13600 mm], [1430.13 mm, -955.58 mm, 14420 mm], [798.21 mm, -533.35 mm, 14980 mm]], bend: 0)
+  sketch ring25 on xy(15050 mm) { outline = polygon([[460 mm, 0 mm], [325.27 mm, 325.27 mm], [0 mm, 460 mm], [-325.27 mm, 325.27 mm], [-460 mm, 0 mm], [-325.27 mm, -325.27 mm], [-0 mm, -460 mm], [325.27 mm, -325.27 mm]]) }
+  sketch ring26 on xy(15180 mm) { outline = polygon([[460 mm, 0 mm], [325.27 mm, 325.27 mm], [0 mm, 460 mm], [-325.27 mm, 325.27 mm], [-460 mm, 0 mm], [-325.27 mm, -325.27 mm], [-0 mm, -460 mm], [325.27 mm, -325.27 mm]]) }
+  sketch ring27 on xy(15220 mm) { outline = polygon([[300 mm, 0 mm], [212.13 mm, 212.13 mm], [0 mm, 300 mm], [-212.13 mm, 212.13 mm], [-300 mm, 0 mm], [-212.13 mm, -212.13 mm], [-0 mm, -300 mm], [212.13 mm, -212.13 mm]]) }
+  band28 = loft([ring25, ring26])
+  band29 = loft([ring26, ring27])
+  sketch ring30 on xy(15700 mm) { outline = polygon([[360 mm, 0 mm], [254.56 mm, 254.56 mm], [0 mm, 360 mm], [-254.56 mm, 254.56 mm], [-360 mm, 0 mm], [-254.56 mm, -254.56 mm], [-0 mm, -360 mm], [254.56 mm, -254.56 mm]]) }
+  sketch ring31 on xy(16000 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  sketch ring32 on xy(16700 mm) { outline = polygon([[20 mm, 0 mm], [14.14 mm, 14.14 mm], [0 mm, 20 mm], [-14.14 mm, 14.14 mm], [-20 mm, 0 mm], [-14.14 mm, -14.14 mm], [-0 mm, -20 mm], [14.14 mm, -14.14 mm]]) }
+  band33 = loft([ring30, ring31])
+  band34 = loft([ring31, ring32])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

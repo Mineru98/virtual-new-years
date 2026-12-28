@@ -1,0 +1,12 @@
+partdown 3
+part "Sail stripes" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f6b53c"
+  made by sew
+
+  // 돛의 노란 줄.
+  sketch plan1 on yz(-12 mm) { outline = polygon([[-430 mm, 2050 mm], [2600 mm, 2120 mm], [2280 mm, 2500 mm], [-440 mm, 2500 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

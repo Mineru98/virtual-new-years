@@ -1,0 +1,26 @@
+partdown 3
+part "Wheels" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2a2a2d"
+  made by mold
+
+  // 바퀴 네 개.
+  sketch plan1 on yz(-164 mm) { outline = polygon([[-43 mm, 32 mm], [-59 mm, 59.71 mm], [-91 mm, 59.71 mm], [-107 mm, 32 mm], [-91 mm, 4.29 mm], [-59 mm, 4.29 mm]]) }
+  block2 = extrude(plan1, 28 mm)
+  sketch plan3 on xy(40 mm) { outline = rect(36 mm, 40 mm, center: [-150 mm, -75 mm]) }
+  block4 = extrude(plan3, 35 mm)
+  sketch plan5 on yz(-164 mm) { outline = polygon([[107 mm, 32 mm], [91 mm, 59.71 mm], [59 mm, 59.71 mm], [43 mm, 32 mm], [59 mm, 4.29 mm], [91 mm, 4.29 mm]]) }
+  block6 = extrude(plan5, 28 mm)
+  sketch plan7 on xy(40 mm) { outline = rect(36 mm, 40 mm, center: [-150 mm, 75 mm]) }
+  block8 = extrude(plan7, 35 mm)
+  sketch plan9 on yz(136 mm) { outline = polygon([[-43 mm, 32 mm], [-59 mm, 59.71 mm], [-91 mm, 59.71 mm], [-107 mm, 32 mm], [-91 mm, 4.29 mm], [-59 mm, 4.29 mm]]) }
+  block10 = extrude(plan9, 28 mm)
+  sketch plan11 on xy(40 mm) { outline = rect(36 mm, 40 mm, center: [150 mm, -75 mm]) }
+  block12 = extrude(plan11, 35 mm)
+  sketch plan13 on yz(136 mm) { outline = polygon([[107 mm, 32 mm], [91 mm, 59.71 mm], [59 mm, 59.71 mm], [43 mm, 32 mm], [59 mm, 4.29 mm], [91 mm, 4.29 mm]]) }
+  block14 = extrude(plan13, 28 mm)
+  sketch plan15 on xy(40 mm) { outline = rect(36 mm, 40 mm, center: [150 mm, 75 mm]) }
+  block16 = extrude(plan15, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

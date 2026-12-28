@@ -1,0 +1,23 @@
+partdown 3
+part "Carved face" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#7f95ad"
+  made by carve
+
+  // 파낸 눈웃음과 코, 입. 푸른 그늘이 진다.
+  frame start1 = place(origin: [-442.5 mm, -450.18 mm, 70.8 mm], z: [0.2697561349, -0.0893770327, 0.9587718048], x: [-0.962624358, 0, 0.2708400736])
+  sketch cross2 on start1 { outline = polygon([[-26 mm, -30 mm], [26 mm, -30 mm], [26 mm, 30 mm], [-26 mm, 30 mm]]) }
+  run3 = sweep(cross2, along: [[-442.5 mm, -450.18 mm, 70.8 mm], [-425.9 mm, -455.68 mm, 129.8 mm], [-380.55 mm, -481.69 mm, 172.99 mm], [-318.6 mm, -517.24 mm, 188.8 mm], [-256.65 mm, -551.19 mm, 172.99 mm], [-211.3 mm, -576.19 mm, 129.8 mm], [-194.7 mm, -588.37 mm, 70.8 mm]], bend: 0)
+  frame start4 = place(origin: [442.5 mm, -450.18 mm, 70.8 mm], z: [-0.2697561349, -0.0893770327, 0.9587718048], x: [-0.962624358, -0, -0.2708400736])
+  sketch cross5 on start4 { outline = polygon([[-26 mm, -30 mm], [26 mm, -30 mm], [26 mm, 30 mm], [-26 mm, 30 mm]]) }
+  run6 = sweep(cross5, along: [[442.5 mm, -450.18 mm, 70.8 mm], [425.9 mm, -455.68 mm, 129.8 mm], [380.55 mm, -481.69 mm, 172.99 mm], [318.6 mm, -517.24 mm, 188.8 mm], [256.65 mm, -551.19 mm, 172.99 mm], [211.3 mm, -576.19 mm, 129.8 mm], [194.7 mm, -588.37 mm, 70.8 mm]], bend: 0)
+  frame start7 = place(origin: [-0 mm, -843.26 mm, -300.9 mm], z: [-0.4021805098, 0.1298707896, -0.9063026071], x: [0.9140437105, 0, -0.405615699])
+  sketch cross8 on start7 { outline = polygon([[-16 mm, -30 mm], [16 mm, -30 mm], [16 mm, 30 mm], [-16 mm, 30 mm]]) }
+  run9 = sweep(cross8, along: [[-0 mm, -843.26 mm, -300.9 mm], [-25.92 mm, -834.89 mm, -359.31 mm], [-88.5 mm, -821.94 mm, -383.5 mm], [-151.08 mm, -813.82 mm, -359.31 mm], [-177 mm, -813.78 mm, -300.9 mm]], bend: 0)
+  frame start10 = place(origin: [0 mm, -843.26 mm, -300.9 mm], z: [0.4021805098, 0.1298707896, -0.9063026071], x: [0.9140437105, 0, 0.405615699])
+  sketch cross11 on start10 { outline = polygon([[-16 mm, -30 mm], [16 mm, -30 mm], [16 mm, 30 mm], [-16 mm, 30 mm]]) }
+  run12 = sweep(cross11, along: [[0 mm, -843.26 mm, -300.9 mm], [25.92 mm, -834.89 mm, -359.31 mm], [88.5 mm, -821.94 mm, -383.5 mm], [151.08 mm, -813.82 mm, -359.31 mm], [177 mm, -813.78 mm, -300.9 mm]], bend: 0)
+  nose = sculpt([ball([0, -840.2 mm, -206.5 mm], d: [200.6 mm, 106.2 mm, 129.8 mm])], detail: 30.7 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

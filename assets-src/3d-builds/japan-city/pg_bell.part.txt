@@ -1,0 +1,13 @@
+partdown 3
+part "Wind bell" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#b08a45"
+  made by cast
+
+  // 귀에 매단 풍경.
+  sketch ring1 on xy(-360 mm) { outline = polygon([[90 mm, 0 mm], [0 mm, 90 mm], [-90 mm, 0 mm], [-0 mm, -90 mm]]) }
+  sketch ring2 on xy(-60 mm) { outline = polygon([[45 mm, 0 mm], [0 mm, 45 mm], [-45 mm, 0 mm], [-0 mm, -45 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

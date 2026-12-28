@@ -1,0 +1,12 @@
+partdown 3
+part "Gate star" {
+  material "Ice" (density: 917 kg/m3)
+  color "#fff0b8"
+  made by carve
+
+  // 아치 위의 노란 얼음 별.
+  sketch plan1 on xz(-5800 mm) { outline = polygon([[0 mm, 7960 mm], [82.29 mm, 7733.26 mm], [323.36 mm, 7725.07 mm], [133.15 mm, 7576.74 mm], [199.85 mm, 7344.93 mm], [0 mm, 7480 mm], [-199.85 mm, 7344.93 mm], [-133.15 mm, 7576.74 mm], [-323.36 mm, 7725.07 mm], [-82.29 mm, 7733.26 mm]]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

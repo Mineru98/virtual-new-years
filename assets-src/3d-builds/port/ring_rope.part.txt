@@ -1,0 +1,22 @@
+partdown 3
+part "Grab rope" {
+  material "Rope" (density: 700 kg/m3)
+  color "#f4ead6"
+  made by "braiding"
+
+  // 튜브 둘레의 손잡이 줄.
+  frame start1 = place(origin: [253.14 mm, 0 mm, 253.14 mm], z: [-0.7369189416, 0, 0.6759811193], x: [0.6759811193, -0, 0.7369189416])
+  sketch cross2 on start1 { outline = polygon([[-9 mm, -9 mm], [9 mm, -9 mm], [9 mm, 9 mm], [-9 mm, 9 mm]]) }
+  run3 = sweep(cross2, along: [[253.14 mm, 0 mm, 253.14 mm], [108.75 mm, 0 mm, 385.59 mm], [-108.75 mm, 0 mm, 385.59 mm], [-253.14 mm, 0 mm, 253.14 mm]], bend: 0)
+  frame start4 = place(origin: [-253.14 mm, 0 mm, 253.14 mm], z: [-0.6759811193, 0, -0.7369189416], x: [-0.7369189416, 0, 0.6759811193])
+  sketch cross5 on start4 { outline = polygon([[-9 mm, -9 mm], [9 mm, -9 mm], [9 mm, 9 mm], [-9 mm, 9 mm]]) }
+  run6 = sweep(cross5, along: [[-253.14 mm, 0 mm, 253.14 mm], [-385.59 mm, 0 mm, 108.75 mm], [-385.59 mm, 0 mm, -108.75 mm], [-253.14 mm, 0 mm, -253.14 mm]], bend: 0)
+  frame start7 = place(origin: [-253.14 mm, 0 mm, -253.14 mm], z: [0.7369189416, 0, -0.6759811193], x: [-0.6759811193, 0, -0.7369189416])
+  sketch cross8 on start7 { outline = polygon([[-9 mm, -9 mm], [9 mm, -9 mm], [9 mm, 9 mm], [-9 mm, 9 mm]]) }
+  run9 = sweep(cross8, along: [[-253.14 mm, 0 mm, -253.14 mm], [-108.75 mm, 0 mm, -385.59 mm], [108.75 mm, 0 mm, -385.59 mm], [253.14 mm, 0 mm, -253.14 mm]], bend: 0)
+  frame start10 = place(origin: [253.14 mm, 0 mm, -253.14 mm], z: [0.6759811193, 0, 0.7369189416], x: [0.7369189416, 0, -0.6759811193])
+  sketch cross11 on start10 { outline = polygon([[-9 mm, -9 mm], [9 mm, -9 mm], [9 mm, 9 mm], [-9 mm, 9 mm]]) }
+  run12 = sweep(cross11, along: [[253.14 mm, 0 mm, -253.14 mm], [385.59 mm, 0 mm, -108.75 mm], [385.59 mm, 0 mm, 108.75 mm], [253.14 mm, 0 mm, 253.14 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

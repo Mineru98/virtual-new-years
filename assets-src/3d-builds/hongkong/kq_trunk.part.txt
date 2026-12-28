@@ -1,0 +1,13 @@
+partdown 3
+part "Kumquat trunk" {
+  material "Branch" (density: 700 kg/m3)
+  color "#7a5c42"
+  made by "growing"
+
+  // 금귤 나무 줄기.
+  sketch ring1 on xy(200 mm) { outline = polygon([[22 mm, 0 mm], [0 mm, 22 mm], [-22 mm, 0 mm], [-0 mm, -22 mm]]) }
+  sketch ring2 on xy(500 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

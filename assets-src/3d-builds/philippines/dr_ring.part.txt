@@ -1,0 +1,16 @@
+partdown 3
+part "Drum hoops" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Drum hoops
+  sketch ring1 on xy(300 mm) { outline = polygon([[240 mm, 0 mm], [216.23 mm, 104.13 mm], [149.64 mm, 187.64 mm], [53.41 mm, 233.98 mm], [-53.41 mm, 233.98 mm], [-149.64 mm, 187.64 mm], [-216.23 mm, 104.13 mm], [-240 mm, 0 mm], [-216.23 mm, -104.13 mm], [-149.64 mm, -187.64 mm], [-53.41 mm, -233.98 mm], [53.41 mm, -233.98 mm], [149.64 mm, -187.64 mm], [216.23 mm, -104.13 mm]]) }
+  sketch ring2 on xy(330 mm) { outline = polygon([[240 mm, 0 mm], [216.23 mm, 104.13 mm], [149.64 mm, 187.64 mm], [53.41 mm, 233.98 mm], [-53.41 mm, 233.98 mm], [-149.64 mm, 187.64 mm], [-216.23 mm, 104.13 mm], [-240 mm, 0 mm], [-216.23 mm, -104.13 mm], [-149.64 mm, -187.64 mm], [-53.41 mm, -233.98 mm], [53.41 mm, -233.98 mm], [149.64 mm, -187.64 mm], [216.23 mm, -104.13 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(745 mm) { outline = polygon([[240 mm, 0 mm], [216.23 mm, 104.13 mm], [149.64 mm, 187.64 mm], [53.41 mm, 233.98 mm], [-53.41 mm, 233.98 mm], [-149.64 mm, 187.64 mm], [-216.23 mm, 104.13 mm], [-240 mm, 0 mm], [-216.23 mm, -104.13 mm], [-149.64 mm, -187.64 mm], [-53.41 mm, -233.98 mm], [53.41 mm, -233.98 mm], [149.64 mm, -187.64 mm], [216.23 mm, -104.13 mm]]) }
+  sketch ring5 on xy(775 mm) { outline = polygon([[240 mm, 0 mm], [216.23 mm, 104.13 mm], [149.64 mm, 187.64 mm], [53.41 mm, 233.98 mm], [-53.41 mm, 233.98 mm], [-149.64 mm, 187.64 mm], [-216.23 mm, 104.13 mm], [-240 mm, 0 mm], [-216.23 mm, -104.13 mm], [-149.64 mm, -187.64 mm], [-53.41 mm, -233.98 mm], [53.41 mm, -233.98 mm], [149.64 mm, -187.64 mm], [216.23 mm, -104.13 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

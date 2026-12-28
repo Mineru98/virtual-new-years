@@ -1,0 +1,30 @@
+partdown 3
+part "Stone pylon" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#c7b69b"
+  made by carve
+
+  // 다리 양 끝의 돌 탑: 위가 좁아지고 둥근 등롱 지붕이 있다.
+  sketch ring1 on xy(-3000 mm) { outline = rect(3800 mm, 2800 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(7400 mm) { outline = rect(3500 mm, 2500 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(7500 mm) { outline = rect(3900 mm, 2900 mm, center: [0 mm, 0 mm]) }
+  sketch ring4 on xy(8000 mm) { outline = rect(3900 mm, 2900 mm, center: [0 mm, 0 mm]) }
+  sketch ring5 on xy(8100 mm) { outline = rect(2900 mm, 2100 mm, center: [0 mm, 0 mm]) }
+  sketch ring6 on xy(13200 mm) { outline = rect(2500 mm, 1800 mm, center: [0 mm, 0 mm]) }
+  sketch ring7 on xy(13400 mm) { outline = rect(3100 mm, 2400 mm, center: [0 mm, 0 mm]) }
+  sketch ring8 on xy(13900 mm) { outline = rect(3100 mm, 2400 mm, center: [0 mm, 0 mm]) }
+  sketch ring9 on xy(14200 mm) { outline = rect(1400 mm, 1100 mm, center: [0 mm, 0 mm]) }
+  band10 = loft([ring1, ring2])
+  band11 = loft([ring2, ring3])
+  band12 = loft([ring3, ring4])
+  band13 = loft([ring4, ring5])
+  band14 = loft([ring5, ring6])
+  band15 = loft([ring6, ring7])
+  band16 = loft([ring7, ring8])
+  band17 = loft([ring8, ring9])
+  sketch ring18 on xy(14100 mm) { outline = polygon([[620 mm, 0 mm], [438.41 mm, 438.41 mm], [0 mm, 620 mm], [-438.41 mm, 438.41 mm], [-620 mm, 0 mm], [-438.41 mm, -438.41 mm], [-0 mm, -620 mm], [438.41 mm, -438.41 mm]]) }
+  sketch ring19 on xy(14300 mm) { outline = polygon([[620 mm, 0 mm], [438.41 mm, 438.41 mm], [0 mm, 620 mm], [-438.41 mm, 438.41 mm], [-620 mm, 0 mm], [-438.41 mm, -438.41 mm], [-0 mm, -620 mm], [438.41 mm, -438.41 mm]]) }
+  band20 = loft([ring18, ring19])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

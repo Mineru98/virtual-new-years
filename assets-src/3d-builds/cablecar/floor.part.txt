@@ -1,0 +1,12 @@
+partdown 3
+part "Cabin floor" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#6b5442"
+  made by cut
+
+  // 바닥판.
+  sketch plan1 on xy(-10 mm) { outline = polygon([[860 mm, 460 mm], [806.41 mm, 660 mm], [660 mm, 806.41 mm], [460 mm, 860 mm], [-460 mm, 860 mm], [-660 mm, 806.41 mm], [-806.41 mm, 660 mm], [-860 mm, 460 mm], [-860 mm, -460 mm], [-806.41 mm, -660 mm], [-660 mm, -806.41 mm], [-460 mm, -860 mm], [460 mm, -860 mm], [660 mm, -806.41 mm], [806.41 mm, -660 mm], [860 mm, -460 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Half mask" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#f3ead9"
+  made by mold
+
+  // 얼굴 위쪽을 가리는 가면. 평평하게 만든 뒤 Blender에서 얼굴에 맞게 구부린다.
+  sketch plan1 on xz(0 mm) { whole = polygon([[0 mm, 85 mm], [50 mm, 118 mm], [120 mm, 138 mm], [200 mm, 142 mm], [262 mm, 120 mm], [262 mm, 60 mm], [235 mm, -10 mm], [185 mm, -62 mm], [120 mm, -85 mm], [70 mm, -72 mm], [42 mm, -100 mm], [0 mm, -92 mm], [-42 mm, -100 mm], [-70 mm, -72 mm], [-120 mm, -85 mm], [-185 mm, -62 mm], [-235 mm, -10 mm], [-262 mm, 60 mm], [-262 mm, 120 mm], [-200 mm, 142 mm], [-120 mm, 138 mm], [-50 mm, 118 mm]])
+    gaps = polygon([[45 mm, 2 mm], [75 mm, 34 mm], [125 mm, 44 mm], [170 mm, 26 mm], [150 mm, -12 mm], [100 mm, -24 mm], [65 mm, -18 mm]]) + polygon([[-45 mm, 2 mm], [-75 mm, 34 mm], [-125 mm, 44 mm], [-170 mm, 26 mm], [-150 mm, -12 mm], [-100 mm, -24 mm], [-65 mm, -18 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 7 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Landing legs" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c3c7ca"
+  made by forge then machine
+
+  // 바퀴 다리: 굵은 기둥, 버팀대, 축.
+  frame start1 = place(origin: [-1950 mm, 550 mm, 400 mm], z: [0.042386116, 0, 0.9991013048], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[85 mm, 0 mm], [60.1 mm, 60.1 mm], [0 mm, 85 mm], [-60.1 mm, 60.1 mm], [-85 mm, 0 mm], [-60.1 mm, -60.1 mm], [-0 mm, -85 mm], [60.1 mm, -60.1 mm]]) }
+  run3 = extrude(cross2, 1651.48 mm)
+  frame start4 = place(origin: [-1920 mm, 550 mm, 1150 mm], z: [0.7682212796, 0, 0.6401843997], x: [0, 1, 0])
+  sketch cross5 on start4 { outline = polygon([[45 mm, 0 mm], [22.5 mm, 38.97 mm], [-22.5 mm, 38.97 mm], [-45 mm, 0 mm], [-22.5 mm, -38.97 mm], [22.5 mm, -38.97 mm]]) }
+  run6 = extrude(cross5, 937.23 mm)
+  frame start7 = place(origin: [-1920 mm, 550 mm, 850 mm], z: [0.0281327623, -0.6329871519, 0.7736509634], x: [0.9990138065, 0.0444006136, -0])
+  sketch cross8 on start7 { outline = polygon([[45 mm, 0 mm], [22.5 mm, 38.97 mm], [-22.5 mm, 38.97 mm], [-45 mm, 0 mm], [-22.5 mm, -38.97 mm], [22.5 mm, -38.97 mm]]) }
+  run9 = extrude(cross8, 1421.83 mm)
+  sketch plan10 on yz(-2180 mm) { outline = polygon([[600 mm, 430 mm], [575 mm, 473.3 mm], [525 mm, 473.3 mm], [500 mm, 430 mm], [525 mm, 386.7 mm], [575 mm, 386.7 mm]]) }
+  block11 = extrude(plan10, 460 mm)
+  frame start12 = place(origin: [1950 mm, 550 mm, 400 mm], z: [-0.042386116, 0, 0.9991013048], x: [0, -1, 0])
+  sketch cross13 on start12 { outline = polygon([[85 mm, 0 mm], [60.1 mm, 60.1 mm], [0 mm, 85 mm], [-60.1 mm, 60.1 mm], [-85 mm, 0 mm], [-60.1 mm, -60.1 mm], [-0 mm, -85 mm], [60.1 mm, -60.1 mm]]) }
+  run14 = extrude(cross13, 1651.48 mm)
+  frame start15 = place(origin: [1920 mm, 550 mm, 1150 mm], z: [-0.7682212796, 0, 0.6401843997], x: [0, -1, 0])
+  sketch cross16 on start15 { outline = polygon([[45 mm, 0 mm], [22.5 mm, 38.97 mm], [-22.5 mm, 38.97 mm], [-45 mm, 0 mm], [-22.5 mm, -38.97 mm], [22.5 mm, -38.97 mm]]) }
+  run17 = extrude(cross16, 937.23 mm)
+  frame start18 = place(origin: [1920 mm, 550 mm, 850 mm], z: [-0.0281327623, -0.6329871519, 0.7736509634], x: [0.9990138065, -0.0444006136, 0])
+  sketch cross19 on start18 { outline = polygon([[45 mm, 0 mm], [22.5 mm, 38.97 mm], [-22.5 mm, 38.97 mm], [-45 mm, 0 mm], [-22.5 mm, -38.97 mm], [22.5 mm, -38.97 mm]]) }
+  run20 = extrude(cross19, 1421.83 mm)
+  sketch plan21 on yz(1720 mm) { outline = polygon([[600 mm, 430 mm], [575 mm, 473.3 mm], [525 mm, 473.3 mm], [500 mm, 430 mm], [525 mm, 386.7 mm], [575 mm, 386.7 mm]]) }
+  block22 = extrude(plan21, 460 mm)
+  frame start23 = place(origin: [0 mm, -7550 mm, 290 mm], z: [0, 0.0639712654, 0.9979517409], x: [-1, 0, 0])
+  sketch cross24 on start23 { outline = polygon([[70 mm, 0 mm], [49.5 mm, 49.5 mm], [0 mm, 70 mm], [-49.5 mm, 49.5 mm], [-70 mm, 0 mm], [-49.5 mm, -49.5 mm], [-0 mm, -70 mm], [49.5 mm, -49.5 mm]]) }
+  run25 = extrude(cross24, 1563.2 mm)
+  frame start26 = place(origin: [0 mm, -7520 mm, 850 mm], z: [0, 0.6713698074, 0.7411225147], x: [-1, 0, 0])
+  sketch cross27 on start26 { outline = polygon([[40 mm, 0 mm], [20 mm, 34.64 mm], [-20 mm, 34.64 mm], [-40 mm, 0 mm], [-20 mm, -34.64 mm], [20 mm, -34.64 mm]]) }
+  run28 = extrude(cross27, 1146.91 mm)
+  sketch plan29 on yz(-160 mm) { outline = polygon([[-7510 mm, 310 mm], [-7530 mm, 344.64 mm], [-7570 mm, 344.64 mm], [-7590 mm, 310 mm], [-7570 mm, 275.36 mm], [-7530 mm, 275.36 mm]]) }
+  block30 = extrude(plan29, 320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Snow drifts" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // Snow drifts
+  sketch plan1 on yz(-4500 mm) { outline = polygon([[-3200 mm, -100 mm], [3000 mm, -100 mm], [2500 mm, 350 mm], [800 mm, 620 mm], [-1600 mm, 420 mm]]) }
+  block2 = extrude(plan1, 1000 mm)
+  sketch plan3 on yz(3500 mm) { outline = polygon([[-3200 mm, -100 mm], [3000 mm, -100 mm], [2500 mm, 350 mm], [800 mm, 620 mm], [-1600 mm, 420 mm]]) }
+  block4 = extrude(plan3, 1000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

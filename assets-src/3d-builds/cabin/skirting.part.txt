@@ -1,0 +1,12 @@
+partdown 3
+part "Skirting" {
+  material "6061-T6"
+  color "#8f8a80"
+  made by form
+
+  // 벽 아래 굽도리.
+  sketch plan1 on xz(-4200 mm) { outline = polygon([[1500 mm, 0 mm], [1600 mm, 0 mm], [1655 mm, 130 mm], [1625 mm, 130 mm]]) }
+  block2 = extrude(plan1, 8400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

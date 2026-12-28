@@ -1,0 +1,15 @@
+partdown 3
+part "Golden beak and crest" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#e8b23a"
+  made by "gilding"
+
+  // 금빛 부리와 볏.
+  sketch ring1 on xy(0 mm) { outline = polygon([[75 mm, 0 mm], [37.5 mm, 64.95 mm], [-37.5 mm, 64.95 mm], [-75 mm, 0 mm], [-37.5 mm, -64.95 mm], [37.5 mm, -64.95 mm]]) }
+  sketch ring2 on xy(140 mm) { outline = polygon([[45 mm, 0 mm], [22.5 mm, 38.97 mm], [-22.5 mm, 38.97 mm], [-45 mm, 0 mm], [-22.5 mm, -38.97 mm], [22.5 mm, -38.97 mm]]) }
+  sketch ring3 on xy(280 mm) { outline = polygon([[8 mm, 0 mm], [4 mm, 6.93 mm], [-4 mm, 6.93 mm], [-8 mm, 0 mm], [-4 mm, -6.93 mm], [4 mm, -6.93 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

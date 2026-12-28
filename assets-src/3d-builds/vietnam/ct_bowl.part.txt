@@ -1,0 +1,13 @@
+partdown 3
+part "Rice bowl" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#5f8fb0"
+  made by mold
+
+  // 푸른 무늬 그릇.
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [38.3 mm, 32.14 mm], [8.68 mm, 49.24 mm], [-25 mm, 43.3 mm], [-46.98 mm, 17.1 mm], [-46.98 mm, -17.1 mm], [-25 mm, -43.3 mm], [8.68 mm, -49.24 mm], [38.3 mm, -32.14 mm]]) }
+  sketch ring2 on xy(70 mm) { outline = polygon([[115 mm, 0 mm], [88.1 mm, 73.92 mm], [19.97 mm, 113.25 mm], [-57.5 mm, 99.59 mm], [-108.06 mm, 39.33 mm], [-108.06 mm, -39.33 mm], [-57.5 mm, -99.59 mm], [19.97 mm, -113.25 mm], [88.1 mm, -73.92 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

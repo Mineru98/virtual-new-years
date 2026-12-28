@@ -1,0 +1,18 @@
+partdown 3
+part "Tower gallery" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#ddd0b3"
+  made by carve
+
+  // 탑 꼭대기를 두른 낮은 난간.
+  sketch plan1 on xy(18250 mm) { outline = rect(4640 mm, 140 mm, center: [0 mm, -2250 mm]) }
+  block2 = extrude(plan1, 600 mm)
+  sketch plan3 on xy(18250 mm) { outline = rect(140 mm, 4400 mm, center: [-2250 mm, 0 mm]) }
+  block4 = extrude(plan3, 600 mm)
+  sketch plan5 on xy(18250 mm) { outline = rect(4640 mm, 140 mm, center: [0 mm, 2250 mm]) }
+  block6 = extrude(plan5, 600 mm)
+  sketch plan7 on xy(18250 mm) { outline = rect(140 mm, 4400 mm, center: [2250 mm, 0 mm]) }
+  block8 = extrude(plan7, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Door frame" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 앞뒤 가운데의 문틀: 열린 폭 1.80, 높이 2.30.
+  sketch plan1 on xz(3840 mm) { outline = polygon([[-1100 mm, 130 mm], [-1100 mm, 2670 mm], [1100 mm, 2670 mm], [1100 mm, 130 mm], [900 mm, 130 mm], [900 mm, 2470 mm], [-900 mm, 2470 mm], [-900 mm, 130 mm]]) }
+  block2 = extrude(plan1, 320 mm)
+  sketch plan3 on xz(-4160 mm) { outline = polygon([[-1100 mm, 130 mm], [-1100 mm, 2670 mm], [1100 mm, 2670 mm], [1100 mm, 130 mm], [900 mm, 130 mm], [900 mm, 2470 mm], [-900 mm, 2470 mm], [-900 mm, 130 mm]]) }
+  block4 = extrude(plan3, 320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

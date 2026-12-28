@@ -1,0 +1,12 @@
+partdown 3
+part "Hull deck" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a5f3e"
+  made by saw
+
+  // 배 안쪽 바닥.
+  sketch plan1 on xy(560 mm) { outline = polygon([[-300 mm, -1600 mm], [300 mm, -1600 mm], [320 mm, 600 mm], [220 mm, 2400 mm], [-220 mm, 2400 mm], [-320 mm, 600 mm]]) }
+  block2 = extrude(plan1, 45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

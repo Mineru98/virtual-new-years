@@ -1,0 +1,14 @@
+partdown 3
+part "Dormer" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#dccfb6"
+  made by carve
+
+  // 지붕창: 돌 앞면과 뾰족 박공.
+  sketch plan1 on xy(0 mm) { outline = rect(1360 mm, 2200 mm, center: [0 mm, 1100 mm]) }
+  block2 = extrude(plan1, 1550 mm)
+  sketch plan3 on xz(80 mm) { outline = polygon([[-800 mm, 1500 mm], [800 mm, 1500 mm], [0 mm, 2750 mm]]) }
+  block4 = extrude(plan3, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

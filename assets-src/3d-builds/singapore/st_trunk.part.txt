@@ -1,0 +1,21 @@
+partdown 3
+part "Planted trunk" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4a6b47"
+  made by "growing"
+
+  // 식물이 자라는 줄기: 아래가 넓고 가운데가 잘록하다.
+  sketch ring1 on xy(-400 mm) { outline = polygon([[1750 mm, 0 mm], [1515.54 mm, 875 mm], [875 mm, 1515.54 mm], [0 mm, 1750 mm], [-875 mm, 1515.54 mm], [-1515.54 mm, 875 mm], [-1750 mm, 0 mm], [-1515.54 mm, -875 mm], [-875 mm, -1515.54 mm], [-0 mm, -1750 mm], [875 mm, -1515.54 mm], [1515.54 mm, -875 mm]]) }
+  sketch ring2 on xy(300 mm) { outline = polygon([[1600 mm, 0 mm], [1385.64 mm, 800 mm], [800 mm, 1385.64 mm], [0 mm, 1600 mm], [-800 mm, 1385.64 mm], [-1385.64 mm, 800 mm], [-1600 mm, 0 mm], [-1385.64 mm, -800 mm], [-800 mm, -1385.64 mm], [-0 mm, -1600 mm], [800 mm, -1385.64 mm], [1385.64 mm, -800 mm]]) }
+  sketch ring3 on xy(3000 mm) { outline = polygon([[1050 mm, 0 mm], [909.33 mm, 525 mm], [525 mm, 909.33 mm], [0 mm, 1050 mm], [-525 mm, 909.33 mm], [-909.33 mm, 525 mm], [-1050 mm, 0 mm], [-909.33 mm, -525 mm], [-525 mm, -909.33 mm], [-0 mm, -1050 mm], [525 mm, -909.33 mm], [909.33 mm, -525 mm]]) }
+  sketch ring4 on xy(6500 mm) { outline = polygon([[860 mm, 0 mm], [744.78 mm, 430 mm], [430 mm, 744.78 mm], [0 mm, 860 mm], [-430 mm, 744.78 mm], [-744.78 mm, 430 mm], [-860 mm, 0 mm], [-744.78 mm, -430 mm], [-430 mm, -744.78 mm], [-0 mm, -860 mm], [430 mm, -744.78 mm], [744.78 mm, -430 mm]]) }
+  sketch ring5 on xy(9500 mm) { outline = polygon([[920 mm, 0 mm], [796.74 mm, 460 mm], [460 mm, 796.74 mm], [0 mm, 920 mm], [-460 mm, 796.74 mm], [-796.74 mm, 460 mm], [-920 mm, 0 mm], [-796.74 mm, -460 mm], [-460 mm, -796.74 mm], [-0 mm, -920 mm], [460 mm, -796.74 mm], [796.74 mm, -460 mm]]) }
+  sketch ring6 on xy(11600 mm) { outline = polygon([[1250 mm, 0 mm], [1082.53 mm, 625 mm], [625 mm, 1082.53 mm], [0 mm, 1250 mm], [-625 mm, 1082.53 mm], [-1082.53 mm, 625 mm], [-1250 mm, 0 mm], [-1082.53 mm, -625 mm], [-625 mm, -1082.53 mm], [-0 mm, -1250 mm], [625 mm, -1082.53 mm], [1082.53 mm, -625 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

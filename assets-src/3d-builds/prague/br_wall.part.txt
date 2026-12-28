@@ -1,0 +1,14 @@
+partdown 3
+part "Parapets" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b3a48a"
+  made by carve
+
+  // 양옆 돌 난간(높이 0.95). 위에 덮개돌이 있다.
+  sketch plan1 on xy(500 mm) { outline = rect(24000 mm, 400 mm, center: [0 mm, -3250 mm]) }
+  block2 = extrude(plan1, 950 mm)
+  sketch plan3 on xy(500 mm) { outline = rect(24000 mm, 400 mm, center: [0 mm, 3250 mm]) }
+  block4 = extrude(plan3, 950 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

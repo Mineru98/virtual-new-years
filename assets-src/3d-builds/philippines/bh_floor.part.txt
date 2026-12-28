@@ -1,0 +1,34 @@
+partdown 3
+part "Split bamboo floor" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d0ab68"
+  made by cut
+
+  // 쪼갠 대나무 바닥 널.
+  sketch plan1 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, -1895 mm]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, -1565 mm]) }
+  block4 = extrude(plan3, 60 mm)
+  sketch plan5 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, -1235 mm]) }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, -905 mm]) }
+  block8 = extrude(plan7, 60 mm)
+  sketch plan9 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, -575 mm]) }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, -245 mm]) }
+  block12 = extrude(plan11, 60 mm)
+  sketch plan13 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, 85 mm]) }
+  block14 = extrude(plan13, 60 mm)
+  sketch plan15 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, 415 mm]) }
+  block16 = extrude(plan15, 60 mm)
+  sketch plan17 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, 745 mm]) }
+  block18 = extrude(plan17, 60 mm)
+  sketch plan19 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, 1075 mm]) }
+  block20 = extrude(plan19, 60 mm)
+  sketch plan21 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, 1405 mm]) }
+  block22 = extrude(plan21, 60 mm)
+  sketch plan23 on xy(840 mm) { outline = rect(4100 mm, 310 mm, center: [0 mm, 1735 mm]) }
+  block24 = extrude(plan23, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

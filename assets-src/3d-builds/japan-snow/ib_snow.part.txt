@@ -1,0 +1,19 @@
+partdown 3
+part "Snow on roofs" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#eef3f8"
+  made by "falling"
+
+  // 지붕에 얇게 앉은 눈.
+  sketch plan1 on xy(3040 mm) { outline = rect(3200 mm, 850 mm, center: [0 mm, 2325 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  edge3 = chamfer(edges(block2.top), 50 mm)
+  sketch plan4 on xy(3040 mm) { outline = rect(3200 mm, 1500 mm, center: [0 mm, 4850 mm]) }
+  block5 = extrude(plan4, 100 mm)
+  edge6 = chamfer(edges(block5.top), 50 mm)
+  sketch plan7 on xy(4640 mm) { outline = rect(2500 mm, 1400 mm, center: [0 mm, 900 mm]) }
+  block8 = extrude(plan7, 80 mm)
+  edge9 = chamfer(edges(block8.top), 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

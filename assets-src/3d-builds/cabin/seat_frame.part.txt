@@ -1,0 +1,18 @@
+partdown 3
+part "Seat frame" {
+  material "6061-T6"
+  color "#a7acb0"
+  made by machine
+
+  // 두 자리를 받치는 다리와 가로대.
+  sketch plan1 on yz(-380 mm) { outline = polygon([[-160 mm, 300 mm], [240 mm, 300 mm], [300 mm, 0 mm], [240 mm, 0 mm], [160 mm, 200 mm], [-60 mm, 200 mm], [-140 mm, 0 mm], [-200 mm, 0 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on yz(340 mm) { outline = polygon([[-160 mm, 300 mm], [240 mm, 300 mm], [300 mm, 0 mm], [240 mm, 0 mm], [160 mm, 200 mm], [-60 mm, 200 mm], [-140 mm, 0 mm], [-200 mm, 0 mm]]) }
+  block4 = extrude(plan3, 40 mm)
+  sketch plan5 on xy(250 mm) { outline = rect(1200 mm, 50 mm, center: [0 mm, -95 mm]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on xy(250 mm) { outline = rect(1200 mm, 50 mm, center: [0 mm, 175 mm]) }
+  block8 = extrude(plan7, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

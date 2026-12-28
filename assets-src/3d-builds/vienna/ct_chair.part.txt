@@ -1,0 +1,40 @@
+partdown 3
+part "Bentwood chair" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6a3b22"
+  made by bend
+
+  // 김을 쐬어 구부린 나무 의자: 둥근 등받이 두 겹, 벌어진 다리. 앉는 높이 0.43.
+  sketch ring1 on xy(395 mm) { outline = polygon([[205 mm, 0 mm], [184.7 mm, 88.95 mm], [127.82 mm, 160.28 mm], [45.62 mm, 199.86 mm], [-45.62 mm, 199.86 mm], [-127.82 mm, 160.28 mm], [-184.7 mm, 88.95 mm], [-205 mm, 0 mm], [-184.7 mm, -88.95 mm], [-127.82 mm, -160.28 mm], [-45.62 mm, -199.86 mm], [45.62 mm, -199.86 mm], [127.82 mm, -160.28 mm], [184.7 mm, -88.95 mm]]) }
+  sketch ring2 on xy(405 mm) { outline = polygon([[215 mm, 0 mm], [193.71 mm, 93.29 mm], [134.05 mm, 168.09 mm], [47.84 mm, 209.61 mm], [-47.84 mm, 209.61 mm], [-134.05 mm, 168.09 mm], [-193.71 mm, 93.29 mm], [-215 mm, 0 mm], [-193.71 mm, -93.29 mm], [-134.05 mm, -168.09 mm], [-47.84 mm, -209.61 mm], [47.84 mm, -209.61 mm], [134.05 mm, -168.09 mm], [193.71 mm, -93.29 mm]]) }
+  sketch ring3 on xy(425 mm) { outline = polygon([[215 mm, 0 mm], [193.71 mm, 93.29 mm], [134.05 mm, 168.09 mm], [47.84 mm, 209.61 mm], [-47.84 mm, 209.61 mm], [-134.05 mm, 168.09 mm], [-193.71 mm, 93.29 mm], [-215 mm, 0 mm], [-193.71 mm, -93.29 mm], [-134.05 mm, -168.09 mm], [-47.84 mm, -209.61 mm], [47.84 mm, -209.61 mm], [134.05 mm, -168.09 mm], [193.71 mm, -93.29 mm]]) }
+  sketch ring4 on xy(432 mm) { outline = polygon([[200 mm, 0 mm], [180.19 mm, 86.78 mm], [124.7 mm, 156.37 mm], [44.5 mm, 194.99 mm], [-44.5 mm, 194.99 mm], [-124.7 mm, 156.37 mm], [-180.19 mm, 86.78 mm], [-200 mm, 0 mm], [-180.19 mm, -86.78 mm], [-124.7 mm, -156.37 mm], [-44.5 mm, -194.99 mm], [44.5 mm, -194.99 mm], [124.7 mm, -156.37 mm], [180.19 mm, -86.78 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  frame start8 = place(origin: [-185 mm, 130 mm, 420 mm], z: [-0.0145891137, 0.1675776573, 0.9857509252], x: [0.999890498, -0, 0.0147983794])
+  sketch cross9 on start8 { outline = polygon([[13.5 mm, 0 mm], [4.17 mm, 12.84 mm], [-10.92 mm, 7.94 mm], [-10.92 mm, -7.94 mm], [4.17 mm, -12.84 mm]]) }
+  run10 = sweep(cross9, along: [[-185 mm, 130 mm, 420 mm], [-188.7 mm, 172.5 mm, 670 mm], [-159.1 mm, 203.1 mm, 840 mm], [-83.25 mm, 215 mm, 910 mm], [0 mm, 215 mm, 925 mm], [83.25 mm, 215 mm, 910 mm], [159.1 mm, 203.1 mm, 840 mm], [188.7 mm, 172.5 mm, 670 mm], [185 mm, 130 mm, 420 mm]], bend: 0)
+  frame start11 = place(origin: [-105 mm, 160 mm, 420 mm], z: [-0.0115945308, 0.110424103, 0.993816927], x: [0.9999319514, -0, 0.0116658728])
+  sketch cross12 on start11 { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  run13 = sweep(cross12, along: [[-105 mm, 160 mm, 420 mm], [-107.1 mm, 180 mm, 600 mm], [-90.3 mm, 194.4 mm, 722.4 mm], [-47.25 mm, 200 mm, 772.8 mm], [0 mm, 200 mm, 783.6 mm], [47.25 mm, 200 mm, 772.8 mm], [90.3 mm, 194.4 mm, 722.4 mm], [107.1 mm, 180 mm, 600 mm], [105 mm, 160 mm, 420 mm]], bend: 0)
+  frame start14 = place(origin: [-183 mm, -175 mm, 0 mm], z: [0.0799394774, 0.0847842942, 0.9931874463], x: [0.9967765102, 0, -0.0802283533])
+  sketch cross15 on start14 { outline = polygon([[16 mm, 0 mm], [4.94 mm, 15.22 mm], [-12.94 mm, 9.4 mm], [-12.94 mm, -9.4 mm], [4.94 mm, -15.22 mm]]) }
+  run16 = extrude(cross15, 412.81 mm)
+  frame start17 = place(origin: [183 mm, -175 mm, 0 mm], z: [-0.0799394774, 0.0847842942, 0.9931874463], x: [0.9967765102, -0, 0.0802283533])
+  sketch cross18 on start17 { outline = polygon([[16 mm, 0 mm], [4.94 mm, 15.22 mm], [-12.94 mm, 9.4 mm], [-12.94 mm, -9.4 mm], [4.94 mm, -15.22 mm]]) }
+  run19 = extrude(cross18, 412.81 mm)
+  frame start20 = place(origin: [-195.2 mm, 175 mm, 0 mm], z: [0.0852312634, -0.0847469949, 0.9927505118], x: [0.9963348239, 0, -0.0855389898])
+  sketch cross21 on start20 { outline = polygon([[16 mm, 0 mm], [4.94 mm, 15.22 mm], [-12.94 mm, 9.4 mm], [-12.94 mm, -9.4 mm], [4.94 mm, -15.22 mm]]) }
+  run22 = extrude(cross21, 412.99 mm)
+  frame start23 = place(origin: [195.2 mm, 175 mm, 0 mm], z: [-0.0852312634, -0.0847469949, 0.9927505118], x: [0.9963348239, -0, 0.0855389898])
+  sketch cross24 on start23 { outline = polygon([[16 mm, 0 mm], [4.94 mm, 15.22 mm], [-12.94 mm, 9.4 mm], [-12.94 mm, -9.4 mm], [4.94 mm, -15.22 mm]]) }
+  run25 = extrude(cross24, 412.99 mm)
+  sketch plan26 on xy(200 mm) { whole = polygon([[165 mm, 0 mm], [142.89 mm, 82.5 mm], [82.5 mm, 142.89 mm], [0 mm, 165 mm], [-82.5 mm, 142.89 mm], [-142.89 mm, 82.5 mm], [-165 mm, 0 mm], [-142.89 mm, -82.5 mm], [-82.5 mm, -142.89 mm], [-0 mm, -165 mm], [82.5 mm, -142.89 mm], [142.89 mm, -82.5 mm]])
+    gaps = polygon([[145 mm, 0 mm], [125.57 mm, 72.5 mm], [72.5 mm, 125.57 mm], [0 mm, 145 mm], [-72.5 mm, 125.57 mm], [-125.57 mm, 72.5 mm], [-145 mm, 0 mm], [-125.57 mm, -72.5 mm], [-72.5 mm, -125.57 mm], [-0 mm, -145 mm], [72.5 mm, -125.57 mm], [125.57 mm, -72.5 mm]])
+    outline = whole - gaps
+   }
+  block27 = extrude(plan26, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

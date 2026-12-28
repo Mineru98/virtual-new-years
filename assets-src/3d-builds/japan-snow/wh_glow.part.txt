@@ -1,0 +1,30 @@
+partdown 3
+part "Lit windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffc778"
+  made by cut
+
+  // 안에서 비치는 불빛.
+  sketch plan1 on xz(3160 mm) { outline = polygon([[-3050 mm, 100 mm], [-1350 mm, 100 mm], [-1350 mm, 1550 mm], [-1463.88 mm, 1975 mm], [-1775 mm, 2286.12 mm], [-2200 mm, 2400 mm], [-2625 mm, 2286.12 mm], [-2936.12 mm, 1975 mm], [-3050 mm, 1550 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(3160 mm) { outline = polygon([[1350 mm, 100 mm], [3050 mm, 100 mm], [3050 mm, 1550 mm], [2936.12 mm, 1975 mm], [2625 mm, 2286.12 mm], [2200 mm, 2400 mm], [1775 mm, 2286.12 mm], [1463.88 mm, 1975 mm], [1350 mm, 1550 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(3160 mm) { outline = polygon([[-475 mm, 950 mm], [475 mm, 950 mm], [475 mm, 1950 mm], [411.36 mm, 2187.5 mm], [237.5 mm, 2361.36 mm], [0 mm, 2425 mm], [-237.5 mm, 2361.36 mm], [-411.36 mm, 2187.5 mm], [-475 mm, 1950 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+  sketch plan7 on xz(3160 mm) { outline = polygon([[420 mm, 3850 mm], [339.79 mm, 4096.87 mm], [129.79 mm, 4249.44 mm], [-129.79 mm, 4249.44 mm], [-339.79 mm, 4096.87 mm], [-420 mm, 3850 mm], [-339.79 mm, 3603.13 mm], [-129.79 mm, 3450.56 mm], [129.79 mm, 3450.56 mm], [339.79 mm, 3603.13 mm]]) }
+  block8 = extrude(plan7, 30 mm)
+  sketch plan9 on xy(1200 mm) { outline = rect(20 mm, 720 mm, center: [-4420 mm, -1900 mm]) }
+  block10 = extrude(plan9, 1300 mm)
+  sketch plan11 on xy(1200 mm) { outline = rect(20 mm, 720 mm, center: [-4420 mm, 0 mm]) }
+  block12 = extrude(plan11, 1300 mm)
+  sketch plan13 on xy(1200 mm) { outline = rect(20 mm, 720 mm, center: [-4420 mm, 1900 mm]) }
+  block14 = extrude(plan13, 1300 mm)
+  sketch plan15 on xy(1200 mm) { outline = rect(20 mm, 720 mm, center: [4420 mm, -1900 mm]) }
+  block16 = extrude(plan15, 1300 mm)
+  sketch plan17 on xy(1200 mm) { outline = rect(20 mm, 720 mm, center: [4420 mm, 0 mm]) }
+  block18 = extrude(plan17, 1300 mm)
+  sketch plan19 on xy(1200 mm) { outline = rect(20 mm, 720 mm, center: [4420 mm, 1900 mm]) }
+  block20 = extrude(plan19, 1300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

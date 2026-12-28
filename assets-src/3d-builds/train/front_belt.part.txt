@@ -1,0 +1,12 @@
+partdown 3
+part "Front belt" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 앞머리의 주황 줄.
+  sketch plan1 on xy(1250 mm) { outline = polygon([[-1462 mm, -4500 mm], [-1460 mm, -4720 mm], [-1390 mm, -4930 mm], [-1262 mm, -5043 mm], [1262 mm, -5043 mm], [1390 mm, -4930 mm], [1460 mm, -4720 mm], [1462 mm, -4500 mm], [1410 mm, -4500 mm], [1410 mm, -4700 mm], [1330 mm, -4880 mm], [1220 mm, -4990 mm], [-1220 mm, -4990 mm], [-1330 mm, -4880 mm], [-1410 mm, -4700 mm], [-1410 mm, -4500 mm]]) }
+  block2 = extrude(plan1, 45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

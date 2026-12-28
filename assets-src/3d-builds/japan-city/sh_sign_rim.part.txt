@@ -1,0 +1,15 @@
+partdown 3
+part "Sign rim" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#d9a441"
+  made by saw then coat
+
+  // 간판의 금빛 테.
+  sketch plan1 on xz(620 mm) { whole = rect(3600 mm, 640 mm, center: [0, 2990 mm])
+    gaps = rect(3460 mm, 500 mm, center: [0, 2990 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

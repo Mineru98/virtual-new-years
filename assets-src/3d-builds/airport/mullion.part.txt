@@ -1,0 +1,66 @@
+partdown 3
+part "Glass wall frame" {
+  material "6061-T6"
+  color "#f7f3ea"
+  made by form then coat
+
+  // 유리벽 창살. 아래쪽 큰 칸은 뚫려 있어 안과 밖이 보인다.
+  sketch plan1 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-980 mm, -4000 mm]) }
+  block2 = extrude(plan1, 3450 mm)
+  sketch plan3 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-2600 mm, -4000 mm]) }
+  block4 = extrude(plan3, 3450 mm)
+  sketch plan5 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-4220 mm, -4000 mm]) }
+  block6 = extrude(plan5, 3450 mm)
+  sketch plan7 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-5840 mm, -4000 mm]) }
+  block8 = extrude(plan7, 3450 mm)
+  sketch plan9 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-7420 mm, -4000 mm]) }
+  block10 = extrude(plan9, 3450 mm)
+  sketch plan11 on xy(420 mm) { outline = rect(6440 mm, 120 mm, center: [-4200 mm, -4000 mm]) }
+  block12 = extrude(plan11, 80 mm)
+  sketch plan13 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [980 mm, -4000 mm]) }
+  block14 = extrude(plan13, 3450 mm)
+  sketch plan15 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [2600 mm, -4000 mm]) }
+  block16 = extrude(plan15, 3450 mm)
+  sketch plan17 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [4220 mm, -4000 mm]) }
+  block18 = extrude(plan17, 3450 mm)
+  sketch plan19 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [5840 mm, -4000 mm]) }
+  block20 = extrude(plan19, 3450 mm)
+  sketch plan21 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [7420 mm, -4000 mm]) }
+  block22 = extrude(plan21, 3450 mm)
+  sketch plan23 on xy(420 mm) { outline = rect(6440 mm, 120 mm, center: [4200 mm, -4000 mm]) }
+  block24 = extrude(plan23, 80 mm)
+  sketch plan25 on xy(2520 mm) { outline = rect(14840 mm, 140 mm, center: [0 mm, -4000 mm]) }
+  block26 = extrude(plan25, 120 mm)
+  sketch plan27 on xy(3500 mm) { outline = rect(14840 mm, 120 mm, center: [0 mm, -4000 mm]) }
+  block28 = extrude(plan27, 100 mm)
+  sketch plan29 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-980 mm, 4000 mm]) }
+  block30 = extrude(plan29, 3450 mm)
+  sketch plan31 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-2600 mm, 4000 mm]) }
+  block32 = extrude(plan31, 3450 mm)
+  sketch plan33 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-4220 mm, 4000 mm]) }
+  block34 = extrude(plan33, 3450 mm)
+  sketch plan35 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-5840 mm, 4000 mm]) }
+  block36 = extrude(plan35, 3450 mm)
+  sketch plan37 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [-7420 mm, 4000 mm]) }
+  block38 = extrude(plan37, 3450 mm)
+  sketch plan39 on xy(420 mm) { outline = rect(6440 mm, 120 mm, center: [-4200 mm, 4000 mm]) }
+  block40 = extrude(plan39, 80 mm)
+  sketch plan41 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [980 mm, 4000 mm]) }
+  block42 = extrude(plan41, 3450 mm)
+  sketch plan43 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [2600 mm, 4000 mm]) }
+  block44 = extrude(plan43, 3450 mm)
+  sketch plan45 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [4220 mm, 4000 mm]) }
+  block46 = extrude(plan45, 3450 mm)
+  sketch plan47 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [5840 mm, 4000 mm]) }
+  block48 = extrude(plan47, 3450 mm)
+  sketch plan49 on xy(150 mm) { outline = rect(90 mm, 140 mm, center: [7420 mm, 4000 mm]) }
+  block50 = extrude(plan49, 3450 mm)
+  sketch plan51 on xy(420 mm) { outline = rect(6440 mm, 120 mm, center: [4200 mm, 4000 mm]) }
+  block52 = extrude(plan51, 80 mm)
+  sketch plan53 on xy(2520 mm) { outline = rect(14840 mm, 140 mm, center: [0 mm, 4000 mm]) }
+  block54 = extrude(plan53, 120 mm)
+  sketch plan55 on xy(3500 mm) { outline = rect(14840 mm, 120 mm, center: [0 mm, 4000 mm]) }
+  block56 = extrude(plan55, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

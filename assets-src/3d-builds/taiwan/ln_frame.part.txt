@@ -1,0 +1,34 @@
+partdown 3
+part "Green window frames" {
+  material "Pine" (density: 520 kg/m3)
+  color "#3d6f62"
+  made by saw then "planing"
+
+  // 초록 창틀과 살, 가게 문틀.
+  sketch plan1 on xy(3250 mm) { outline = rect(45 mm, 60 mm, center: [-1687.5 mm, -1650 mm]) }
+  block2 = extrude(plan1, 1500 mm)
+  sketch plan3 on xy(3250 mm) { outline = rect(45 mm, 60 mm, center: [-1247.5 mm, -1650 mm]) }
+  block4 = extrude(plan3, 1500 mm)
+  sketch plan5 on xy(3250 mm) { outline = rect(45 mm, 60 mm, center: [-807.5 mm, -1650 mm]) }
+  block6 = extrude(plan5, 1500 mm)
+  sketch plan7 on xy(3250 mm) { outline = rect(960 mm, 50 mm, center: [-1250 mm, -1645 mm]) }
+  block8 = extrude(plan7, 50 mm)
+  sketch plan9 on xy(4250 mm) { outline = rect(960 mm, 50 mm, center: [-1250 mm, -1645 mm]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on xy(4700 mm) { outline = rect(960 mm, 50 mm, center: [-1250 mm, -1645 mm]) }
+  block12 = extrude(plan11, 50 mm)
+  sketch plan13 on xy(3250 mm) { outline = rect(45 mm, 60 mm, center: [812.5 mm, -1650 mm]) }
+  block14 = extrude(plan13, 1500 mm)
+  sketch plan15 on xy(3250 mm) { outline = rect(45 mm, 60 mm, center: [1252.5 mm, -1650 mm]) }
+  block16 = extrude(plan15, 1500 mm)
+  sketch plan17 on xy(3250 mm) { outline = rect(45 mm, 60 mm, center: [1692.5 mm, -1650 mm]) }
+  block18 = extrude(plan17, 1500 mm)
+  sketch plan19 on xy(3250 mm) { outline = rect(960 mm, 50 mm, center: [1250 mm, -1645 mm]) }
+  block20 = extrude(plan19, 50 mm)
+  sketch plan21 on xy(4250 mm) { outline = rect(960 mm, 50 mm, center: [1250 mm, -1645 mm]) }
+  block22 = extrude(plan21, 50 mm)
+  sketch plan23 on xy(4700 mm) { outline = rect(960 mm, 50 mm, center: [1250 mm, -1645 mm]) }
+  block24 = extrude(plan23, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

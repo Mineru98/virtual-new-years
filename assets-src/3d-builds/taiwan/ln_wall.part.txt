@@ -1,0 +1,21 @@
+partdown 3
+part "Brick walls" {
+  material "Brick" (density: 1900 kg/m3)
+  color "#a5523b"
+  made by mold then "stacking"
+
+  // 붉은 벽돌 이층집. 아래층 가게 앞이 트여 있다.
+  sketch plan1 on xz(1520 mm) { whole = rect(4800 mm, 5700 mm, center: [0, 2450 mm])
+    gaps = rect(3700 mm, 2250 mm, center: [0, 1275 mm]) + rect(960 mm, 1500 mm, center: [-1250 mm, 4000 mm]) + rect(960 mm, 1500 mm, center: [1250 mm, 4000 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(180 mm, 3650 mm, center: [-2310 mm, 175 mm]) }
+  block4 = extrude(plan3, 5700 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(180 mm, 3650 mm, center: [2310 mm, 175 mm]) }
+  block6 = extrude(plan5, 5700 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(4800 mm, 180 mm, center: [0 mm, 1910 mm]) }
+  block8 = extrude(plan7, 5700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

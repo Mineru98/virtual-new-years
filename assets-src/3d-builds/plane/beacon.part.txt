@@ -1,0 +1,15 @@
+partdown 3
+part "Beacon" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ff7a4a"
+  made by mold
+
+  // 등 위와 배 밑의 깜빡이는 등.
+  sketch ring1 on xy(-60 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[80 mm, 0 mm], [56.57 mm, 56.57 mm], [0 mm, 80 mm], [-56.57 mm, 56.57 mm], [-80 mm, 0 mm], [-56.57 mm, -56.57 mm], [-0 mm, -80 mm], [56.57 mm, -56.57 mm]]) }
+  sketch ring3 on xy(110 mm) { outline = polygon([[35 mm, 0 mm], [24.75 mm, 24.75 mm], [0 mm, 35 mm], [-24.75 mm, 24.75 mm], [-35 mm, 0 mm], [-24.75 mm, -24.75 mm], [-0 mm, -35 mm], [24.75 mm, -24.75 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Quay step" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#d8d0c0"
+  made by carve
+
+  // 문 앞 물가 돌단.
+  sketch plan1 on xy(-1500 mm) { outline = rect(8800 mm, 1000 mm, center: [0 mm, -3200 mm]) }
+  block2 = extrude(plan1, 1720 mm)
+  sketch plan3 on xy(200 mm) { outline = rect(8800 mm, 500 mm, center: [0 mm, -2950 mm]) }
+  block4 = extrude(plan3, 220 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

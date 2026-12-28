@@ -1,0 +1,15 @@
+partdown 3
+part "Marble column" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#efe7da"
+  made by turn
+
+  // 발코니를 받치는 대리석 기둥.
+  sketch ring1 on xy(440 mm) { outline = polygon([[170 mm, 0 mm], [137.53 mm, 99.92 mm], [52.53 mm, 161.68 mm], [-52.53 mm, 161.68 mm], [-137.53 mm, 99.92 mm], [-170 mm, 0 mm], [-137.53 mm, -99.92 mm], [-52.53 mm, -161.68 mm], [52.53 mm, -161.68 mm], [137.53 mm, -99.92 mm]]) }
+  sketch ring2 on xy(1600 mm) { outline = polygon([[175 mm, 0 mm], [141.58 mm, 102.86 mm], [54.08 mm, 166.43 mm], [-54.08 mm, 166.43 mm], [-141.58 mm, 102.86 mm], [-175 mm, 0 mm], [-141.58 mm, -102.86 mm], [-54.08 mm, -166.43 mm], [54.08 mm, -166.43 mm], [141.58 mm, -102.86 mm]]) }
+  sketch ring3 on xy(3860 mm) { outline = polygon([[145 mm, 0 mm], [117.31 mm, 85.23 mm], [44.81 mm, 137.9 mm], [-44.81 mm, 137.9 mm], [-117.31 mm, 85.23 mm], [-145 mm, 0 mm], [-117.31 mm, -85.23 mm], [-44.81 mm, -137.9 mm], [44.81 mm, -137.9 mm], [117.31 mm, -85.23 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

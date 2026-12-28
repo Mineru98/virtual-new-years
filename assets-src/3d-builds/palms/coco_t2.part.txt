@@ -1,0 +1,13 @@
+partdown 3
+part "Trunk ring" {
+  material "Palm wood" (density: 600 kg/m3)
+  color "#8d7a63"
+  made by "growing"
+
+  // 야자 줄기 마디: 위가 조금 벌어져 고리처럼 보인다.
+  sketch ring1 on xy(-20 mm) { outline = polygon([[139.5 mm, 0 mm], [69.75 mm, 120.81 mm], [-69.75 mm, 120.81 mm], [-139.5 mm, 0 mm], [-69.75 mm, -120.81 mm], [69.75 mm, -120.81 mm]]) }
+  sketch ring2 on xy(600 mm) { outline = polygon([[165.85 mm, 0 mm], [82.93 mm, 143.63 mm], [-82.92 mm, 143.63 mm], [-165.85 mm, 0 mm], [-82.93 mm, -143.63 mm], [82.93 mm, -143.63 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

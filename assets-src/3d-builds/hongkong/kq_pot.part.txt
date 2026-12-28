@@ -1,0 +1,15 @@
+partdown 3
+part "Glazed pot" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#3f7fa8"
+  made by mold
+
+  // 푸른 화분.
+  sketch ring1 on xy(0 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  sketch ring2 on xy(100 mm) { outline = polygon([[170 mm, 0 mm], [120.21 mm, 120.21 mm], [0 mm, 170 mm], [-120.21 mm, 120.21 mm], [-170 mm, 0 mm], [-120.21 mm, -120.21 mm], [-0 mm, -170 mm], [120.21 mm, -120.21 mm]]) }
+  sketch ring3 on xy(220 mm) { outline = polygon([[165 mm, 0 mm], [116.67 mm, 116.67 mm], [0 mm, 165 mm], [-116.67 mm, 116.67 mm], [-165 mm, 0 mm], [-116.67 mm, -116.67 mm], [-0 mm, -165 mm], [116.67 mm, -116.67 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

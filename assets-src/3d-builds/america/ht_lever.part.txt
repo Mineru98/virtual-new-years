@@ -1,0 +1,16 @@
+partdown 3
+part "Grip lever" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a3c40"
+  made by forge
+
+  // 운전 손잡이.
+  frame start1 = place(origin: [0 mm, -2600 mm, 500 mm], z: [0, -0.1397902777, 0.9901811341], x: [0, -0.9901811341, -0.1397902777])
+  sketch cross2 on start1 { outline = polygon([[-20 mm, -20 mm], [20 mm, -20 mm], [20 mm, 20 mm], [-20 mm, 20 mm]]) }
+  run3 = extrude(cross2, 858.43 mm)
+  frame start4 = place(origin: [180 mm, -2600 mm, 500 mm], z: [0, -0.0797452223, 0.9968152785], x: [0, -0.9968152785, -0.0797452223])
+  sketch cross5 on start4 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run6 = extrude(cross5, 752.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Bag band" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#d9a441"
+  made by cut then glue
+
+  // 가방의 금빛 띠.
+  sketch plan1 on xy(110 mm) { outline = rect(244 mm, 146 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

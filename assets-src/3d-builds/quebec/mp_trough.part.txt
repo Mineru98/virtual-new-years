@@ -1,0 +1,28 @@
+partdown 3
+part "Snow trough" {
+  material "Pine" (density: 520 kg/m3)
+  color "#9a6a42"
+  made by saw
+
+  // 눈을 담은 긴 나무 통과 다리.
+  sketch plan1 on xy(550 mm) { outline = rect(2300 mm, 60 mm, center: [0 mm, -390 mm]) }
+  block2 = extrude(plan1, 370 mm)
+  sketch plan3 on xy(550 mm) { outline = rect(2300 mm, 60 mm, center: [0 mm, 270 mm]) }
+  block4 = extrude(plan3, 370 mm)
+  sketch plan5 on xy(550 mm) { outline = rect(60 mm, 680 mm, center: [-1120 mm, -60 mm]) }
+  block6 = extrude(plan5, 370 mm)
+  sketch plan7 on xy(550 mm) { outline = rect(60 mm, 680 mm, center: [1120 mm, -60 mm]) }
+  block8 = extrude(plan7, 370 mm)
+  sketch plan9 on xy(550 mm) { outline = rect(2240 mm, 640 mm, center: [0 mm, -60 mm]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on yz(-985 mm) { outline = polygon([[-400 mm, 0 mm], [-320 mm, 0 mm], [220 mm, 560 mm], [140 mm, 560 mm]]) }
+  block12 = extrude(plan11, 70 mm)
+  sketch plan13 on yz(-980 mm) { outline = polygon([[-260 mm, 560 mm], [-340 mm, 560 mm], [200 mm, 0 mm], [280 mm, 0 mm]]) }
+  block14 = extrude(plan13, 60 mm)
+  sketch plan15 on yz(915 mm) { outline = polygon([[-400 mm, 0 mm], [-320 mm, 0 mm], [220 mm, 560 mm], [140 mm, 560 mm]]) }
+  block16 = extrude(plan15, 70 mm)
+  sketch plan17 on yz(920 mm) { outline = polygon([[-260 mm, 560 mm], [-340 mm, 560 mm], [200 mm, 0 mm], [280 mm, 0 mm]]) }
+  block18 = extrude(plan17, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Curtains" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f0b06a"
+  made by cut then sew
+
+  // 창 사이에 묶어 둔 살구색 커튼.
+  frame fr1 = place(origin: [1273 mm, -100 mm, 1400 mm], z: [-0, -0, 1], x: [0.6689647316, 0.7432941462, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [44.85 mm, 0 mm], [49.55 mm, 44.6 mm], [94.4 mm, 44.6 mm], [99.11 mm, 89.2 mm], [143.95 mm, 89.2 mm], [148.66 mm, 133.79 mm], [162.04 mm, 118.93 mm], [157.33 mm, 74.33 mm], [112.49 mm, 74.33 mm], [107.78 mm, 29.73 mm], [62.93 mm, 29.73 mm], [58.22 mm, -14.87 mm], [13.38 mm, -14.87 mm]]) }
+  frame fr3 = place(origin: [1273 mm, -55 mm, 1720 mm], z: [-0, -0, 1], x: [0.8532818337, 0.5214500095, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [35.16 mm, 0 mm], [19.12 mm, 31.29 mm], [54.28 mm, 31.29 mm], [38.24 mm, 62.57 mm], [73.4 mm, 62.57 mm], [57.36 mm, 93.86 mm], [74.43 mm, 83.43 mm], [90.46 mm, 52.15 mm], [55.31 mm, 52.15 mm], [71.34 mm, 20.86 mm], [36.19 mm, 20.86 mm], [52.22 mm, -10.43 mm], [17.07 mm, -10.43 mm]]) }
+  band5 = loft([ring2, ring4])
+  frame fr6 = place(origin: [1273 mm, -55 mm, 1720 mm], z: [-0, -0, 1], x: [0.8532818337, 0.5214500095, 0])
+  sketch ring7 on fr6 { outline = polygon([[0 mm, 0 mm], [35.16 mm, 0 mm], [19.12 mm, 31.29 mm], [54.28 mm, 31.29 mm], [38.24 mm, 62.57 mm], [73.4 mm, 62.57 mm], [57.36 mm, 93.86 mm], [74.43 mm, 83.43 mm], [90.46 mm, 52.15 mm], [55.31 mm, 52.15 mm], [71.34 mm, 20.86 mm], [36.19 mm, 20.86 mm], [52.22 mm, -10.43 mm], [17.07 mm, -10.43 mm]]) }
+  frame fr8 = place(origin: [1273 mm, -125 mm, 2620 mm], z: [-0, -0, 1], x: [0.5843047258, 0.8115343415, 0])
+  sketch ring9 on fr8 { outline = polygon([[0 mm, 0 mm], [51.34 mm, 0 mm], [67.63 mm, 48.69 mm], [118.97 mm, 48.69 mm], [135.26 mm, 97.38 mm], [186.6 mm, 97.38 mm], [202.88 mm, 146.08 mm], [214.57 mm, 129.85 mm], [198.28 mm, 81.15 mm], [146.94 mm, 81.15 mm], [130.66 mm, 32.46 mm], [79.31 mm, 32.46 mm], [63.03 mm, -16.23 mm], [11.69 mm, -16.23 mm]]) }
+  band10 = loft([ring7, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Goat ears" {
+  material "Paper" (density: 400 kg/m3)
+  color "#f7a9a0"
+  made by fold
+
+  // 옆으로 난 분홍 귀.
+  frame spot1 = place(origin: [-71.93 mm, -399.7 mm, 1029.56 mm], z: [-0.1692402381, -0.9841691585, 0.0526194762], x: [-0.9701158669, 0.1757671353, 0.1672755776])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [110.82 mm, -0 mm], [177.59 mm, 79.94 mm], [77.93 mm, 71.87 mm]]) }
+  leaf3 = extrude(shape2, 12 mm)
+  frame spot4 = place(origin: [71.93 mm, -399.7 mm, 1029.56 mm], z: [-0.1692402381, 0.9841691585, -0.0526194762], x: [0.9701158669, 0.1757671353, 0.1672755776])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [110.82 mm, -0 mm], [177.59 mm, 79.94 mm], [77.93 mm, 71.87 mm]]) }
+  leaf6 = extrude(shape5, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

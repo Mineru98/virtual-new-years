@@ -1,0 +1,12 @@
+partdown 3
+part "Ice arch gate" {
+  material "Ice" (density: 917 kg/m3)
+  color "#d9b6ee"
+  made by carve
+
+  // 출발 자리의 보랏빛 얼음 아치.
+  sketch plan1 on xz(-5950 mm) { outline = polygon([[1275 mm, 3900 mm], [1275 mm, 6050 mm], [1177.95 mm, 6537.92 mm], [901.56 mm, 6951.56 mm], [487.92 mm, 7227.95 mm], [0 mm, 7325 mm], [-487.92 mm, 7227.95 mm], [-901.56 mm, 6951.56 mm], [-1177.95 mm, 6537.92 mm], [-1275 mm, 6050 mm], [-1275 mm, 3900 mm], [-975 mm, 3900 mm], [-975 mm, 6050 mm], [-900.78 mm, 6423.12 mm], [-689.43 mm, 6739.43 mm], [-373.12 mm, 6950.78 mm], [0 mm, 7025 mm], [373.12 mm, 6950.78 mm], [689.43 mm, 6739.43 mm], [900.78 mm, 6423.12 mm], [975 mm, 6050 mm], [975 mm, 3900 mm]]) }
+  block2 = extrude(plan1, 420 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

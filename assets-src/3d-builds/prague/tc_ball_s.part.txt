@@ -1,0 +1,15 @@
+partdown 3
+part "Small gold ball" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Small gold ball
+  sketch ring1 on xy(-50 mm) { outline = polygon([[20 mm, 0 mm], [0 mm, 20 mm], [-20 mm, 0 mm], [-0 mm, -20 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[90 mm, 0 mm], [0 mm, 90 mm], [-90 mm, 0 mm], [-0 mm, -90 mm]]) }
+  sketch ring3 on xy(420 mm) { outline = polygon([[10 mm, 0 mm], [0 mm, 10 mm], [-10 mm, 0 mm], [-0 mm, -10 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

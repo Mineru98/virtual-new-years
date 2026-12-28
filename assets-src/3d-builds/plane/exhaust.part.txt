@@ -1,0 +1,17 @@
+partdown 3
+part "Exhaust cone" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#7d7a76"
+  made by spin
+
+  // 엔진 뒤 배기 노즐.
+  sketch ring1 on xy(-3300 mm) { outline = polygon([[40 mm, 0 mm], [34.64 mm, 20 mm], [20 mm, 34.64 mm], [0 mm, 40 mm], [-20 mm, 34.64 mm], [-34.64 mm, 20 mm], [-40 mm, 0 mm], [-34.64 mm, -20 mm], [-20 mm, -34.64 mm], [-0 mm, -40 mm], [20 mm, -34.64 mm], [34.64 mm, -20 mm]]) }
+  sketch ring2 on xy(-2950 mm) { outline = polygon([[220 mm, 0 mm], [190.53 mm, 110 mm], [110 mm, 190.53 mm], [0 mm, 220 mm], [-110 mm, 190.53 mm], [-190.53 mm, 110 mm], [-220 mm, 0 mm], [-190.53 mm, -110 mm], [-110 mm, -190.53 mm], [-0 mm, -220 mm], [110 mm, -190.53 mm], [190.53 mm, -110 mm]]) }
+  sketch ring3 on xy(-2700 mm) { outline = polygon([[340 mm, 0 mm], [294.45 mm, 170 mm], [170 mm, 294.45 mm], [0 mm, 340 mm], [-170 mm, 294.45 mm], [-294.45 mm, 170 mm], [-340 mm, 0 mm], [-294.45 mm, -170 mm], [-170 mm, -294.45 mm], [-0 mm, -340 mm], [170 mm, -294.45 mm], [294.45 mm, -170 mm]]) }
+  sketch ring4 on xy(-2600 mm) { outline = polygon([[360 mm, 0 mm], [311.77 mm, 180 mm], [180 mm, 311.77 mm], [0 mm, 360 mm], [-180 mm, 311.77 mm], [-311.77 mm, 180 mm], [-360 mm, 0 mm], [-311.77 mm, -180 mm], [-180 mm, -311.77 mm], [-0 mm, -360 mm], [180 mm, -311.77 mm], [311.77 mm, -180 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

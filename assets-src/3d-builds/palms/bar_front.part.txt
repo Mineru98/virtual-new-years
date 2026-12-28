@@ -1,0 +1,38 @@
+partdown 3
+part "Bamboo counter front" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#cba866"
+  made by cut
+
+  // 대나무를 세워 만든 앞판.
+  sketch plan1 on xy(120 mm) { outline = polygon([[-1675 mm, -1080 mm], [-1620 mm, -1140 mm], [-1500 mm, -1140 mm], [-1445 mm, -1080 mm]]) }
+  block2 = extrude(plan1, 880 mm)
+  sketch plan3 on xy(120 mm) { outline = polygon([[-1435 mm, -1080 mm], [-1380 mm, -1140 mm], [-1260 mm, -1140 mm], [-1205 mm, -1080 mm]]) }
+  block4 = extrude(plan3, 880 mm)
+  sketch plan5 on xy(120 mm) { outline = polygon([[-1195 mm, -1080 mm], [-1140 mm, -1140 mm], [-1020 mm, -1140 mm], [-965 mm, -1080 mm]]) }
+  block6 = extrude(plan5, 880 mm)
+  sketch plan7 on xy(120 mm) { outline = polygon([[-955 mm, -1080 mm], [-900 mm, -1140 mm], [-780 mm, -1140 mm], [-725 mm, -1080 mm]]) }
+  block8 = extrude(plan7, 880 mm)
+  sketch plan9 on xy(120 mm) { outline = polygon([[-715 mm, -1080 mm], [-660 mm, -1140 mm], [-540 mm, -1140 mm], [-485 mm, -1080 mm]]) }
+  block10 = extrude(plan9, 880 mm)
+  sketch plan11 on xy(120 mm) { outline = polygon([[-475 mm, -1080 mm], [-420 mm, -1140 mm], [-300 mm, -1140 mm], [-245 mm, -1080 mm]]) }
+  block12 = extrude(plan11, 880 mm)
+  sketch plan13 on xy(120 mm) { outline = polygon([[-235 mm, -1080 mm], [-180 mm, -1140 mm], [-60 mm, -1140 mm], [-5 mm, -1080 mm]]) }
+  block14 = extrude(plan13, 880 mm)
+  sketch plan15 on xy(120 mm) { outline = polygon([[5 mm, -1080 mm], [60 mm, -1140 mm], [180 mm, -1140 mm], [235 mm, -1080 mm]]) }
+  block16 = extrude(plan15, 880 mm)
+  sketch plan17 on xy(120 mm) { outline = polygon([[245 mm, -1080 mm], [300 mm, -1140 mm], [420 mm, -1140 mm], [475 mm, -1080 mm]]) }
+  block18 = extrude(plan17, 880 mm)
+  sketch plan19 on xy(120 mm) { outline = polygon([[485 mm, -1080 mm], [540 mm, -1140 mm], [660 mm, -1140 mm], [715 mm, -1080 mm]]) }
+  block20 = extrude(plan19, 880 mm)
+  sketch plan21 on xy(120 mm) { outline = polygon([[725 mm, -1080 mm], [780 mm, -1140 mm], [900 mm, -1140 mm], [955 mm, -1080 mm]]) }
+  block22 = extrude(plan21, 880 mm)
+  sketch plan23 on xy(120 mm) { outline = polygon([[965 mm, -1080 mm], [1020 mm, -1140 mm], [1140 mm, -1140 mm], [1195 mm, -1080 mm]]) }
+  block24 = extrude(plan23, 880 mm)
+  sketch plan25 on xy(120 mm) { outline = polygon([[1205 mm, -1080 mm], [1260 mm, -1140 mm], [1380 mm, -1140 mm], [1435 mm, -1080 mm]]) }
+  block26 = extrude(plan25, 880 mm)
+  sketch plan27 on xy(120 mm) { outline = polygon([[1445 mm, -1080 mm], [1500 mm, -1140 mm], [1620 mm, -1140 mm], [1675 mm, -1080 mm]]) }
+  block28 = extrude(plan27, 880 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

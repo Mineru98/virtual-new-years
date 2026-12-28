@@ -1,0 +1,13 @@
+partdown 3
+part "Ice core" {
+  material "Ice" (density: 917 kg/m3)
+  color "#f7d27a"
+  made by cut then "stacking"
+
+  // 얼음 벽돌을 쌓은 팔각 몸. 속에서 색 조명이 비친다.
+  sketch ring1 on xy(7250 mm) { outline = polygon([[1339.63 mm, 554.89 mm], [554.89 mm, 1339.63 mm], [-554.89 mm, 1339.63 mm], [-1339.63 mm, 554.89 mm], [-1339.63 mm, -554.89 mm], [-554.89 mm, -1339.63 mm], [554.89 mm, -1339.63 mm], [1339.63 mm, -554.89 mm]]) }
+  sketch ring2 on xy(9200 mm) { outline = polygon([[1256.48 mm, 520.45 mm], [520.45 mm, 1256.48 mm], [-520.45 mm, 1256.48 mm], [-1256.48 mm, 520.45 mm], [-1256.48 mm, -520.45 mm], [-520.45 mm, -1256.48 mm], [520.45 mm, -1256.48 mm], [1256.48 mm, -520.45 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

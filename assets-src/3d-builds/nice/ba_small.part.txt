@@ -1,0 +1,12 @@
+partdown 3
+part "Small heart" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ff8fa8"
+  made by mold
+
+  // 줄에 매단 작은 하트.
+  sketch plan1 on xz(-20 mm) { outline = polygon([[-32.49 mm, 103.99 mm], [-137.64 mm, 93.71 mm], [-137.64 mm, -18.99 mm], [-32.49 mm, -118.71 mm], [0 mm, -170 mm], [32.49 mm, -118.71 mm], [137.64 mm, -18.99 mm], [137.64 mm, 93.71 mm], [32.49 mm, 103.99 mm], [0 mm, 50 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

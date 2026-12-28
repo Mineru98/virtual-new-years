@@ -1,0 +1,21 @@
+partdown 3
+part "Tire" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2a2a2d"
+  made by mold
+
+  // 고무 바퀴. 축은 X.
+  sketch ring1 on xy(-156 mm) { outline = polygon([[266.6 mm, 0 mm], [230.88 mm, 133.3 mm], [133.3 mm, 230.88 mm], [0 mm, 266.6 mm], [-133.3 mm, 230.88 mm], [-230.88 mm, 133.3 mm], [-266.6 mm, 0 mm], [-230.88 mm, -133.3 mm], [-133.3 mm, -230.88 mm], [-0 mm, -266.6 mm], [133.3 mm, -230.88 mm], [230.88 mm, -133.3 mm]]) }
+  sketch ring2 on xy(-144 mm) { outline = polygon([[399.9 mm, 0 mm], [346.32 mm, 199.95 mm], [199.95 mm, 346.32 mm], [0 mm, 399.9 mm], [-199.95 mm, 346.32 mm], [-346.32 mm, 199.95 mm], [-399.9 mm, 0 mm], [-346.32 mm, -199.95 mm], [-199.95 mm, -346.32 mm], [-0 mm, -399.9 mm], [199.95 mm, -346.32 mm], [346.32 mm, -199.95 mm]]) }
+  sketch ring3 on xy(-78 mm) { outline = polygon([[430 mm, 0 mm], [372.39 mm, 215 mm], [215 mm, 372.39 mm], [0 mm, 430 mm], [-215 mm, 372.39 mm], [-372.39 mm, 215 mm], [-430 mm, 0 mm], [-372.39 mm, -215 mm], [-215 mm, -372.39 mm], [-0 mm, -430 mm], [215 mm, -372.39 mm], [372.39 mm, -215 mm]]) }
+  sketch ring4 on xy(78 mm) { outline = polygon([[430 mm, 0 mm], [372.39 mm, 215 mm], [215 mm, 372.39 mm], [0 mm, 430 mm], [-215 mm, 372.39 mm], [-372.39 mm, 215 mm], [-430 mm, 0 mm], [-372.39 mm, -215 mm], [-215 mm, -372.39 mm], [-0 mm, -430 mm], [215 mm, -372.39 mm], [372.39 mm, -215 mm]]) }
+  sketch ring5 on xy(144 mm) { outline = polygon([[399.9 mm, 0 mm], [346.32 mm, 199.95 mm], [199.95 mm, 346.32 mm], [0 mm, 399.9 mm], [-199.95 mm, 346.32 mm], [-346.32 mm, 199.95 mm], [-399.9 mm, 0 mm], [-346.32 mm, -199.95 mm], [-199.95 mm, -346.32 mm], [-0 mm, -399.9 mm], [199.95 mm, -346.32 mm], [346.32 mm, -199.95 mm]]) }
+  sketch ring6 on xy(156 mm) { outline = polygon([[266.6 mm, 0 mm], [230.88 mm, 133.3 mm], [133.3 mm, 230.88 mm], [0 mm, 266.6 mm], [-133.3 mm, 230.88 mm], [-230.88 mm, 133.3 mm], [-266.6 mm, 0 mm], [-230.88 mm, -133.3 mm], [-133.3 mm, -230.88 mm], [-0 mm, -266.6 mm], [133.3 mm, -230.88 mm], [230.88 mm, -133.3 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

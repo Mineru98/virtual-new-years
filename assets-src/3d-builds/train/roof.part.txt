@@ -1,0 +1,12 @@
+partdown 3
+part "Shelter roof" {
+  material "6061-T6"
+  color "#4e8f8b"
+  made by form then coat
+
+  // 청록색 박공 지붕.
+  sketch plan1 on yz(-3750 mm) { outline = polygon([[-980 mm, 2900 mm], [420 mm, 3520 mm], [1620 mm, 2980 mm], [1620 mm, 2910 mm], [420 mm, 3440 mm], [-980 mm, 2830 mm]]) }
+  block2 = extrude(plan1, 7500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

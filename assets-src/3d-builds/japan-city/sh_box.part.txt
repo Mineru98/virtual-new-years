@@ -1,0 +1,46 @@
+partdown 3
+part "Gift boxes" {
+  material "Paper" (density: 400 kg/m3)
+  color "#e9dcc0"
+  made by fold
+
+  // 선반의 선물 상자.
+  sketch plan1 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [-1950 mm, 1310 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  sketch plan3 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [-1950 mm, 1310 mm]) }
+  block4 = extrude(plan3, 200 mm)
+  sketch plan5 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [-1470 mm, 1310 mm]) }
+  block6 = extrude(plan5, 230 mm)
+  sketch plan7 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [-1470 mm, 1310 mm]) }
+  block8 = extrude(plan7, 260 mm)
+  sketch plan9 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [-990 mm, 1310 mm]) }
+  block10 = extrude(plan9, 300 mm)
+  sketch plan11 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [-990 mm, 1310 mm]) }
+  block12 = extrude(plan11, 140 mm)
+  sketch plan13 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [-510 mm, 1310 mm]) }
+  block14 = extrude(plan13, 160 mm)
+  sketch plan15 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [-510 mm, 1310 mm]) }
+  block16 = extrude(plan15, 200 mm)
+  sketch plan17 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [-30 mm, 1310 mm]) }
+  block18 = extrude(plan17, 230 mm)
+  sketch plan19 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [-30 mm, 1310 mm]) }
+  block20 = extrude(plan19, 260 mm)
+  sketch plan21 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [450 mm, 1310 mm]) }
+  block22 = extrude(plan21, 300 mm)
+  sketch plan23 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [450 mm, 1310 mm]) }
+  block24 = extrude(plan23, 140 mm)
+  sketch plan25 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [930 mm, 1310 mm]) }
+  block26 = extrude(plan25, 160 mm)
+  sketch plan27 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [930 mm, 1310 mm]) }
+  block28 = extrude(plan27, 200 mm)
+  sketch plan29 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [1410 mm, 1310 mm]) }
+  block30 = extrude(plan29, 230 mm)
+  sketch plan31 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [1410 mm, 1310 mm]) }
+  block32 = extrude(plan31, 260 mm)
+  sketch plan33 on xy(1200 mm) { outline = rect(300 mm, 220 mm, center: [1890 mm, 1310 mm]) }
+  block34 = extrude(plan33, 300 mm)
+  sketch plan35 on xy(1750 mm) { outline = rect(260 mm, 220 mm, center: [1890 mm, 1310 mm]) }
+  block36 = extrude(plan35, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

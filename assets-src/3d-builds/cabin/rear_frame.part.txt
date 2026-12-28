@@ -1,0 +1,19 @@
+partdown 3
+part "Door frame" {
+  material "6061-T6"
+  color "#a7acb0"
+  made by form
+
+  // 문틀과 손잡이.
+  sketch plan1 on xy(0 mm) { outline = rect(50 mm, 80 mm, center: [-395 mm, 4170 mm]) }
+  block2 = extrude(plan1, 1920 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(50 mm, 80 mm, center: [395 mm, 4170 mm]) }
+  block4 = extrude(plan3, 1920 mm)
+  sketch plan5 on xy(1870 mm) { outline = rect(840 mm, 80 mm, center: [0 mm, 4170 mm]) }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on xy(880 mm) { outline = rect(40 mm, 45 mm, center: [-80 mm, 4137.5 mm]) }
+  block8 = extrude(plan7, 200 mm)
+  edge9 = chamfer(edges(block8.front), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

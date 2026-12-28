@@ -1,0 +1,34 @@
+partdown 3
+part "Coffee pots" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d4d7d9"
+  made by spin
+
+  // 커피 주전자 둘.
+  sketch ring1 on xy(955 mm) { outline = polygon([[-1225 mm, 3800 mm], [-1239.32 mm, 3844.08 mm], [-1276.82 mm, 3871.33 mm], [-1323.18 mm, 3871.33 mm], [-1360.68 mm, 3844.08 mm], [-1375 mm, 3800 mm], [-1360.68 mm, 3755.92 mm], [-1323.18 mm, 3728.67 mm], [-1276.82 mm, 3728.67 mm], [-1239.32 mm, 3755.92 mm]]) }
+  sketch ring2 on xy(1020 mm) { outline = polygon([[-1215 mm, 3800 mm], [-1231.23 mm, 3849.96 mm], [-1273.73 mm, 3880.84 mm], [-1326.27 mm, 3880.84 mm], [-1368.77 mm, 3849.96 mm], [-1385 mm, 3800 mm], [-1368.77 mm, 3750.04 mm], [-1326.27 mm, 3719.16 mm], [-1273.73 mm, 3719.16 mm], [-1231.23 mm, 3750.04 mm]]) }
+  sketch ring3 on xy(1120 mm) { outline = polygon([[-1230 mm, 3800 mm], [-1243.37 mm, 3841.14 mm], [-1278.37 mm, 3866.57 mm], [-1321.63 mm, 3866.57 mm], [-1356.63 mm, 3841.14 mm], [-1370 mm, 3800 mm], [-1356.63 mm, 3758.86 mm], [-1321.63 mm, 3733.43 mm], [-1278.37 mm, 3733.43 mm], [-1243.37 mm, 3758.86 mm]]) }
+  sketch ring4 on xy(1150 mm) { outline = polygon([[-1265 mm, 3800 mm], [-1271.68 mm, 3820.57 mm], [-1289.18 mm, 3833.29 mm], [-1310.82 mm, 3833.29 mm], [-1328.32 mm, 3820.57 mm], [-1335 mm, 3800 mm], [-1328.32 mm, 3779.43 mm], [-1310.82 mm, 3766.71 mm], [-1289.18 mm, 3766.71 mm], [-1271.68 mm, 3779.43 mm]]) }
+  sketch ring5 on xy(1170 mm) { outline = polygon([[-1288 mm, 3800 mm], [-1290.29 mm, 3807.05 mm], [-1296.29 mm, 3811.41 mm], [-1303.71 mm, 3811.41 mm], [-1309.71 mm, 3807.05 mm], [-1312 mm, 3800 mm], [-1309.71 mm, 3792.95 mm], [-1303.71 mm, 3788.59 mm], [-1296.29 mm, 3788.59 mm], [-1290.29 mm, 3792.95 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  frame start10 = place(origin: [-1230 mm, 3800 mm, 1100 mm], z: [0.9486832981, 0, -0.316227766], x: [-0.316227766, 0, -0.9486832981])
+  sketch cross11 on start10 { outline = polygon([[-9 mm, -9 mm], [9 mm, -9 mm], [9 mm, 9 mm], [-9 mm, 9 mm]]) }
+  run12 = sweep(cross11, along: [[-1230 mm, 3800 mm, 1100 mm], [-1170 mm, 3800 mm, 1080 mm], [-1180 mm, 3800 mm, 990 mm], [-1220 mm, 3800 mm, 980 mm]], bend: 0)
+  sketch ring13 on xy(955 mm) { outline = polygon([[-975 mm, 3800 mm], [-989.32 mm, 3844.08 mm], [-1026.82 mm, 3871.33 mm], [-1073.18 mm, 3871.33 mm], [-1110.68 mm, 3844.08 mm], [-1125 mm, 3800 mm], [-1110.68 mm, 3755.92 mm], [-1073.18 mm, 3728.67 mm], [-1026.82 mm, 3728.67 mm], [-989.32 mm, 3755.92 mm]]) }
+  sketch ring14 on xy(1020 mm) { outline = polygon([[-965 mm, 3800 mm], [-981.23 mm, 3849.96 mm], [-1023.73 mm, 3880.84 mm], [-1076.27 mm, 3880.84 mm], [-1118.77 mm, 3849.96 mm], [-1135 mm, 3800 mm], [-1118.77 mm, 3750.04 mm], [-1076.27 mm, 3719.16 mm], [-1023.73 mm, 3719.16 mm], [-981.23 mm, 3750.04 mm]]) }
+  sketch ring15 on xy(1120 mm) { outline = polygon([[-980 mm, 3800 mm], [-993.37 mm, 3841.14 mm], [-1028.37 mm, 3866.57 mm], [-1071.63 mm, 3866.57 mm], [-1106.63 mm, 3841.14 mm], [-1120 mm, 3800 mm], [-1106.63 mm, 3758.86 mm], [-1071.63 mm, 3733.43 mm], [-1028.37 mm, 3733.43 mm], [-993.37 mm, 3758.86 mm]]) }
+  sketch ring16 on xy(1150 mm) { outline = polygon([[-1015 mm, 3800 mm], [-1021.68 mm, 3820.57 mm], [-1039.18 mm, 3833.29 mm], [-1060.82 mm, 3833.29 mm], [-1078.32 mm, 3820.57 mm], [-1085 mm, 3800 mm], [-1078.32 mm, 3779.43 mm], [-1060.82 mm, 3766.71 mm], [-1039.18 mm, 3766.71 mm], [-1021.68 mm, 3779.43 mm]]) }
+  sketch ring17 on xy(1170 mm) { outline = polygon([[-1038 mm, 3800 mm], [-1040.29 mm, 3807.05 mm], [-1046.29 mm, 3811.41 mm], [-1053.71 mm, 3811.41 mm], [-1059.71 mm, 3807.05 mm], [-1062 mm, 3800 mm], [-1059.71 mm, 3792.95 mm], [-1053.71 mm, 3788.59 mm], [-1046.29 mm, 3788.59 mm], [-1040.29 mm, 3792.95 mm]]) }
+  band18 = loft([ring13, ring14])
+  band19 = loft([ring14, ring15])
+  band20 = loft([ring15, ring16])
+  band21 = loft([ring16, ring17])
+  frame start22 = place(origin: [-980 mm, 3800 mm, 1100 mm], z: [0.9486832981, 0, -0.316227766], x: [-0.316227766, 0, -0.9486832981])
+  sketch cross23 on start22 { outline = polygon([[-9 mm, -9 mm], [9 mm, -9 mm], [9 mm, 9 mm], [-9 mm, 9 mm]]) }
+  run24 = sweep(cross23, along: [[-980 mm, 3800 mm, 1100 mm], [-920 mm, 3800 mm, 1080 mm], [-930 mm, 3800 mm, 990 mm], [-970 mm, 3800 mm, 980 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,38 @@
+partdown 3
+part "Brass poles" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 바깥에 선 사람이 잡는 놋쇠 기둥과 손잡이.
+  sketch plan1 on xy(420 mm) { outline = polygon([[-876 mm, -2620 mm], [-888 mm, -2599.22 mm], [-912 mm, -2599.22 mm], [-924 mm, -2620 mm], [-912 mm, -2640.78 mm], [-888 mm, -2640.78 mm]]) }
+  block2 = extrude(plan1, 1880 mm)
+  sketch plan3 on xy(420 mm) { outline = polygon([[-876 mm, -1720 mm], [-888 mm, -1699.22 mm], [-912 mm, -1699.22 mm], [-924 mm, -1720 mm], [-912 mm, -1740.78 mm], [-888 mm, -1740.78 mm]]) }
+  block4 = extrude(plan3, 1880 mm)
+  sketch plan5 on xy(420 mm) { outline = polygon([[-876 mm, -820 mm], [-888 mm, -799.22 mm], [-912 mm, -799.22 mm], [-924 mm, -820 mm], [-912 mm, -840.78 mm], [-888 mm, -840.78 mm]]) }
+  block6 = extrude(plan5, 1880 mm)
+  sketch plan7 on xy(420 mm) { outline = polygon([[-876 mm, 20 mm], [-888 mm, 40.78 mm], [-912 mm, 40.78 mm], [-924 mm, 20 mm], [-912 mm, -0.78 mm], [-888 mm, -0.78 mm]]) }
+  block8 = extrude(plan7, 1880 mm)
+  sketch plan9 on xy(500 mm) { outline = polygon([[-876 mm, 2620 mm], [-888 mm, 2640.78 mm], [-912 mm, 2640.78 mm], [-924 mm, 2620 mm], [-912 mm, 2599.22 mm], [-888 mm, 2599.22 mm]]) }
+  block10 = extrude(plan9, 1880 mm)
+  sketch plan11 on xy(980 mm) { outline = rect(16 mm, 2000 mm, center: [-890 mm, 1100 mm]) }
+  block12 = extrude(plan11, 40 mm)
+  sketch plan13 on xy(420 mm) { outline = polygon([[924 mm, -2620 mm], [912 mm, -2599.22 mm], [888 mm, -2599.22 mm], [876 mm, -2620 mm], [888 mm, -2640.78 mm], [912 mm, -2640.78 mm]]) }
+  block14 = extrude(plan13, 1880 mm)
+  sketch plan15 on xy(420 mm) { outline = polygon([[924 mm, -1720 mm], [912 mm, -1699.22 mm], [888 mm, -1699.22 mm], [876 mm, -1720 mm], [888 mm, -1740.78 mm], [912 mm, -1740.78 mm]]) }
+  block16 = extrude(plan15, 1880 mm)
+  sketch plan17 on xy(420 mm) { outline = polygon([[924 mm, -820 mm], [912 mm, -799.22 mm], [888 mm, -799.22 mm], [876 mm, -820 mm], [888 mm, -840.78 mm], [912 mm, -840.78 mm]]) }
+  block18 = extrude(plan17, 1880 mm)
+  sketch plan19 on xy(420 mm) { outline = polygon([[924 mm, 20 mm], [912 mm, 40.78 mm], [888 mm, 40.78 mm], [876 mm, 20 mm], [888 mm, -0.78 mm], [912 mm, -0.78 mm]]) }
+  block20 = extrude(plan19, 1880 mm)
+  sketch plan21 on xy(500 mm) { outline = polygon([[924 mm, 2620 mm], [912 mm, 2640.78 mm], [888 mm, 2640.78 mm], [876 mm, 2620 mm], [888 mm, 2599.22 mm], [912 mm, 2599.22 mm]]) }
+  block22 = extrude(plan21, 1880 mm)
+  sketch plan23 on xy(980 mm) { outline = rect(16 mm, 2000 mm, center: [890 mm, 1100 mm]) }
+  block24 = extrude(plan23, 40 mm)
+  sketch plan25 on xy(1020 mm) { outline = rect(1240 mm, 25 mm, center: [0 mm, -2912.5 mm]) }
+  block26 = extrude(plan25, 30 mm)
+  sketch plan27 on xy(580 mm) { outline = rect(1240 mm, 25 mm, center: [0 mm, -2912.5 mm]) }
+  block28 = extrude(plan27, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

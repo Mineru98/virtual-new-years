@@ -1,0 +1,12 @@
+partdown 3
+part "Water gate glass, lit" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // 유리판. 앞면만 쓴다.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-725 mm, 0 mm], [725 mm, 0 mm], [725 mm, 1194.3 mm], [637.55 mm, 1690.23 mm], [385.76 mm, 2126.34 mm], [0 mm, 2450.04 mm], [-385.76 mm, 2126.34 mm], [-637.55 mm, 1690.23 mm], [-725 mm, 1194.3 mm]]) }
+  block2 = extrude(plan1, 16 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,42 @@
+{
+ "supertree": {
+  "name": "supertree",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "triple_hotel": {
+  "name": "triple-hotel",
+  "offset": [
+   30,
+   0,
+   0
+  ]
+ },
+ "parade_float": {
+  "name": "parade-float",
+  "offset": [
+   62,
+   0,
+   0
+  ]
+ },
+ "mural_wall": {
+  "name": "mural-wall",
+  "offset": [
+   72,
+   0,
+   0
+  ]
+ },
+ "clan_hall": {
+  "name": "clan-hall",
+  "offset": [
+   82,
+   0,
+   0
+  ]
+ }
+}

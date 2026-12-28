@@ -1,0 +1,46 @@
+partdown 3
+part "Woven band" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#2f6f8f"
+  made by "weaving"
+
+  // 둘레를 묶은 무늬 띠.
+  sketch plan1 on xy(100 mm) { outline = polygon([[933.23 mm, -2872.19 mm], [1775.11 mm, -2443.23 mm], [1757.48 mm, -2418.96 mm], [923.96 mm, -2843.66 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on xy(100 mm) { outline = polygon([[1775.11 mm, -2443.23 mm], [2443.23 mm, -1775.11 mm], [2418.96 mm, -1757.48 mm], [1757.48 mm, -2418.96 mm]]) }
+  block4 = extrude(plan3, 180 mm)
+  sketch plan5 on xy(100 mm) { outline = polygon([[2443.23 mm, -1775.11 mm], [2872.19 mm, -933.23 mm], [2843.66 mm, -923.96 mm], [2418.96 mm, -1757.48 mm]]) }
+  block6 = extrude(plan5, 180 mm)
+  sketch plan7 on xy(100 mm) { outline = polygon([[2872.19 mm, -933.23 mm], [3020 mm, 0 mm], [2990 mm, 0 mm], [2843.66 mm, -923.96 mm]]) }
+  block8 = extrude(plan7, 180 mm)
+  sketch plan9 on xy(100 mm) { outline = polygon([[3020 mm, 0 mm], [2872.19 mm, 933.23 mm], [2843.66 mm, 923.96 mm], [2990 mm, 0 mm]]) }
+  block10 = extrude(plan9, 180 mm)
+  sketch plan11 on xy(100 mm) { outline = polygon([[2872.19 mm, 933.23 mm], [2443.23 mm, 1775.11 mm], [2418.96 mm, 1757.48 mm], [2843.66 mm, 923.96 mm]]) }
+  block12 = extrude(plan11, 180 mm)
+  sketch plan13 on xy(100 mm) { outline = polygon([[2443.23 mm, 1775.11 mm], [1775.11 mm, 2443.23 mm], [1757.48 mm, 2418.96 mm], [2418.96 mm, 1757.48 mm]]) }
+  block14 = extrude(plan13, 180 mm)
+  sketch plan15 on xy(100 mm) { outline = polygon([[1775.11 mm, 2443.23 mm], [933.23 mm, 2872.19 mm], [923.96 mm, 2843.66 mm], [1757.48 mm, 2418.96 mm]]) }
+  block16 = extrude(plan15, 180 mm)
+  sketch plan17 on xy(100 mm) { outline = polygon([[933.23 mm, 2872.19 mm], [0 mm, 3020 mm], [0 mm, 2990 mm], [923.96 mm, 2843.66 mm]]) }
+  block18 = extrude(plan17, 180 mm)
+  sketch plan19 on xy(100 mm) { outline = polygon([[0 mm, 3020 mm], [-933.23 mm, 2872.19 mm], [-923.96 mm, 2843.66 mm], [0 mm, 2990 mm]]) }
+  block20 = extrude(plan19, 180 mm)
+  sketch plan21 on xy(100 mm) { outline = polygon([[-933.23 mm, 2872.19 mm], [-1775.11 mm, 2443.23 mm], [-1757.48 mm, 2418.96 mm], [-923.96 mm, 2843.66 mm]]) }
+  block22 = extrude(plan21, 180 mm)
+  sketch plan23 on xy(100 mm) { outline = polygon([[-1775.11 mm, 2443.23 mm], [-2443.23 mm, 1775.11 mm], [-2418.96 mm, 1757.48 mm], [-1757.48 mm, 2418.96 mm]]) }
+  block24 = extrude(plan23, 180 mm)
+  sketch plan25 on xy(100 mm) { outline = polygon([[-2443.23 mm, 1775.11 mm], [-2872.19 mm, 933.23 mm], [-2843.66 mm, 923.96 mm], [-2418.96 mm, 1757.48 mm]]) }
+  block26 = extrude(plan25, 180 mm)
+  sketch plan27 on xy(100 mm) { outline = polygon([[-2872.19 mm, 933.23 mm], [-3020 mm, 0 mm], [-2990 mm, 0 mm], [-2843.66 mm, 923.96 mm]]) }
+  block28 = extrude(plan27, 180 mm)
+  sketch plan29 on xy(100 mm) { outline = polygon([[-3020 mm, 0 mm], [-2872.19 mm, -933.23 mm], [-2843.66 mm, -923.96 mm], [-2990 mm, 0 mm]]) }
+  block30 = extrude(plan29, 180 mm)
+  sketch plan31 on xy(100 mm) { outline = polygon([[-2872.19 mm, -933.23 mm], [-2443.23 mm, -1775.11 mm], [-2418.96 mm, -1757.48 mm], [-2843.66 mm, -923.96 mm]]) }
+  block32 = extrude(plan31, 180 mm)
+  sketch plan33 on xy(100 mm) { outline = polygon([[-2443.23 mm, -1775.11 mm], [-1775.11 mm, -2443.23 mm], [-1757.48 mm, -2418.96 mm], [-2418.96 mm, -1757.48 mm]]) }
+  block34 = extrude(plan33, 180 mm)
+  sketch plan35 on xy(100 mm) { outline = polygon([[-1775.11 mm, -2443.23 mm], [-933.23 mm, -2872.19 mm], [-923.96 mm, -2843.66 mm], [-1757.48 mm, -2418.96 mm]]) }
+  block36 = extrude(plan35, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

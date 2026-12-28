@@ -1,0 +1,14 @@
+partdown 3
+part "Rails" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8a8078"
+  made by "rolling"
+
+  // 선로 두 줄: 가운데 간격 1.20, 윗면 0.22.
+  sketch plan1 on xz(-2000 mm) { outline = polygon([[-660 mm, 120 mm], [-540 mm, 120 mm], [-586 mm, 145 mm], [-586 mm, 185 mm], [-566 mm, 195 mm], [-566 mm, 220 mm], [-634 mm, 220 mm], [-634 mm, 195 mm], [-614 mm, 185 mm], [-614 mm, 145 mm]]) }
+  block2 = extrude(plan1, 4000 mm)
+  sketch plan3 on xz(-2000 mm) { outline = polygon([[540 mm, 120 mm], [660 mm, 120 mm], [614 mm, 145 mm], [614 mm, 185 mm], [634 mm, 195 mm], [634 mm, 220 mm], [566 mm, 220 mm], [566 mm, 195 mm], [586 mm, 185 mm], [586 mm, 145 mm]]) }
+  block4 = extrude(plan3, 4000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

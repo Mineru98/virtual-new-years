@@ -1,0 +1,16 @@
+partdown 3
+part "Nave roof" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#3d434b"
+  made by "roofing"
+
+  // 가파른 신랑 지붕과 옆 통로 지붕.
+  sketch plan1 on xz(-8700 mm) { outline = polygon([[-3850 mm, 11400 mm], [3850 mm, 11400 mm], [0 mm, 16600 mm]]) }
+  block2 = extrude(plan1, 12400 mm)
+  sketch plan3 on xz(-8200 mm) { outline = polygon([[-3500 mm, 9000 mm], [-7500 mm, 6300 mm], [-3500 mm, 6300 mm]]) }
+  block4 = extrude(plan3, 10400 mm)
+  sketch plan5 on xz(-8200 mm) { outline = polygon([[3500 mm, 6300 mm], [7500 mm, 6300 mm], [3500 mm, 9000 mm]]) }
+  block6 = extrude(plan5, 10400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

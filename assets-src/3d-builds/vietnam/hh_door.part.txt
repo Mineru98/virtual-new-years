@@ -1,0 +1,16 @@
+partdown 3
+part "Plank doors" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6b4530"
+  made by saw then "planing"
+
+  // 접어 연 널문 두 짝.
+  sketch plan1 on xy(150 mm) { outline = rect(30 mm, 200 mm, center: [35 mm, -520 mm]) }
+  block2 = extrude(plan1, 2210 mm)
+  sketch plan3 on xy(150 mm) { outline = rect(30 mm, 200 mm, center: [35 mm, -310 mm]) }
+  block4 = extrude(plan3, 2210 mm)
+  sketch plan5 on xy(150 mm) { outline = rect(30 mm, 200 mm, center: [35 mm, -100 mm]) }
+  block6 = extrude(plan5, 2210 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

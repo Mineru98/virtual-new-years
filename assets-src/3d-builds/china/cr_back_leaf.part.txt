@@ -1,0 +1,18 @@
+partdown 3
+part "Curved rear branch leaves" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#f6d06c"
+  made by cut then "hammering"
+
+  // 가지 끝의 금 잎.
+  sketch plan1 on xz(0 mm) { outline = polygon([[132 mm, 326 mm], [124.7 mm, 349.75 mm], [146.16 mm, 368.72 mm], [152.04 mm, 340.69 mm]]) }
+  block2 = extrude(plan1, 4 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[86.73 mm, 202.5 mm], [77.76 mm, 220.24 mm], [92.11 mm, 238.1 mm], [100.54 mm, 216.8 mm]]) }
+  block4 = extrude(plan3, 4 mm)
+  sketch plan5 on xz(0 mm) { outline = polygon([[113.04 mm, 270.8 mm], [104.07 mm, 288.54 mm], [118.42 mm, 306.4 mm], [126.85 mm, 285.1 mm]]) }
+  block6 = extrude(plan5, 4 mm)
+  sketch plan7 on xz(0 mm) { outline = polygon([[59.37 mm, 311.7 mm], [45.56 mm, 326 mm], [53.99 mm, 347.3 mm], [68.34 mm, 329.44 mm]]) }
+  block8 = extrude(plan7, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

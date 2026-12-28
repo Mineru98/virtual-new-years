@@ -1,0 +1,14 @@
+partdown 3
+part "Lit window paper" {
+  material "Paper" (density: 400 kg/m3)
+  color "#ffcf8a"
+  made by cut
+
+  // 창살 뒤의 불빛. 밤에 켜진다.
+  sketch plan1 on xy(4300 mm) { outline = rect(612 mm, 10 mm, center: [-1242 mm, -1775 mm]) }
+  block2 = extrude(plan1, 540 mm)
+  sketch plan3 on xy(4300 mm) { outline = rect(612 mm, 10 mm, center: [1242 mm, -1775 mm]) }
+  block4 = extrude(plan3, 540 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Thatch layer" {
+  material "Thatch" (density: 200 kg/m3)
+  color "#b79a62"
+  made by "thatching"
+
+  // 짚을 겹겹이 얹은 지붕 한 단.
+  sketch low on xy(3500 mm) { outline = rect(2240 mm, 1340 mm) }
+  sketch high on xy(3950 mm) { outline = rect(1000 mm, 100 mm) }
+  layer = loft([low, high])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "White cabin" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f3f0ea"
+  made by bend then weld
+
+  // 흰 객실 두 층. 앞이 비스듬하다.
+  sketch plan1 on yz(-1650 mm) { outline = polygon([[-3600 mm, 800 mm], [-3200 mm, 2950 mm], [5600 mm, 2950 mm], [5600 mm, 800 mm]]) }
+  block2 = extrude(plan1, 3300 mm)
+  sketch plan3 on yz(-1250 mm) { outline = polygon([[-2300 mm, 2900 mm], [-1750 mm, 4550 mm], [1600 mm, 4550 mm], [1600 mm, 2900 mm]]) }
+  block4 = extrude(plan3, 2500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

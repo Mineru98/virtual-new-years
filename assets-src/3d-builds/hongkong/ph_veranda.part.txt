@@ -1,0 +1,14 @@
+partdown 3
+part "Veranda roof" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#f6f1e6"
+  made by cast
+
+  // 회랑의 흰 처마 띠.
+  sketch plan1 on xy(2820 mm) { outline = rect(7500 mm, 1300 mm, center: [0 mm, -2250 mm]) }
+  block2 = extrude(plan1, 220 mm)
+  sketch plan3 on xy(3020 mm) { outline = rect(7700 mm, 1400 mm, center: [0 mm, -2300 mm]) }
+  block4 = extrude(plan3, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

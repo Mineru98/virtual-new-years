@@ -1,0 +1,13 @@
+partdown 3
+part "Cutwater cap" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a89f90"
+  made by carve
+
+  // 교각 위의 비스듬한 덮개돌.
+  sketch cap_a on xy(450 mm) { outline = polygon([[-430 mm, -1420 mm], [0 mm, -1950 mm], [430 mm, -1420 mm]]) }
+  sketch cap_b on xy(800 mm) { outline = polygon([[-34.4 mm, -1420 mm], [0 mm, -1462.4 mm], [34.4 mm, -1420 mm]]) }
+  cap = loft([cap_a, cap_b])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

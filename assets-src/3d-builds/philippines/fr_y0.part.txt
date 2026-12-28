@@ -1,0 +1,12 @@
+partdown 3
+part "Thatch fringe" {
+  material "Palm leaf" (density: 200 kg/m3)
+  color "#8f7046"
+  made by cut
+
+  // Thatch fringe
+  sketch plan1 on xz(-30 mm) { outline = polygon([[-2700 mm, -91 mm], [-2400 mm, -277.41 mm], [-2100 mm, -91 mm], [-1800 mm, -257.45 mm], [-1500 mm, -91 mm], [-1200 mm, -264.75 mm], [-900 mm, -91 mm], [-600 mm, -277.32 mm], [-300 mm, -91 mm], [0 mm, -218.64 mm], [300 mm, -91 mm], [600 mm, -252.85 mm], [900 mm, -91 mm], [1200 mm, -277.35 mm], [1500 mm, -91 mm], [1800 mm, -274.36 mm], [2100 mm, -91 mm], [2400 mm, -247.14 mm], [2700 mm, -91 mm], [2700 mm, 50 mm], [-2700 mm, 50 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

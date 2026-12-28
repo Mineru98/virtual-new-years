@@ -1,0 +1,19 @@
+partdown 3
+part "Nipa thatch roof" {
+  material "Palm leaf" (density: 200 kg/m3)
+  color "#a8875a"
+  made by "thatching"
+
+  // 니파 야자 지붕: 세 겹으로 층이 지고 처마 끝이 너덜너덜하다.
+  sketch ring1 on xy(2620 mm) { outline = rect(5500 mm, 5400 mm, center: [0 mm, -100 mm]) }
+  sketch ring2 on xy(3450 mm) { outline = rect(3900 mm, 3700 mm, center: [0 mm, -100 mm]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(3250 mm) { outline = rect(4240 mm, 4040 mm, center: [0 mm, -100 mm]) }
+  sketch ring5 on xy(4050 mm) { outline = rect(2800 mm, 2160 mm, center: [0 mm, -100 mm]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(3880 mm) { outline = rect(3100 mm, 2480 mm, center: [0 mm, -100 mm]) }
+  sketch ring8 on xy(4720 mm) { outline = rect(1700 mm, 200 mm, center: [0 mm, -100 mm]) }
+  band9 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

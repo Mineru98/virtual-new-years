@@ -1,0 +1,13 @@
+partdown 3
+part "Lamp post" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#4a4541"
+  made by cast
+
+  // Lamp post
+  sketch ring1 on xy(0 mm) { outline = polygon([[60 mm, 0 mm], [18.54 mm, 57.06 mm], [-48.54 mm, 35.27 mm], [-48.54 mm, -35.27 mm], [18.54 mm, -57.06 mm]]) }
+  sketch ring2 on xy(960 mm) { outline = polygon([[35 mm, 0 mm], [10.82 mm, 33.29 mm], [-28.32 mm, 20.57 mm], [-28.32 mm, -20.57 mm], [10.82 mm, -33.29 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

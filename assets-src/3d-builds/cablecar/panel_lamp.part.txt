@@ -1,0 +1,16 @@
+partdown 3
+part "Desk buttons" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#8fe0b0"
+  made by mold
+
+  // 조작대의 불빛 단추.
+  sketch plan1 on yz(-3170 mm) { outline = polygon([[2270 mm, 1292 mm], [2350 mm, 1332 mm], [2345 mm, 1345 mm], [2265 mm, 1305 mm]]) }
+  block2 = extrude(plan1, 90 mm)
+  sketch plan3 on yz(-2970 mm) { outline = polygon([[2270 mm, 1292 mm], [2350 mm, 1332 mm], [2345 mm, 1345 mm], [2265 mm, 1305 mm]]) }
+  block4 = extrude(plan3, 90 mm)
+  sketch plan5 on yz(-2770 mm) { outline = polygon([[2270 mm, 1292 mm], [2350 mm, 1332 mm], [2345 mm, 1345 mm], [2265 mm, 1305 mm]]) }
+  block6 = extrude(plan5, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

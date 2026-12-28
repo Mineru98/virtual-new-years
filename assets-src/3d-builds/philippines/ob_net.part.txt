@@ -1,0 +1,42 @@
+partdown 3
+part "Rope net seat" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f0e4c6"
+  made by "knotting"
+
+  // 사람이 앉는 그물 자리: 몸통과 균형대 사이. 높이 0.72.
+  sketch plan1 on xy(730 mm) { outline = rect(24 mm, 2060 mm, center: [-460 mm, -590 mm]) }
+  block2 = extrude(plan1, 18 mm)
+  sketch plan3 on xy(730 mm) { outline = rect(24 mm, 2060 mm, center: [-625 mm, -590 mm]) }
+  block4 = extrude(plan3, 18 mm)
+  sketch plan5 on xy(730 mm) { outline = rect(24 mm, 2060 mm, center: [-790 mm, -590 mm]) }
+  block6 = extrude(plan5, 18 mm)
+  sketch plan7 on xy(718.8 mm) { outline = rect(24 mm, 2060 mm, center: [-955 mm, -590 mm]) }
+  block8 = extrude(plan7, 18 mm)
+  sketch plan9 on xy(666 mm) { outline = rect(24 mm, 2060 mm, center: [-1120 mm, -590 mm]) }
+  block10 = extrude(plan9, 18 mm)
+  sketch plan11 on xy(613.2 mm) { outline = rect(24 mm, 2060 mm, center: [-1285 mm, -590 mm]) }
+  block12 = extrude(plan11, 18 mm)
+  sketch plan13 on xy(560.4 mm) { outline = rect(24 mm, 2060 mm, center: [-1450 mm, -590 mm]) }
+  block14 = extrude(plan13, 18 mm)
+  sketch plan15 on xy(507.6 mm) { outline = rect(24 mm, 2060 mm, center: [-1615 mm, -590 mm]) }
+  block16 = extrude(plan15, 18 mm)
+  sketch plan17 on xy(730 mm) { outline = rect(24 mm, 2060 mm, center: [460 mm, -590 mm]) }
+  block18 = extrude(plan17, 18 mm)
+  sketch plan19 on xy(730 mm) { outline = rect(24 mm, 2060 mm, center: [625 mm, -590 mm]) }
+  block20 = extrude(plan19, 18 mm)
+  sketch plan21 on xy(730 mm) { outline = rect(24 mm, 2060 mm, center: [790 mm, -590 mm]) }
+  block22 = extrude(plan21, 18 mm)
+  sketch plan23 on xy(718.8 mm) { outline = rect(24 mm, 2060 mm, center: [955 mm, -590 mm]) }
+  block24 = extrude(plan23, 18 mm)
+  sketch plan25 on xy(666 mm) { outline = rect(24 mm, 2060 mm, center: [1120 mm, -590 mm]) }
+  block26 = extrude(plan25, 18 mm)
+  sketch plan27 on xy(613.2 mm) { outline = rect(24 mm, 2060 mm, center: [1285 mm, -590 mm]) }
+  block28 = extrude(plan27, 18 mm)
+  sketch plan29 on xy(560.4 mm) { outline = rect(24 mm, 2060 mm, center: [1450 mm, -590 mm]) }
+  block30 = extrude(plan29, 18 mm)
+  sketch plan31 on xy(507.6 mm) { outline = rect(24 mm, 2060 mm, center: [1615 mm, -590 mm]) }
+  block32 = extrude(plan31, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

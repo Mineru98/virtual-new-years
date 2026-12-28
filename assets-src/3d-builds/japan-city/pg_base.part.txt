@@ -1,0 +1,22 @@
+partdown 3
+part "Stone podium" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a49c92"
+  made by carve
+
+  // 돌 기단 두 단과 앞 계단.
+  sketch plan1 on xy(-400 mm) { outline = rect(6700 mm, 6700 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 680 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+  sketch plan4 on xy(200 mm) { outline = rect(6000 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 520 mm)
+  edge6 = chamfer(edges(block5.top), 40 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(1900 mm, 1090 mm, center: [0 mm, -3445 mm]) }
+  block8 = extrude(plan7, 580 mm)
+  sketch plan9 on xy(0 mm) { outline = rect(1900 mm, 820 mm, center: [0 mm, -3310 mm]) }
+  block10 = extrude(plan9, 360 mm)
+  sketch plan11 on xy(0 mm) { outline = rect(1900 mm, 550 mm, center: [0 mm, -3175 mm]) }
+  block12 = extrude(plan11, 540 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

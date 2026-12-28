@@ -1,0 +1,12 @@
+partdown 3
+part "Tower door" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 관제탑 문.
+  sketch plan1 on xy(0 mm) { outline = rect(840 mm, 560 mm, center: [9550 mm, 520 mm]) }
+  block2 = extrude(plan1, 1350 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

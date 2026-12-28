@@ -1,0 +1,30 @@
+partdown 3
+part "Cornices" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#ddd1ba"
+  made by carve
+
+  // 층 사이 띠와 처마 돌림띠, 난간 받침.
+  sketch plan1 on xy(3380 mm) { outline = rect(13720 mm, 7720 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  sketch plan3 on xy(3380 mm) { outline = rect(4920 mm, 510 mm, center: [0 mm, -3955 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on xy(3540 mm) { outline = rect(13920 mm, 7920 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 100 mm)
+  sketch plan7 on xy(3540 mm) { outline = rect(5120 mm, 610 mm, center: [0 mm, -4005 mm]) }
+  block8 = extrude(plan7, 100 mm)
+  sketch plan9 on xy(6420 mm) { outline = rect(13640 mm, 7640 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 140 mm)
+  sketch plan11 on xy(6420 mm) { outline = rect(4840 mm, 470 mm, center: [0 mm, -3935 mm]) }
+  block12 = extrude(plan11, 140 mm)
+  sketch plan13 on xy(9450 mm) { outline = rect(13840 mm, 7840 mm, center: [0 mm, 0 mm]) }
+  block14 = extrude(plan13, 220 mm)
+  sketch plan15 on xy(9450 mm) { outline = rect(5040 mm, 570 mm, center: [0 mm, -3985 mm]) }
+  block16 = extrude(plan15, 220 mm)
+  sketch plan17 on xy(9650 mm) { outline = rect(14200 mm, 8200 mm, center: [0 mm, 0 mm]) }
+  block18 = extrude(plan17, 160 mm)
+  sketch plan19 on xy(9650 mm) { outline = rect(5400 mm, 750 mm, center: [0 mm, -4075 mm]) }
+  block20 = extrude(plan19, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

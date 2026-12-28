@@ -1,0 +1,12 @@
+partdown 3
+part "Wave relief" {
+  material "PLA"
+  color "#23395d"
+  made by cut
+
+  // 물결 장식 아랫줄.
+  sketch plan1 on xz(4140 mm) { outline = polygon([[-1700 mm, 886.62 mm], [-1487.5 mm, 862.21 mm], [-1275 mm, 840.11 mm], [-1062.5 mm, 826.9 mm], [-850 mm, 826.52 mm], [-637.5 mm, 839.08 mm], [-425 mm, 860.84 mm], [-212.5 mm, 885.32 mm], [0 mm, 905.25 mm], [212.5 mm, 914.69 mm], [425 mm, 910.82 mm], [637.5 mm, 894.81 mm], [850 mm, 871.42 mm], [1062.5 mm, 847.6 mm], [1275 mm, 830.45 mm], [1487.5 mm, 825.07 mm], [1700 mm, 833.05 mm], [1700 mm, 780 mm], [1487.5 mm, 780 mm], [1275 mm, 780 mm], [1062.5 mm, 780 mm], [850 mm, 780 mm], [637.5 mm, 780 mm], [425 mm, 780 mm], [212.5 mm, 780 mm], [0 mm, 780 mm], [-212.5 mm, 780 mm], [-425 mm, 780 mm], [-637.5 mm, 780 mm], [-850 mm, 780 mm], [-1062.5 mm, 780 mm], [-1275 mm, 780 mm], [-1487.5 mm, 780 mm], [-1700 mm, 780 mm]]) }
+  block2 = extrude(plan1, 45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

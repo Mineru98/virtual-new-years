@@ -1,0 +1,18 @@
+partdown 3
+part "Cabin lanes" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#e0b45a"
+  made by mold
+
+  // 캐빈이 지나는 자리의 노란 줄.
+  sketch plan1 on xy(390 mm) { outline = rect(80 mm, 3750 mm, center: [-860 mm, -1125 mm]) }
+  block2 = extrude(plan1, 15 mm)
+  sketch plan3 on xy(390 mm) { outline = rect(80 mm, 3750 mm, center: [-2940 mm, -1125 mm]) }
+  block4 = extrude(plan3, 15 mm)
+  sketch plan5 on xy(390 mm) { outline = rect(80 mm, 3750 mm, center: [860 mm, -1125 mm]) }
+  block6 = extrude(plan5, 15 mm)
+  sketch plan7 on xy(390 mm) { outline = rect(80 mm, 3750 mm, center: [2940 mm, -1125 mm]) }
+  block8 = extrude(plan7, 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

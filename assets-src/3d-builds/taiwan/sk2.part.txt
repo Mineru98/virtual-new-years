@@ -1,0 +1,25 @@
+partdown 3
+part "Tomato skewer" {
+  material "Food" (density: 900 kg/m3)
+  color "#d8402f"
+  made by cut then "grilling"
+
+  // 꼬치에 꿴 먹을거리.
+  sketch ring1 on xy(85 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  sketch ring2 on xy(109 mm) { outline = polygon([[29 mm, 0 mm], [0 mm, 29 mm], [-29 mm, 0 mm], [-0 mm, -29 mm]]) }
+  sketch ring3 on xy(132 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(151 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  sketch ring7 on xy(175 mm) { outline = polygon([[29 mm, 0 mm], [0 mm, 29 mm], [-29 mm, 0 mm], [-0 mm, -29 mm]]) }
+  sketch ring8 on xy(198 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(217 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  sketch ring12 on xy(241 mm) { outline = polygon([[29 mm, 0 mm], [0 mm, 29 mm], [-29 mm, 0 mm], [-0 mm, -29 mm]]) }
+  sketch ring13 on xy(264 mm) { outline = polygon([[14 mm, 0 mm], [0 mm, 14 mm], [-14 mm, 0 mm], [-0 mm, -14 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

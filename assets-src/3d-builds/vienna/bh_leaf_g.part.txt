@@ -1,0 +1,30 @@
+partdown 3
+part "Door mouldings" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Door mouldings
+  sketch plan1 on xz(-35 mm) { whole = rect(950 mm, 800 mm, center: [625 mm, 620 mm])
+    gaps = rect(850 mm, 700 mm, center: [625 mm, 620 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 12 mm)
+  sketch plan3 on xz(35 mm) { whole = rect(950 mm, 800 mm, center: [625 mm, 620 mm])
+    gaps = rect(850 mm, 700 mm, center: [625 mm, 620 mm])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 12 mm)
+  sketch plan5 on xz(-35 mm) { whole = rect(950 mm, 1280 mm, center: [625 mm, 1820 mm])
+    gaps = rect(850 mm, 1180 mm, center: [625 mm, 1820 mm])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 12 mm)
+  sketch plan7 on xz(35 mm) { whole = rect(950 mm, 1280 mm, center: [625 mm, 1820 mm])
+    gaps = rect(850 mm, 1180 mm, center: [625 mm, 1820 mm])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

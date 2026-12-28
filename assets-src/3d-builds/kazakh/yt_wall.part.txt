@@ -1,0 +1,46 @@
+partdown 3
+part "Felt wall" {
+  material "Wool felt" (density: 300 kg/m3)
+  color "#f1e8d6"
+  made by "felting"
+
+  // 흰 양털 펠트 벽. 앞 두 칸은 문이다.
+  sketch plan1 on xy(-200 mm) { outline = polygon([[927.05 mm, -2853.17 mm], [1763.36 mm, -2427.05 mm], [1733.97 mm, -2386.6 mm], [911.6 mm, -2805.62 mm]]) }
+  block2 = extrude(plan1, 2150 mm)
+  sketch plan3 on xy(-200 mm) { outline = polygon([[1763.36 mm, -2427.05 mm], [2427.05 mm, -1763.36 mm], [2386.6 mm, -1733.97 mm], [1733.97 mm, -2386.6 mm]]) }
+  block4 = extrude(plan3, 2150 mm)
+  sketch plan5 on xy(-200 mm) { outline = polygon([[2427.05 mm, -1763.36 mm], [2853.17 mm, -927.05 mm], [2805.62 mm, -911.6 mm], [2386.6 mm, -1733.97 mm]]) }
+  block6 = extrude(plan5, 2150 mm)
+  sketch plan7 on xy(-200 mm) { outline = polygon([[2853.17 mm, -927.05 mm], [3000 mm, 0 mm], [2950 mm, 0 mm], [2805.62 mm, -911.6 mm]]) }
+  block8 = extrude(plan7, 2150 mm)
+  sketch plan9 on xy(-200 mm) { outline = polygon([[3000 mm, 0 mm], [2853.17 mm, 927.05 mm], [2805.62 mm, 911.6 mm], [2950 mm, 0 mm]]) }
+  block10 = extrude(plan9, 2150 mm)
+  sketch plan11 on xy(-200 mm) { outline = polygon([[2853.17 mm, 927.05 mm], [2427.05 mm, 1763.36 mm], [2386.6 mm, 1733.97 mm], [2805.62 mm, 911.6 mm]]) }
+  block12 = extrude(plan11, 2150 mm)
+  sketch plan13 on xy(-200 mm) { outline = polygon([[2427.05 mm, 1763.36 mm], [1763.36 mm, 2427.05 mm], [1733.97 mm, 2386.6 mm], [2386.6 mm, 1733.97 mm]]) }
+  block14 = extrude(plan13, 2150 mm)
+  sketch plan15 on xy(-200 mm) { outline = polygon([[1763.36 mm, 2427.05 mm], [927.05 mm, 2853.17 mm], [911.6 mm, 2805.62 mm], [1733.97 mm, 2386.6 mm]]) }
+  block16 = extrude(plan15, 2150 mm)
+  sketch plan17 on xy(-200 mm) { outline = polygon([[927.05 mm, 2853.17 mm], [0 mm, 3000 mm], [0 mm, 2950 mm], [911.6 mm, 2805.62 mm]]) }
+  block18 = extrude(plan17, 2150 mm)
+  sketch plan19 on xy(-200 mm) { outline = polygon([[0 mm, 3000 mm], [-927.05 mm, 2853.17 mm], [-911.6 mm, 2805.62 mm], [0 mm, 2950 mm]]) }
+  block20 = extrude(plan19, 2150 mm)
+  sketch plan21 on xy(-200 mm) { outline = polygon([[-927.05 mm, 2853.17 mm], [-1763.36 mm, 2427.05 mm], [-1733.97 mm, 2386.6 mm], [-911.6 mm, 2805.62 mm]]) }
+  block22 = extrude(plan21, 2150 mm)
+  sketch plan23 on xy(-200 mm) { outline = polygon([[-1763.36 mm, 2427.05 mm], [-2427.05 mm, 1763.36 mm], [-2386.6 mm, 1733.97 mm], [-1733.97 mm, 2386.6 mm]]) }
+  block24 = extrude(plan23, 2150 mm)
+  sketch plan25 on xy(-200 mm) { outline = polygon([[-2427.05 mm, 1763.36 mm], [-2853.17 mm, 927.05 mm], [-2805.62 mm, 911.6 mm], [-2386.6 mm, 1733.97 mm]]) }
+  block26 = extrude(plan25, 2150 mm)
+  sketch plan27 on xy(-200 mm) { outline = polygon([[-2853.17 mm, 927.05 mm], [-3000 mm, 0 mm], [-2950 mm, 0 mm], [-2805.62 mm, 911.6 mm]]) }
+  block28 = extrude(plan27, 2150 mm)
+  sketch plan29 on xy(-200 mm) { outline = polygon([[-3000 mm, 0 mm], [-2853.17 mm, -927.05 mm], [-2805.62 mm, -911.6 mm], [-2950 mm, 0 mm]]) }
+  block30 = extrude(plan29, 2150 mm)
+  sketch plan31 on xy(-200 mm) { outline = polygon([[-2853.17 mm, -927.05 mm], [-2427.05 mm, -1763.36 mm], [-2386.6 mm, -1733.97 mm], [-2805.62 mm, -911.6 mm]]) }
+  block32 = extrude(plan31, 2150 mm)
+  sketch plan33 on xy(-200 mm) { outline = polygon([[-2427.05 mm, -1763.36 mm], [-1763.36 mm, -2427.05 mm], [-1733.97 mm, -2386.6 mm], [-2386.6 mm, -1733.97 mm]]) }
+  block34 = extrude(plan33, 2150 mm)
+  sketch plan35 on xy(-200 mm) { outline = polygon([[-1763.36 mm, -2427.05 mm], [-927.05 mm, -2853.17 mm], [-911.6 mm, -2805.62 mm], [-1733.97 mm, -2386.6 mm]]) }
+  block36 = extrude(plan35, 2150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

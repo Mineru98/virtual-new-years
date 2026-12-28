@@ -1,0 +1,12 @@
+partdown 3
+part "Chassis" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2a2c2f"
+  made by weld
+
+  // 바닥 틀과 완충 보.
+  sketch plan1 on xy(240 mm) { outline = rect(1640 mm, 5700 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

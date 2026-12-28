@@ -1,0 +1,16 @@
+partdown 3
+part "Drive housing" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by cast then coat
+
+  // 도르래 축과 구동기 상자.
+  sketch ring1 on xy(4120 mm) { outline = polygon([[120 mm, 750 mm], [97.08 mm, 820.53 mm], [37.08 mm, 864.13 mm], [-37.08 mm, 864.13 mm], [-97.08 mm, 820.53 mm], [-120 mm, 750 mm], [-97.08 mm, 679.47 mm], [-37.08 mm, 635.87 mm], [37.08 mm, 635.87 mm], [97.08 mm, 679.47 mm]]) }
+  sketch ring2 on xy(5200 mm) { outline = polygon([[120 mm, 750 mm], [97.08 mm, 820.53 mm], [37.08 mm, 864.13 mm], [-37.08 mm, 864.13 mm], [-97.08 mm, 820.53 mm], [-120 mm, 750 mm], [-97.08 mm, 679.47 mm], [-37.08 mm, 635.87 mm], [37.08 mm, 635.87 mm], [97.08 mm, 679.47 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(4660 mm) { outline = rect(1100 mm, 760 mm, center: [0 mm, 750 mm]) }
+  block5 = extrude(plan4, 480 mm)
+  edge6 = chamfer(edges(block5.bottom), 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

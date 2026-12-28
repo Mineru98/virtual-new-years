@@ -1,0 +1,18 @@
+partdown 3
+part "Gear doors" {
+  material "6061-T6"
+  color "#d9d6cc"
+  made by form
+
+  // 바퀴집 문짝.
+  sketch plan1 on xy(1100 mm) { outline = rect(20 mm, 1000 mm, center: [-310 mm, -7500 mm]) }
+  block2 = extrude(plan1, 620 mm)
+  sketch plan3 on xy(1100 mm) { outline = rect(20 mm, 1000 mm, center: [310 mm, -7500 mm]) }
+  block4 = extrude(plan3, 620 mm)
+  sketch plan5 on xy(1050 mm) { outline = rect(24 mm, 800 mm, center: [-2200 mm, 550 mm]) }
+  block6 = extrude(plan5, 970 mm)
+  sketch plan7 on xy(1050 mm) { outline = rect(24 mm, 800 mm, center: [2200 mm, 550 mm]) }
+  block8 = extrude(plan7, 970 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Stone body" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#c9bba2"
+  made by carve then "stacking"
+
+  // 따뜻한 빛의 석재 몸체. 가운데가 조금 나온다.
+  sketch plan1 on xy(-500 mm) { outline = rect(13400 mm, 7400 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 10100 mm)
+  sketch plan3 on xy(-500 mm) { outline = rect(4600 mm, 550 mm, center: [0 mm, -3775 mm]) }
+  block4 = extrude(plan3, 10100 mm)
+  sketch plan5 on xy(9500 mm) { outline = rect(4200 mm, 4200 mm, center: [0 mm, -1200 mm]) }
+  block6 = extrude(plan5, 2100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

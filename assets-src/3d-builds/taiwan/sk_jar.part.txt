@@ -1,0 +1,13 @@
+partdown 3
+part "Skewer jar" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#e9dcc0"
+  made by mold
+
+  // 꼬치를 꽂아 둔 통.
+  sketch ring1 on xy(0 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring2 on xy(150 mm) { outline = polygon([[90 mm, 0 mm], [63.64 mm, 63.64 mm], [0 mm, 90 mm], [-63.64 mm, 63.64 mm], [-90 mm, 0 mm], [-63.64 mm, -63.64 mm], [-0 mm, -90 mm], [63.64 mm, -63.64 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Hand straps" {
+  material "Leather" (density: 900 kg/m3)
+  color "#a87648"
+  made by cut then sew
+
+  // 가죽 끈 손잡이.
+  sketch plan1 on xy(-200 mm) { outline = rect(28 mm, 8 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 200 mm)
+  sketch plan3 on xz(-7 mm) { whole = polygon([[57.28 mm, -226.27 mm], [23.73 mm, -192.72 mm], [-23.73 mm, -192.72 mm], [-57.28 mm, -226.27 mm], [-57.28 mm, -273.73 mm], [-23.73 mm, -307.28 mm], [23.73 mm, -307.28 mm], [57.28 mm, -273.73 mm]])
+    gaps = polygon([[40.65 mm, -233.16 mm], [16.84 mm, -209.35 mm], [-16.84 mm, -209.35 mm], [-40.65 mm, -233.16 mm], [-40.65 mm, -266.84 mm], [-16.84 mm, -290.65 mm], [16.84 mm, -290.65 mm], [40.65 mm, -266.84 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

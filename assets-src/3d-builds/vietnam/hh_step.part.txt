@@ -1,0 +1,15 @@
+partdown 3
+part "Stone step" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#9b9184"
+  made by carve
+
+  // 가게 앞 돌 바닥과 안쪽 바닥.
+  sketch plan1 on xy(-350 mm) { outline = rect(5700 mm, 850 mm, center: [0 mm, -2195 mm]) }
+  block2 = extrude(plan1, 470 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  sketch plan4 on xy(-350 mm) { outline = rect(3120 mm, 2270 mm, center: [0 mm, -735 mm]) }
+  block5 = extrude(plan4, 518 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

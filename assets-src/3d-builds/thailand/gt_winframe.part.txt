@@ -1,0 +1,40 @@
+partdown 3
+part "Window frames" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0a93c"
+  made by carve then coat
+
+  // 창의 금빛 테와 뾰족한 머리, 붉은 살.
+  sketch plan1 on yz(-3360 mm) { whole = polygon([[-1050 mm, 1500 mm], [-150 mm, 1500 mm], [-150 mm, 2900 mm], [-600 mm, 3450 mm], [-1050 mm, 2900 mm]])
+    gaps = rect(660 mm, 1250 mm, center: [-600 mm, 2225 mm]) - rect(50 mm, 1250 mm, center: [-600 mm, 2225 mm])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on yz(-3360 mm) { whole = polygon([[500 mm, 1500 mm], [1400 mm, 1500 mm], [1400 mm, 2900 mm], [950 mm, 3450 mm], [500 mm, 2900 mm]])
+    gaps = rect(660 mm, 1250 mm, center: [950 mm, 2225 mm]) - rect(50 mm, 1250 mm, center: [950 mm, 2225 mm])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 60 mm)
+  sketch plan5 on yz(-3360 mm) { whole = polygon([[2050 mm, 1500 mm], [2950 mm, 1500 mm], [2950 mm, 2900 mm], [2500 mm, 3450 mm], [2050 mm, 2900 mm]])
+    gaps = rect(660 mm, 1250 mm, center: [2500 mm, 2225 mm]) - rect(50 mm, 1250 mm, center: [2500 mm, 2225 mm])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on yz(3300 mm) { whole = polygon([[-1050 mm, 1500 mm], [-150 mm, 1500 mm], [-150 mm, 2900 mm], [-600 mm, 3450 mm], [-1050 mm, 2900 mm]])
+    gaps = rect(660 mm, 1250 mm, center: [-600 mm, 2225 mm]) - rect(50 mm, 1250 mm, center: [-600 mm, 2225 mm])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 60 mm)
+  sketch plan9 on yz(3300 mm) { whole = polygon([[500 mm, 1500 mm], [1400 mm, 1500 mm], [1400 mm, 2900 mm], [950 mm, 3450 mm], [500 mm, 2900 mm]])
+    gaps = rect(660 mm, 1250 mm, center: [950 mm, 2225 mm]) - rect(50 mm, 1250 mm, center: [950 mm, 2225 mm])
+    outline = whole - gaps
+   }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on yz(3300 mm) { whole = polygon([[2050 mm, 1500 mm], [2950 mm, 1500 mm], [2950 mm, 2900 mm], [2500 mm, 3450 mm], [2050 mm, 2900 mm]])
+    gaps = rect(660 mm, 1250 mm, center: [2500 mm, 2225 mm]) - rect(50 mm, 1250 mm, center: [2500 mm, 2225 mm])
+    outline = whole - gaps
+   }
+  block12 = extrude(plan11, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

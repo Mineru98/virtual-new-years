@@ -1,0 +1,12 @@
+partdown 3
+part "Ice stairs" {
+  material "Ice" (density: 917 kg/m3)
+  color "#cfeaf8"
+  made by cut
+
+  // 뒤에서 오르는 얼음 계단 열네 단.
+  sketch plan1 on yz(-1000 mm) { outline = polygon([[7500 mm, -400 mm], [7500 mm, 3714.29 mm], [7940 mm, 3714.29 mm], [7940 mm, 3428.57 mm], [8280 mm, 3428.57 mm], [8280 mm, 3142.86 mm], [8620 mm, 3142.86 mm], [8620 mm, 2857.14 mm], [8960 mm, 2857.14 mm], [8960 mm, 2571.43 mm], [9300 mm, 2571.43 mm], [9300 mm, 2285.71 mm], [9640 mm, 2285.71 mm], [9640 mm, 2000 mm], [9980 mm, 2000 mm], [9980 mm, 1714.29 mm], [10320 mm, 1714.29 mm], [10320 mm, 1428.57 mm], [10660 mm, 1428.57 mm], [10660 mm, 1142.86 mm], [11000 mm, 1142.86 mm], [11000 mm, 857.14 mm], [11340 mm, 857.14 mm], [11340 mm, 571.43 mm], [11680 mm, 571.43 mm], [11680 mm, 285.71 mm], [12020 mm, 285.71 mm], [12020 mm, 0 mm], [12020 mm, -400 mm]]) }
+  block2 = extrude(plan1, 2000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

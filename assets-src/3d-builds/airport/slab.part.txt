@@ -1,0 +1,13 @@
+partdown 3
+part "Floor slab" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#cfc8bb"
+  made by cast then grind
+
+  // 바닥: 윗면 0.15, 땅 아래로 0.4 더 내려간다.
+  sketch plan1 on xy(-400 mm) { outline = rect(15800 mm, 10200 mm, center: [0 mm, -500 mm]) }
+  block2 = extrude(plan1, 550 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

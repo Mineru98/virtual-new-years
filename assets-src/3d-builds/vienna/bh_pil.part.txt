@@ -1,0 +1,14 @@
+partdown 3
+part "Wall pilaster" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f6efe1"
+  made by cast
+
+  // 벽에 붙은 납작한 기둥(아래층).
+  sketch plan1 on xy(1080 mm) { outline = rect(480 mm, 90 mm, center: [0 mm, -45 mm]) }
+  block2 = extrude(plan1, 2970 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(580 mm, 130 mm, center: [0 mm, -65 mm]) }
+  block4 = extrude(plan3, 1080 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

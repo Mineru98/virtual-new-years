@@ -1,0 +1,18 @@
+partdown 3
+part "Stall poles" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#7a8084"
+  made by cut
+
+  // 지붕 기둥과 바퀴 축.
+  sketch plan1 on xy(-100 mm) { outline = rect(40 mm, 40 mm, center: [-1120 mm, -400 mm]) }
+  block2 = extrude(plan1, 2400 mm)
+  sketch plan3 on xy(-100 mm) { outline = rect(40 mm, 40 mm, center: [-1120 mm, 400 mm]) }
+  block4 = extrude(plan3, 2400 mm)
+  sketch plan5 on xy(-100 mm) { outline = rect(40 mm, 40 mm, center: [1120 mm, -400 mm]) }
+  block6 = extrude(plan5, 2400 mm)
+  sketch plan7 on xy(-100 mm) { outline = rect(40 mm, 40 mm, center: [1120 mm, 400 mm]) }
+  block8 = extrude(plan7, 2400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Green shutters" {
+  material "Pine" (density: 520 kg/m3)
+  color "#4f8570"
+  made by saw then "planing"
+
+  // 활짝 연 짙은 초록 덧문.
+  sketch plan1 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [-3350 mm, -1625 mm]) }
+  block2 = extrude(plan1, 1340 mm)
+  sketch plan3 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [-2150 mm, -1625 mm]) }
+  block4 = extrude(plan3, 1340 mm)
+  sketch plan5 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [-2050 mm, -1625 mm]) }
+  block6 = extrude(plan5, 1340 mm)
+  sketch plan7 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [-850 mm, -1625 mm]) }
+  block8 = extrude(plan7, 1340 mm)
+  sketch plan9 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [850 mm, -1625 mm]) }
+  block10 = extrude(plan9, 1340 mm)
+  sketch plan11 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [2050 mm, -1625 mm]) }
+  block12 = extrude(plan11, 1340 mm)
+  sketch plan13 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [2150 mm, -1625 mm]) }
+  block14 = extrude(plan13, 1340 mm)
+  sketch plan15 on xy(1280 mm) { outline = rect(340 mm, 50 mm, center: [3350 mm, -1625 mm]) }
+  block16 = extrude(plan15, 1340 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

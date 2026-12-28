@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#4a4c50"
+  made by cast
+
+  // Wheel
+  sketch plan1 on yz(-50 mm) { outline = polygon([[210 mm, 0 mm], [181.87 mm, 105 mm], [105 mm, 181.87 mm], [0 mm, 210 mm], [-105 mm, 181.87 mm], [-181.87 mm, 105 mm], [-210 mm, 0 mm], [-181.87 mm, -105 mm], [-105 mm, -181.87 mm], [-0 mm, -210 mm], [105 mm, -181.87 mm], [181.87 mm, -105 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

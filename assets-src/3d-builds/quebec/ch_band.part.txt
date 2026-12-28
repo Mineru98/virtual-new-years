@@ -1,0 +1,35 @@
+partdown 3
+part "Stone bands" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#dccfb6"
+  made by carve
+
+  // 밝은 돌 띠와 처마 돌림띠.
+  sketch plan1 on xy(11700 mm) { outline = rect(27300 mm, 8700 mm, center: [0 mm, 200 mm]) }
+  block2 = extrude(plan1, 450 mm)
+  sketch plan3 on xy(3100 mm) { outline = rect(9200 mm, 10600 mm, center: [0 mm, -300 mm]) }
+  block4 = extrude(plan3, 300 mm)
+  sketch plan5 on xy(12100 mm) { outline = rect(9300 mm, 10700 mm, center: [0 mm, -300 mm]) }
+  block6 = extrude(plan5, 350 mm)
+  sketch ring7 on xy(17600 mm) { outline = rect(8900 mm, 10300 mm, center: [0 mm, -300 mm]) }
+  sketch ring8 on xy(18100 mm) { outline = rect(9500 mm, 10900 mm, center: [0 mm, -300 mm]) }
+  sketch ring9 on xy(18500 mm) { outline = rect(9500 mm, 10900 mm, center: [0 mm, -300 mm]) }
+  band10 = loft([ring7, ring8])
+  band11 = loft([ring8, ring9])
+  sketch ring12 on xy(13500 mm) { outline = rect(4900 mm, 10000 mm, center: [-11800 mm, -50 mm]) }
+  sketch ring13 on xy(14000 mm) { outline = rect(5440 mm, 10540 mm, center: [-11800 mm, -50 mm]) }
+  sketch ring14 on xy(14350 mm) { outline = rect(5440 mm, 10540 mm, center: [-11800 mm, -50 mm]) }
+  band15 = loft([ring12, ring13])
+  band16 = loft([ring13, ring14])
+  sketch plan17 on xy(3100 mm) { outline = rect(5100 mm, 10200 mm, center: [-11800 mm, -50 mm]) }
+  block18 = extrude(plan17, 300 mm)
+  sketch ring19 on xy(13500 mm) { outline = rect(4900 mm, 10000 mm, center: [11800 mm, -50 mm]) }
+  sketch ring20 on xy(14000 mm) { outline = rect(5440 mm, 10540 mm, center: [11800 mm, -50 mm]) }
+  sketch ring21 on xy(14350 mm) { outline = rect(5440 mm, 10540 mm, center: [11800 mm, -50 mm]) }
+  band22 = loft([ring19, ring20])
+  band23 = loft([ring20, ring21])
+  sketch plan24 on xy(3100 mm) { outline = rect(5100 mm, 10200 mm, center: [11800 mm, -50 mm]) }
+  block25 = extrude(plan24, 300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

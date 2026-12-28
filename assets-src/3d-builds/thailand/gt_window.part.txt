@@ -1,0 +1,22 @@
+partdown 3
+part "Side windows" {
+  material "Paper" (density: 400 kg/m3)
+  color "#ffcf86"
+  made by cut
+
+  // 옆 창의 불빛.
+  sketch plan1 on xy(1600 mm) { outline = rect(15 mm, 660 mm, center: [-3312.5 mm, -600 mm]) }
+  block2 = extrude(plan1, 1250 mm)
+  sketch plan3 on xy(1600 mm) { outline = rect(15 mm, 660 mm, center: [-3312.5 mm, 950 mm]) }
+  block4 = extrude(plan3, 1250 mm)
+  sketch plan5 on xy(1600 mm) { outline = rect(15 mm, 660 mm, center: [-3312.5 mm, 2500 mm]) }
+  block6 = extrude(plan5, 1250 mm)
+  sketch plan7 on xy(1600 mm) { outline = rect(15 mm, 660 mm, center: [3312.5 mm, -600 mm]) }
+  block8 = extrude(plan7, 1250 mm)
+  sketch plan9 on xy(1600 mm) { outline = rect(15 mm, 660 mm, center: [3312.5 mm, 950 mm]) }
+  block10 = extrude(plan9, 1250 mm)
+  sketch plan11 on xy(1600 mm) { outline = rect(15 mm, 660 mm, center: [3312.5 mm, 2500 mm]) }
+  block12 = extrude(plan11, 1250 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

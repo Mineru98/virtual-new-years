@@ -1,0 +1,15 @@
+partdown 3
+part "Tower beacon" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ff9a5c"
+  made by mold
+
+  // 탑 꼭대기의 등.
+  sketch ring1 on xy(29900 mm) { outline = polygon([[350 mm, 0 mm], [175 mm, 303.11 mm], [-175 mm, 303.11 mm], [-350 mm, 0 mm], [-175 mm, -303.11 mm], [175 mm, -303.11 mm]]) }
+  sketch ring2 on xy(30500 mm) { outline = polygon([[350 mm, 0 mm], [175 mm, 303.11 mm], [-175 mm, 303.11 mm], [-350 mm, 0 mm], [-175 mm, -303.11 mm], [175 mm, -303.11 mm]]) }
+  sketch ring3 on xy(30800 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

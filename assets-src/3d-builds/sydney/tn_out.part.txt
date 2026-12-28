@@ -1,0 +1,12 @@
+partdown 3
+part "Outer court" {
+  material "Acrylic" (density: 1200 kg/m3)
+  color "#3f8fb5"
+  made by "painting"
+
+  // 바깥 바닥: 밝은 파랑.
+  sketch plan1 on xy(-300 mm) { outline = rect(24000 mm, 11000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 330 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Thick thatch roof" {
+  material "Thatch" (density: 200 kg/m3)
+  color "#7d684d"
+  made by "thatching"
+
+  // 두께 0.6 m의 가파른 초가지붕.
+  sketch plan1 on xz(-4950 mm) { outline = polygon([[-4420 mm, 2160 mm], [0 mm, 9050 mm], [4420 mm, 2160 mm], [3860 mm, 2020 mm], [0 mm, 8180 mm], [-3860 mm, 2020 mm]]) }
+  block2 = extrude(plan1, 9900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

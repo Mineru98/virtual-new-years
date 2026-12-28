@@ -1,0 +1,19 @@
+partdown 3
+part "Tower clock" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Tower clock
+  sketch plan1 on xz(0 mm) { whole = polygon([[620 mm, 0 mm], [558.6 mm, 269.01 mm], [386.56 mm, 484.74 mm], [137.96 mm, 604.46 mm], [-137.96 mm, 604.46 mm], [-386.56 mm, 484.74 mm], [-558.6 mm, 269.01 mm], [-620 mm, 0 mm], [-558.6 mm, -269.01 mm], [-386.56 mm, -484.74 mm], [-137.96 mm, -604.46 mm], [137.96 mm, -604.46 mm], [386.56 mm, -484.74 mm], [558.6 mm, -269.01 mm]])
+    gaps = polygon([[500 mm, 0 mm], [450.48 mm, 216.94 mm], [311.74 mm, 390.92 mm], [111.26 mm, 487.46 mm], [-111.26 mm, 487.46 mm], [-311.74 mm, 390.92 mm], [-450.48 mm, 216.94 mm], [-500 mm, 0 mm], [-450.48 mm, -216.94 mm], [-311.74 mm, -390.92 mm], [-111.26 mm, -487.46 mm], [111.26 mm, -487.46 mm], [311.74 mm, -390.92 mm], [450.48 mm, -216.94 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xz(50 mm) { outline = polygon([[-30 mm, 0 mm], [30 mm, 0 mm], [20 mm, 420 mm], [-20 mm, 420 mm]]) }
+  block4 = extrude(plan3, 40 mm)
+  sketch plan5 on xz(50 mm) { outline = polygon([[30 mm, 20 mm], [-150 mm, 270 mm], [-200 mm, 240 mm], [-30 mm, 20 mm]]) }
+  block6 = extrude(plan5, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

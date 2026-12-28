@@ -1,0 +1,14 @@
+partdown 3
+part "Column capital" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#f1ebde"
+  made by carve
+
+  // 아치 사이 기둥의 머리와 받침.
+  sketch plan1 on xy(1660 mm) { outline = rect(260 mm, 260 mm, center: [0 mm, -130 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(240 mm, 250 mm, center: [0 mm, -125 mm]) }
+  block4 = extrude(plan3, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

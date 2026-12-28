@@ -1,0 +1,14 @@
+partdown 3
+part "Timber walls" {
+  material "Pine" (density: 520 kg/m3)
+  color "#9a6a42"
+  made by saw
+
+  // 통나무 널벽과 세모 박공.
+  sketch plan1 on xy(950 mm) { outline = rect(7000 mm, 5100 mm, center: [0 mm, 250 mm]) }
+  block2 = extrude(plan1, 2650 mm)
+  sketch plan3 on xz(-2800 mm) { outline = polygon([[-3500 mm, 3500 mm], [3500 mm, 3500 mm], [0 mm, 5750 mm]]) }
+  block4 = extrude(plan3, 5100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

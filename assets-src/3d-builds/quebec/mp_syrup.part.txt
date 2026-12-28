@@ -1,0 +1,12 @@
+partdown 3
+part "Hot syrup" {
+  material "Bread" (density: 350 kg/m3)
+  color "#a8551a"
+  made by "boiling"
+
+  // Hot syrup
+  sketch plan1 on xy(200 mm) { outline = polygon([[190 mm, 0 mm], [153.71 mm, 111.68 mm], [58.71 mm, 180.7 mm], [-58.71 mm, 180.7 mm], [-153.71 mm, 111.68 mm], [-190 mm, 0 mm], [-153.71 mm, -111.68 mm], [-58.71 mm, -180.7 mm], [58.71 mm, -180.7 mm], [153.71 mm, -111.68 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

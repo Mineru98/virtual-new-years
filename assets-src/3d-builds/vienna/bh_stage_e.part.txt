@@ -1,0 +1,13 @@
+partdown 3
+part "Stage edge" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Stage edge
+  frame start1 = place(origin: [-3300 mm, 7900 mm, 250 mm], z: [0, -1, 0], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-30 mm, -50 mm], [30 mm, -50 mm], [30 mm, 45 mm], [-30 mm, 45 mm]]) }
+  run3 = sweep(cross2, along: [[-3300 mm, 7900 mm, 250 mm], [-3300 mm, 5600 mm, 250 mm], [-2857.88 mm, 5025 mm, 250 mm], [-1650 mm, 4604.07 mm, 250 mm], [0 mm, 4450 mm, 250 mm], [1650 mm, 4604.07 mm, 250 mm], [2857.88 mm, 5025 mm, 250 mm], [3300 mm, 5600 mm, 250 mm], [3300 mm, 7900 mm, 250 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

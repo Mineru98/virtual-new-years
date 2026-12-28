@@ -1,0 +1,12 @@
+partdown 3
+part "Earth walls" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#cfc0a6"
+  made by cast as "Plastering"
+
+  // 아래층의 흙벽.
+  sketch plan1 on xy(300 mm) { outline = rect(6700 mm, 8200 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 2450 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

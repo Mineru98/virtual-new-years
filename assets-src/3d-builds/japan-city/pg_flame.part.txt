@@ -1,0 +1,12 @@
+partdown 3
+part "Flame fins" {
+  material "Bronze" (density: 8700 kg/m3)
+  color "#c9a24e"
+  made by cast
+
+  // 수연: 물결 모양 날개 넷.
+  sketch plan1 on xz(-12 mm) { outline = polygon([[30 mm, 16370 mm], [200 mm, 16490 mm], [150 mm, 16670 mm], [250 mm, 16790 mm], [120 mm, 17090 mm], [30 mm, 16990 mm]]) }
+  block2 = extrude(plan1, 24 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

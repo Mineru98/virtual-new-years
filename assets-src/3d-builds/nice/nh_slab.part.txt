@@ -1,0 +1,16 @@
+partdown 3
+part "Balcony slab" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#fbf7ee"
+  made by carve
+
+  // Balcony slab
+  sketch plan1 on xy(-100 mm) { outline = rect(1680 mm, 600 mm, center: [0 mm, -300 mm]) }
+  block2 = extrude(plan1, 130 mm)
+  sketch plan3 on yz(-660 mm) { outline = polygon([[0 mm, -360 mm], [0 mm, -90 mm], [-450 mm, -90 mm]]) }
+  block4 = extrude(plan3, 120 mm)
+  sketch plan5 on yz(540 mm) { outline = polygon([[0 mm, -360 mm], [0 mm, -90 mm], [-450 mm, -90 mm]]) }
+  block6 = extrude(plan5, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

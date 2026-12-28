@@ -1,0 +1,13 @@
+partdown 3
+part "Gallery front" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f1e8d6"
+  made by cast
+
+  // 발코니 앞판: 금 띠 두 줄이 있는 배가 살짝 나온 난간.
+  frame start1 = place(origin: [-10000 mm, -8020 mm, 0 mm], z: [0.3642840721, 0.9312878797, 0], x: [-0.9312878797, 0.3642840721, 0])
+  sketch cross2 on start1 { outline = polygon([[20 mm, 4280 mm], [-120 mm, 4300 mm], [-140 mm, 4440 mm], [-130 mm, 4800 mm], [-50 mm, 5220 mm], [-100 mm, 5360 mm], [100 mm, 5360 mm], [100 mm, 4550 mm]]) }
+  run3 = sweep(cross2, along: [[-10000 mm, -8020 mm, 0 mm], [-9752.16 mm, -7386.4 mm, 0 mm], [-9660 mm, -6260 mm, 0 mm], [-9752.16 mm, -5133.6 mm, 0 mm], [-10000 mm, -4500 mm, 0 mm], [-9752.16 mm, -3870 mm, 0 mm], [-9660 mm, -2750 mm, 0 mm], [-9752.16 mm, -1630 mm, 0 mm], [-10000 mm, -1000 mm, 0 mm], [-9752.16 mm, -370 mm, 0 mm], [-9660 mm, 750 mm, 0 mm], [-9752.16 mm, 1870 mm, 0 mm], [-10000 mm, 2500 mm, 0 mm], [-9752.16 mm, 3130 mm, 0 mm], [-9660 mm, 4250 mm, 0 mm], [-9752.16 mm, 5370 mm, 0 mm], [-10000 mm, 6000 mm, 0 mm], [-9280 mm, 5752.16 mm, 0 mm], [-8000 mm, 5660 mm, 0 mm], [-6720 mm, 5752.16 mm, 0 mm], [-6000 mm, 6000 mm, 0 mm], [-5280 mm, 5752.16 mm, 0 mm], [-4000 mm, 5660 mm, 0 mm], [-2720 mm, 5752.16 mm, 0 mm], [-2000 mm, 6000 mm, 0 mm], [-1280 mm, 5752.16 mm, 0 mm], [0 mm, 5660 mm, 0 mm], [1280 mm, 5752.16 mm, 0 mm], [2000 mm, 6000 mm, 0 mm], [2720 mm, 5752.16 mm, 0 mm], [4000 mm, 5660 mm, 0 mm], [5280 mm, 5752.16 mm, 0 mm], [6000 mm, 6000 mm, 0 mm], [6720 mm, 5752.16 mm, 0 mm], [8000 mm, 5660 mm, 0 mm], [9280 mm, 5752.16 mm, 0 mm], [10000 mm, 6000 mm, 0 mm], [9752.16 mm, 5370 mm, 0 mm], [9660 mm, 4250 mm, 0 mm], [9752.16 mm, 3130 mm, 0 mm], [10000 mm, 2500 mm, 0 mm], [9752.16 mm, 1870 mm, 0 mm], [9660 mm, 750 mm, 0 mm], [9752.16 mm, -370 mm, 0 mm], [10000 mm, -1000 mm, 0 mm], [9752.16 mm, -1630 mm, 0 mm], [9660 mm, -2750 mm, 0 mm], [9752.16 mm, -3870 mm, 0 mm], [10000 mm, -4500 mm, 0 mm], [9752.16 mm, -5133.6 mm, 0 mm], [9660 mm, -6260 mm, 0 mm], [9752.16 mm, -7386.4 mm, 0 mm], [10000 mm, -8020 mm, 0 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

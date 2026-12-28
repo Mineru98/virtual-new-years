@@ -1,0 +1,12 @@
+partdown 3
+part "Veranda" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a6a4c"
+  made by saw then "planing"
+
+  // 앞 툇마루. 걸터앉을 수 있다.
+  sketch plan1 on xy(320 mm) { outline = rect(6800 mm, 600 mm, center: [0 mm, -4420 mm]) }
+  block2 = extrude(plan1, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

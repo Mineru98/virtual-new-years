@@ -1,0 +1,22 @@
+partdown 3
+part "Granite base" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b8b0a2"
+  made by carve
+
+  // 화강암 기단(높이 0.60)과 앞 계단.
+  sketch plan1 on xy(-400 mm) { outline = rect(10000 mm, 7000 mm, center: [0 mm, -100 mm]) }
+  block2 = extrude(plan1, 1000 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(3800 mm, 420 mm, center: [0 mm, -3710 mm]) }
+  block4 = extrude(plan3, 850 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(3800 mm, 740 mm, center: [0 mm, -3870 mm]) }
+  block6 = extrude(plan5, 700 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(3800 mm, 1060 mm, center: [0 mm, -4030 mm]) }
+  block8 = extrude(plan7, 550 mm)
+  sketch plan9 on xy(-400 mm) { outline = rect(300 mm, 1120 mm, center: [-2050 mm, -4060 mm]) }
+  block10 = extrude(plan9, 1020 mm)
+  sketch plan11 on xy(-400 mm) { outline = rect(300 mm, 1120 mm, center: [2050 mm, -4060 mm]) }
+  block12 = extrude(plan11, 1020 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

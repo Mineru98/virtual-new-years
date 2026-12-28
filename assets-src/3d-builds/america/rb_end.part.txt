@@ -1,0 +1,16 @@
+partdown 3
+part "End abutment" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#a7a49b"
+  made by cast
+
+  // 양 끝의 콘크리트 받침 탑.
+  sketch plan1 on xy(-4000 mm) { outline = rect(3200 mm, 7800 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 11700 mm)
+  sketch plan3 on xy(7600 mm) { outline = rect(2400 mm, 1000 mm, center: [0 mm, -3400 mm]) }
+  block4 = extrude(plan3, 2200 mm)
+  sketch plan5 on xy(7600 mm) { outline = rect(2400 mm, 1000 mm, center: [0 mm, 3400 mm]) }
+  block6 = extrude(plan5, 2200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

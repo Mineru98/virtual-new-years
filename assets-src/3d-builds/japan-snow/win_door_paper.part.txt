@@ -1,0 +1,12 @@
+partdown 3
+part "Lit paper window" {
+  material "Paper" (density: 400 kg/m3)
+  color "#ffd596"
+  made by cut then glue
+
+  // 불빛이 비치는 창호지.
+  sketch plan1 on xy(0 mm) { outline = rect(980 mm, 12 mm, center: [0 mm, -6 mm]) }
+  block2 = extrude(plan1, 1720 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

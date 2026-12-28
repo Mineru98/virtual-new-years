@@ -1,0 +1,12 @@
+partdown 3
+part "Front canopy" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 앞쪽 차양: 줄 서는 자리를 덮는다.
+  sketch plan1 on yz(-4350 mm) { outline = polygon([[-3000 mm, 2780 mm], [-3000 mm, 2700 mm], [-4620 mm, 2380 mm], [-4620 mm, 2460 mm]]) }
+  block2 = extrude(plan1, 8700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

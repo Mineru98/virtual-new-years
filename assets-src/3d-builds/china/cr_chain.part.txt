@@ -1,0 +1,25 @@
+partdown 3
+part "Gold pendant chain" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#ecba46"
+  made by forge
+
+  // 옆으로 늘어진 금 드리개: 작은 고리와 잎.
+  sketch ring1 on xy(-12 mm) { outline = polygon([[1.2 mm, 0 mm], [0 mm, 1.2 mm], [-1.2 mm, 0 mm], [-0 mm, -1.2 mm]]) }
+  sketch ring2 on xy(-22 mm) { outline = polygon([[6.2 mm, 0 mm], [0 mm, 6.2 mm], [-6.2 mm, 0 mm], [-0 mm, -6.2 mm]]) }
+  sketch ring3 on xy(-36 mm) { outline = polygon([[1.2 mm, 0 mm], [0 mm, 1.2 mm], [-1.2 mm, 0 mm], [-0 mm, -1.2 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(-40 mm) { outline = polygon([[1.2 mm, 0 mm], [0 mm, 1.2 mm], [-1.2 mm, 0 mm], [-0 mm, -1.2 mm]]) }
+  sketch ring7 on xy(-50 mm) { outline = polygon([[6.2 mm, 0 mm], [0 mm, 6.2 mm], [-6.2 mm, 0 mm], [-0 mm, -6.2 mm]]) }
+  sketch ring8 on xy(-64 mm) { outline = polygon([[1.2 mm, 0 mm], [0 mm, 1.2 mm], [-1.2 mm, 0 mm], [-0 mm, -1.2 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(-68 mm) { outline = polygon([[1.2 mm, 0 mm], [0 mm, 1.2 mm], [-1.2 mm, 0 mm], [-0 mm, -1.2 mm]]) }
+  sketch ring12 on xy(-78 mm) { outline = polygon([[6.2 mm, 0 mm], [0 mm, 6.2 mm], [-6.2 mm, 0 mm], [-0 mm, -6.2 mm]]) }
+  sketch ring13 on xy(-92 mm) { outline = polygon([[1.2 mm, 0 mm], [0 mm, 1.2 mm], [-1.2 mm, 0 mm], [-0 mm, -1.2 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

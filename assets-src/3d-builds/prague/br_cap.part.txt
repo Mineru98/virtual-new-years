@@ -1,0 +1,14 @@
+partdown 3
+part "Coping stones" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cabb9f"
+  made by carve
+
+  // Coping stones
+  sketch plan1 on xy(1440 mm) { outline = rect(24000 mm, 540 mm, center: [0 mm, -3250 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on xy(1440 mm) { outline = rect(24000 mm, 540 mm, center: [0 mm, 3250 mm]) }
+  block4 = extrude(plan3, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

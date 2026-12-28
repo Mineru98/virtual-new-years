@@ -1,0 +1,18 @@
+partdown 3
+part "Deck bench with fleece" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a9794f"
+  made by saw
+
+  // 마루의 긴 의자. 앉는 높이는 마루에서 0.42.
+  sketch plan1 on xy(360 mm) { outline = rect(1600 mm, 420 mm, center: [0 mm, 10 mm]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(100 mm, 360 mm, center: [-650 mm, 10 mm]) }
+  block4 = extrude(plan3, 370 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(100 mm, 360 mm, center: [650 mm, 10 mm]) }
+  block6 = extrude(plan5, 370 mm)
+  sketch plan7 on xy(420 mm) { outline = rect(1600 mm, 50 mm, center: [0 mm, 205 mm]) }
+  block8 = extrude(plan7, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

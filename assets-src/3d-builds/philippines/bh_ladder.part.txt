@@ -1,0 +1,22 @@
+partdown 3
+part "Bamboo steps" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c9a45e"
+  made by cut
+
+  // 앞 계단: 다섯 단(한 단 0.18).
+  sketch plan1 on xy(680 mm) { outline = rect(1100 mm, 240 mm, center: [0 mm, -2100 mm]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xy(500 mm) { outline = rect(1100 mm, 240 mm, center: [0 mm, -2360 mm]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on xy(320 mm) { outline = rect(1100 mm, 240 mm, center: [0 mm, -2620 mm]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on xy(140 mm) { outline = rect(1100 mm, 240 mm, center: [0 mm, -2880 mm]) }
+  block8 = extrude(plan7, 50 mm)
+  sketch plan9 on yz(-580 mm) { outline = polygon([[-3220 mm, 20 mm], [-3180 mm, -120 mm], [-2000 mm, 700 mm], [-2000 mm, 860 mm]]) }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on yz(520 mm) { outline = polygon([[-3220 mm, 20 mm], [-3180 mm, -120 mm], [-2000 mm, 700 mm], [-2000 mm, 860 mm]]) }
+  block12 = extrude(plan11, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

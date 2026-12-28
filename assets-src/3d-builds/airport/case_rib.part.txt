@@ -1,0 +1,18 @@
+partdown 3
+part "Case ribs" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#c95a20"
+  made by thermoform
+
+  // 가방의 세로 골.
+  sketch plan1 on xy(130 mm) { outline = rect(28 mm, 256 mm, center: [-120 mm, 0 mm]) }
+  block2 = extrude(plan1, 460 mm)
+  sketch plan3 on xy(130 mm) { outline = rect(28 mm, 256 mm, center: [-40 mm, 0 mm]) }
+  block4 = extrude(plan3, 460 mm)
+  sketch plan5 on xy(130 mm) { outline = rect(28 mm, 256 mm, center: [40 mm, 0 mm]) }
+  block6 = extrude(plan5, 460 mm)
+  sketch plan7 on xy(130 mm) { outline = rect(28 mm, 256 mm, center: [120 mm, 0 mm]) }
+  block8 = extrude(plan7, 460 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

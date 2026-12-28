@@ -1,0 +1,12 @@
+partdown 3
+part "Glowing windows" {
+  material "Ice" (density: 917 kg/m3)
+  color "#fff0c4"
+  made by carve
+
+  // 위층의 작은 아치 창.
+  sketch plan1 on xz(1990.48 mm) { outline = polygon([[-230 mm, 5000 mm], [230 mm, 5000 mm], [230 mm, 5950 mm], [186.07 mm, 6085.19 mm], [71.07 mm, 6168.74 mm], [-71.07 mm, 6168.74 mm], [-186.07 mm, 6085.19 mm], [-230 mm, 5950 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

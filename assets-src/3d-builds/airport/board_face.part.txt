@@ -1,0 +1,12 @@
+partdown 3
+part "Board face" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#0c1420"
+  made by cut
+
+  // 글자가 들어갈 어두운 판. 그림은 게임에서 그린다.
+  sketch plan1 on xy(-1330 mm) { outline = rect(2340 mm, 156 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

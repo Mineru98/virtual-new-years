@@ -1,0 +1,18 @@
+partdown 3
+part "Pale tower" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#d9b9a0"
+  made by cast
+
+  // 살구빛 아파트: 십자로 튀어나온 네 날개.
+  sketch plan1 on xy(-500 mm) { outline = rect(11000 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 42000 mm)
+  sketch plan3 on xy(-500 mm) { outline = rect(6000 mm, 11000 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 42000 mm)
+  sketch plan5 on xy(-500 mm) { outline = rect(8000 mm, 8000 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 43700 mm)
+  sketch plan7 on xy(-500 mm) { outline = rect(12800 mm, 12800 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 4100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

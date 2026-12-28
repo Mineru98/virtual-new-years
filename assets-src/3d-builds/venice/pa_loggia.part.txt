@@ -1,0 +1,17 @@
+partdown 3
+part "Five-arch loggia" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#ece5d6"
+  made by carve
+
+  // 다섯 개의 뾰족한 물결 아치와 그 위의 네잎 구멍이 뚫린 흰 돌 판.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-2080 mm, 0 mm], [2080 mm, 0 mm], [2080 mm, 3050 mm], [-2080 mm, 3050 mm]])
+    gaps = polygon([[-1900 mm, 20 mm], [-1300 mm, 20 mm], [-1300 mm, 1732 mm], [-1315 mm, 1888 mm], [-1378 mm, 2032 mm], [-1480 mm, 2140 mm], [-1558 mm, 2236 mm], [-1600 mm, 2380 mm], [-1642 mm, 2236 mm], [-1720 mm, 2140 mm], [-1822 mm, 2032 mm], [-1885 mm, 1888 mm], [-1900 mm, 1732 mm]]) + polygon([[-1100 mm, 20 mm], [-500 mm, 20 mm], [-500 mm, 1732 mm], [-515 mm, 1888 mm], [-578 mm, 2032 mm], [-680 mm, 2140 mm], [-758 mm, 2236 mm], [-800 mm, 2380 mm], [-842 mm, 2236 mm], [-920 mm, 2140 mm], [-1022 mm, 2032 mm], [-1085 mm, 1888 mm], [-1100 mm, 1732 mm]]) + polygon([[-300 mm, 20 mm], [300 mm, 20 mm], [300 mm, 1732 mm], [285 mm, 1888 mm], [222 mm, 2032 mm], [120 mm, 2140 mm], [42 mm, 2236 mm], [0 mm, 2380 mm], [-42 mm, 2236 mm], [-120 mm, 2140 mm], [-222 mm, 2032 mm], [-285 mm, 1888 mm], [-300 mm, 1732 mm]]) + polygon([[500 mm, 20 mm], [1100 mm, 20 mm], [1100 mm, 1732 mm], [1085 mm, 1888 mm], [1022 mm, 2032 mm], [920 mm, 2140 mm], [842 mm, 2236 mm], [800 mm, 2380 mm], [758 mm, 2236 mm], [680 mm, 2140 mm], [578 mm, 2032 mm], [515 mm, 1888 mm], [500 mm, 1732 mm]]) + polygon([[1300 mm, 20 mm], [1900 mm, 20 mm], [1900 mm, 1732 mm], [1885 mm, 1888 mm], [1822 mm, 2032 mm], [1720 mm, 2140 mm], [1642 mm, 2236 mm], [1600 mm, 2380 mm], [1558 mm, 2236 mm], [1480 mm, 2140 mm], [1378 mm, 2032 mm], [1315 mm, 1888 mm], [1300 mm, 1732 mm]]) + polygon([[-1029.08 mm, 2730.8 mm], [-1129.2 mm, 2830.92 mm], [-1270.8 mm, 2830.92 mm], [-1370.92 mm, 2730.8 mm], [-1370.92 mm, 2589.2 mm], [-1270.8 mm, 2489.08 mm], [-1129.2 mm, 2489.08 mm], [-1029.08 mm, 2589.2 mm]]) + polygon([[-229.08 mm, 2730.8 mm], [-329.2 mm, 2830.92 mm], [-470.8 mm, 2830.92 mm], [-570.92 mm, 2730.8 mm], [-570.92 mm, 2589.2 mm], [-470.8 mm, 2489.08 mm], [-329.2 mm, 2489.08 mm], [-229.08 mm, 2589.2 mm]]) + polygon([[570.92 mm, 2730.8 mm], [470.8 mm, 2830.92 mm], [329.2 mm, 2830.92 mm], [229.08 mm, 2730.8 mm], [229.08 mm, 2589.2 mm], [329.2 mm, 2489.08 mm], [470.8 mm, 2489.08 mm], [570.92 mm, 2589.2 mm]]) + polygon([[1370.92 mm, 2730.8 mm], [1270.8 mm, 2830.92 mm], [1129.2 mm, 2830.92 mm], [1029.08 mm, 2730.8 mm], [1029.08 mm, 2589.2 mm], [1129.2 mm, 2489.08 mm], [1270.8 mm, 2489.08 mm], [1370.92 mm, 2589.2 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 200 mm)
+  sketch plan3 on xy(3020 mm) { outline = rect(4400 mm, 280 mm, center: [0 mm, -140 mm]) }
+  block4 = extrude(plan3, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

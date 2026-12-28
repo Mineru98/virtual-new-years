@@ -1,0 +1,30 @@
+partdown 3
+part "Window and door frames" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#8f6a38"
+  made by cut
+
+  // Window and door frames
+  sketch plan1 on xz(500 mm) { whole = polygon([[-1520 mm, 1480 mm], [-780 mm, 1480 mm], [-780 mm, 2420 mm], [-1520 mm, 2420 mm]])
+    gaps = polygon([[-1450 mm, 1550 mm], [-850 mm, 1550 mm], [-850 mm, 2350 mm], [-1450 mm, 2350 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xz(500 mm) { whole = polygon([[1520 mm, 2420 mm], [780 mm, 2420 mm], [780 mm, 1480 mm], [1520 mm, 1480 mm]])
+    gaps = polygon([[1450 mm, 2350 mm], [850 mm, 2350 mm], [850 mm, 1550 mm], [1450 mm, 1550 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on xy(900 mm) { outline = rect(70 mm, 60 mm, center: [-480 mm, -530 mm]) }
+  block6 = extrude(plan5, 1700 mm)
+  sketch plan7 on xy(900 mm) { outline = rect(70 mm, 60 mm, center: [480 mm, -530 mm]) }
+  block8 = extrude(plan7, 1700 mm)
+  sketch plan9 on xy(2550 mm) { outline = rect(1040 mm, 60 mm, center: [0 mm, -530 mm]) }
+  block10 = extrude(plan9, 80 mm)
+  sketch plan11 on xz(500 mm) { outline = polygon([[-1520 mm, 2420 mm], [-780 mm, 2420 mm], [-780 mm, 2460 mm], [-1520 mm, 2460 mm]]) }
+  block12 = extrude(plan11, 550 mm)
+  sketch plan13 on xz(500 mm) { outline = polygon([[1520 mm, 2460 mm], [780 mm, 2460 mm], [780 mm, 2420 mm], [1520 mm, 2420 mm]]) }
+  block14 = extrude(plan13, 550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

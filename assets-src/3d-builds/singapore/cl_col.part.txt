@@ -1,0 +1,13 @@
+partdown 3
+part "Red column" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a92a22"
+  made by turn
+
+  // 붉은 기둥.
+  sketch ring1 on xy(850 mm) { outline = polygon([[170 mm, 0 mm], [137.53 mm, 99.92 mm], [52.53 mm, 161.68 mm], [-52.53 mm, 161.68 mm], [-137.53 mm, 99.92 mm], [-170 mm, 0 mm], [-137.53 mm, -99.92 mm], [-52.53 mm, -161.68 mm], [52.53 mm, -161.68 mm], [137.53 mm, -99.92 mm]]) }
+  sketch ring2 on xy(4050 mm) { outline = polygon([[155 mm, 0 mm], [125.4 mm, 91.11 mm], [47.9 mm, 147.41 mm], [-47.9 mm, 147.41 mm], [-125.4 mm, 91.11 mm], [-155 mm, 0 mm], [-125.4 mm, -91.11 mm], [-47.9 mm, -147.41 mm], [47.9 mm, -147.41 mm], [125.4 mm, -91.11 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

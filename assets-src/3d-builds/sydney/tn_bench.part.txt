@@ -1,0 +1,18 @@
+partdown 3
+part "Player bench" {
+  material "Pine" (density: 520 kg/m3)
+  color "#e9e4d8"
+  made by saw
+
+  // 선수 의자. 앉는 높이 0.42.
+  sketch plan1 on xy(360 mm) { outline = rect(1600 mm, 400 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(80 mm, 340 mm, center: [-650 mm, 0 mm]) }
+  block4 = extrude(plan3, 370 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(80 mm, 340 mm, center: [650 mm, 0 mm]) }
+  block6 = extrude(plan5, 370 mm)
+  sketch plan7 on xy(420 mm) { outline = rect(1600 mm, 50 mm, center: [0 mm, 225 mm]) }
+  block8 = extrude(plan7, 380 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

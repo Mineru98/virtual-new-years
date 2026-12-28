@@ -1,0 +1,12 @@
+partdown 3
+part "Link roof" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 잇는 칸의 지붕.
+  sketch plan1 on xy(2700 mm) { outline = rect(1330 mm, 2200 mm, center: [8085 mm, 1600 mm]) }
+  block2 = extrude(plan1, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

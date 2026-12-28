@@ -1,0 +1,12 @@
+partdown 3
+part "Cornice block" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e8e0cf"
+  made by carve
+
+  // 처마 밑에 늘어선 작은 돌.
+  sketch plan1 on xy(0 mm) { outline = rect(200 mm, 240 mm, center: [0 mm, -120 mm]) }
+  block2 = extrude(plan1, 170 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

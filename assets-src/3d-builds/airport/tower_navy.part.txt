@@ -1,0 +1,13 @@
+partdown 3
+part "Tower bands" {
+  material "6061-T6"
+  color "#23395d"
+  made by form then coat
+
+  // 탑의 남색 띠.
+  sketch ring1 on xy(4750 mm) { outline = polygon([[10606.6 mm, 2037.66 mm], [9987.66 mm, 2656.6 mm], [9112.34 mm, 2656.6 mm], [8493.4 mm, 2037.66 mm], [8493.4 mm, 1162.34 mm], [9112.34 mm, 543.4 mm], [9987.66 mm, 543.4 mm], [10606.6 mm, 1162.34 mm]]) }
+  sketch ring2 on xy(5000 mm) { outline = polygon([[10592.99 mm, 2032.02 mm], [9982.02 mm, 2642.99 mm], [9117.98 mm, 2642.99 mm], [8507.01 mm, 2032.02 mm], [8507.01 mm, 1167.98 mm], [9117.98 mm, 557.01 mm], [9982.02 mm, 557.01 mm], [10592.99 mm, 1167.98 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

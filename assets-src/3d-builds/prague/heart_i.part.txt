@@ -1,0 +1,15 @@
+partdown 3
+part "Icing" {
+  material "Bread" (density: 350 kg/m3)
+  color "#fff4e8"
+  made by "piping"
+
+  // Icing
+  sketch plan1 on xz(14 mm) { whole = polygon([[0 mm, -73.1 mm], [68.8 mm, 4.3 mm], [67.08 mm, 47.3 mm], [36.12 mm, 67.08 mm], [0 mm, 43 mm], [-36.12 mm, 67.08 mm], [-67.08 mm, 47.3 mm], [-68.8 mm, 4.3 mm]])
+    gaps = polygon([[0 mm, -59.5 mm], [56 mm, 3.5 mm], [54.6 mm, 38.5 mm], [29.4 mm, 54.6 mm], [0 mm, 35 mm], [-29.4 mm, 54.6 mm], [-54.6 mm, 38.5 mm], [-56 mm, 3.5 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

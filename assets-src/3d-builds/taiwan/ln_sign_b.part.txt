@@ -1,0 +1,13 @@
+partdown 3
+part "Blank wide sign" {
+  material "Sheet metal" (density: 7000 kg/m3)
+  color "#f5e6c4"
+  made by bend
+
+  // 글자 없는 가로 간판.
+  sketch plan1 on xy(-170 mm) { outline = rect(2000 mm, 70 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 340 mm)
+  edge3 = chamfer(edges(block2.front), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

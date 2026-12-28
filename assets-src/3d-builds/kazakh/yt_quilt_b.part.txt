@@ -1,0 +1,13 @@
+partdown 3
+part "Folded quilts, teal" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#2f8f8a"
+  made by sew
+
+  // Folded quilts, teal
+  sketch plan1 on xy(770 mm) { outline = rect(1240 mm, 400 mm, center: [0 mm, 2320 mm]) }
+  block2 = extrude(plan1, 160 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

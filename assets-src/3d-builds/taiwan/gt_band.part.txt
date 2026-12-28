@@ -1,0 +1,13 @@
+partdown 3
+part "Stage lights" {
+  material "Paper" (density: 400 kg/m3)
+  color "#ffcf6a"
+  made by glue
+
+  // 무대를 두른 노란 빛 띠.
+  sketch ring1 on xy(50 mm) { outline = polygon([[2030 mm, 0 mm], [1875.48 mm, 776.85 mm], [1435.43 mm, 1435.43 mm], [776.85 mm, 1875.48 mm], [0 mm, 2030 mm], [-776.85 mm, 1875.48 mm], [-1435.43 mm, 1435.43 mm], [-1875.48 mm, 776.85 mm], [-2030 mm, 0 mm], [-1875.48 mm, -776.85 mm], [-1435.43 mm, -1435.43 mm], [-776.85 mm, -1875.48 mm], [-0 mm, -2030 mm], [776.85 mm, -1875.48 mm], [1435.43 mm, -1435.43 mm], [1875.48 mm, -776.85 mm]]) }
+  sketch ring2 on xy(130 mm) { outline = polygon([[2030 mm, 0 mm], [1875.48 mm, 776.85 mm], [1435.43 mm, 1435.43 mm], [776.85 mm, 1875.48 mm], [0 mm, 2030 mm], [-776.85 mm, 1875.48 mm], [-1435.43 mm, 1435.43 mm], [-1875.48 mm, 776.85 mm], [-2030 mm, 0 mm], [-1875.48 mm, -776.85 mm], [-1435.43 mm, -1435.43 mm], [-776.85 mm, -1875.48 mm], [-0 mm, -2030 mm], [776.85 mm, -1875.48 mm], [1435.43 mm, -1435.43 mm], [1875.48 mm, -776.85 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

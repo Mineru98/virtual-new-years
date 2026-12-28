@@ -1,0 +1,19 @@
+partdown 3
+part "Clock ring and hands" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Clock ring and hands
+  sketch plan1 on xz(0 mm) { whole = polygon([[740 mm, 0 mm], [666.72 mm, 321.07 mm], [461.38 mm, 578.56 mm], [164.67 mm, 721.45 mm], [-164.67 mm, 721.45 mm], [-461.38 mm, 578.56 mm], [-666.72 mm, 321.07 mm], [-740 mm, 0 mm], [-666.72 mm, -321.07 mm], [-461.38 mm, -578.56 mm], [-164.67 mm, -721.45 mm], [164.67 mm, -721.45 mm], [461.38 mm, -578.56 mm], [666.72 mm, -321.07 mm]])
+    gaps = polygon([[620 mm, 0 mm], [558.6 mm, 269.01 mm], [386.56 mm, 484.74 mm], [137.96 mm, 604.46 mm], [-137.96 mm, 604.46 mm], [-386.56 mm, 484.74 mm], [-558.6 mm, 269.01 mm], [-620 mm, 0 mm], [-558.6 mm, -269.01 mm], [-386.56 mm, -484.74 mm], [-137.96 mm, -604.46 mm], [137.96 mm, -604.46 mm], [386.56 mm, -484.74 mm], [558.6 mm, -269.01 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 100 mm)
+  sketch plan3 on xz(60 mm) { outline = polygon([[-30 mm, -50 mm], [30 mm, -50 mm], [25 mm, 500 mm], [-25 mm, 500 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(60 mm) { outline = polygon([[30 mm, 30 mm], [-160 mm, 330 mm], [-220 mm, 300 mm], [-50 mm, 30 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

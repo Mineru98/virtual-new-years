@@ -1,0 +1,15 @@
+partdown 3
+part "Heart rim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Heart rim
+  sketch plan1 on xz(-80 mm) { whole = polygon([[-36.63 mm, 314.91 mm], [-231.07 mm, 474.1 mm], [-515.38 mm, 423.1 mm], [-653.55 mm, 163.39 mm], [-515.38 mm, -134.27 mm], [-231.07 mm, -392.4 mm], [-36.63 mm, -603.74 mm], [0 mm, -694.4 mm], [36.63 mm, -603.74 mm], [231.07 mm, -392.4 mm], [515.38 mm, -134.27 mm], [653.55 mm, 163.39 mm], [515.38 mm, 423.1 mm], [231.07 mm, 474.1 mm], [36.63 mm, 314.91 mm], [0 mm, 204.24 mm]])
+    gaps = polygon([[-32.38 mm, 278.36 mm], [-204.25 mm, 419.07 mm], [-455.56 mm, 373.99 mm], [-577.69 mm, 144.42 mm], [-455.56 mm, -118.68 mm], [-204.25 mm, -346.85 mm], [-32.38 mm, -533.67 mm], [0 mm, -613.8 mm], [32.38 mm, -533.67 mm], [204.25 mm, -346.85 mm], [455.56 mm, -118.68 mm], [577.69 mm, 144.42 mm], [455.56 mm, 373.99 mm], [204.25 mm, 419.07 mm], [32.38 mm, 278.36 mm], [0 mm, 180.53 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

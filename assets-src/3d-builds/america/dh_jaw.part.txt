@@ -1,0 +1,14 @@
+partdown 3
+part "Lower jaw" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#c62a22"
+  made by mold
+
+  // 벌린 아래턱.
+  body = sculpt([
+    limb([[0 mm, 100.0 mm, -300.0 mm], [0 mm, -250.0 mm, -380.0 mm], [0 mm, -600.0 mm, -360.0 mm]], d: [500.0 mm, 420.0 mm, 300.0 mm]),
+    ball([0 mm, -660.0 mm, -310.0 mm], d: [300.0 mm, 160.0 mm, 130.0 mm], blend: 40 mm)
+  ], blend: 50 mm, detail: 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

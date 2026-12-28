@@ -1,0 +1,12 @@
+partdown 3
+part "Gingerbread heart" {
+  material "Bread" (density: 350 kg/m3)
+  color "#9a5a2c"
+  made by "baking"
+
+  // 생강 과자 하트.
+  sketch plan1 on xz(0 mm) { outline = polygon([[0 mm, -85 mm], [80 mm, 5 mm], [78 mm, 55 mm], [42 mm, 78 mm], [0 mm, 50 mm], [-42 mm, 78 mm], [-78 mm, 55 mm], [-80 mm, 5 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Wood lining" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 안쪽 벽의 나무 널과 바깥 아래쪽 남색 띠는 따로.
+  sketch plan1 on xy(150 mm) { outline = rect(40 mm, 7800 mm, center: [-7310 mm, 0 mm]) }
+  block2 = extrude(plan1, 1200 mm)
+  sketch plan3 on xy(150 mm) { outline = rect(40 mm, 7800 mm, center: [7310 mm, 0 mm]) }
+  block4 = extrude(plan3, 1200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

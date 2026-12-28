@@ -1,0 +1,16 @@
+partdown 3
+part "Golden curl" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0a93c"
+  made by cast
+
+  // 난간 끝의 말린 금빛 장식.
+  frame start1 = place(origin: [-1450 mm, -5780 mm, 450 mm], z: [0, -0.6108034543, 0.7917822556], x: [0, -0.7917822556, -0.6108034543])
+  sketch cross2 on start1 { outline = polygon([[100 mm, 0 mm], [30.9 mm, 95.11 mm], [-80.9 mm, 58.78 mm], [-80.9 mm, -58.78 mm], [30.9 mm, -95.11 mm]]) }
+  run3 = sweep(cross2, along: [[-1450 mm, -5780 mm, 450 mm], [-1450 mm, -6050 mm, 800 mm], [-1450 mm, -5950 mm, 1150 mm], [-1450 mm, -5700 mm, 1200 mm]], bend: 0)
+  frame start4 = place(origin: [1450 mm, -5780 mm, 450 mm], z: [0, -0.6108034543, 0.7917822556], x: [0, -0.7917822556, -0.6108034543])
+  sketch cross5 on start4 { outline = polygon([[100 mm, 0 mm], [30.9 mm, 95.11 mm], [-80.9 mm, 58.78 mm], [-80.9 mm, -58.78 mm], [30.9 mm, -95.11 mm]]) }
+  run6 = sweep(cross5, along: [[1450 mm, -5780 mm, 450 mm], [1450 mm, -6050 mm, 800 mm], [1450 mm, -5950 mm, 1150 mm], [1450 mm, -5700 mm, 1200 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

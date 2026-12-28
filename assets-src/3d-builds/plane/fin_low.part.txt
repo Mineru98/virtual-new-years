@@ -1,0 +1,15 @@
+partdown 3
+part "Fin root" {
+  material "6061-T6"
+  color "#f3ead8"
+  made by form then coat
+
+  // 수직 꼬리날개를 색 띠별로 나눈 조각.
+  frame fr1 = place(origin: [0 mm, 6100 mm, 3750 mm], z: [0, 0, 1], x: [0.4427803125, 0.8966301327, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [225.85 mm, 0 mm], [883.03 mm, 224.16 mm], [1613.72 mm, 573.84 mm], [2667.71 mm, 1183.55 mm], [3638.44 mm, 1778.91 mm], [3624.27 mm, 1807.61 mm], [2561.44 mm, 1398.74 mm], [1436.61 mm, 932.5 mm], [714.77 mm, 564.88 mm], [137.29 mm, 179.33 mm]]) }
+  frame fr3 = place(origin: [0 mm, 6750 mm, 4550 mm], z: [0, 0, 1], x: [0.4770918629, 0.8788534317, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [199.12 mm, 0 mm], [762.83 mm, 208.73 mm], [1382.56 mm, 534.34 mm], [2269.1 mm, 1102.08 mm], [3083.24 mm, 1656.46 mm], [3068.74 mm, 1683.18 mm], [2160.32 mm, 1302.46 mm], [1201.27 mm, 868.31 mm], [590.6 mm, 525.99 mm], [108.48 mm, 166.98 mm]]) }
+  band5 = loft([ring2, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

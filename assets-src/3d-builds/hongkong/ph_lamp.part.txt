@@ -1,0 +1,13 @@
+partdown 3
+part "Veranda lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd38a"
+  made by mold
+
+  // 회랑에 매단 등.
+  sketch ring1 on xy(2250 mm) { outline = polygon([[70 mm, 0 mm], [35 mm, 60.62 mm], [-35 mm, 60.62 mm], [-70 mm, 0 mm], [-35 mm, -60.62 mm], [35 mm, -60.62 mm]]) }
+  sketch ring2 on xy(2500 mm) { outline = polygon([[110 mm, 0 mm], [55 mm, 95.26 mm], [-55 mm, 95.26 mm], [-110 mm, 0 mm], [-55 mm, -95.26 mm], [55 mm, -95.26 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

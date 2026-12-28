@@ -1,0 +1,26 @@
+partdown 3
+part "Mulled wine kettle" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#b9743f"
+  made by spin
+
+  // 뱅쇼를 데우는 구리 솥.
+  sketch ring1 on xy(0 mm) { outline = polygon([[200 mm, 0 mm], [173.21 mm, 100 mm], [100 mm, 173.21 mm], [0 mm, 200 mm], [-100 mm, 173.21 mm], [-173.21 mm, 100 mm], [-200 mm, 0 mm], [-173.21 mm, -100 mm], [-100 mm, -173.21 mm], [-0 mm, -200 mm], [100 mm, -173.21 mm], [173.21 mm, -100 mm]]) }
+  sketch ring2 on xy(60 mm) { outline = polygon([[230 mm, 0 mm], [199.19 mm, 115 mm], [115 mm, 199.19 mm], [0 mm, 230 mm], [-115 mm, 199.19 mm], [-199.19 mm, 115 mm], [-230 mm, 0 mm], [-199.19 mm, -115 mm], [-115 mm, -199.19 mm], [-0 mm, -230 mm], [115 mm, -199.19 mm], [199.19 mm, -115 mm]]) }
+  sketch ring3 on xy(300 mm) { outline = polygon([[230 mm, 0 mm], [199.19 mm, 115 mm], [115 mm, 199.19 mm], [0 mm, 230 mm], [-115 mm, 199.19 mm], [-199.19 mm, 115 mm], [-230 mm, 0 mm], [-199.19 mm, -115 mm], [-115 mm, -199.19 mm], [-0 mm, -230 mm], [115 mm, -199.19 mm], [199.19 mm, -115 mm]]) }
+  sketch ring4 on xy(310 mm) { outline = polygon([[250 mm, 0 mm], [216.51 mm, 125 mm], [125 mm, 216.51 mm], [0 mm, 250 mm], [-125 mm, 216.51 mm], [-216.51 mm, 125 mm], [-250 mm, 0 mm], [-216.51 mm, -125 mm], [-125 mm, -216.51 mm], [-0 mm, -250 mm], [125 mm, -216.51 mm], [216.51 mm, -125 mm]]) }
+  sketch ring5 on xy(330 mm) { outline = polygon([[250 mm, 0 mm], [216.51 mm, 125 mm], [125 mm, 216.51 mm], [0 mm, 250 mm], [-125 mm, 216.51 mm], [-216.51 mm, 125 mm], [-250 mm, 0 mm], [-216.51 mm, -125 mm], [-125 mm, -216.51 mm], [-0 mm, -250 mm], [125 mm, -216.51 mm], [216.51 mm, -125 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch ring10 on xy(260 mm) { outline = polygon([[205 mm, 0 mm], [177.54 mm, 102.5 mm], [102.5 mm, 177.54 mm], [0 mm, 205 mm], [-102.5 mm, 177.54 mm], [-177.54 mm, 102.5 mm], [-205 mm, 0 mm], [-177.54 mm, -102.5 mm], [-102.5 mm, -177.54 mm], [-0 mm, -205 mm], [102.5 mm, -177.54 mm], [177.54 mm, -102.5 mm]]) }
+  sketch ring11 on xy(350 mm) { outline = polygon([[210 mm, 0 mm], [181.87 mm, 105 mm], [105 mm, 181.87 mm], [0 mm, 210 mm], [-105 mm, 181.87 mm], [-181.87 mm, 105 mm], [-210 mm, 0 mm], [-181.87 mm, -105 mm], [-105 mm, -181.87 mm], [-0 mm, -210 mm], [105 mm, -181.87 mm], [181.87 mm, -105 mm]]) }
+  hollow12 = cut(loft: [ring10, ring11])
+  sketch plan13 on xy(220 mm) { outline = rect(70 mm, 100 mm, center: [-265 mm, 0 mm]) }
+  block14 = extrude(plan13, 30 mm)
+  sketch plan15 on xy(220 mm) { outline = rect(70 mm, 100 mm, center: [265 mm, 0 mm]) }
+  block16 = extrude(plan15, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

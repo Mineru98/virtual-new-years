@@ -1,0 +1,15 @@
+partdown 3
+part "Shrimp" {
+  material "Food" (density: 900 kg/m3)
+  color "#f0805a"
+  made by cut then "stir-frying"
+
+  // 등이 굽은 새우와 꼬리.
+  frame start1 = place(origin: [22.98 mm, -19.28 mm, 0 mm], z: [0.1736902419, 0.984800335, 0], x: [-0.984800335, 0.1736902419, 0])
+  sketch cross2 on start1 { outline = polygon([[-11 mm, -10 mm], [11 mm, -10 mm], [8 mm, 12 mm], [-8 mm, 12 mm]]) }
+  run3 = sweep(cross2, along: [[22.98 mm, -19.28 mm, 0 mm], [28.19 mm, 10.26 mm, 0 mm], [5.21 mm, 29.54 mm, 0 mm], [-22.98 mm, 19.28 mm, 0 mm], [-28.19 mm, -10.26 mm, 0 mm]], bend: 0)
+  sketch plan4 on xy(-4 mm) { outline = polygon([[-28.19 mm, -10.26 mm], [-46.19 mm, -36.26 mm], [-14.19 mm, -38.26 mm]]) }
+  block5 = extrude(plan4, 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

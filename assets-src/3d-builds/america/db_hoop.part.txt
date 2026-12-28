@@ -1,0 +1,12 @@
+partdown 3
+part "Body hoop" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Body hoop
+  sketch plan1 on xy(1710 mm) { outline = rect(600 mm, 30 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

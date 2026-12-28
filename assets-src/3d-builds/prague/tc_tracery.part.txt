@@ -1,0 +1,17 @@
+partdown 3
+part "Window tracery" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#ddd0b3"
+  made by carve
+
+  // 큰 창 위쪽의 둥근 돌 무늬.
+  sketch plan1 on xz(0 mm) { whole = polygon([[620 mm, 4250 mm], [501.59 mm, 4614.43 mm], [191.59 mm, 4839.66 mm], [-191.59 mm, 4839.66 mm], [-501.59 mm, 4614.43 mm], [-620 mm, 4250 mm], [-501.59 mm, 3885.57 mm], [-191.59 mm, 3660.34 mm], [191.59 mm, 3660.34 mm], [501.59 mm, 3885.57 mm]])
+    gaps = polygon([[480 mm, 4250 mm], [388.33 mm, 4532.14 mm], [148.33 mm, 4706.51 mm], [-148.33 mm, 4706.51 mm], [-388.33 mm, 4532.14 mm], [-480 mm, 4250 mm], [-388.33 mm, 3967.86 mm], [-148.33 mm, 3793.49 mm], [148.33 mm, 3793.49 mm], [388.33 mm, 3967.86 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[170 mm, 4250 mm], [85 mm, 4397.22 mm], [-85 mm, 4397.22 mm], [-170 mm, 4250 mm], [-85 mm, 4102.78 mm], [85 mm, 4102.78 mm]]) }
+  block4 = extrude(plan3, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

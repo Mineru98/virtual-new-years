@@ -1,0 +1,23 @@
+partdown 3
+part "Main door frame" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e6dfd0"
+  made by carve
+
+  // 창틀과 살. 벽에서 조금 나온다.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-1450 mm, 0 mm], [1450 mm, 0 mm], [1450 mm, 1600 mm], [1339.63 mm, 2154.89 mm], [1025.3 mm, 2625.3 mm], [554.89 mm, 2939.63 mm], [0 mm, 3050 mm], [-554.89 mm, 2939.63 mm], [-1025.3 mm, 2625.3 mm], [-1339.63 mm, 2154.89 mm], [-1450 mm, 1600 mm]])
+    gaps = polygon([[-1150 mm, -200 mm], [1150 mm, -200 mm], [1150 mm, 1600 mm], [1062.46 mm, 2040.09 mm], [813.17 mm, 2413.17 mm], [440.09 mm, 2662.46 mm], [0 mm, 2750 mm], [-440.09 mm, 2662.46 mm], [-813.17 mm, 2413.17 mm], [-1062.46 mm, 2040.09 mm], [-1150 mm, 1600 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 250 mm)
+  sketch plan3 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [-575 mm, -22.5 mm]) }
+  block4 = extrude(plan3, 2566.05 mm)
+  sketch plan5 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [0 mm, -22.5 mm]) }
+  block6 = extrude(plan5, 2715.5 mm)
+  sketch plan7 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [575 mm, -22.5 mm]) }
+  block8 = extrude(plan7, 2566.05 mm)
+  sketch plan9 on xy(1582.5 mm) { outline = rect(2320 mm, 42 mm, center: [0 mm, -21 mm]) }
+  block10 = extrude(plan9, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

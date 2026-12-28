@@ -1,0 +1,17 @@
+partdown 3
+part "Shrimp dumpling" {
+  material "Food" (density: 900 kg/m3)
+  color "#f6d9cc"
+  made by fold then "steaming"
+
+  // 속이 비치는 새우 만두: 주름이 잡혀 있다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[20 mm, 0 mm], [12.47 mm, 11.26 mm], [-4.45 mm, 14.04 mm], [-18.02 mm, 6.25 mm], [-18.02 mm, -6.25 mm], [-4.45 mm, -14.04 mm], [12.47 mm, -11.26 mm]]) }
+  sketch ring2 on xy(12 mm) { outline = polygon([[36 mm, 0 mm], [22.45 mm, 20.27 mm], [-8.01 mm, 25.27 mm], [-32.43 mm, 11.25 mm], [-32.43 mm, -11.25 mm], [-8.01 mm, -25.27 mm], [22.45 mm, -20.27 mm]]) }
+  sketch ring3 on xy(32 mm) { outline = polygon([[26 mm, 0 mm], [16.21 mm, 14.64 mm], [-5.79 mm, 18.25 mm], [-23.43 mm, 8.12 mm], [-23.43 mm, -8.12 mm], [-5.79 mm, -18.25 mm], [16.21 mm, -14.64 mm]]) }
+  sketch ring4 on xy(42 mm) { outline = polygon([[6 mm, 0 mm], [3.74 mm, 3.38 mm], [-1.34 mm, 4.21 mm], [-5.41 mm, 1.87 mm], [-5.41 mm, -1.87 mm], [-1.34 mm, -4.21 mm], [3.74 mm, -3.38 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Blank destination plate" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#1b2733"
+  made by cut
+
+  // 글자 없는 행선판.
+  sketch plan1 on xy(2630 mm) { outline = rect(1240 mm, 130 mm, center: [0 mm, -4965 mm]) }
+  block2 = extrude(plan1, 200 mm)
+  edge3 = chamfer(edges(block2.front), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

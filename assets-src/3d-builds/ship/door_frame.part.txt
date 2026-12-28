@@ -1,0 +1,16 @@
+partdown 3
+part "Door frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f7f3ea"
+  made by cut
+
+  // 문틀.
+  sketch plan1 on xy(1900 mm) { outline = rect(120 mm, 100 mm, center: [-620 mm, -1530 mm]) }
+  block2 = extrude(plan1, 2180 mm)
+  sketch plan3 on xy(1900 mm) { outline = rect(120 mm, 100 mm, center: [620 mm, -1530 mm]) }
+  block4 = extrude(plan3, 2180 mm)
+  sketch plan5 on xy(3960 mm) { outline = rect(1360 mm, 100 mm, center: [0 mm, -1530 mm]) }
+  block6 = extrude(plan5, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Wall lantern frame" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2e3336"
+  made by forge
+
+  // 문 옆 벽등의 팔과 지붕.
+  sketch plan1 on xy(300 mm) { outline = rect(40 mm, 360 mm, center: [0 mm, -180 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch ring3 on xy(200 mm) { outline = polygon([[120 mm, -340 mm], [60 mm, -236.08 mm], [-60 mm, -236.08 mm], [-120 mm, -340 mm], [-60 mm, -443.92 mm], [60 mm, -443.92 mm]]) }
+  sketch ring4 on xy(300 mm) { outline = polygon([[20 mm, -340 mm], [10 mm, -322.68 mm], [-10 mm, -322.68 mm], [-20 mm, -340 mm], [-10 mm, -357.32 mm], [10 mm, -357.32 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(-170 mm) { outline = polygon([[50 mm, -340 mm], [25 mm, -296.7 mm], [-25 mm, -296.7 mm], [-50 mm, -340 mm], [-25 mm, -383.3 mm], [25 mm, -383.3 mm]]) }
+  sketch ring7 on xy(-120 mm) { outline = polygon([[90 mm, -340 mm], [45 mm, -262.06 mm], [-45 mm, -262.06 mm], [-90 mm, -340 mm], [-45 mm, -417.94 mm], [45 mm, -417.94 mm]]) }
+  band8 = loft([ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

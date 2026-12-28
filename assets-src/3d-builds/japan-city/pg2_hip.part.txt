@@ -1,0 +1,13 @@
+partdown 3
+part "Hip ridge" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#54595f"
+  made by mold
+
+  // 귀마루. 끝이 살짝 들린다.
+  frame start1 = place(origin: [1640 mm, -1640 mm, 8200 mm], z: [0.6723139627, -0.6723139627, -0.3098190942], x: [0.7071067812, 0.7071067812, -0])
+  sketch cross2 on start1 { outline = polygon([[-130 mm, -60 mm], [130 mm, -60 mm], [88.4 mm, 240 mm], [-88.4 mm, 240 mm]]) }
+  run3 = sweep(cross2, along: [[1640 mm, -1640 mm, 8200 mm], [2535.98 mm, -2535.98 mm, 7787.11 mm], [3200 mm, -3200 mm, 7720 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

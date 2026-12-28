@@ -1,0 +1,16 @@
+partdown 3
+part "Tangerine slices" {
+  material "Food" (density: 900 kg/m3)
+  color "#f0892a"
+  made by cut
+
+  // 귤 조각.
+  sketch plan1 on xz(-19 mm) { outline = polygon([[-40 mm, 12 mm], [4 mm, 12 mm], [-4 mm, 30 mm], [-18 mm, 36 mm], [-32 mm, 30 mm]]) }
+  block2 = extrude(plan1, 14 mm)
+  sketch plan3 on xz(-29 mm) { outline = polygon([[-10 mm, 12 mm], [34 mm, 12 mm], [26 mm, 30 mm], [12 mm, 36 mm], [-2 mm, 30 mm]]) }
+  block4 = extrude(plan3, 14 mm)
+  sketch plan5 on xz(11 mm) { outline = polygon([[-26 mm, 12 mm], [18 mm, 12 mm], [10 mm, 30 mm], [-4 mm, 36 mm], [-18 mm, 30 mm]]) }
+  block6 = extrude(plan5, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

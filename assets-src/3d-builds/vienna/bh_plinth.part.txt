@@ -1,0 +1,13 @@
+partdown 3
+part "Column plinth" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#c9a98a"
+  made by carve
+
+  // 분홍빛 대리석 받침.
+  sketch plan1 on xy(0 mm) { outline = rect(500 mm, 500 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 340 mm)
+  edge3 = chamfer(edges(block2.top), 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Tea cup" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#e9eef0"
+  made by mold
+
+  // 손잡이 없는 찻잔.
+  sketch ring1 on xy(0 mm) { outline = polygon([[18 mm, 0 mm], [12.73 mm, 12.73 mm], [0 mm, 18 mm], [-12.73 mm, 12.73 mm], [-18 mm, 0 mm], [-12.73 mm, -12.73 mm], [-0 mm, -18 mm], [12.73 mm, -12.73 mm]]) }
+  sketch ring2 on xy(42 mm) { outline = polygon([[34 mm, 0 mm], [24.04 mm, 24.04 mm], [0 mm, 34 mm], [-24.04 mm, 24.04 mm], [-34 mm, 0 mm], [-24.04 mm, -24.04 mm], [-0 mm, -34 mm], [24.04 mm, -24.04 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

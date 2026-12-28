@@ -1,0 +1,44 @@
+partdown 3
+part "Lights, rose" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ff8f8a"
+  made by bend
+
+  // 빛나는 관으로 그린 무늬.
+  sketch plan1 on xz(-30 mm) { outline = stroke([[3185 mm, 3300 mm], [3123.89 mm, 3488.09 mm], [2963.89 mm, 3604.34 mm], [2766.11 mm, 3604.34 mm], [2606.11 mm, 3488.09 mm], [2545 mm, 3300 mm], [2606.11 mm, 3111.91 mm], [2766.11 mm, 2995.66 mm], [2963.89 mm, 2995.66 mm], [3123.89 mm, 3111.91 mm], [3185 mm, 3300 mm]], width: 45 mm) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xz(-30 mm) { outline = stroke([[2345.86 mm, 5325.86 mm], [2284.75 mm, 5513.95 mm], [2124.75 mm, 5630.2 mm], [1926.98 mm, 5630.2 mm], [1766.98 mm, 5513.95 mm], [1705.86 mm, 5325.86 mm], [1766.98 mm, 5137.77 mm], [1926.98 mm, 5021.52 mm], [2124.75 mm, 5021.52 mm], [2284.75 mm, 5137.77 mm], [2345.86 mm, 5325.86 mm]], width: 45 mm) }
+  block4 = extrude(plan3, 60 mm)
+  sketch plan5 on xz(-30 mm) { outline = stroke([[320 mm, 6165 mm], [258.89 mm, 6353.09 mm], [98.89 mm, 6469.34 mm], [-98.89 mm, 6469.34 mm], [-258.89 mm, 6353.09 mm], [-320 mm, 6165 mm], [-258.89 mm, 5976.91 mm], [-98.89 mm, 5860.66 mm], [98.89 mm, 5860.66 mm], [258.89 mm, 5976.91 mm], [320 mm, 6165 mm]], width: 45 mm) }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on xz(-30 mm) { outline = stroke([[-1705.86 mm, 5325.86 mm], [-1766.98 mm, 5513.95 mm], [-1926.98 mm, 5630.2 mm], [-2124.75 mm, 5630.2 mm], [-2284.75 mm, 5513.95 mm], [-2345.86 mm, 5325.86 mm], [-2284.75 mm, 5137.77 mm], [-2124.75 mm, 5021.52 mm], [-1926.98 mm, 5021.52 mm], [-1766.98 mm, 5137.77 mm], [-1705.86 mm, 5325.86 mm]], width: 45 mm) }
+  block8 = extrude(plan7, 60 mm)
+  sketch plan9 on xz(-30 mm) { outline = stroke([[-2545 mm, 3300 mm], [-2606.11 mm, 3488.09 mm], [-2766.11 mm, 3604.34 mm], [-2963.89 mm, 3604.34 mm], [-3123.89 mm, 3488.09 mm], [-3185 mm, 3300 mm], [-3123.89 mm, 3111.91 mm], [-2963.89 mm, 2995.66 mm], [-2766.11 mm, 2995.66 mm], [-2606.11 mm, 3111.91 mm], [-2545 mm, 3300 mm]], width: 45 mm) }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on xz(-30 mm) { outline = stroke([[-2695 mm, 760 mm], [-2744.79 mm, 880.21 mm], [-2865 mm, 930 mm], [-2985.21 mm, 880.21 mm], [-3035 mm, 760 mm], [-2985.21 mm, 639.79 mm], [-2865 mm, 590 mm], [-2744.79 mm, 639.79 mm], [-2695 mm, 760 mm]], width: 45 mm) }
+  block12 = extrude(plan11, 60 mm)
+  sketch plan13 on xz(-30 mm) { outline = stroke([[-2695 mm, 2720 mm], [-2744.79 mm, 2840.21 mm], [-2865 mm, 2890 mm], [-2985.21 mm, 2840.21 mm], [-3035 mm, 2720 mm], [-2985.21 mm, 2599.79 mm], [-2865 mm, 2550 mm], [-2744.79 mm, 2599.79 mm], [-2695 mm, 2720 mm]], width: 45 mm) }
+  block14 = extrude(plan13, 60 mm)
+  sketch plan15 on xz(-30 mm) { outline = stroke([[3035 mm, 760 mm], [2985.21 mm, 880.21 mm], [2865 mm, 930 mm], [2744.79 mm, 880.21 mm], [2695 mm, 760 mm], [2744.79 mm, 639.79 mm], [2865 mm, 590 mm], [2985.21 mm, 639.79 mm], [3035 mm, 760 mm]], width: 45 mm) }
+  block16 = extrude(plan15, 60 mm)
+  sketch plan17 on xz(-30 mm) { outline = stroke([[3035 mm, 2720 mm], [2985.21 mm, 2840.21 mm], [2865 mm, 2890 mm], [2744.79 mm, 2840.21 mm], [2695 mm, 2720 mm], [2744.79 mm, 2599.79 mm], [2865 mm, 2550 mm], [2985.21 mm, 2599.79 mm], [3035 mm, 2720 mm]], width: 45 mm) }
+  block18 = extrude(plan17, 60 mm)
+  sketch plan19 on xz(-30 mm) { outline = stroke([[1652.76 mm, 3652.81 mm], [1505.58 mm, 3668.41 mm], [1406.7 mm, 3726.72 mm], [1456.52 mm, 3830.13 mm], [1570.23 mm, 3924.87 mm]], width: 35 mm) }
+  block20 = extrude(plan19, 60 mm)
+  sketch plan21 on xz(-30 mm) { outline = stroke([[1391.94 mm, 4258.44 mm], [1249.99 mm, 4216.53 mm], [1136.33 mm, 4232.56 mm], [1142.78 mm, 4347.16 mm], [1211.58 mm, 4478.21 mm]], width: 35 mm) }
+  block22 = extrude(plan21, 60 mm)
+  sketch plan23 on xz(-30 mm) { outline = stroke([[919.2 mm, 4718.16 mm], [804.1 mm, 4625.11 mm], [692.95 mm, 4596.42 mm], [655.06 mm, 4704.78 mm], [668.47 mm, 4852.17 mm]], width: 35 mm) }
+  block24 = extrude(plan23, 60 mm)
+  sketch plan25 on xz(-30 mm) { outline = stroke([[306.53 mm, 4961.97 mm], [235.79 mm, 4831.96 mm], [144.09 mm, 4762.92 mm], [67.61 mm, 4848.52 mm], [23.6 mm, 4989.84 mm]], width: 35 mm) }
+  block26 = extrude(plan25, 60 mm)
+  sketch plan27 on xz(-30 mm) { outline = stroke([[-352.81 mm, 4952.76 mm], [-368.41 mm, 4805.58 mm], [-426.72 mm, 4706.7 mm], [-530.13 mm, 4756.52 mm], [-624.87 mm, 4870.23 mm]], width: 35 mm) }
+  block28 = extrude(plan27, 60 mm)
+  sketch plan29 on xz(-30 mm) { outline = stroke([[-958.44 mm, 4691.94 mm], [-916.53 mm, 4549.99 mm], [-932.56 mm, 4436.33 mm], [-1047.16 mm, 4442.78 mm], [-1178.21 mm, 4511.58 mm]], width: 35 mm) }
+  block30 = extrude(plan29, 60 mm)
+  sketch plan31 on xz(-30 mm) { outline = stroke([[-1418.16 mm, 4219.2 mm], [-1325.11 mm, 4104.1 mm], [-1296.42 mm, 3992.95 mm], [-1404.78 mm, 3955.06 mm], [-1552.17 mm, 3968.47 mm]], width: 35 mm) }
+  block32 = extrude(plan31, 60 mm)
+  sketch plan33 on xz(-30 mm) { outline = stroke([[-1661.97 mm, 3606.53 mm], [-1531.96 mm, 3535.79 mm], [-1462.92 mm, 3444.09 mm], [-1548.52 mm, 3367.61 mm], [-1689.84 mm, 3323.6 mm]], width: 35 mm) }
+  block34 = extrude(plan33, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

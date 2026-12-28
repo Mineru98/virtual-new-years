@@ -1,0 +1,17 @@
+partdown 3
+part "Kumquat leaves" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#3f7038"
+  made by "growing"
+
+  // 둥글게 다듬은 잎.
+  sketch ring1 on xy(400 mm) { outline = polygon([[100 mm, 0 mm], [62.35 mm, 78.18 mm], [-22.25 mm, 97.49 mm], [-90.1 mm, 43.39 mm], [-90.1 mm, -43.39 mm], [-22.25 mm, -97.49 mm], [62.35 mm, -78.18 mm]]) }
+  sketch ring2 on xy(560 mm) { outline = polygon([[230 mm, 0 mm], [143.4 mm, 179.82 mm], [-51.18 mm, 224.23 mm], [-207.22 mm, 99.79 mm], [-207.22 mm, -99.79 mm], [-51.18 mm, -224.23 mm], [143.4 mm, -179.82 mm]]) }
+  sketch ring3 on xy(800 mm) { outline = polygon([[180 mm, 0 mm], [112.23 mm, 140.73 mm], [-40.05 mm, 175.49 mm], [-162.17 mm, 78.1 mm], [-162.17 mm, -78.1 mm], [-40.05 mm, -175.49 mm], [112.23 mm, -140.73 mm]]) }
+  sketch ring4 on xy(980 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

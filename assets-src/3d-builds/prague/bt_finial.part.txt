@@ -1,0 +1,28 @@
+partdown 3
+part "Gold finials" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 용마루 양 끝과 작은 탑 꼭대기의 금 공.
+  sketch ring1 on xy(19200 mm) { outline = polygon([[-1690 mm, 0 mm], [-1705 mm, 25.98 mm], [-1735 mm, 25.98 mm], [-1750 mm, 0 mm], [-1735 mm, -25.98 mm], [-1705 mm, -25.98 mm]]) }
+  sketch ring2 on xy(19700 mm) { outline = polygon([[-1690 mm, 0 mm], [-1705 mm, 25.98 mm], [-1735 mm, 25.98 mm], [-1750 mm, 0 mm], [-1735 mm, -25.98 mm], [-1705 mm, -25.98 mm]]) }
+  sketch ring3 on xy(19820 mm) { outline = polygon([[-1600 mm, 0 mm], [-1660 mm, 103.92 mm], [-1780 mm, 103.92 mm], [-1840 mm, 0 mm], [-1780 mm, -103.92 mm], [-1660 mm, -103.92 mm]]) }
+  sketch ring4 on xy(19960 mm) { outline = polygon([[-1690 mm, 0 mm], [-1705 mm, 25.98 mm], [-1735 mm, 25.98 mm], [-1750 mm, 0 mm], [-1735 mm, -25.98 mm], [-1705 mm, -25.98 mm]]) }
+  sketch ring5 on xy(20400 mm) { outline = polygon([[-1710 mm, 0 mm], [-1715 mm, 8.66 mm], [-1725 mm, 8.66 mm], [-1730 mm, 0 mm], [-1725 mm, -8.66 mm], [-1715 mm, -8.66 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+  sketch ring10 on xy(19200 mm) { outline = polygon([[1750 mm, 0 mm], [1735 mm, 25.98 mm], [1705 mm, 25.98 mm], [1690 mm, 0 mm], [1705 mm, -25.98 mm], [1735 mm, -25.98 mm]]) }
+  sketch ring11 on xy(19700 mm) { outline = polygon([[1750 mm, 0 mm], [1735 mm, 25.98 mm], [1705 mm, 25.98 mm], [1690 mm, 0 mm], [1705 mm, -25.98 mm], [1735 mm, -25.98 mm]]) }
+  sketch ring12 on xy(19820 mm) { outline = polygon([[1840 mm, 0 mm], [1780 mm, 103.92 mm], [1660 mm, 103.92 mm], [1600 mm, 0 mm], [1660 mm, -103.92 mm], [1780 mm, -103.92 mm]]) }
+  sketch ring13 on xy(19960 mm) { outline = polygon([[1750 mm, 0 mm], [1735 mm, 25.98 mm], [1705 mm, 25.98 mm], [1690 mm, 0 mm], [1705 mm, -25.98 mm], [1735 mm, -25.98 mm]]) }
+  sketch ring14 on xy(20400 mm) { outline = polygon([[1730 mm, 0 mm], [1725 mm, 8.66 mm], [1715 mm, 8.66 mm], [1710 mm, 0 mm], [1715 mm, -8.66 mm], [1725 mm, -8.66 mm]]) }
+  band15 = loft([ring10, ring11])
+  band16 = loft([ring11, ring12])
+  band17 = loft([ring12, ring13])
+  band18 = loft([ring13, ring14])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

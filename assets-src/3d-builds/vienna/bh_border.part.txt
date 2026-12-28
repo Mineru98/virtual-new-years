@@ -1,0 +1,24 @@
+partdown 3
+part "Dark floor border" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6b4027"
+  made by saw
+
+  // 벽을 따라 도는 짙은 나무 테와 가운데 별 무늬.
+  sketch plan1 on xy(-50 mm) { whole = rect(23900 mm, 15900 mm)
+    gaps = rect(21960 mm, 13960 mm)
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 53 mm)
+  sketch plan3 on xy(-20 mm) { whole = polygon([[3250 mm, 0 mm], [3139.26 mm, 841.16 mm], [2814.58 mm, 1625 mm], [2298.1 mm, 2298.1 mm], [1625 mm, 2814.58 mm], [841.16 mm, 3139.26 mm], [0 mm, 3250 mm], [-841.16 mm, 3139.26 mm], [-1625 mm, 2814.58 mm], [-2298.1 mm, 2298.1 mm], [-2814.58 mm, 1625 mm], [-3139.26 mm, 841.16 mm], [-3250 mm, 0 mm], [-3139.26 mm, -841.16 mm], [-2814.58 mm, -1625 mm], [-2298.1 mm, -2298.1 mm], [-1625 mm, -2814.58 mm], [-841.16 mm, -3139.26 mm], [-0 mm, -3250 mm], [841.16 mm, -3139.26 mm], [1625 mm, -2814.58 mm], [2298.1 mm, -2298.1 mm], [2814.58 mm, -1625 mm], [3139.26 mm, -841.16 mm]])
+    gaps = polygon([[3020 mm, 0 mm], [2917.1 mm, 781.63 mm], [2615.4 mm, 1510 mm], [2135.46 mm, 2135.46 mm], [1510 mm, 2615.4 mm], [781.63 mm, 2917.1 mm], [0 mm, 3020 mm], [-781.63 mm, 2917.1 mm], [-1510 mm, 2615.4 mm], [-2135.46 mm, 2135.46 mm], [-2615.4 mm, 1510 mm], [-2917.1 mm, 781.63 mm], [-3020 mm, 0 mm], [-2917.1 mm, -781.63 mm], [-2615.4 mm, -1510 mm], [-2135.46 mm, -2135.46 mm], [-1510 mm, -2615.4 mm], [-781.63 mm, -2917.1 mm], [-0 mm, -3020 mm], [781.63 mm, -2917.1 mm], [1510 mm, -2615.4 mm], [2135.46 mm, -2135.46 mm], [2615.4 mm, -1510 mm], [2917.1 mm, -781.63 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 26 mm)
+  sketch plan5 on xy(-20 mm) { outline = polygon([[620 mm, 0 mm], [572.81 mm, 237.26 mm], [438.41 mm, 438.41 mm], [237.26 mm, 572.81 mm], [0 mm, 620 mm], [-237.26 mm, 572.81 mm], [-438.41 mm, 438.41 mm], [-572.81 mm, 237.26 mm], [-620 mm, 0 mm], [-572.81 mm, -237.26 mm], [-438.41 mm, -438.41 mm], [-237.26 mm, -572.81 mm], [-0 mm, -620 mm], [237.26 mm, -572.81 mm], [438.41 mm, -438.41 mm], [572.81 mm, -237.26 mm]]) }
+  block6 = extrude(plan5, 27 mm)
+  sketch plan7 on xy(-20 mm) { outline = polygon([[2950 mm, 0 mm], [970.07 mm, 401.82 mm], [2085.97 mm, 2085.97 mm], [401.82 mm, 970.07 mm], [0 mm, 2950 mm], [-401.82 mm, 970.07 mm], [-2085.97 mm, 2085.97 mm], [-970.07 mm, 401.82 mm], [-2950 mm, 0 mm], [-970.07 mm, -401.82 mm], [-2085.97 mm, -2085.97 mm], [-401.82 mm, -970.07 mm], [-0 mm, -2950 mm], [401.82 mm, -970.07 mm], [2085.97 mm, -2085.97 mm], [970.07 mm, -401.82 mm]]) }
+  block8 = extrude(plan7, 26.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

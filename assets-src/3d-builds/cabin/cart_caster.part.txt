@@ -1,0 +1,26 @@
+partdown 3
+part "Casters" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2a2a2d"
+  made by mold
+
+  // 바퀴 네 개.
+  sketch plan1 on yz(-160 mm) { outline = polygon([[-235 mm, 55 mm], [-251.11 mm, 93.89 mm], [-290 mm, 110 mm], [-328.89 mm, 93.89 mm], [-345 mm, 55 mm], [-328.89 mm, 16.11 mm], [-290 mm, 0 mm], [-251.11 mm, 16.11 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on xy(55 mm) { outline = rect(24 mm, 40 mm, center: [-140 mm, -290 mm]) }
+  block4 = extrude(plan3, 75 mm)
+  sketch plan5 on yz(-160 mm) { outline = polygon([[345 mm, 55 mm], [328.89 mm, 93.89 mm], [290 mm, 110 mm], [251.11 mm, 93.89 mm], [235 mm, 55 mm], [251.11 mm, 16.11 mm], [290 mm, 0 mm], [328.89 mm, 16.11 mm]]) }
+  block6 = extrude(plan5, 40 mm)
+  sketch plan7 on xy(55 mm) { outline = rect(24 mm, 40 mm, center: [-140 mm, 290 mm]) }
+  block8 = extrude(plan7, 75 mm)
+  sketch plan9 on yz(120 mm) { outline = polygon([[-235 mm, 55 mm], [-251.11 mm, 93.89 mm], [-290 mm, 110 mm], [-328.89 mm, 93.89 mm], [-345 mm, 55 mm], [-328.89 mm, 16.11 mm], [-290 mm, 0 mm], [-251.11 mm, 16.11 mm]]) }
+  block10 = extrude(plan9, 40 mm)
+  sketch plan11 on xy(55 mm) { outline = rect(24 mm, 40 mm, center: [140 mm, -290 mm]) }
+  block12 = extrude(plan11, 75 mm)
+  sketch plan13 on yz(120 mm) { outline = polygon([[345 mm, 55 mm], [328.89 mm, 93.89 mm], [290 mm, 110 mm], [251.11 mm, 93.89 mm], [235 mm, 55 mm], [251.11 mm, 16.11 mm], [290 mm, 0 mm], [328.89 mm, 16.11 mm]]) }
+  block14 = extrude(plan13, 40 mm)
+  sketch plan15 on xy(55 mm) { outline = rect(24 mm, 40 mm, center: [140 mm, 290 mm]) }
+  block16 = extrude(plan15, 75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

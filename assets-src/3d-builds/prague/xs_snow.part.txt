@@ -1,0 +1,14 @@
+partdown 3
+part "Snow on the roof" {
+  material "Snow" (density: 200 kg/m3)
+  color "#f2f6fb"
+  made by "falling"
+
+  // 지붕에 소복이 쌓인 눈.
+  sketch plan1 on xz(-1060 mm) { outline = polygon([[-0 mm, 3300 mm], [-700 mm, 2880 mm], [-1400 mm, 2450 mm], [-1900 mm, 2160 mm], [-1970 mm, 2020 mm], [-1840 mm, 2010 mm], [-1450 mm, 2230 mm], [-1000 mm, 2500 mm], [-500 mm, 2800 mm], [0 mm, 3140 mm]]) }
+  block2 = extrude(plan1, 2280 mm)
+  sketch plan3 on xz(-1060 mm) { outline = polygon([[0 mm, 3140 mm], [500 mm, 2800 mm], [1000 mm, 2500 mm], [1450 mm, 2230 mm], [1840 mm, 2010 mm], [1970 mm, 2020 mm], [1900 mm, 2160 mm], [1400 mm, 2450 mm], [700 mm, 2880 mm], [0 mm, 3300 mm]]) }
+  block4 = extrude(plan3, 2280 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

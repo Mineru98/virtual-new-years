@@ -1,0 +1,12 @@
+partdown 3
+part "Mirror glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#dfe6ea"
+  made by cast
+
+  // 거울 면.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-840 mm, 0 mm], [840 mm, 0 mm], [840 mm, 2000 mm], [727.46 mm, 2420 mm], [420 mm, 2727.46 mm], [0 mm, 2840 mm], [-420 mm, 2727.46 mm], [-727.46 mm, 2420 mm], [-840 mm, 2000 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

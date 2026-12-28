@@ -1,0 +1,19 @@
+partdown 3
+part "Entry canopy" {
+  material "6061-T6"
+  color "#f7f3ea"
+  made by form then coat
+
+  // 앞문 위의 차양과 가는 기둥.
+  sketch plan1 on xy(2670 mm) { outline = rect(3800 mm, 1350 mm, center: [0 mm, -4675 mm]) }
+  block2 = extrude(plan1, 120 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  frame start4 = place(origin: [-1750 mm, -5200 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  run6 = extrude(cross5, 2540 mm)
+  frame start7 = place(origin: [1750 mm, -5200 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross8 on start7 { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  run9 = extrude(cross8, 2540 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

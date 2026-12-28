@@ -1,0 +1,26 @@
+partdown 3
+part "Front deck" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a77848"
+  made by saw
+
+  // 앞 마루(높이 0.50)와 난간, 디딤판.
+  sketch plan1 on xy(420 mm) { outline = rect(8000 mm, 225 mm, center: [0 mm, -3507.5 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(420 mm) { outline = rect(8000 mm, 225 mm, center: [0 mm, -3267.5 mm]) }
+  block4 = extrude(plan3, 80 mm)
+  sketch plan5 on xy(420 mm) { outline = rect(8000 mm, 225 mm, center: [0 mm, -3027.5 mm]) }
+  block6 = extrude(plan5, 80 mm)
+  sketch plan7 on xy(420 mm) { outline = rect(8000 mm, 225 mm, center: [0 mm, -2787.5 mm]) }
+  block8 = extrude(plan7, 80 mm)
+  sketch plan9 on xy(420 mm) { outline = rect(8000 mm, 225 mm, center: [0 mm, -2547.5 mm]) }
+  block10 = extrude(plan9, 80 mm)
+  sketch plan11 on xy(420 mm) { outline = rect(8000 mm, 225 mm, center: [0 mm, -2307.5 mm]) }
+  block12 = extrude(plan11, 80 mm)
+  sketch plan13 on xy(0 mm) { outline = rect(1200 mm, 320 mm, center: [-1750 mm, -3760 mm]) }
+  block14 = extrude(plan13, 330 mm)
+  sketch plan15 on xy(0 mm) { outline = rect(1200 mm, 620 mm, center: [-1750 mm, -3910 mm]) }
+  block16 = extrude(plan15, 165 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

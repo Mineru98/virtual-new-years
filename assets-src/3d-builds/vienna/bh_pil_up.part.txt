@@ -1,0 +1,12 @@
+partdown 3
+part "Upper pilaster" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#f6efe1"
+  made by cast
+
+  // 위층 벽기둥.
+  sketch plan1 on xy(4600 mm) { outline = rect(440 mm, 80 mm, center: [0 mm, -40 mm]) }
+  block2 = extrude(plan1, 3100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

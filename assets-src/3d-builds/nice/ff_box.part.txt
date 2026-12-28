@@ -1,0 +1,12 @@
+partdown 3
+part "Mimosa boxes" {
+  material "Pine" (density: 520 kg/m3)
+  color "#9a6a42"
+  made by saw
+
+  // 던질 꽃을 담은 상자.
+  sketch plan1 on xy(900 mm) { outline = rect(1760 mm, 320 mm, center: [0 mm, 2460 mm]) }
+  block2 = extrude(plan1, 340 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

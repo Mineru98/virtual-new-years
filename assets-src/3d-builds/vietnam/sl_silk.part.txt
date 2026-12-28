@@ -1,0 +1,21 @@
+partdown 3
+part "Silk lantern" {
+  material "Silk" (density: 300 kg/m3)
+  color "#ffffff"
+  made by sew then glue
+
+  // 비단을 씌운 양파 모양 등. 밤에 켜진다.
+  sketch ring1 on xy(-550 mm) { outline = polygon([[55 mm, 0 mm], [47.63 mm, 27.5 mm], [27.5 mm, 47.63 mm], [0 mm, 55 mm], [-27.5 mm, 47.63 mm], [-47.63 mm, 27.5 mm], [-55 mm, 0 mm], [-47.63 mm, -27.5 mm], [-27.5 mm, -47.63 mm], [-0 mm, -55 mm], [27.5 mm, -47.63 mm], [47.63 mm, -27.5 mm]]) }
+  sketch ring2 on xy(-500 mm) { outline = polygon([[120 mm, 0 mm], [103.92 mm, 60 mm], [60 mm, 103.92 mm], [0 mm, 120 mm], [-60 mm, 103.92 mm], [-103.92 mm, 60 mm], [-120 mm, 0 mm], [-103.92 mm, -60 mm], [-60 mm, -103.92 mm], [-0 mm, -120 mm], [60 mm, -103.92 mm], [103.92 mm, -60 mm]]) }
+  sketch ring3 on xy(-400 mm) { outline = polygon([[210 mm, 0 mm], [181.87 mm, 105 mm], [105 mm, 181.87 mm], [0 mm, 210 mm], [-105 mm, 181.87 mm], [-181.87 mm, 105 mm], [-210 mm, 0 mm], [-181.87 mm, -105 mm], [-105 mm, -181.87 mm], [-0 mm, -210 mm], [105 mm, -181.87 mm], [181.87 mm, -105 mm]]) }
+  sketch ring4 on xy(-310 mm) { outline = polygon([[235 mm, 0 mm], [203.52 mm, 117.5 mm], [117.5 mm, 203.52 mm], [0 mm, 235 mm], [-117.5 mm, 203.52 mm], [-203.52 mm, 117.5 mm], [-235 mm, 0 mm], [-203.52 mm, -117.5 mm], [-117.5 mm, -203.52 mm], [-0 mm, -235 mm], [117.5 mm, -203.52 mm], [203.52 mm, -117.5 mm]]) }
+  sketch ring5 on xy(-200 mm) { outline = polygon([[185 mm, 0 mm], [160.21 mm, 92.5 mm], [92.5 mm, 160.21 mm], [0 mm, 185 mm], [-92.5 mm, 160.21 mm], [-160.21 mm, 92.5 mm], [-185 mm, 0 mm], [-160.21 mm, -92.5 mm], [-92.5 mm, -160.21 mm], [-0 mm, -185 mm], [92.5 mm, -160.21 mm], [160.21 mm, -92.5 mm]]) }
+  sketch ring6 on xy(-110 mm) { outline = polygon([[85 mm, 0 mm], [73.61 mm, 42.5 mm], [42.5 mm, 73.61 mm], [0 mm, 85 mm], [-42.5 mm, 73.61 mm], [-73.61 mm, 42.5 mm], [-85 mm, 0 mm], [-73.61 mm, -42.5 mm], [-42.5 mm, -73.61 mm], [-0 mm, -85 mm], [42.5 mm, -73.61 mm], [73.61 mm, -42.5 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

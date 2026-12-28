@@ -1,0 +1,12 @@
+partdown 3
+part "Glowing arch" {
+  material "Ice" (density: 917 kg/m3)
+  color "#fff0c4"
+  made by carve
+
+  // 아래층의 아치 문: 안에서 노란 빛이 난다.
+  sketch plan1 on xz(2560.67 mm) { outline = polygon([[-525 mm, 0 mm], [525 mm, 0 mm], [525 mm, 1900 mm], [454.66 mm, 2162.5 mm], [262.5 mm, 2354.66 mm], [0 mm, 2425 mm], [-262.5 mm, 2354.66 mm], [-454.66 mm, 2162.5 mm], [-525 mm, 1900 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

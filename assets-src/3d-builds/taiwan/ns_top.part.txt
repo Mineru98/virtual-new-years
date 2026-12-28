@@ -1,0 +1,15 @@
+partdown 3
+part "Steel counter" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ced0"
+  made by bend
+
+  // 스테인리스 상판과 손님 쪽 선반.
+  sketch plan1 on xy(840 mm) { outline = rect(2400 mm, 920 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  edge3 = chamfer(edges(block2.top), 8 mm)
+  sketch plan4 on xy(800 mm) { outline = rect(2400 mm, 240 mm, center: [0 mm, -580 mm]) }
+  block5 = extrude(plan4, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

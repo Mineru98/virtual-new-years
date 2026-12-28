@@ -1,0 +1,15 @@
+partdown 3
+part "Orchid lip" {
+  material "Foam" (density: 60 kg/m3)
+  color "#ffd35a"
+  made by "papering"
+
+  // 꽃 가운데.
+  sketch ring1 on xy(20 mm) { outline = polygon([[120 mm, 0 mm], [74.82 mm, 93.82 mm], [-26.7 mm, 116.99 mm], [-108.12 mm, 52.07 mm], [-108.12 mm, -52.07 mm], [-26.7 mm, -116.99 mm], [74.82 mm, -93.82 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[90 mm, 0 mm], [56.11 mm, 70.36 mm], [-20.03 mm, 87.74 mm], [-81.09 mm, 39.05 mm], [-81.09 mm, -39.05 mm], [-20.03 mm, -87.74 mm], [56.11 mm, -70.36 mm]]) }
+  sketch ring3 on xy(170 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

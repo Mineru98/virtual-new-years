@@ -1,0 +1,12 @@
+partdown 3
+part "Magazine" {
+  material "Paper" (density: 700 kg/m3)
+  color "#f0b25a"
+  made by fold
+
+  // 주머니에 꽂힌 잡지. 글자는 없다.
+  sketch plan1 on yz(-130 mm) { outline = polygon([[358 mm, 560 mm], [364 mm, 645 mm], [378 mm, 645 mm], [372 mm, 560 mm]]) }
+  block2 = extrude(plan1, 170 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

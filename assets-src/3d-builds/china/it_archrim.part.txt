@@ -1,0 +1,12 @@
+partdown 3
+part "Arch ice stones" {
+  material "Ice" (density: 917 kg/m3)
+  color "#dff2fb"
+  made by carve
+
+  // 아치를 두른 맑은 얼음 테.
+  sketch plan1 on xz(2570.67 mm) { outline = polygon([[725 mm, 0 mm], [725 mm, 1900 mm], [627.87 mm, 2262.5 mm], [362.5 mm, 2527.87 mm], [0 mm, 2625 mm], [-362.5 mm, 2527.87 mm], [-627.87 mm, 2262.5 mm], [-725 mm, 1900 mm], [-725 mm, 0 mm], [-525 mm, 0 mm], [-525 mm, 1900 mm], [-454.66 mm, 2162.5 mm], [-262.5 mm, 2354.66 mm], [0 mm, 2425 mm], [262.5 mm, 2354.66 mm], [454.66 mm, 2162.5 mm], [525 mm, 1900 mm], [525 mm, 0 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

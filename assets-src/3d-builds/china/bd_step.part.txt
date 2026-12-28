@@ -1,0 +1,14 @@
+partdown 3
+part "Front steps" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a99c86"
+  made by carve
+
+  // 현관 앞 계단.
+  sketch plan1 on xy(-400 mm) { outline = rect(3400 mm, 950 mm, center: [0 mm, -4475 mm]) }
+  block2 = extrude(plan1, 500 mm)
+  sketch plan3 on xy(-400 mm) { outline = rect(3400 mm, 650 mm, center: [0 mm, -4325 mm]) }
+  block4 = extrude(plan3, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

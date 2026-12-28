@@ -1,0 +1,12 @@
+partdown 3
+part "Blank shield row" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#c9b98f"
+  made by carve
+
+  // 문 위에 늘어선 무늬 없는 방패 모양 돌판.
+  sketch plan1 on xz(0 mm) { outline = polygon([[240 mm, 620 mm], [240 mm, 240 mm], [0 mm, 0 mm], [-240 mm, 240 mm], [-240 mm, 620 mm]]) }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+{
+ "chalet": {
+  "name": "chalet",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "yurt": {
+  "name": "yurt",
+  "offset": [
+   14,
+   0,
+   0
+  ]
+ },
+ "ski_lift_chair": {
+  "name": "ski-lift-chair",
+  "offset": [
+   24,
+   0,
+   0
+  ]
+ }
+}

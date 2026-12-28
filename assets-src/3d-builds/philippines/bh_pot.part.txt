@@ -1,0 +1,12 @@
+partdown 3
+part "Tropical plant" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4f8f4a"
+  made by "growing"
+
+  // 기둥 옆 화초.
+  sketch plan1 on xz(0 mm) { outline = polygon([[0 mm, 0 mm], [100 mm, 300 mm], [70 mm, 620 mm], [0 mm, 800 mm], [-70 mm, 620 mm], [-100 mm, 300 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

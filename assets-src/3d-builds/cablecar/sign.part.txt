@@ -1,0 +1,13 @@
+partdown 3
+part "Blank sign" {
+  material "Pine" (density: 520 kg/m3)
+  color "#23395d"
+  made by saw then coat
+
+  // 앞 지붕 밑의 빈 간판.
+  sketch plan1 on xy(5400 mm) { outline = rect(3400 mm, 80 mm, center: [0 mm, -3460 mm]) }
+  block2 = extrude(plan1, 620 mm)
+  edge3 = chamfer(edges(block2.front), 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

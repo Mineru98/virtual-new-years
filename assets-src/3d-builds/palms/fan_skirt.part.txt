@@ -1,0 +1,31 @@
+partdown 3
+part "Dry leaf skirt" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#a98f63"
+  made by "growing"
+
+  // 마른 잎이 줄기를 감싼 치마.
+  frame spot1 = place(origin: [117.46 mm, 162.17 mm, 3817.27 mm], z: [0.8569062755, 0.4406830011, 0.267413776], x: [0.457365292, -0.8892789089, -0.0001087845])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [181.05 mm, -0 mm], [100.55 mm, 824.39 mm]]) }
+  leaf3 = extrude(shape2, 1.5 mm)
+  frame spot4 = place(origin: [-53.43 mm, 193 mm, 3817.33 mm], z: [0.187689262, 0.9345440522, 0.3023245861], x: [0.9804311535, -0.1968622252, -0.0001322355])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [180.84 mm, -0 mm], [100.44 mm, 728.55 mm]]) }
+  leaf6 = extrude(shape5, 1.5 mm)
+  frame spot7 = place(origin: [-184.17 mm, 78.73 mm, 3817.43 mm], z: [-0.6037509209, 0.7176725946, 0.347031515], x: [0.765190288, 0.6438041603, -0.0001621211])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [180.57 mm, -0 mm], [100.31 mm, 634 mm]]) }
+  leaf9 = extrude(shape8, 1.5 mm)
+  frame spot10 = place(origin: [-176.19 mm, -95.14 mm, 3817.27 mm], z: [-0.9632510652, -0.0252439657, 0.267413776], x: [-0.0262282312, 0.9996559749, -0.0001087845])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [181.05 mm, -0 mm], [100.55 mm, 824.39 mm]]) }
+  leaf12 = extrude(shape11, 1.5 mm)
+  frame spot13 = place(origin: [-35.6 mm, -197.07 mm, 3817.33 mm], z: [-0.5745856497, -0.7605597779, 0.3023245861], x: [-0.7979226281, 0.602759871, -0.0001322355])
+  sketch shape14 on spot13 { outline = polygon([[0 mm, 0 mm], [180.84 mm, -0 mm], [100.44 mm, 728.55 mm]]) }
+  leaf15 = extrude(shape14, 1.5 mm)
+  frame spot16 = place(origin: [131.77 mm, -150.84 mm, 3817.43 mm], z: [0.2325743149, -0.9085583722, 0.347031515], x: [-0.9687487839, -0.2480438822, -0.0001621211])
+  sketch shape17 on spot16 { outline = polygon([[0 mm, 0 mm], [180.57 mm, -0 mm], [100.31 mm, 634 mm]]) }
+  leaf18 = extrude(shape17, 1.5 mm)
+  frame spot19 = place(origin: [200.02 mm, 9.28 mm, 3817.27 mm], z: [0.878812168, -0.3951949467, 0.267413776], x: [-0.4101036524, -0.912038915, -0.0001087845])
+  sketch shape20 on spot19 { outline = polygon([[0 mm, 0 mm], [181.05 mm, 0 mm], [100.55 mm, 824.39 mm]]) }
+  leaf21 = extrude(shape20, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

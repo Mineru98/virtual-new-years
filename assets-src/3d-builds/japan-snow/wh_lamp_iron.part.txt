@@ -1,0 +1,20 @@
+partdown 3
+part "Lamp iron" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2c3134"
+  made by cast
+
+  // 가스등의 쇠 지붕과 팔.
+  sketch ring1 on xy(250 mm) { outline = polygon([[150 mm, 0 mm], [75 mm, 129.9 mm], [-75 mm, 129.9 mm], [-150 mm, 0 mm], [-75 mm, -129.9 mm], [75 mm, -129.9 mm]]) }
+  sketch ring2 on xy(380 mm) { outline = polygon([[40 mm, 0 mm], [20 mm, 34.64 mm], [-20 mm, 34.64 mm], [-40 mm, 0 mm], [-20 mm, -34.64 mm], [20 mm, -34.64 mm]]) }
+  sketch ring3 on xy(440 mm) { outline = polygon([[15 mm, 0 mm], [7.5 mm, 12.99 mm], [-7.5 mm, 12.99 mm], [-15 mm, 0 mm], [-7.5 mm, -12.99 mm], [7.5 mm, -12.99 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(-80 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  sketch ring7 on xy(10 mm) { outline = polygon([[80 mm, 0 mm], [40 mm, 69.28 mm], [-40 mm, 69.28 mm], [-80 mm, 0 mm], [-40 mm, -69.28 mm], [40 mm, -69.28 mm]]) }
+  band8 = loft([ring6, ring7])
+  sketch plan9 on xy(-70 mm) { outline = rect(30 mm, 320 mm, center: [0 mm, 160 mm]) }
+  block10 = extrude(plan9, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

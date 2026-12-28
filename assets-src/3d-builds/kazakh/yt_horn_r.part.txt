@@ -1,0 +1,12 @@
+partdown 3
+part "Roof ornament" {
+  material "Wool felt" (density: 300 kg/m3)
+  color "#2f6f8f"
+  made by cut
+
+  // 지붕 자락의 무늬.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-440 mm, 0 mm], [0 mm, -50 mm], [440 mm, 0 mm], [260 mm, 300 mm], [100 mm, 180 mm], [0 mm, 420 mm], [-100 mm, 180 mm], [-260 mm, 300 mm]]) }
+  block2 = extrude(plan1, 14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

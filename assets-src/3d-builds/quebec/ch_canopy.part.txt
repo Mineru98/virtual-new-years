@@ -1,0 +1,12 @@
+partdown 3
+part "Door canopy" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#5f9a83"
+  made by "roofing"
+
+  // 입구 위의 구리 차양.
+  sketch plan1 on yz(-1900 mm) { outline = polygon([[-7300 mm, 3620 mm], [-7300 mm, 3450 mm], [-5600 mm, 3550 mm], [-5600 mm, 4050 mm]]) }
+  block2 = extrude(plan1, 3800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

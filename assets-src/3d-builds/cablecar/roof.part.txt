@@ -1,0 +1,12 @@
+partdown 3
+part "Station roof" {
+  material "6061-T6"
+  color "#f4ecdc"
+  made by form then coat
+
+  // 둥근 지붕: 안쪽은 나무 널.
+  sketch plan1 on xz(-3500 mm) { outline = polygon([[-4600 mm, 5460 mm], [-4025 mm, 5706.09 mm], [-3450 mm, 5919.38 mm], [-2875 mm, 6099.84 mm], [-2300 mm, 6247.5 mm], [-1725 mm, 6362.34 mm], [-1150 mm, 6444.38 mm], [-575 mm, 6493.59 mm], [0 mm, 6510 mm], [575 mm, 6493.59 mm], [1150 mm, 6444.38 mm], [1725 mm, 6362.34 mm], [2300 mm, 6247.5 mm], [2875 mm, 6099.84 mm], [3450 mm, 5919.38 mm], [4025 mm, 5706.09 mm], [4600 mm, 5460 mm], [4600 mm, 5330 mm], [4025 mm, 5576.09 mm], [3450 mm, 5789.38 mm], [2875 mm, 5969.84 mm], [2300 mm, 6117.5 mm], [1725 mm, 6232.34 mm], [1150 mm, 6314.38 mm], [575 mm, 6363.59 mm], [0 mm, 6380 mm], [-575 mm, 6363.59 mm], [-1150 mm, 6314.38 mm], [-1725 mm, 6232.34 mm], [-2300 mm, 6117.5 mm], [-2875 mm, 5969.84 mm], [-3450 mm, 5789.38 mm], [-4025 mm, 5576.09 mm], [-4600 mm, 5330 mm]]) }
+  block2 = extrude(plan1, 7000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Seat pocket" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#243c52"
+  made by sew
+
+  // 등받이 주머니.
+  sketch plan1 on yz(-200 mm) { outline = polygon([[332 mm, 420 mm], [350 mm, 600 mm], [392 mm, 600 mm], [385 mm, 440 mm]]) }
+  block2 = extrude(plan1, 400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

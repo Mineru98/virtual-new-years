@@ -1,0 +1,13 @@
+partdown 3
+part "Urn band" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#7a4a30"
+  made by coat
+
+  // 차 통의 갈색 띠.
+  sketch ring1 on xy(140 mm) { outline = polygon([[154 mm, 0 mm], [117.97 mm, 98.99 mm], [26.74 mm, 151.66 mm], [-77 mm, 133.37 mm], [-144.71 mm, 52.67 mm], [-144.71 mm, -52.67 mm], [-77 mm, -133.37 mm], [26.74 mm, -151.66 mm], [117.97 mm, -98.99 mm]]) }
+  sketch ring2 on xy(240 mm) { outline = polygon([[155 mm, 0 mm], [118.74 mm, 99.63 mm], [26.92 mm, 152.65 mm], [-77.5 mm, 134.23 mm], [-145.65 mm, 53.01 mm], [-145.65 mm, -53.01 mm], [-77.5 mm, -134.23 mm], [26.92 mm, -152.65 mm], [118.74 mm, -99.63 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

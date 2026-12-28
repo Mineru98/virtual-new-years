@@ -1,0 +1,14 @@
+partdown 3
+part "Bridge side walls" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b8614c"
+  made by mold
+
+  // 벽돌 옆벽과 아치를 두른 흰 돌.
+  sketch plan1 on xz(1320 mm) { outline = polygon([[4620 mm, -1500 mm], [2750 mm, -1500 mm], [2750 mm, -300.91 mm], [2456.36 mm, 187.98 mm], [2076.83 mm, 613.67 mm], [1624.7 mm, 961.25 mm], [1115.75 mm, 1218.59 mm], [567.8 mm, 1376.68 mm], [0 mm, 1430 mm], [-567.8 mm, 1376.68 mm], [-1115.75 mm, 1218.59 mm], [-1624.7 mm, 961.25 mm], [-2076.83 mm, 613.67 mm], [-2456.36 mm, 187.98 mm], [-2750 mm, -300.91 mm], [-2750 mm, -1500 mm], [-4620 mm, -1500 mm], [-4620 mm, 20 mm], [-4500 mm, 120 mm], [-900 mm, 1920 mm], [900 mm, 1920 mm], [4500 mm, 120 mm], [4620 mm, 20 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on xz(-1500 mm) { outline = polygon([[4620 mm, -1500 mm], [2750 mm, -1500 mm], [2750 mm, -300.91 mm], [2456.36 mm, 187.98 mm], [2076.83 mm, 613.67 mm], [1624.7 mm, 961.25 mm], [1115.75 mm, 1218.59 mm], [567.8 mm, 1376.68 mm], [0 mm, 1430 mm], [-567.8 mm, 1376.68 mm], [-1115.75 mm, 1218.59 mm], [-1624.7 mm, 961.25 mm], [-2076.83 mm, 613.67 mm], [-2456.36 mm, 187.98 mm], [-2750 mm, -300.91 mm], [-2750 mm, -1500 mm], [-4620 mm, -1500 mm], [-4620 mm, 20 mm], [-4500 mm, 120 mm], [-900 mm, 1920 mm], [900 mm, 1920 mm], [4500 mm, 120 mm], [4620 mm, 20 mm]]) }
+  block4 = extrude(plan3, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

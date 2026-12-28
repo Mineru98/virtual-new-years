@@ -1,0 +1,21 @@
+partdown 3
+part "White walls" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#f4eee2"
+  made by cast as "Plastering"
+
+  // 흰 벽.
+  sketch plan1 on xy(900 mm) { outline = rect(200 mm, 5100 mm, center: [-3200 mm, 1150 mm]) }
+  block2 = extrude(plan1, 2760 mm)
+  sketch plan3 on xy(900 mm) { outline = rect(200 mm, 5100 mm, center: [3200 mm, 1150 mm]) }
+  block4 = extrude(plan3, 2760 mm)
+  sketch plan5 on xy(900 mm) { outline = rect(6600 mm, 200 mm, center: [0 mm, 3600 mm]) }
+  block6 = extrude(plan5, 2760 mm)
+  sketch plan7 on xz(1200 mm) { whole = rect(6600 mm, 2760 mm, center: [0, 2280 mm])
+    gaps = rect(1700 mm, 2500 mm, center: [0, 2150 mm])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

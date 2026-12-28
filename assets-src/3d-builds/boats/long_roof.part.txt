@@ -1,0 +1,12 @@
+partdown 3
+part "Boat canopy" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4ead6"
+  made by cut then sew
+
+  // 둥근 천 지붕.
+  sketch plan1 on xz(-2750 mm) { outline = polygon([[-860 mm, 1980 mm], [-620 mm, 2160 mm], [-300 mm, 2270 mm], [0 mm, 2300 mm], [300 mm, 2270 mm], [620 mm, 2160 mm], [860 mm, 1980 mm], [847.1 mm, 1955 mm], [610.7 mm, 2135 mm], [295.5 mm, 2245 mm], [0 mm, 2275 mm], [-295.5 mm, 2245 mm], [-610.7 mm, 2135 mm], [-847.1 mm, 1955 mm]]) }
+  block2 = extrude(plan1, 5000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

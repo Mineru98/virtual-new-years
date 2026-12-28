@@ -1,0 +1,21 @@
+partdown 3
+part "Overhead bin" {
+  material "Honeycomb panel" (density: 300 kg/m3)
+  color "#f7f2e6"
+  made by layup
+
+  // 머리 위 짐칸 한 칸.
+  frame fr1 = place(origin: [1752 mm, -696 mm, 1660 mm], z: [0, 1, 0], x: [-0.9989300461, 0, 0.0462467614])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [540.58 mm, 0 mm], [662.07 mm, 29.41 mm], [735.69 mm, 106.09 mm], [751.23 mm, 225.5 mm], [706.37 mm, 337.69 mm], [599.73 mm, 412.71 mm], [361.37 mm, 453.77 mm]]) }
+  frame fr3 = place(origin: [1740 mm, -678 mm, 1660 mm], z: [0, 1, 0], x: [-0.9989300461, 0, 0.0462467614])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [540.58 mm, 0 mm], [662.07 mm, 29.41 mm], [735.69 mm, 106.09 mm], [751.23 mm, 225.5 mm], [706.37 mm, 337.69 mm], [599.73 mm, 412.71 mm], [361.37 mm, 453.77 mm]]) }
+  frame fr5 = place(origin: [1740 mm, 678 mm, 1660 mm], z: [0, 1, 0], x: [-0.9989300461, 0, 0.0462467614])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [540.58 mm, 0 mm], [662.07 mm, 29.41 mm], [735.69 mm, 106.09 mm], [751.23 mm, 225.5 mm], [706.37 mm, 337.69 mm], [599.73 mm, 412.71 mm], [361.37 mm, 453.77 mm]]) }
+  frame fr7 = place(origin: [1752 mm, 696 mm, 1660 mm], z: [0, 1, 0], x: [-0.9989300461, 0, 0.0462467614])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [540.58 mm, 0 mm], [662.07 mm, 29.41 mm], [735.69 mm, 106.09 mm], [751.23 mm, 225.5 mm], [706.37 mm, 337.69 mm], [599.73 mm, 412.71 mm], [361.37 mm, 453.77 mm]]) }
+  band9 = loft([ring2, ring4])
+  band10 = loft([ring4, ring6])
+  band11 = loft([ring6, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

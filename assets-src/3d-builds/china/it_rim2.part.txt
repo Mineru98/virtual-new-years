@@ -1,0 +1,17 @@
+partdown 3
+part "Ice cornice" {
+  material "Ice" (density: 917 kg/m3)
+  color "#dff2fb"
+  made by cut
+
+  // 단 위의 맑은 얼음 처마.
+  sketch ring1 on xy(9150 mm) { outline = polygon([[1210.28 mm, 501.32 mm], [501.32 mm, 1210.28 mm], [-501.32 mm, 1210.28 mm], [-1210.28 mm, 501.32 mm], [-1210.28 mm, -501.32 mm], [-501.32 mm, -1210.28 mm], [501.32 mm, -1210.28 mm], [1210.28 mm, -501.32 mm]]) }
+  sketch ring2 on xy(9360 mm) { outline = polygon([[1515.16 mm, 627.6 mm], [627.6 mm, 1515.16 mm], [-627.6 mm, 1515.16 mm], [-1515.16 mm, 627.6 mm], [-1515.16 mm, -627.6 mm], [-627.6 mm, -1515.16 mm], [627.6 mm, -1515.16 mm], [1515.16 mm, -627.6 mm]]) }
+  sketch ring3 on xy(9540 mm) { outline = polygon([[1515.16 mm, 627.6 mm], [627.6 mm, 1515.16 mm], [-627.6 mm, 1515.16 mm], [-1515.16 mm, 627.6 mm], [-1515.16 mm, -627.6 mm], [-627.6 mm, -1515.16 mm], [627.6 mm, -1515.16 mm], [1515.16 mm, -627.6 mm]]) }
+  sketch ring4 on xy(9560 mm) { outline = polygon([[1071.7 mm, 443.91 mm], [443.91 mm, 1071.7 mm], [-443.91 mm, 1071.7 mm], [-1071.7 mm, 443.91 mm], [-1071.7 mm, -443.91 mm], [-443.91 mm, -1071.7 mm], [443.91 mm, -1071.7 mm], [1071.7 mm, -443.91 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

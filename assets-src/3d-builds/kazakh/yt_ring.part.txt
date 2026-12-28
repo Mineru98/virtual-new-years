@@ -1,0 +1,27 @@
+partdown 3
+part "Crown ring" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8f3a28"
+  made by bend
+
+  // 꼭대기의 둥근 나무 테와 휜 살. 안에서도 보인다.
+  sketch plan1 on xy(3370 mm) { whole = polygon([[670 mm, 0 mm], [619 mm, 256.4 mm], [473.76 mm, 473.76 mm], [256.4 mm, 619 mm], [0 mm, 670 mm], [-256.4 mm, 619 mm], [-473.76 mm, 473.76 mm], [-619 mm, 256.4 mm], [-670 mm, 0 mm], [-619 mm, -256.4 mm], [-473.76 mm, -473.76 mm], [-256.4 mm, -619 mm], [-0 mm, -670 mm], [256.4 mm, -619 mm], [473.76 mm, -473.76 mm], [619 mm, -256.4 mm]])
+    gaps = polygon([[570 mm, 0 mm], [526.61 mm, 218.13 mm], [403.05 mm, 403.05 mm], [218.13 mm, 526.61 mm], [0 mm, 570 mm], [-218.13 mm, 526.61 mm], [-403.05 mm, 403.05 mm], [-526.61 mm, 218.13 mm], [-570 mm, 0 mm], [-526.61 mm, -218.13 mm], [-403.05 mm, -403.05 mm], [-218.13 mm, -526.61 mm], [-0 mm, -570 mm], [218.13 mm, -526.61 mm], [403.05 mm, -403.05 mm], [526.61 mm, -218.13 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 160 mm)
+  frame start3 = place(origin: [-607.6 mm, -130 mm, 3470 mm], z: [0.8988246047, 0, 0.4383084873], x: [0, 1, 0])
+  sketch cross4 on start3 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [20 mm, 18 mm], [-20 mm, 18 mm]]) }
+  run5 = sweep(cross4, along: [[-607.6 mm, -130 mm, 3470 mm], [-300 mm, -130 mm, 3620 mm], [300 mm, -130 mm, 3620 mm], [607.6 mm, -130 mm, 3470 mm]], bend: 0)
+  frame start6 = place(origin: [-607.6 mm, 130 mm, 3470 mm], z: [0.8988246047, 0, 0.4383084873], x: [0, 1, 0])
+  sketch cross7 on start6 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [20 mm, 18 mm], [-20 mm, 18 mm]]) }
+  run8 = sweep(cross7, along: [[-607.6 mm, 130 mm, 3470 mm], [-300 mm, 130 mm, 3620 mm], [300 mm, 130 mm, 3620 mm], [607.6 mm, 130 mm, 3470 mm]], bend: 0)
+  frame start9 = place(origin: [130 mm, -607.6 mm, 3470 mm], z: [0, 0.8988246047, 0.4383084873], x: [-1, 0, 0])
+  sketch cross10 on start9 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [20 mm, 18 mm], [-20 mm, 18 mm]]) }
+  run11 = sweep(cross10, along: [[130 mm, -607.6 mm, 3470 mm], [130 mm, -300 mm, 3620 mm], [130 mm, 300 mm, 3620 mm], [130 mm, 607.6 mm, 3470 mm]], bend: 0)
+  frame start12 = place(origin: [-130 mm, -607.6 mm, 3470 mm], z: [0, 0.8988246047, 0.4383084873], x: [-1, 0, 0])
+  sketch cross13 on start12 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [20 mm, 18 mm], [-20 mm, 18 mm]]) }
+  run14 = sweep(cross13, along: [[-130 mm, -607.6 mm, 3470 mm], [-130 mm, -300 mm, 3620 mm], [-130 mm, 300 mm, 3620 mm], [-130 mm, 607.6 mm, 3470 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

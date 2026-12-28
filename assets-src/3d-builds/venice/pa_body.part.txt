@@ -1,0 +1,19 @@
+partdown 3
+part "Palace body" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#c4735c"
+  made by "plastering"
+
+  // 붉은 회벽 몸체. 물속까지 내려가는 돌 기초, 층마다 돌 띠, 처마 돌림띠.
+  sketch ring1 on xy(-1500 mm) { outline = rect(8800 mm, 5700 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(420 mm) { outline = rect(8800 mm, 5700 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(500 mm) { outline = rect(8640 mm, 5540 mm, center: [0 mm, 0 mm]) }
+  sketch ring4 on xy(520 mm) { outline = rect(8600 mm, 5500 mm, center: [0 mm, 0 mm]) }
+  sketch ring5 on xy(9550 mm) { outline = rect(8600 mm, 5500 mm, center: [0 mm, 0 mm]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

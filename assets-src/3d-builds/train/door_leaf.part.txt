@@ -1,0 +1,20 @@
+partdown 3
+part "Folded doors" {
+  material "6061-T6"
+  color "#4e8f8b"
+  made by form then coat
+
+  // 안으로 접힌 문 두 짝: 유리 칸은 뚫려 있다.
+  sketch plan1 on xz(565 mm) { whole = polygon([[-1330 mm, 730 mm], [-980 mm, 730 mm], [-980 mm, 2600 mm], [-1330 mm, 2600 mm]])
+    gaps = polygon([[-1050 mm, 2410 mm], [-1064.64 mm, 2445.36 mm], [-1100 mm, 2460 mm], [-1210 mm, 2460 mm], [-1245.36 mm, 2445.36 mm], [-1260 mm, 2410 mm], [-1260 mm, 1590 mm], [-1245.36 mm, 1554.64 mm], [-1210 mm, 1540 mm], [-1100 mm, 1540 mm], [-1064.64 mm, 1554.64 mm], [-1050 mm, 1590 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 35 mm)
+  sketch plan3 on xz(-600 mm) { whole = polygon([[-1330 mm, 730 mm], [-980 mm, 730 mm], [-980 mm, 2600 mm], [-1330 mm, 2600 mm]])
+    gaps = polygon([[-1050 mm, 2410 mm], [-1064.64 mm, 2445.36 mm], [-1100 mm, 2460 mm], [-1210 mm, 2460 mm], [-1245.36 mm, 2445.36 mm], [-1260 mm, 2410 mm], [-1260 mm, 1590 mm], [-1245.36 mm, 1554.64 mm], [-1210 mm, 1540 mm], [-1100 mm, 1540 mm], [-1064.64 mm, 1554.64 mm], [-1050 mm, 1590 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

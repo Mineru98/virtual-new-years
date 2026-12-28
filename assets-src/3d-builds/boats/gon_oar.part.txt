@@ -1,0 +1,22 @@
+partdown 3
+part "Oar" {
+  material "Beech" (density: 700 kg/m3)
+  color "#b98a5c"
+  made by carve
+
+  // 노와 노걸이.
+  frame start1 = place(origin: [420 mm, 2050 mm, 780 mm], z: [0.526807958, 0.7226126858, -0.4475536635], x: [-0.8080592316, 0.5891012462, 0])
+  sketch cross2 on start1 { outline = polygon([[24 mm, 0 mm], [12 mm, 20.78 mm], [-12 mm, 20.78 mm], [-24 mm, 0 mm], [-12 mm, -20.78 mm], [12 mm, -20.78 mm]]) }
+  run3 = extrude(cross2, 2144.99 mm)
+  frame start4 = place(origin: [420 mm, 2050 mm, 780 mm], z: [-0.5356494929, -0.7179982565, 0.4444751111], x: [0.8015241228, -0.5979624408, 0])
+  sketch cross5 on start4 { outline = polygon([[24 mm, 0 mm], [12 mm, 20.78 mm], [-12 mm, 20.78 mm], [-24 mm, 0 mm], [-12 mm, -20.78 mm], [12 mm, -20.78 mm]]) }
+  run6 = extrude(cross5, 877.44 mm)
+  frame start7 = place(origin: [1420 mm, 3420 mm, -70 mm], z: [0.5257325987, 0.7241222586, -0.4463767347], x: [-0.8092151731, 0.5875123859, 0])
+  sketch cross8 on start7 { outline = polygon([[-75 mm, -10 mm], [75 mm, -10 mm], [75 mm, 10 mm], [-75 mm, 10 mm]]) }
+  run9 = extrude(cross8, 1008.12 mm)
+  frame start10 = place(origin: [440 mm, 2100 mm, 500 mm], z: [0.0753243577, -0.1883108943, 0.9792166503], x: [0.9970544855, 0, -0.0766964989])
+  sketch cross11 on start10 { outline = polygon([[-30 mm, -30 mm], [30 mm, -30 mm], [30 mm, 30 mm], [-30 mm, 30 mm]]) }
+  run12 = extrude(cross11, 265.52 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

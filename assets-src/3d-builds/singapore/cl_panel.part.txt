@@ -1,0 +1,15 @@
+partdown 3
+part "Gilded carving panel" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 금빛 투각 판: 마름모와 둥근 꽃 무늬.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-620 mm, 0 mm], [620 mm, 0 mm], [620 mm, 1700 mm], [-620 mm, 1700 mm]])
+    gaps = polygon([[-500 mm, 330 mm], [-330 mm, 160 mm], [-160 mm, 330 mm], [-330 mm, 500 mm]]) + polygon([[-500 mm, 850 mm], [-330 mm, 680 mm], [-160 mm, 850 mm], [-330 mm, 1020 mm]]) + polygon([[-500 mm, 1370 mm], [-330 mm, 1200 mm], [-160 mm, 1370 mm], [-330 mm, 1540 mm]]) + polygon([[160 mm, 330 mm], [330 mm, 160 mm], [500 mm, 330 mm], [330 mm, 500 mm]]) + polygon([[160 mm, 850 mm], [330 mm, 680 mm], [500 mm, 850 mm], [330 mm, 1020 mm]]) + polygon([[160 mm, 1370 mm], [330 mm, 1200 mm], [500 mm, 1370 mm], [330 mm, 1540 mm]]) + polygon([[-120 mm, 590 mm], [0 mm, 470 mm], [120 mm, 590 mm], [0 mm, 710 mm]]) + polygon([[-120 mm, 1110 mm], [0 mm, 990 mm], [120 mm, 1110 mm], [0 mm, 1230 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

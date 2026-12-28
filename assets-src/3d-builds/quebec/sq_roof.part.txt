@@ -1,0 +1,14 @@
+partdown 3
+part "Red metal roof" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#9c3b32"
+  made by bend
+
+  // 가파른 붉은 양철 지붕.
+  sketch plan1 on yz(-3420 mm) { outline = polygon([[-2850 mm, 3860 mm], [100 mm, 7380 mm], [100 mm, 7550 mm], [-2950 mm, 3950 mm]]) }
+  block2 = extrude(plan1, 6840 mm)
+  sketch plan3 on yz(-3420 mm) { outline = polygon([[100 mm, 7550 mm], [100 mm, 7380 mm], [3050 mm, 3860 mm], [3150 mm, 3950 mm]]) }
+  block4 = extrude(plan3, 6840 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

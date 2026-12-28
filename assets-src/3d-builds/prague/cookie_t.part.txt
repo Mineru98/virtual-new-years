@@ -1,0 +1,12 @@
+partdown 3
+part "Tray" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d6"
+  made by stamp
+
+  // Tray
+  sketch plan1 on xy(0 mm) { outline = rect(340 mm, 240 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

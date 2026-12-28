@@ -1,0 +1,30 @@
+partdown 3
+part "Beach chair slats" {
+  material "Pine" (density: 520 kg/m3)
+  color "#c69f70"
+  made by saw then "planing"
+
+  // 앉는 널과 뒤로 젖힌 등받이 널.
+  sketch plan1 on yz(-300 mm) { outline = polygon([[-384 mm, 421 mm], [-236 mm, 409 mm], [-236 mm, 389 mm], [-384 mm, 401 mm]]) }
+  block2 = extrude(plan1, 600 mm)
+  sketch plan3 on yz(-300 mm) { outline = polygon([[-226 mm, 396 mm], [-78 mm, 384 mm], [-78 mm, 364 mm], [-226 mm, 376 mm]]) }
+  block4 = extrude(plan3, 600 mm)
+  sketch plan5 on yz(-300 mm) { outline = polygon([[-68 mm, 371 mm], [80 mm, 359 mm], [80 mm, 339 mm], [-68 mm, 351 mm]]) }
+  block6 = extrude(plan5, 600 mm)
+  sketch plan7 on yz(-300 mm) { outline = polygon([[90 mm, 346 mm], [238 mm, 334 mm], [238 mm, 314 mm], [90 mm, 326 mm]]) }
+  block8 = extrude(plan7, 600 mm)
+  frame start9 = place(origin: [-216 mm, 235 mm, 330 mm], z: [0, 0.4228854653, 0.90618314], x: [1, 0, 0])
+  sketch cross10 on start9 { outline = polygon([[-66 mm, -10 mm], [66 mm, -10 mm], [66 mm, 10 mm], [-66 mm, 10 mm]]) }
+  run11 = extrude(cross10, 615.77 mm)
+  frame start12 = place(origin: [-72 mm, 235 mm, 330 mm], z: [0, 0.4228854653, 0.90618314], x: [1, 0, 0])
+  sketch cross13 on start12 { outline = polygon([[-66 mm, -10 mm], [66 mm, -10 mm], [66 mm, 10 mm], [-66 mm, 10 mm]]) }
+  run14 = extrude(cross13, 665.43 mm)
+  frame start15 = place(origin: [72 mm, 235 mm, 330 mm], z: [0, 0.4228854653, 0.90618314], x: [1, 0, 0])
+  sketch cross16 on start15 { outline = polygon([[-66 mm, -10 mm], [66 mm, -10 mm], [66 mm, 10 mm], [-66 mm, 10 mm]]) }
+  run17 = extrude(cross16, 665.43 mm)
+  frame start18 = place(origin: [216 mm, 235 mm, 330 mm], z: [0, 0.4228854653, 0.90618314], x: [1, 0, 0])
+  sketch cross19 on start18 { outline = polygon([[-66 mm, -10 mm], [66 mm, -10 mm], [66 mm, 10 mm], [-66 mm, 10 mm]]) }
+  run20 = extrude(cross19, 615.77 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

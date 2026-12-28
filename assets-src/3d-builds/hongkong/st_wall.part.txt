@@ -1,0 +1,17 @@
+partdown 3
+part "Bamboo steamer" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#d9b273"
+  made by "steam bending" then "weaving"
+
+  // 대나무 찜통 한 층.
+  sketch plan1 on xy(0 mm) { whole = polygon([[135 mm, 0 mm], [113.57 mm, 72.99 mm], [56.08 mm, 122.8 mm], [-19.21 mm, 133.63 mm], [-88.41 mm, 102.03 mm], [-129.53 mm, 38.03 mm], [-129.53 mm, -38.03 mm], [-88.41 mm, -102.03 mm], [-19.21 mm, -133.63 mm], [56.08 mm, -122.8 mm], [113.57 mm, -72.99 mm]])
+    gaps = polygon([[118 mm, 0 mm], [99.27 mm, 63.8 mm], [49.02 mm, 107.34 mm], [-16.79 mm, 116.8 mm], [-77.27 mm, 89.18 mm], [-113.22 mm, 33.24 mm], [-113.22 mm, -33.24 mm], [-77.27 mm, -89.18 mm], [-16.79 mm, -116.8 mm], [49.02 mm, -107.34 mm], [99.27 mm, -63.8 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 65 mm)
+  sketch plan3 on xy(12 mm) { outline = polygon([[125 mm, 0 mm], [105.16 mm, 67.58 mm], [51.93 mm, 113.7 mm], [-17.79 mm, 123.73 mm], [-81.86 mm, 94.47 mm], [-119.94 mm, 35.22 mm], [-119.94 mm, -35.22 mm], [-81.86 mm, -94.47 mm], [-17.79 mm, -123.73 mm], [51.93 mm, -113.7 mm], [105.16 mm, -67.58 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

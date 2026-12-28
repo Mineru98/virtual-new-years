@@ -1,0 +1,15 @@
+partdown 3
+part "Barrel stand" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a5a38"
+  made by saw
+
+  // 솥을 올린 나무 통.
+  sketch ring1 on xy(0 mm) { outline = polygon([[240 mm, 0 mm], [194.16 mm, 141.07 mm], [74.16 mm, 228.25 mm], [-74.16 mm, 228.25 mm], [-194.16 mm, 141.07 mm], [-240 mm, 0 mm], [-194.16 mm, -141.07 mm], [-74.16 mm, -228.25 mm], [74.16 mm, -228.25 mm], [194.16 mm, -141.07 mm]]) }
+  sketch ring2 on xy(300 mm) { outline = polygon([[290 mm, 0 mm], [234.61 mm, 170.46 mm], [89.61 mm, 275.81 mm], [-89.61 mm, 275.81 mm], [-234.61 mm, 170.46 mm], [-290 mm, 0 mm], [-234.61 mm, -170.46 mm], [-89.61 mm, -275.81 mm], [89.61 mm, -275.81 mm], [234.61 mm, -170.46 mm]]) }
+  sketch ring3 on xy(620 mm) { outline = polygon([[240 mm, 0 mm], [194.16 mm, 141.07 mm], [74.16 mm, 228.25 mm], [-74.16 mm, 228.25 mm], [-194.16 mm, 141.07 mm], [-240 mm, 0 mm], [-194.16 mm, -141.07 mm], [-74.16 mm, -228.25 mm], [74.16 mm, -228.25 mm], [194.16 mm, -141.07 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

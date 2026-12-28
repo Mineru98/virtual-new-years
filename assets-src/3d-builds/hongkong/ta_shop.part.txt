@@ -1,0 +1,22 @@
+partdown 3
+part "Street shops" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf8a"
+  made by cut
+
+  // 길가 가게의 불빛.
+  frame spot1 = place(origin: [-5797.75 mm, -6430 mm, 501.99 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape2 on spot1 { outline = polygon([[0 mm, 0 mm], [2595.51 mm, 0 mm], [2595.51 mm, 2296.02 mm], [0 mm, 2296.02 mm]]) }
+  leaf3 = extrude(shape2, 4 mm)
+  frame spot4 = place(origin: [-2797.75 mm, -6430 mm, 501.99 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape5 on spot4 { outline = polygon([[0 mm, 0 mm], [2595.51 mm, 0 mm], [2595.51 mm, 2296.02 mm], [0 mm, 2296.02 mm]]) }
+  leaf6 = extrude(shape5, 4 mm)
+  frame spot7 = place(origin: [202.25 mm, -6430 mm, 501.99 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape8 on spot7 { outline = polygon([[0 mm, 0 mm], [2595.51 mm, 0 mm], [2595.51 mm, 2296.02 mm], [0 mm, 2296.02 mm]]) }
+  leaf9 = extrude(shape8, 4 mm)
+  frame spot10 = place(origin: [3202.25 mm, -6430 mm, 501.99 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape11 on spot10 { outline = polygon([[0 mm, 0 mm], [2595.51 mm, 0 mm], [2595.51 mm, 2296.02 mm], [0 mm, 2296.02 mm]]) }
+  leaf12 = extrude(shape11, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

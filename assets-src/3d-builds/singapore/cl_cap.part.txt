@@ -1,0 +1,14 @@
+partdown 3
+part "Green end tile" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#2f7d62"
+  made by mold then "firing"
+
+  // 처마 끝의 초록 막새와 드림.
+  sketch plan1 on xz(0 mm) { outline = polygon([[105 mm, 30 mm], [65.47 mm, 112.09 mm], [-23.36 mm, 132.37 mm], [-94.6 mm, 75.56 mm], [-94.6 mm, -15.56 mm], [-23.36 mm, -72.37 mm], [65.47 mm, -52.09 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on xz(-20 mm) { outline = polygon([[185 mm, -170 mm], [285 mm, -20 mm], [85 mm, -20 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

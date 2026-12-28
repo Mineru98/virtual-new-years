@@ -1,0 +1,16 @@
+partdown 3
+part "Fir garland" {
+  material "Foam" (density: 60 kg/m3)
+  color "#3f6b45"
+  made by "weaving"
+
+  // 앞을 두른 전나무 가지 줄.
+  frame start1 = place(origin: [-1500 mm, -990 mm, 2050 mm], z: [0.8983875119, 0, -0.4392036868], x: [-0.4392036868, 0, -0.8983875119])
+  sketch cross2 on start1 { outline = polygon([[65 mm, 0 mm], [20.09 mm, 61.82 mm], [-52.59 mm, 38.21 mm], [-52.59 mm, -38.21 mm], [20.09 mm, -61.82 mm]]) }
+  run3 = sweep(cross2, along: [[-1500 mm, -990 mm, 2050 mm], [-1250 mm, -990 mm, 1927.78 mm], [-1000 mm, -990 mm, 1854.44 mm], [-750 mm, -990 mm, 1830 mm], [-500 mm, -990 mm, 1854.44 mm], [-250 mm, -990 mm, 1927.78 mm], [0 mm, -990 mm, 2050 mm]], bend: 0)
+  frame start4 = place(origin: [0 mm, -990 mm, 2050 mm], z: [0.8983875119, 0, -0.4392036868], x: [-0.4392036868, 0, -0.8983875119])
+  sketch cross5 on start4 { outline = polygon([[65 mm, 0 mm], [20.09 mm, 61.82 mm], [-52.59 mm, 38.21 mm], [-52.59 mm, -38.21 mm], [20.09 mm, -61.82 mm]]) }
+  run6 = sweep(cross5, along: [[0 mm, -990 mm, 2050 mm], [250 mm, -990 mm, 1927.78 mm], [500 mm, -990 mm, 1854.44 mm], [750 mm, -990 mm, 1830 mm], [1000 mm, -990 mm, 1854.44 mm], [1250 mm, -990 mm, 1927.78 mm], [1500 mm, -990 mm, 2050 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Headlamp rings" {
+  material "6061-T6"
+  color "#cfd3d5"
+  made by spin
+
+  // 등 테.
+  sketch plan1 on xz(4980 mm) { whole = polygon([[-755 mm, 1020 mm], [-777.11 mm, 1102.5 mm], [-837.5 mm, 1162.89 mm], [-920 mm, 1185 mm], [-1002.5 mm, 1162.89 mm], [-1062.89 mm, 1102.5 mm], [-1085 mm, 1020 mm], [-1062.89 mm, 937.5 mm], [-1002.5 mm, 877.11 mm], [-920 mm, 855 mm], [-837.5 mm, 877.11 mm], [-777.11 mm, 937.5 mm]])
+    gaps = polygon([[-805 mm, 1020 mm], [-820.41 mm, 1077.5 mm], [-862.5 mm, 1119.59 mm], [-920 mm, 1135 mm], [-977.5 mm, 1119.59 mm], [-1019.59 mm, 1077.5 mm], [-1035 mm, 1020 mm], [-1019.59 mm, 962.5 mm], [-977.5 mm, 920.41 mm], [-920 mm, 905 mm], [-862.5 mm, 920.41 mm], [-820.41 mm, 962.5 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 110 mm)
+  sketch plan3 on xz(4980 mm) { whole = polygon([[1085 mm, 1020 mm], [1062.89 mm, 1102.5 mm], [1002.5 mm, 1162.89 mm], [920 mm, 1185 mm], [837.5 mm, 1162.89 mm], [777.11 mm, 1102.5 mm], [755 mm, 1020 mm], [777.11 mm, 937.5 mm], [837.5 mm, 877.11 mm], [920 mm, 855 mm], [1002.5 mm, 877.11 mm], [1062.89 mm, 937.5 mm]])
+    gaps = polygon([[1035 mm, 1020 mm], [1019.59 mm, 1077.5 mm], [977.5 mm, 1119.59 mm], [920 mm, 1135 mm], [862.5 mm, 1119.59 mm], [820.41 mm, 1077.5 mm], [805 mm, 1020 mm], [820.41 mm, 962.5 mm], [862.5 mm, 920.41 mm], [920 mm, 905 mm], [977.5 mm, 920.41 mm], [1019.59 mm, 962.5 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 110 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

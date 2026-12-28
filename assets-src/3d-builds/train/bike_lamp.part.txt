@@ -1,0 +1,12 @@
+partdown 3
+part "Front lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cf"
+  made by mold
+
+  // 앞등.
+  sketch plan1 on xz(990 mm) { outline = polygon([[70 mm, 620 mm], [56.63 mm, 661.14 mm], [21.63 mm, 686.57 mm], [-21.63 mm, 686.57 mm], [-56.63 mm, 661.14 mm], [-70 mm, 620 mm], [-56.63 mm, 578.86 mm], [-21.63 mm, 553.43 mm], [21.63 mm, 553.43 mm], [56.63 mm, 578.86 mm]]) }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

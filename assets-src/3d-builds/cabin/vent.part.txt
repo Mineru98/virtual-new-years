@@ -1,0 +1,13 @@
+partdown 3
+part "Air vent" {
+  material "PLA"
+  color "#8d9296"
+  made by injection_mold
+
+  // 바람 나오는 구멍.
+  sketch ring1 on xy(-16 mm) { outline = polygon([[18 mm, 0 mm], [12.73 mm, 12.73 mm], [0 mm, 18 mm], [-12.73 mm, 12.73 mm], [-18 mm, 0 mm], [-12.73 mm, -12.73 mm], [-0 mm, -18 mm], [12.73 mm, -12.73 mm]]) }
+  sketch ring2 on xy(10 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

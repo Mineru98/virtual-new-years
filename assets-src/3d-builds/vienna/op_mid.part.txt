@@ -1,0 +1,47 @@
+partdown 3
+part "Loggia floor and bands" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#efe3c9"
+  made by carve
+
+  // 이층 회랑 바닥과 띠, 큰 처마 돌림띠.
+  sketch plan1 on xy(4660 mm) { outline = rect(14400 mm, 1720 mm, center: [0 mm, -2360 mm]) }
+  block2 = extrude(plan1, 370 mm)
+  sketch ring3 on xy(9180 mm) { outline = rect(14140 mm, 5940 mm, center: [0 mm, -50 mm]) }
+  sketch ring4 on xy(9240 mm) { outline = rect(14300 mm, 6100 mm, center: [0 mm, -50 mm]) }
+  sketch ring5 on xy(9620 mm) { outline = rect(14300 mm, 6100 mm, center: [0 mm, -50 mm]) }
+  sketch ring6 on xy(9920 mm) { outline = rect(14940 mm, 6740 mm, center: [0 mm, -50 mm]) }
+  sketch ring7 on xy(10120 mm) { outline = rect(15020 mm, 6820 mm, center: [0 mm, -50 mm]) }
+  sketch ring8 on xy(10200 mm) { outline = rect(14300 mm, 6100 mm, center: [0 mm, -50 mm]) }
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+  band12 = loft([ring6, ring7])
+  band13 = loft([ring7, ring8])
+  sketch plan14 on xy(10180 mm) { outline = rect(14200 mm, 5950 mm, center: [0 mm, -75 mm]) }
+  block15 = extrude(plan14, 440 mm)
+  sketch ring16 on xy(8620 mm) { outline = rect(4990 mm, 5240 mm, center: [-9525 mm, 400 mm]) }
+  sketch ring17 on xy(8660 mm) { outline = rect(5070 mm, 5320 mm, center: [-9525 mm, 400 mm]) }
+  sketch ring18 on xy(8900 mm) { outline = rect(5470 mm, 5720 mm, center: [-9525 mm, 400 mm]) }
+  sketch ring19 on xy(9060 mm) { outline = rect(5550 mm, 5800 mm, center: [-9525 mm, 400 mm]) }
+  sketch ring20 on xy(9120 mm) { outline = rect(5070 mm, 5320 mm, center: [-9525 mm, 400 mm]) }
+  band21 = loft([ring16, ring17])
+  band22 = loft([ring17, ring18])
+  band23 = loft([ring18, ring19])
+  band24 = loft([ring19, ring20])
+  sketch plan25 on xy(4700 mm) { outline = rect(5100 mm, 5400 mm, center: [-9550 mm, 380 mm]) }
+  block26 = extrude(plan25, 260 mm)
+  sketch ring27 on xy(8620 mm) { outline = rect(4990 mm, 5240 mm, center: [9525 mm, 400 mm]) }
+  sketch ring28 on xy(8660 mm) { outline = rect(5070 mm, 5320 mm, center: [9525 mm, 400 mm]) }
+  sketch ring29 on xy(8900 mm) { outline = rect(5470 mm, 5720 mm, center: [9525 mm, 400 mm]) }
+  sketch ring30 on xy(9060 mm) { outline = rect(5550 mm, 5800 mm, center: [9525 mm, 400 mm]) }
+  sketch ring31 on xy(9120 mm) { outline = rect(5070 mm, 5320 mm, center: [9525 mm, 400 mm]) }
+  band32 = loft([ring27, ring28])
+  band33 = loft([ring28, ring29])
+  band34 = loft([ring29, ring30])
+  band35 = loft([ring30, ring31])
+  sketch plan36 on xy(4700 mm) { outline = rect(5100 mm, 5400 mm, center: [9550 mm, 380 mm]) }
+  block37 = extrude(plan36, 260 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

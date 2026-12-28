@@ -1,0 +1,15 @@
+partdown 3
+part "Beard" {
+  material "Paper" (density: 400 kg/m3)
+  color "#fbe3b4"
+  made by fold
+
+  // 턱수염.
+  sketch ring1 on xy(1414.4 mm) { outline = polygon([[12.48 mm, -1144 mm], [3.86 mm, -1132.13 mm], [-10.1 mm, -1136.66 mm], [-10.1 mm, -1151.34 mm], [3.86 mm, -1155.87 mm]]) }
+  sketch ring2 on xy(1664 mm) { outline = polygon([[78 mm, -1144 mm], [24.1 mm, -1069.82 mm], [-63.1 mm, -1098.15 mm], [-63.1 mm, -1189.85 mm], [24.1 mm, -1218.18 mm]]) }
+  sketch ring3 on xy(1820 mm) { outline = polygon([[46.8 mm, -1144 mm], [14.46 mm, -1099.49 mm], [-37.86 mm, -1116.49 mm], [-37.86 mm, -1171.51 mm], [14.46 mm, -1188.51 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

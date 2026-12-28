@@ -1,0 +1,18 @@
+partdown 3
+part "Two figures" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#6d6557"
+  made by carve
+
+  // 오래된 사암 조각상. 옷자락이 흐르는 사람 모양이고 특정 인물이 아니다.
+  body = sculpt([
+    limb([[-190 mm, 0, 0], [-200 mm, 0, 520 mm], [-180 mm, 0, 1000 mm], [-190 mm, 0, 1300 mm]], d: [440 mm, 350 mm, 280 mm, 330 mm]),
+    ball([-185 mm, -20 mm, 1570 mm], d: [180 mm, 200 mm, 235 mm], blend: 30 mm),
+    limb([[230 mm, -40 mm, 0], [230 mm, -40 mm, 400 mm], [215 mm, -40 mm, 780 mm], [215 mm, -40 mm, 1000 mm]], d: [380 mm, 310 mm, 240 mm, 280 mm]),
+    ball([210 mm, -60 mm, 1235 mm], d: [165 mm, 180 mm, 210 mm], blend: 26 mm),
+    limb([[-60 mm, -20 mm, 1290 mm], [90 mm, -110 mm, 1160 mm], [210 mm, -80 mm, 1010 mm]], d: 100 mm),
+    limb([[-320 mm, 0, 1290 mm], [-430 mm, -90 mm, 1040 mm], [-300 mm, -240 mm, 960 mm]], d: 100 mm)
+  ], blend: 55 mm, detail: 42 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

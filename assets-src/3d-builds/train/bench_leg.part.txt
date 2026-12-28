@@ -1,0 +1,18 @@
+partdown 3
+part "Bench legs" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a4046"
+  made by cast
+
+  // 의자 다리.
+  sketch plan1 on yz(-2275 mm) { outline = polygon([[550 mm, 550 mm], [550 mm, 935 mm], [980 mm, 935 mm], [1020 mm, 1410 mm], [1060 mm, 1410 mm], [1040 mm, 550 mm], [980 mm, 550 mm], [960 mm, 870 mm], [610 mm, 870 mm], [610 mm, 550 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on yz(-675 mm) { outline = polygon([[550 mm, 550 mm], [550 mm, 935 mm], [980 mm, 935 mm], [1020 mm, 1410 mm], [1060 mm, 1410 mm], [1040 mm, 550 mm], [980 mm, 550 mm], [960 mm, 870 mm], [610 mm, 870 mm], [610 mm, 550 mm]]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on yz(625 mm) { outline = polygon([[550 mm, 550 mm], [550 mm, 935 mm], [980 mm, 935 mm], [1020 mm, 1410 mm], [1060 mm, 1410 mm], [1040 mm, 550 mm], [980 mm, 550 mm], [960 mm, 870 mm], [610 mm, 870 mm], [610 mm, 550 mm]]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on yz(2225 mm) { outline = polygon([[550 mm, 550 mm], [550 mm, 935 mm], [980 mm, 935 mm], [1020 mm, 1410 mm], [1060 mm, 1410 mm], [1040 mm, 550 mm], [980 mm, 550 mm], [960 mm, 870 mm], [610 mm, 870 mm], [610 mm, 550 mm]]) }
+  block8 = extrude(plan7, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

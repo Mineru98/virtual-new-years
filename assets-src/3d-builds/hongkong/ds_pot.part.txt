@@ -1,0 +1,27 @@
+partdown 3
+part "Teapot" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#c8d6dc"
+  made by mold
+
+  // 푸른 띠를 두른 흰 찻주전자.
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [38.3 mm, 32.14 mm], [8.68 mm, 49.24 mm], [-25 mm, 43.3 mm], [-46.98 mm, 17.1 mm], [-46.98 mm, -17.1 mm], [-25 mm, -43.3 mm], [8.68 mm, -49.24 mm], [38.3 mm, -32.14 mm]]) }
+  sketch ring2 on xy(45 mm) { outline = polygon([[85 mm, 0 mm], [65.11 mm, 54.64 mm], [14.76 mm, 83.71 mm], [-42.5 mm, 73.61 mm], [-79.87 mm, 29.07 mm], [-79.87 mm, -29.07 mm], [-42.5 mm, -73.61 mm], [14.76 mm, -83.71 mm], [65.11 mm, -54.64 mm]]) }
+  sketch ring3 on xy(95 mm) { outline = polygon([[78 mm, 0 mm], [59.75 mm, 50.14 mm], [13.54 mm, 76.82 mm], [-39 mm, 67.55 mm], [-73.3 mm, 26.68 mm], [-73.3 mm, -26.68 mm], [-39 mm, -67.55 mm], [13.54 mm, -76.82 mm], [59.75 mm, -50.14 mm]]) }
+  sketch ring4 on xy(125 mm) { outline = polygon([[35 mm, 0 mm], [26.81 mm, 22.5 mm], [6.08 mm, 34.47 mm], [-17.5 mm, 30.31 mm], [-32.89 mm, 11.97 mm], [-32.89 mm, -11.97 mm], [-17.5 mm, -30.31 mm], [6.08 mm, -34.47 mm], [26.81 mm, -22.5 mm]]) }
+  sketch ring5 on xy(135 mm) { outline = polygon([[12 mm, 0 mm], [9.19 mm, 7.71 mm], [2.08 mm, 11.82 mm], [-6 mm, 10.39 mm], [-11.28 mm, 4.1 mm], [-11.28 mm, -4.1 mm], [-6 mm, -10.39 mm], [2.08 mm, -11.82 mm], [9.19 mm, -7.71 mm]]) }
+  sketch ring6 on xy(155 mm) { outline = polygon([[14 mm, 0 mm], [10.72 mm, 9 mm], [2.43 mm, 13.79 mm], [-7 mm, 12.12 mm], [-13.16 mm, 4.79 mm], [-13.16 mm, -4.79 mm], [-7 mm, -12.12 mm], [2.43 mm, -13.79 mm], [10.72 mm, -9 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+  frame start12 = place(origin: [70 mm, 0 mm, 50 mm], z: [0.8087360843, 0, 0.5881716977], x: [0, 1, 0])
+  sketch cross13 on start12 { outline = polygon([[13 mm, 0 mm], [0 mm, 13 mm], [-13 mm, 0 mm], [-0 mm, -13 mm]]) }
+  run14 = sweep(cross13, along: [[70 mm, 0 mm, 50 mm], [125 mm, 0 mm, 90 mm], [145 mm, 0 mm, 130 mm]], bend: 0)
+  frame start15 = place(origin: [-75 mm, 0 mm, 100 mm], z: [-0.9838699101, 0, -0.1788854382], x: [-0.1788854382, 0, 0.9838699101])
+  sketch cross16 on start15 { outline = polygon([[8 mm, 0 mm], [-4 mm, 6.93 mm], [-4 mm, -6.93 mm]]) }
+  run17 = sweep(cross16, along: [[-75 mm, 0 mm, 100 mm], [-130 mm, 0 mm, 90 mm], [-125 mm, 0 mm, 45 mm], [-80 mm, 0 mm, 35 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

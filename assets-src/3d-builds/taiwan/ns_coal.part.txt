@@ -1,0 +1,12 @@
+partdown 3
+part "Embers" {
+  material "Charcoal" (density: 400 kg/m3)
+  color "#ff7a2a"
+  made by "burning"
+
+  // 이글거리는 숯.
+  sketch plan1 on xy(955 mm) { outline = rect(1050 mm, 330 mm, center: [460 mm, -140 mm]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

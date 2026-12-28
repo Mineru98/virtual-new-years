@@ -1,0 +1,15 @@
+partdown 3
+part "Lower roof" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#c0562f"
+  made by mold
+
+  // 지붕 바탕. 귀로 갈수록 살짝 들린다.
+  sketch rib1 on xz(4050 mm) { outline = polygon([[-1350 mm, 3250 mm], [-1188 mm, 3250 mm], [0 mm, 3250 mm], [1188 mm, 3250 mm], [1350 mm, 3250 mm], [1350 mm, 3150 mm], [1188 mm, 3150 mm], [0 mm, 3150 mm], [-1188 mm, 3150 mm], [-1350 mm, 3150 mm]]) }
+  sketch rib2 on xz(3261.41 mm) { outline = polygon([[-1350 mm, 3595.78 mm], [-1188 mm, 3595.78 mm], [0 mm, 3595.78 mm], [1188 mm, 3595.78 mm], [1350 mm, 3595.78 mm], [1350 mm, 3495.78 mm], [1188 mm, 3495.78 mm], [0 mm, 3495.78 mm], [-1188 mm, 3495.78 mm], [-1350 mm, 3495.78 mm]]) }
+  sketch rib3 on xz(2300 mm) { outline = polygon([[-1350 mm, 4200 mm], [-1188 mm, 4200 mm], [0 mm, 4200 mm], [1188 mm, 4200 mm], [1350 mm, 4200 mm], [1350 mm, 4100 mm], [1188 mm, 4100 mm], [0 mm, 4100 mm], [-1188 mm, 4100 mm], [-1350 mm, 4100 mm]]) }
+  bed4 = loft([rib1, rib2])
+  bed5 = loft([rib2, rib3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

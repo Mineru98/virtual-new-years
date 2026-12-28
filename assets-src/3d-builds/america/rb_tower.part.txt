@@ -1,0 +1,50 @@
+partdown 3
+part "Bridge tower" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b8452f"
+  made by weld
+
+  // 탑: 위로 갈수록 가늘어지는 두 다리와 둥근 아치 가로보 세 개. 새로 디자인했다.
+  sketch ring1 on xy(-2000 mm) { outline = rect(2500 mm, 1900 mm, center: [0 mm, -3200 mm]) }
+  sketch ring2 on xy(7000 mm) { outline = rect(2500 mm, 1900 mm, center: [0 mm, -3200 mm]) }
+  sketch ring3 on xy(7200 mm) { outline = rect(2000 mm, 1560 mm, center: [0 mm, -3200 mm]) }
+  sketch ring4 on xy(17800 mm) { outline = rect(1900 mm, 1500 mm, center: [0 mm, -3200 mm]) }
+  sketch ring5 on xy(18000 mm) { outline = rect(1560 mm, 1240 mm, center: [0 mm, -3200 mm]) }
+  sketch ring6 on xy(28200 mm) { outline = rect(1440 mm, 1160 mm, center: [0 mm, -3200 mm]) }
+  sketch ring7 on xy(28600 mm) { outline = rect(1960 mm, 1700 mm, center: [0 mm, -3200 mm]) }
+  sketch ring8 on xy(29300 mm) { outline = rect(1960 mm, 1700 mm, center: [0 mm, -3200 mm]) }
+  sketch ring9 on xy(30000 mm) { outline = rect(600 mm, 600 mm, center: [0 mm, -3200 mm]) }
+  band10 = loft([ring1, ring2])
+  band11 = loft([ring2, ring3])
+  band12 = loft([ring3, ring4])
+  band13 = loft([ring4, ring5])
+  band14 = loft([ring5, ring6])
+  band15 = loft([ring6, ring7])
+  band16 = loft([ring7, ring8])
+  band17 = loft([ring8, ring9])
+  sketch ring18 on xy(-2000 mm) { outline = rect(2500 mm, 1900 mm, center: [0 mm, 3200 mm]) }
+  sketch ring19 on xy(7000 mm) { outline = rect(2500 mm, 1900 mm, center: [0 mm, 3200 mm]) }
+  sketch ring20 on xy(7200 mm) { outline = rect(2000 mm, 1560 mm, center: [0 mm, 3200 mm]) }
+  sketch ring21 on xy(17800 mm) { outline = rect(1900 mm, 1500 mm, center: [0 mm, 3200 mm]) }
+  sketch ring22 on xy(18000 mm) { outline = rect(1560 mm, 1240 mm, center: [0 mm, 3200 mm]) }
+  sketch ring23 on xy(28200 mm) { outline = rect(1440 mm, 1160 mm, center: [0 mm, 3200 mm]) }
+  sketch ring24 on xy(28600 mm) { outline = rect(1960 mm, 1700 mm, center: [0 mm, 3200 mm]) }
+  sketch ring25 on xy(29300 mm) { outline = rect(1960 mm, 1700 mm, center: [0 mm, 3200 mm]) }
+  sketch ring26 on xy(30000 mm) { outline = rect(600 mm, 600 mm, center: [0 mm, 3200 mm]) }
+  band27 = loft([ring18, ring19])
+  band28 = loft([ring19, ring20])
+  band29 = loft([ring20, ring21])
+  band30 = loft([ring21, ring22])
+  band31 = loft([ring22, ring23])
+  band32 = loft([ring23, ring24])
+  band33 = loft([ring24, ring25])
+  band34 = loft([ring25, ring26])
+  sketch plan35 on yz(-550 mm) { outline = polygon([[-2700 mm, 27600 mm], [-2700 mm, 24300 mm], [-2350 mm, 24300 mm], [-2035.16 mm, 25240 mm], [-1175 mm, 25928.13 mm], [0 mm, 26180 mm], [1175 mm, 25928.13 mm], [2035.16 mm, 25240 mm], [2350 mm, 24300 mm], [2700 mm, 24300 mm], [2700 mm, 27600 mm]]) }
+  block36 = extrude(plan35, 1100 mm)
+  sketch plan37 on yz(-550 mm) { outline = polygon([[-2700 mm, 18200 mm], [-2700 mm, 14700 mm], [-2200 mm, 14700 mm], [-1905.26 mm, 15580 mm], [-1100 mm, 16224.2 mm], [0 mm, 16460 mm], [1100 mm, 16224.2 mm], [1905.26 mm, 15580 mm], [2200 mm, 14700 mm], [2700 mm, 14700 mm], [2700 mm, 18200 mm]]) }
+  block38 = extrude(plan37, 1100 mm)
+  sketch plan39 on yz(-550 mm) { outline = polygon([[-2700 mm, 6400 mm], [-2700 mm, 2700 mm], [-2050 mm, 2700 mm], [-1775.35 mm, 3520 mm], [-1025 mm, 4120.28 mm], [0 mm, 4340 mm], [1025 mm, 4120.28 mm], [1775.35 mm, 3520 mm], [2050 mm, 2700 mm], [2700 mm, 2700 mm], [2700 mm, 6400 mm]]) }
+  block40 = extrude(plan39, 1100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

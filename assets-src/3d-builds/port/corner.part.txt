@@ -1,0 +1,22 @@
+partdown 3
+part "Corner boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#fbf6ea"
+  made by saw then coat
+
+  // 모서리와 처마 밑 흰 널.
+  sketch plan1 on xy(150 mm) { outline = rect(180 mm, 180 mm, center: [-4500 mm, -3000 mm]) }
+  block2 = extrude(plan1, 2850 mm)
+  sketch plan3 on xy(150 mm) { outline = rect(180 mm, 180 mm, center: [-4500 mm, 3000 mm]) }
+  block4 = extrude(plan3, 2850 mm)
+  sketch plan5 on xy(150 mm) { outline = rect(180 mm, 180 mm, center: [4500 mm, -3000 mm]) }
+  block6 = extrude(plan5, 2850 mm)
+  sketch plan7 on xy(150 mm) { outline = rect(180 mm, 180 mm, center: [4500 mm, 3000 mm]) }
+  block8 = extrude(plan7, 2850 mm)
+  sketch plan9 on xy(2840 mm) { outline = rect(9160 mm, 6160 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 160 mm)
+  sketch plan11 on xy(830 mm) { outline = rect(9120 mm, 6120 mm, center: [0 mm, 0 mm]) }
+  block12 = extrude(plan11, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Door glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a6"
+  made by cut
+
+  // 문의 둥근 창.
+  sketch plan1 on xz(1545 mm) { outline = polygon([[-150 mm, 3380 mm], [-174.83 mm, 3456.41 mm], [-239.83 mm, 3503.64 mm], [-320.17 mm, 3503.64 mm], [-385.17 mm, 3456.41 mm], [-410 mm, 3380 mm], [-385.17 mm, 3303.59 mm], [-320.17 mm, 3256.36 mm], [-239.83 mm, 3256.36 mm], [-174.83 mm, 3303.59 mm]]) }
+  block2 = extrude(plan1, 12 mm)
+  sketch plan3 on xz(1545 mm) { outline = polygon([[410 mm, 3380 mm], [385.17 mm, 3456.41 mm], [320.17 mm, 3503.64 mm], [239.83 mm, 3503.64 mm], [174.83 mm, 3456.41 mm], [150 mm, 3380 mm], [174.83 mm, 3303.59 mm], [239.83 mm, 3256.36 mm], [320.17 mm, 3256.36 mm], [385.17 mm, 3303.59 mm]]) }
+  block4 = extrude(plan3, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

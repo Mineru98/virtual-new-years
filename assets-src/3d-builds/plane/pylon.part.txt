@@ -1,0 +1,12 @@
+partdown 3
+part "Engine pylon" {
+  material "6061-T6"
+  color "#e4e3dd"
+  made by machine
+
+  // 엔진을 날개에 거는 다리.
+  sketch plan1 on yz(-90 mm) { outline = polygon([[-3000 mm, 1850 mm], [-2200 mm, 2020 mm], [-1100 mm, 2280 mm], [600 mm, 2180 mm], [500 mm, 2050 mm], [-600 mm, 1800 mm], [-1000 mm, 1750 mm]]) }
+  block2 = extrude(plan1, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

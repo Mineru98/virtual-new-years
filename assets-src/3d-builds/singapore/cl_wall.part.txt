@@ -1,0 +1,20 @@
+partdown 3
+part "Hall walls" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#e9d9bb"
+  made by "plastering"
+
+  // 뒤채 벽과 양옆 벽: 옆벽은 앞까지 나온다.
+  sketch plan1 on xy(500 mm) { outline = rect(9200 mm, 4300 mm, center: [0 mm, 950 mm]) }
+  block2 = extrude(plan1, 4100 mm)
+  sketch plan3 on xy(500 mm) { outline = rect(320 mm, 6100 mm, center: [-4460 mm, 50 mm]) }
+  block4 = extrude(plan3, 4000 mm)
+  sketch plan5 on xy(500 mm) { outline = rect(320 mm, 6100 mm, center: [4460 mm, 50 mm]) }
+  block6 = extrude(plan5, 4000 mm)
+  sketch plan7 on yz(-4620 mm) { outline = polygon([[-3000 mm, 4300 mm], [3100 mm, 4300 mm], [2520 mm, 4860 mm], [1440 mm, 5420 mm], [350 mm, 5950 mm], [-740 mm, 5420 mm], [-1820 mm, 4860 mm], [-2910 mm, 4450 mm]]) }
+  block8 = extrude(plan7, 320 mm)
+  sketch plan9 on yz(4300 mm) { outline = polygon([[-3000 mm, 4300 mm], [3100 mm, 4300 mm], [2520 mm, 4860 mm], [1440 mm, 5420 mm], [350 mm, 5950 mm], [-740 mm, 5420 mm], [-1820 mm, 4860 mm], [-2910 mm, 4450 mm]]) }
+  block10 = extrude(plan9, 320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

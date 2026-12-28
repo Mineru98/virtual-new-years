@@ -1,0 +1,17 @@
+partdown 3
+part "Door frame" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e9dfcc"
+  made by carve
+
+  // 창틀과 살. 벽에서 조금 나온다.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-735 mm, 0 mm], [735 mm, 0 mm], [735 mm, 1675 mm], [636.53 mm, 2042.5 mm], [367.5 mm, 2311.53 mm], [0 mm, 2410 mm], [-367.5 mm, 2311.53 mm], [-636.53 mm, 2042.5 mm], [-735 mm, 1675 mm]])
+    gaps = polygon([[-575 mm, -200 mm], [575 mm, -200 mm], [575 mm, 1675 mm], [497.96 mm, 1962.5 mm], [287.5 mm, 2172.96 mm], [0 mm, 2250 mm], [-287.5 mm, 2172.96 mm], [-497.96 mm, 1962.5 mm], [-575 mm, 1675 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xy(-10 mm) { outline = rect(35 mm, 45 mm, center: [0 mm, -22.5 mm]) }
+  block4 = extrude(plan3, 2232.75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Hut boards" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a5a38"
+  made by saw
+
+  // 널벽 오두막: 뒤와 옆이 막히고 앞은 계산대 위로 트였다.
+  sketch plan1 on xy(-200 mm) { outline = rect(3000 mm, 70 mm, center: [0 mm, 915 mm]) }
+  block2 = extrude(plan1, 2350 mm)
+  sketch plan3 on xy(-200 mm) { outline = rect(70 mm, 1800 mm, center: [-1465 mm, 50 mm]) }
+  block4 = extrude(plan3, 2350 mm)
+  sketch plan5 on xy(-200 mm) { outline = rect(70 mm, 1800 mm, center: [1465 mm, 50 mm]) }
+  block6 = extrude(plan5, 2350 mm)
+  sketch plan7 on xy(-200 mm) { outline = rect(3000 mm, 70 mm, center: [0 mm, -885 mm]) }
+  block8 = extrude(plan7, 1120 mm)
+  sketch plan9 on xz(-950 mm) { outline = polygon([[-1500 mm, 2100 mm], [1500 mm, 2100 mm], [0 mm, 3020 mm]]) }
+  block10 = extrude(plan9, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

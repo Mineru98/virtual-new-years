@@ -1,0 +1,15 @@
+partdown 3
+part "Round turret" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b98a66"
+  made by mold
+
+  // 둥근 모서리 탑: 아래가 깔때기처럼 모인다.
+  sketch ring1 on xy(5000 mm) { outline = polygon([[350 mm, 0 mm], [283.16 mm, 205.72 mm], [108.16 mm, 332.87 mm], [-108.16 mm, 332.87 mm], [-283.16 mm, 205.72 mm], [-350 mm, 0 mm], [-283.16 mm, -205.72 mm], [-108.16 mm, -332.87 mm], [108.16 mm, -332.87 mm], [283.16 mm, -205.72 mm]]) }
+  sketch ring2 on xy(7200 mm) { outline = polygon([[1350 mm, 0 mm], [1092.17 mm, 793.51 mm], [417.17 mm, 1283.93 mm], [-417.17 mm, 1283.93 mm], [-1092.17 mm, 793.51 mm], [-1350 mm, 0 mm], [-1092.17 mm, -793.51 mm], [-417.17 mm, -1283.93 mm], [417.17 mm, -1283.93 mm], [1092.17 mm, -793.51 mm]]) }
+  sketch ring3 on xy(15200 mm) { outline = polygon([[1350 mm, 0 mm], [1092.17 mm, 793.51 mm], [417.17 mm, 1283.93 mm], [-417.17 mm, 1283.93 mm], [-1092.17 mm, 793.51 mm], [-1350 mm, 0 mm], [-1092.17 mm, -793.51 mm], [-417.17 mm, -1283.93 mm], [417.17 mm, -1283.93 mm], [1092.17 mm, -793.51 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

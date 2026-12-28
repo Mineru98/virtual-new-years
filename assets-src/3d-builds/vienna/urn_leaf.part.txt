@@ -1,0 +1,17 @@
+partdown 3
+part "Leaves" {
+  material "Foam" (density: 60 kg/m3)
+  color "#5b7f55"
+  made by "growing"
+
+  // Leaves
+  sketch ring1 on xy(640 mm) { outline = polygon([[200 mm, 0 mm], [124.7 mm, 156.37 mm], [-44.5 mm, 194.99 mm], [-180.19 mm, 86.78 mm], [-180.19 mm, -86.78 mm], [-44.5 mm, -194.99 mm], [124.7 mm, -156.37 mm]]) }
+  sketch ring2 on xy(840 mm) { outline = polygon([[400 mm, 0 mm], [249.4 mm, 312.73 mm], [-89.01 mm, 389.97 mm], [-360.39 mm, 173.55 mm], [-360.39 mm, -173.55 mm], [-89.01 mm, -389.97 mm], [249.4 mm, -312.73 mm]]) }
+  sketch ring3 on xy(1050 mm) { outline = polygon([[300 mm, 0 mm], [187.05 mm, 234.55 mm], [-66.76 mm, 292.48 mm], [-270.29 mm, 130.17 mm], [-270.29 mm, -130.17 mm], [-66.76 mm, -292.48 mm], [187.05 mm, -234.55 mm]]) }
+  sketch ring4 on xy(1160 mm) { outline = polygon([[80 mm, 0 mm], [49.88 mm, 62.55 mm], [-17.8 mm, 77.99 mm], [-72.08 mm, 34.71 mm], [-72.08 mm, -34.71 mm], [-17.8 mm, -77.99 mm], [49.88 mm, -62.55 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

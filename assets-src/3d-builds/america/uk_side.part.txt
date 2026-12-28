@@ -1,0 +1,12 @@
+partdown 3
+part "Ukulele sides" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7a4326"
+  made by bend
+
+  // 구부린 옆판과 뒤판.
+  sketch plan1 on xz(-28 mm) { outline = polygon([[0 mm, -135 mm], [55 mm, -130 mm], [92 mm, -100 mm], [100 mm, -55 mm], [84 mm, -10 mm], [66 mm, 22 mm], [64 mm, 46 mm], [74 mm, 80 mm], [68 mm, 112 mm], [40 mm, 132 mm], [0 mm, 138 mm], [-40 mm, 132 mm], [-68 mm, 112 mm], [-74 mm, 80 mm], [-64 mm, 46 mm], [-66 mm, 22 mm], [-84 mm, -10 mm], [-100 mm, -55 mm], [-92 mm, -100 mm], [-55 mm, -130 mm]]) }
+  block2 = extrude(plan1, 54 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

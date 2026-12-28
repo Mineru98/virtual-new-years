@@ -1,0 +1,46 @@
+partdown 3
+part "Lobby glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf8a"
+  made by cast
+
+  // Lobby glass
+  sketch plan1 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-17100 mm, -6320 mm]) }
+  block2 = extrude(plan1, 3300 mm)
+  sketch plan3 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-15050 mm, -6320 mm]) }
+  block4 = extrude(plan3, 3300 mm)
+  sketch plan5 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-13000 mm, -6320 mm]) }
+  block6 = extrude(plan5, 3300 mm)
+  sketch plan7 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-10950 mm, -6320 mm]) }
+  block8 = extrude(plan7, 3300 mm)
+  sketch plan9 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-8900 mm, -6320 mm]) }
+  block10 = extrude(plan9, 3300 mm)
+  sketch plan11 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-6850 mm, -6320 mm]) }
+  block12 = extrude(plan11, 3300 mm)
+  sketch plan13 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-4800 mm, -6320 mm]) }
+  block14 = extrude(plan13, 3300 mm)
+  sketch plan15 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-2750 mm, -6320 mm]) }
+  block16 = extrude(plan15, 3300 mm)
+  sketch plan17 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [-700 mm, -6320 mm]) }
+  block18 = extrude(plan17, 3300 mm)
+  sketch plan19 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [1350 mm, -6320 mm]) }
+  block20 = extrude(plan19, 3300 mm)
+  sketch plan21 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [3400 mm, -6320 mm]) }
+  block22 = extrude(plan21, 3300 mm)
+  sketch plan23 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [5450 mm, -6320 mm]) }
+  block24 = extrude(plan23, 3300 mm)
+  sketch plan25 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [7500 mm, -6320 mm]) }
+  block26 = extrude(plan25, 3300 mm)
+  sketch plan27 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [9550 mm, -6320 mm]) }
+  block28 = extrude(plan27, 3300 mm)
+  sketch plan29 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [11600 mm, -6320 mm]) }
+  block30 = extrude(plan29, 3300 mm)
+  sketch plan31 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [13650 mm, -6320 mm]) }
+  block32 = extrude(plan31, 3300 mm)
+  sketch plan33 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [15700 mm, -6320 mm]) }
+  block34 = extrude(plan33, 3300 mm)
+  sketch plan35 on xy(800 mm) { outline = rect(1800 mm, 80 mm, center: [17750 mm, -6320 mm]) }
+  block36 = extrude(plan35, 3300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

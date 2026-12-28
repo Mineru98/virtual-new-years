@@ -1,0 +1,13 @@
+partdown 3
+part "Hanger arm" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d5d9db"
+  made by bend then weld then coat
+
+  // 줄에 매다는 팔: 바깥쪽(+X)으로 굽어 줄을 비켜 간다.
+  frame start1 = place(origin: [0 mm, 0 mm, 2400 mm], z: [0.1104315261, 0, 0.9938837347], x: [0.9938837347, 0, -0.1104315261])
+  sketch cross2 on start1 { outline = polygon([[-70 mm, -45 mm], [70 mm, -45 mm], [70 mm, 45 mm], [-70 mm, 45 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, 0 mm, 2400 mm], [20 mm, 0 mm, 2580 mm], [240 mm, 0 mm, 2860 mm], [240 mm, 0 mm, 3520 mm], [100 mm, 0 mm, 3720 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

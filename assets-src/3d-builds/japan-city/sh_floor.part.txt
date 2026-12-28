@@ -1,0 +1,13 @@
+partdown 3
+part "Shop floor" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#8c8378"
+  made by cast
+
+  // 바닥과 문턱.
+  sketch plan1 on xy(-350 mm) { outline = rect(5000 mm, 2500 mm, center: [0 mm, 350 mm]) }
+  block2 = extrude(plan1, 450 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

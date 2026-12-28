@@ -1,0 +1,19 @@
+partdown 3
+part "Canopied niche" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#c4b596"
+  made by carve
+
+  // 조각상을 넣는 뾰족 지붕 벽감.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-510 mm, 0 mm], [510 mm, 0 mm], [510 mm, 1666.68 mm], [448.49 mm, 2015.54 mm], [271.37 mm, 2322.32 mm], [0 mm, 2550.03 mm], [-271.37 mm, 2322.32 mm], [-448.49 mm, 2015.54 mm], [-510 mm, 1666.68 mm]])
+    gaps = polygon([[-390 mm, -100 mm], [390 mm, -100 mm], [390 mm, 1674.52 mm], [342.96 mm, 1941.3 mm], [207.51 mm, 2175.89 mm], [0 mm, 2350.02 mm], [-207.51 mm, 2175.89 mm], [-342.96 mm, 1941.3 mm], [-390 mm, 1674.52 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 160 mm)
+  sketch plan3 on xz(0 mm) { outline = polygon([[-460 mm, 1850 mm], [0 mm, 2620 mm], [460 mm, 1850 mm], [620 mm, 1850 mm], [0 mm, 2950 mm], [-620 mm, 1850 mm]]) }
+  block4 = extrude(plan3, 240 mm)
+  sketch plan5 on xy(-320 mm) { outline = rect(900 mm, 420 mm, center: [0 mm, -210 mm]) }
+  block6 = extrude(plan5, 320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

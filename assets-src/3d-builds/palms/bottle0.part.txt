@@ -1,0 +1,17 @@
+partdown 3
+part "Juice bottle" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#4f9a8a"
+  made by mold
+
+  // 과일 주스 병.
+  sketch ring1 on xy(0 mm) { outline = polygon([[45 mm, 0 mm], [13.91 mm, 42.8 mm], [-36.41 mm, 26.45 mm], [-36.41 mm, -26.45 mm], [13.91 mm, -42.8 mm]]) }
+  sketch ring2 on xy(174 mm) { outline = polygon([[45 mm, 0 mm], [13.91 mm, 42.8 mm], [-36.41 mm, 26.45 mm], [-36.41 mm, -26.45 mm], [13.91 mm, -42.8 mm]]) }
+  sketch ring3 on xy(222 mm) { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  sketch ring4 on xy(300 mm) { outline = polygon([[18 mm, 0 mm], [5.56 mm, 17.12 mm], [-14.56 mm, 10.58 mm], [-14.56 mm, -10.58 mm], [5.56 mm, -17.12 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

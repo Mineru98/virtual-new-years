@@ -1,0 +1,38 @@
+partdown 3
+part "Clerestory lights" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd79a"
+  made by cast
+
+  // Clerestory lights
+  sketch plan1 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, -1840 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, -1230 mm]) }
+  block4 = extrude(plan3, 140 mm)
+  sketch plan5 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, -620 mm]) }
+  block6 = extrude(plan5, 140 mm)
+  sketch plan7 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, -10 mm]) }
+  block8 = extrude(plan7, 140 mm)
+  sketch plan9 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, 600 mm]) }
+  block10 = extrude(plan9, 140 mm)
+  sketch plan11 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, 1210 mm]) }
+  block12 = extrude(plan11, 140 mm)
+  sketch plan13 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [-541 mm, 1820 mm]) }
+  block14 = extrude(plan13, 140 mm)
+  sketch plan15 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, -1840 mm]) }
+  block16 = extrude(plan15, 140 mm)
+  sketch plan17 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, -1230 mm]) }
+  block18 = extrude(plan17, 140 mm)
+  sketch plan19 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, -620 mm]) }
+  block20 = extrude(plan19, 140 mm)
+  sketch plan21 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, -10 mm]) }
+  block22 = extrude(plan21, 140 mm)
+  sketch plan23 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, 600 mm]) }
+  block24 = extrude(plan23, 140 mm)
+  sketch plan25 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, 1210 mm]) }
+  block26 = extrude(plan25, 140 mm)
+  sketch plan27 on xy(2590 mm) { outline = rect(22 mm, 480 mm, center: [541 mm, 1820 mm]) }
+  block28 = extrude(plan27, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

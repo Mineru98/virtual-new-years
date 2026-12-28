@@ -1,0 +1,15 @@
+partdown 3
+part "Float body" {
+  material "Foam" (density: 60 kg/m3)
+  color "#5f8a55"
+  made by "papering"
+
+  // 초록 잎으로 덮은 배 모양 몸체.
+  sketch ring1 on xy(160 mm) { outline = polygon([[-989 mm, 2697 mm], [-1118 mm, 0 mm], [-860 mm, -2139 mm], [0 mm, -3255 mm], [860 mm, -2139 mm], [1118 mm, 0 mm], [989 mm, 2697 mm]]) }
+  sketch ring2 on xy(720 mm) { outline = polygon([[-1150 mm, 2900 mm], [-1300 mm, 0 mm], [-1000 mm, -2300 mm], [0 mm, -3500 mm], [1000 mm, -2300 mm], [1300 mm, 0 mm], [1150 mm, 2900 mm]]) }
+  sketch ring3 on xy(920 mm) { outline = polygon([[-1058 mm, 2784 mm], [-1196 mm, 0 mm], [-920 mm, -2208 mm], [0 mm, -3360 mm], [920 mm, -2208 mm], [1196 mm, 0 mm], [1058 mm, 2784 mm]]) }
+  low_hull = loft([ring1, ring2])
+  top_hull = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

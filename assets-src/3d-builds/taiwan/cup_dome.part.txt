@@ -1,0 +1,15 @@
+partdown 3
+part "Cup lid" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#f4f1ea"
+  made by mold
+
+  // 둥근 뚜껑과 굵은 빨대.
+  sketch ring1 on xy(133 mm) { outline = polygon([[60 mm, 0 mm], [37.41 mm, 46.91 mm], [-13.35 mm, 58.5 mm], [-54.06 mm, 26.03 mm], [-54.06 mm, -26.03 mm], [-13.35 mm, -58.5 mm], [37.41 mm, -46.91 mm]]) }
+  sketch ring2 on xy(155 mm) { outline = polygon([[56 mm, 0 mm], [34.92 mm, 43.78 mm], [-12.46 mm, 54.6 mm], [-50.45 mm, 24.3 mm], [-50.45 mm, -24.3 mm], [-12.46 mm, -54.6 mm], [34.92 mm, -43.78 mm]]) }
+  sketch ring3 on xy(184 mm) { outline = polygon([[22 mm, 0 mm], [13.72 mm, 17.2 mm], [-4.9 mm, 21.45 mm], [-19.82 mm, 9.55 mm], [-19.82 mm, -9.55 mm], [-4.9 mm, -21.45 mm], [13.72 mm, -17.2 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

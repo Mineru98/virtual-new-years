@@ -1,0 +1,14 @@
+partdown 3
+part "Antennas" {
+  material "6061-T6"
+  color "#d9d6cc"
+  made by cut
+
+  // 등지느러미 안테나와 앞의 속도계 관.
+  sketch plan1 on yz(-15 mm) { outline = polygon([[-2600 mm, 4550 mm], [-2200 mm, 4550 mm], [-2200 mm, 4860 mm], [-2350 mm, 4880 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on yz(-15 mm) { outline = polygon([[-6000 mm, 4550 mm], [-5600 mm, 4550 mm], [-5650 mm, 4800 mm], [-5780 mm, 4800 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

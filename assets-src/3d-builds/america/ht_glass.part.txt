@@ -1,0 +1,12 @@
+partdown 3
+part "Lit cabin windows" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd79a"
+  made by cast
+
+  // 뒤 객실의 창.
+  sketch plan1 on xy(1180 mm) { outline = rect(1660 mm, 1940 mm, center: [0 mm, 1100 mm]) }
+  block2 = extrude(plan1, 1110 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

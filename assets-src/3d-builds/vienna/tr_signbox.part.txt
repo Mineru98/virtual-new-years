@@ -1,0 +1,13 @@
+partdown 3
+part "Sign box" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f1c24"
+  made by bend
+
+  // Sign box
+  sketch plan1 on xy(-40 mm) { outline = rect(1120 mm, 455 mm, center: [0 mm, 192.5 mm]) }
+  block2 = extrude(plan1, 320 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

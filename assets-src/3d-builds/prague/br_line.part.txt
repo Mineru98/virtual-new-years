@@ -1,0 +1,14 @@
+partdown 3
+part "Gutter stones" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b7ab95"
+  made by "paving"
+
+  // Gutter stones
+  sketch plan1 on xy(500 mm) { outline = rect(24000 mm, 260 mm, center: [0 mm, -1750 mm]) }
+  block2 = extrude(plan1, 112 mm)
+  sketch plan3 on xy(500 mm) { outline = rect(24000 mm, 260 mm, center: [0 mm, 1750 mm]) }
+  block4 = extrude(plan3, 112 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

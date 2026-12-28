@@ -1,0 +1,16 @@
+partdown 3
+part "Gold trim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by cast
+
+  // 뱃전의 금빛 줄.
+  frame start1 = place(origin: [-78 mm, -3750 mm, 910 mm], z: [-0.2440072965, 0.8946934204, -0.3741445213], x: [-0.9647638212, -0.2631174058, 0])
+  sketch cross2 on start1 { outline = polygon([[-16 mm, -16 mm], [16 mm, -16 mm], [16 mm, 16 mm], [-16 mm, 16 mm]]) }
+  run3 = sweep(cross2, along: [[-78 mm, -3750 mm, 910 mm], [-228 mm, -3200 mm, 680 mm], [-428 mm, -2400 mm, 520 mm], [-628 mm, -1200 mm, 420 mm], [-708 mm, 0 mm, 390 mm], [-648 mm, 1200 mm, 420 mm], [-468 mm, 2300 mm, 520 mm], [-258 mm, 3100 mm, 680 mm], [-88 mm, 3650 mm, 900 mm]], bend: 0)
+  frame start4 = place(origin: [78 mm, -3750 mm, 910 mm], z: [0.2440072965, 0.8946934204, -0.3741445213], x: [-0.9647638212, 0.2631174058, 0])
+  sketch cross5 on start4 { outline = polygon([[-16 mm, -16 mm], [16 mm, -16 mm], [16 mm, 16 mm], [-16 mm, 16 mm]]) }
+  run6 = sweep(cross5, along: [[78 mm, -3750 mm, 910 mm], [228 mm, -3200 mm, 680 mm], [428 mm, -2400 mm, 520 mm], [628 mm, -1200 mm, 420 mm], [708 mm, 0 mm, 390 mm], [648 mm, 1200 mm, 420 mm], [468 mm, 2300 mm, 520 mm], [258 mm, 3100 mm, 680 mm], [88 mm, 3650 mm, 900 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

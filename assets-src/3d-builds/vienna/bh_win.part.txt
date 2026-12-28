@@ -1,0 +1,23 @@
+partdown 3
+part "Tall window frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 앞벽 위쪽의 높은 창.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-1010 mm, -100 mm], [1010 mm, -100 mm], [1010 mm, 1910 mm], [874.69 mm, 2415 mm], [505 mm, 2784.69 mm], [0 mm, 2920 mm], [-505 mm, 2784.69 mm], [-874.69 mm, 2415 mm], [-1010 mm, 1910 mm]])
+    gaps = polygon([[-910 mm, 0 mm], [910 mm, 0 mm], [910 mm, 1920 mm], [788.08 mm, 2375 mm], [455 mm, 2708.08 mm], [0 mm, 2830 mm], [-455 mm, 2708.08 mm], [-788.08 mm, 2375 mm], [-910 mm, 1920 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(40 mm, 35 mm, center: [-300 mm, -17.5 mm]) }
+  block4 = extrude(plan3, 2700 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(40 mm, 35 mm, center: [300 mm, -17.5 mm]) }
+  block6 = extrude(plan5, 2700 mm)
+  sketch plan7 on xy(930 mm) { outline = rect(1840 mm, 34 mm, center: [0 mm, -17 mm]) }
+  block8 = extrude(plan7, 40 mm)
+  sketch plan9 on xy(1900 mm) { outline = rect(1840 mm, 34 mm, center: [0 mm, -17 mm]) }
+  block10 = extrude(plan9, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

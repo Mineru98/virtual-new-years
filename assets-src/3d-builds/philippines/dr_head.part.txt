@@ -1,0 +1,13 @@
+partdown 3
+part "Drum head" {
+  material "Leather" (density: 900 kg/m3)
+  color "#f3e6cb"
+  made by "stretching"
+
+  // 북 가죽. 윗면 높이 0.80.
+  sketch ring1 on xy(765 mm) { outline = polygon([[232 mm, 0 mm], [209.02 mm, 100.66 mm], [144.65 mm, 181.38 mm], [51.62 mm, 226.18 mm], [-51.62 mm, 226.18 mm], [-144.65 mm, 181.38 mm], [-209.02 mm, 100.66 mm], [-232 mm, 0 mm], [-209.02 mm, -100.66 mm], [-144.65 mm, -181.38 mm], [-51.62 mm, -226.18 mm], [51.62 mm, -226.18 mm], [144.65 mm, -181.38 mm], [209.02 mm, -100.66 mm]]) }
+  sketch ring2 on xy(800 mm) { outline = polygon([[225 mm, 0 mm], [202.72 mm, 97.62 mm], [140.29 mm, 175.91 mm], [50.07 mm, 219.36 mm], [-50.07 mm, 219.36 mm], [-140.29 mm, 175.91 mm], [-202.72 mm, 97.62 mm], [-225 mm, 0 mm], [-202.72 mm, -97.62 mm], [-140.29 mm, -175.91 mm], [-50.07 mm, -219.36 mm], [50.07 mm, -219.36 mm], [140.29 mm, -175.91 mm], [202.72 mm, -97.62 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

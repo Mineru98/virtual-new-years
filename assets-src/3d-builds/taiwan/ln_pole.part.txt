@@ -1,0 +1,16 @@
+partdown 3
+part "Awning arms" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5b6266"
+  made by bend
+
+  // 차양을 받치는 쇠.
+  frame start1 = place(origin: [-2150 mm, -1750 mm, 1950 mm], z: [0, -0.9669367575, 0.2550162877], x: [0, -0.2550162877, -0.9669367575])
+  sketch cross2 on start1 { outline = polygon([[18 mm, 0 mm], [0 mm, 18 mm], [-18 mm, 0 mm], [-0 mm, -18 mm]]) }
+  run3 = extrude(cross2, 941.12 mm)
+  frame start4 = place(origin: [2150 mm, -1750 mm, 1950 mm], z: [0, -0.9669367575, 0.2550162877], x: [0, -0.2550162877, -0.9669367575])
+  sketch cross5 on start4 { outline = polygon([[18 mm, 0 mm], [0 mm, 18 mm], [-18 mm, 0 mm], [-0 mm, -18 mm]]) }
+  run6 = extrude(cross5, 941.12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

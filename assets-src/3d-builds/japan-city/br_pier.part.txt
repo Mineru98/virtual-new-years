@@ -1,0 +1,12 @@
+partdown 3
+part "Cutwater" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#a89f90"
+  made by carve
+
+  // 물을 가르는 뾰족한 교각.
+  sketch plan1 on xy(-500 mm) { outline = polygon([[-430 mm, -1400 mm], [0 mm, -1950 mm], [430 mm, -1400 mm]]) }
+  block2 = extrude(plan1, 950 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "Crown fins" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e8edf0"
+  made by cut
+
+  // 꽃봉오리처럼 모인 꼭대기 살과 첨탑.
+  frame start1 = place(origin: [4153.48 mm, 1112.92 mm, 61800 mm], z: [-0.4319745879, -0.1157466377, 0.8944275662], x: [0.863950686, 0.2314948886, 0.447212845])
+  sketch cross2 on start1 { outline = polygon([[-160 mm, -350 mm], [160 mm, -350 mm], [160 mm, 350 mm], [-160 mm, 350 mm]]) }
+  run3 = extrude(cross2, 6484.59 mm)
+  frame start4 = place(origin: [1112.92 mm, 4153.48 mm, 61800 mm], z: [-0.1157466377, -0.4319745879, 0.8944275662], x: [0.2314948886, 0.863950686, 0.447212845])
+  sketch cross5 on start4 { outline = polygon([[-160 mm, -350 mm], [160 mm, -350 mm], [160 mm, 350 mm], [-160 mm, 350 mm]]) }
+  run6 = extrude(cross5, 6484.59 mm)
+  frame start7 = place(origin: [-3040.56 mm, 3040.56 mm, 61800 mm], z: [0.3162278073, -0.3162278073, 0.8944271618], x: [-0.6324555114, 0.6324555114, 0.4472136539])
+  sketch cross8 on start7 { outline = polygon([[-160 mm, -350 mm], [160 mm, -350 mm], [160 mm, 350 mm], [-160 mm, 350 mm]]) }
+  run9 = extrude(cross8, 6484.6 mm)
+  frame start10 = place(origin: [-4153.48 mm, -1112.92 mm, 61800 mm], z: [0.4319745879, 0.1157466377, 0.8944275662], x: [-0.863950686, -0.2314948886, 0.447212845])
+  sketch cross11 on start10 { outline = polygon([[-160 mm, -350 mm], [160 mm, -350 mm], [160 mm, 350 mm], [-160 mm, 350 mm]]) }
+  run12 = extrude(cross11, 6484.59 mm)
+  frame start13 = place(origin: [-1112.92 mm, -4153.48 mm, 61800 mm], z: [0.1157466377, 0.4319745879, 0.8944275662], x: [-0.2314948886, -0.863950686, 0.447212845])
+  sketch cross14 on start13 { outline = polygon([[-160 mm, -350 mm], [160 mm, -350 mm], [160 mm, 350 mm], [-160 mm, 350 mm]]) }
+  run15 = extrude(cross14, 6484.59 mm)
+  frame start16 = place(origin: [3040.56 mm, -3040.56 mm, 61800 mm], z: [-0.3162278073, 0.3162278073, 0.8944271618], x: [0.6324555114, -0.6324555114, 0.4472136539])
+  sketch cross17 on start16 { outline = polygon([[-160 mm, -350 mm], [160 mm, -350 mm], [160 mm, 350 mm], [-160 mm, 350 mm]]) }
+  run18 = extrude(cross17, 6484.6 mm)
+  sketch ring19 on xy(66400 mm) { outline = polygon([[1500 mm, 0 mm], [1060.66 mm, 1060.66 mm], [0 mm, 1500 mm], [-1060.66 mm, 1060.66 mm], [-1500 mm, 0 mm], [-1060.66 mm, -1060.66 mm], [-0 mm, -1500 mm], [1060.66 mm, -1060.66 mm]]) }
+  sketch ring20 on xy(67400 mm) { outline = polygon([[1350 mm, 0 mm], [954.59 mm, 954.59 mm], [0 mm, 1350 mm], [-954.59 mm, 954.59 mm], [-1350 mm, 0 mm], [-954.59 mm, -954.59 mm], [-0 mm, -1350 mm], [954.59 mm, -954.59 mm]]) }
+  sketch ring21 on xy(67800 mm) { outline = polygon([[280 mm, 0 mm], [197.99 mm, 197.99 mm], [0 mm, 280 mm], [-197.99 mm, 197.99 mm], [-280 mm, 0 mm], [-197.99 mm, -197.99 mm], [-0 mm, -280 mm], [197.99 mm, -197.99 mm]]) }
+  sketch ring22 on xy(70000 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  band23 = loft([ring19, ring20])
+  band24 = loft([ring20, ring21])
+  band25 = loft([ring21, ring22])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

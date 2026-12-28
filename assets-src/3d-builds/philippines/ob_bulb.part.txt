@@ -1,0 +1,13 @@
+partdown 3
+part "Bulb" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a8"
+  made by mold
+
+  // 밤에 켜지는 작은 전구.
+  sketch ring1 on xy(-28 mm) { outline = polygon([[34 mm, 0 mm], [0 mm, 34 mm], [-34 mm, 0 mm], [-0 mm, -34 mm]]) }
+  sketch ring2 on xy(40 mm) { outline = polygon([[16 mm, 0 mm], [0 mm, 16 mm], [-16 mm, 0 mm], [-0 mm, -16 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

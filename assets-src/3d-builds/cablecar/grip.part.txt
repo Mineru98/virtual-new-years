@@ -1,0 +1,19 @@
+partdown 3
+part "Cable grip" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3a4046"
+  made by forge then machine
+
+  // 줄을 무는 집게: 원점이 줄의 가운데.
+  sketch plan1 on xy(3785 mm) { outline = rect(195 mm, 400 mm, center: [42.5 mm, 0 mm]) }
+  block2 = extrude(plan1, 85 mm)
+  edge3 = chamfer(edges(block2.top), 15 mm)
+  sketch plan4 on xy(3660 mm) { outline = rect(95 mm, 320 mm, center: [92.5 mm, 0 mm]) }
+  block5 = extrude(plan4, 140 mm)
+  sketch plan6 on yz(-50 mm) { outline = polygon([[-95 mm, 3850 mm], [-114.04 mm, 3895.96 mm], [-160 mm, 3915 mm], [-205.96 mm, 3895.96 mm], [-225 mm, 3850 mm], [-205.96 mm, 3804.04 mm], [-160 mm, 3785 mm], [-114.04 mm, 3804.04 mm]]) }
+  block7 = extrude(plan6, 35 mm)
+  sketch plan8 on yz(-50 mm) { outline = polygon([[225 mm, 3850 mm], [205.96 mm, 3895.96 mm], [160 mm, 3915 mm], [114.04 mm, 3895.96 mm], [95 mm, 3850 mm], [114.04 mm, 3804.04 mm], [160 mm, 3785 mm], [205.96 mm, 3804.04 mm]]) }
+  block9 = extrude(plan8, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

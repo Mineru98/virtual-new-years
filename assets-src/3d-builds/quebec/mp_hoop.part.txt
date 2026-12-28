@@ -1,0 +1,16 @@
+partdown 3
+part "Barrel hoops" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3f4245"
+  made by forge
+
+  // Barrel hoops
+  sketch ring1 on xy(100 mm) { outline = polygon([[262 mm, 0 mm], [211.96 mm, 154 mm], [80.96 mm, 249.18 mm], [-80.96 mm, 249.18 mm], [-211.96 mm, 154 mm], [-262 mm, 0 mm], [-211.96 mm, -154 mm], [-80.96 mm, -249.18 mm], [80.96 mm, -249.18 mm], [211.96 mm, -154 mm]]) }
+  sketch ring2 on xy(150 mm) { outline = polygon([[266 mm, 0 mm], [215.2 mm, 156.35 mm], [82.2 mm, 252.98 mm], [-82.2 mm, 252.98 mm], [-215.2 mm, 156.35 mm], [-266 mm, 0 mm], [-215.2 mm, -156.35 mm], [-82.2 mm, -252.98 mm], [82.2 mm, -252.98 mm], [215.2 mm, -156.35 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(460 mm) { outline = polygon([[268 mm, 0 mm], [216.82 mm, 157.53 mm], [82.82 mm, 254.88 mm], [-82.82 mm, 254.88 mm], [-216.82 mm, 157.53 mm], [-268 mm, 0 mm], [-216.82 mm, -157.53 mm], [-82.82 mm, -254.88 mm], [82.82 mm, -254.88 mm], [216.82 mm, -157.53 mm]]) }
+  sketch ring5 on xy(510 mm) { outline = polygon([[272 mm, 0 mm], [220.05 mm, 159.88 mm], [84.05 mm, 258.69 mm], [-84.05 mm, 258.69 mm], [-220.05 mm, 159.88 mm], [-272 mm, 0 mm], [-220.05 mm, -159.88 mm], [-84.05 mm, -258.69 mm], [84.05 mm, -258.69 mm], [220.05 mm, -159.88 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

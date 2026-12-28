@@ -1,0 +1,17 @@
+partdown 3
+part "Balloon" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#f08fa8"
+  made by "inflating"
+
+  // 풍선 하나.
+  sketch ring1 on xy(-240 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  sketch ring2 on xy(-80 mm) { outline = polygon([[235 mm, 0 mm], [166.17 mm, 166.17 mm], [0 mm, 235 mm], [-166.17 mm, 166.17 mm], [-235 mm, 0 mm], [-166.17 mm, -166.17 mm], [-0 mm, -235 mm], [166.17 mm, -166.17 mm]]) }
+  sketch ring3 on xy(90 mm) { outline = polygon([[235 mm, 0 mm], [166.17 mm, 166.17 mm], [0 mm, 235 mm], [-166.17 mm, 166.17 mm], [-235 mm, 0 mm], [-166.17 mm, -166.17 mm], [-0 mm, -235 mm], [166.17 mm, -166.17 mm]]) }
+  sketch ring4 on xy(220 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

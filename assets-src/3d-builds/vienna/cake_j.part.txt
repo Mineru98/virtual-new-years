@@ -1,0 +1,12 @@
+partdown 3
+part "Jam layer" {
+  material "Bread" (density: 350 kg/m3)
+  color "#c4562e"
+  made by "spreading"
+
+  // Jam layer
+  sketch plan1 on xy(31 mm) { outline = polygon([[-55.5 mm, -30.5 mm], [66.5 mm, 0 mm], [-55.5 mm, 30.5 mm]]) }
+  block2 = extrude(plan1, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

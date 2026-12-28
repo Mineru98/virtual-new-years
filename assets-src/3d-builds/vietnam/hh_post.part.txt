@@ -1,0 +1,12 @@
+partdown 3
+part "Porch post" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5b3a28"
+  made by saw then "planing"
+
+  // 처마를 받치는 나무 기둥과 주춧돌.
+  sketch plan1 on xy(200 mm) { outline = rect(130 mm, 130 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 2200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

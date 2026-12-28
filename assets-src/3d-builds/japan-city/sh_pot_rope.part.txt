@@ -1,0 +1,16 @@
+partdown 3
+part "Red cord" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c23a2c"
+  made by cut
+
+  // 붉은 끈.
+  sketch ring1 on xy(120 mm) { outline = polygon([[206 mm, 0 mm], [166.66 mm, 121.08 mm], [63.66 mm, 195.92 mm], [-63.66 mm, 195.92 mm], [-166.66 mm, 121.08 mm], [-206 mm, 0 mm], [-166.66 mm, -121.08 mm], [-63.66 mm, -195.92 mm], [63.66 mm, -195.92 mm], [166.66 mm, -121.08 mm]]) }
+  sketch ring2 on xy(160 mm) { outline = polygon([[208 mm, 0 mm], [168.28 mm, 122.26 mm], [64.28 mm, 197.82 mm], [-64.28 mm, 197.82 mm], [-168.28 mm, 122.26 mm], [-208 mm, 0 mm], [-168.28 mm, -122.26 mm], [-64.28 mm, -197.82 mm], [64.28 mm, -197.82 mm], [168.28 mm, -122.26 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(260 mm) { outline = polygon([[206 mm, 0 mm], [166.66 mm, 121.08 mm], [63.66 mm, 195.92 mm], [-63.66 mm, 195.92 mm], [-166.66 mm, 121.08 mm], [-206 mm, 0 mm], [-166.66 mm, -121.08 mm], [-63.66 mm, -195.92 mm], [63.66 mm, -195.92 mm], [166.66 mm, -121.08 mm]]) }
+  sketch ring5 on xy(300 mm) { outline = polygon([[204 mm, 0 mm], [165.04 mm, 119.91 mm], [63.04 mm, 194.02 mm], [-63.04 mm, 194.02 mm], [-165.04 mm, 119.91 mm], [-204 mm, 0 mm], [-165.04 mm, -119.91 mm], [-63.04 mm, -194.02 mm], [63.04 mm, -194.02 mm], [165.04 mm, -119.91 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

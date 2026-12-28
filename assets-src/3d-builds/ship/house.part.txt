@@ -1,0 +1,12 @@
+partdown 3
+part "Deck house" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f0e6"
+  made by cut then weld then coat
+
+  // 선실: 앞 모서리가 둥글다.
+  sketch plan1 on xy(1880 mm) { outline = polygon([[3500 mm, 11050 mm], [3426.31 mm, 11325 mm], [3225 mm, 11526.31 mm], [2950 mm, 11600 mm], [-2950 mm, 11600 mm], [-3225 mm, 11526.31 mm], [-3426.31 mm, 11325 mm], [-3500 mm, 11050 mm], [-3500 mm, -950 mm], [-3426.31 mm, -1225 mm], [-3225 mm, -1426.31 mm], [-2950 mm, -1500 mm], [2950 mm, -1500 mm], [3225 mm, -1426.31 mm], [3426.31 mm, -1225 mm], [3500 mm, -950 mm]]) }
+  block2 = extrude(plan1, 2520 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

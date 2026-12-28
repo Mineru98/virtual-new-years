@@ -1,0 +1,21 @@
+partdown 3
+part "Bridge lamp posts" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2e3336"
+  made by cast
+
+  // 다리 위 등의 기둥과 지붕.
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  sketch ring2 on xy(1100 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(1080 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  sketch ring5 on xy(1140 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(1420 mm) { outline = polygon([[160 mm, 0 mm], [80 mm, 138.56 mm], [-80 mm, 138.56 mm], [-160 mm, 0 mm], [-80 mm, -138.56 mm], [80 mm, -138.56 mm]]) }
+  sketch ring8 on xy(1560 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  sketch ring9 on xy(1640 mm) { outline = polygon([[10 mm, 0 mm], [5 mm, 8.66 mm], [-5 mm, 8.66 mm], [-10 mm, 0 mm], [-5 mm, -8.66 mm], [5 mm, -8.66 mm]]) }
+  band10 = loft([ring7, ring8])
+  band11 = loft([ring8, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

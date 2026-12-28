@@ -1,0 +1,16 @@
+partdown 3
+part "Funnel band" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#27405f"
+  made by coat
+
+  // 굴뚝의 남색 띠와 꼭대기.
+  sketch ring1 on xy(4050 mm) { outline = polygon([[510 mm, 3400 mm], [412.6 mm, 3774.71 mm], [157.6 mm, 4006.3 mm], [-157.6 mm, 4006.3 mm], [-412.6 mm, 3774.71 mm], [-510 mm, 3400 mm], [-412.6 mm, 3025.29 mm], [-157.6 mm, 2793.7 mm], [157.6 mm, 2793.7 mm], [412.6 mm, 3025.29 mm]]) }
+  sketch ring2 on xy(4400 mm) { outline = polygon([[495 mm, 3400 mm], [400.46 mm, 3763.69 mm], [152.96 mm, 3988.47 mm], [-152.96 mm, 3988.47 mm], [-400.46 mm, 3763.69 mm], [-495 mm, 3400 mm], [-400.46 mm, 3036.31 mm], [-152.96 mm, 2811.53 mm], [152.96 mm, 2811.53 mm], [400.46 mm, 3036.31 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(4860 mm) { outline = polygon([[500 mm, 3400 mm], [404.51 mm, 3767.37 mm], [154.51 mm, 3994.41 mm], [-154.51 mm, 3994.41 mm], [-404.51 mm, 3767.37 mm], [-500 mm, 3400 mm], [-404.51 mm, 3032.63 mm], [-154.51 mm, 2805.59 mm], [154.51 mm, 2805.59 mm], [404.51 mm, 3032.63 mm]]) }
+  sketch ring5 on xy(5000 mm) { outline = polygon([[500 mm, 3400 mm], [404.51 mm, 3767.37 mm], [154.51 mm, 3994.41 mm], [-154.51 mm, 3994.41 mm], [-404.51 mm, 3767.37 mm], [-500 mm, 3400 mm], [-404.51 mm, 3032.63 mm], [-154.51 mm, 2805.59 mm], [154.51 mm, 2805.59 mm], [404.51 mm, 3032.63 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Hut floor and step" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b9966c"
+  made by saw
+
+  // 바닥 틀, 말뚝, 앞 디딤판.
+  sketch plan1 on xy(140 mm) { outline = rect(2100 mm, 2500 mm, center: [0 mm, -150 mm]) }
+  block2 = extrude(plan1, 110 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(1000 mm, 340 mm, center: [0 mm, -1550 mm]) }
+  block4 = extrude(plan3, 120 mm)
+  sketch plan5 on xy(-400 mm) { outline = rect(140 mm, 140 mm, center: [-900 mm, -950 mm]) }
+  block6 = extrude(plan5, 550 mm)
+  sketch plan7 on xy(-400 mm) { outline = rect(140 mm, 140 mm, center: [-900 mm, 950 mm]) }
+  block8 = extrude(plan7, 550 mm)
+  sketch plan9 on xy(-400 mm) { outline = rect(140 mm, 140 mm, center: [900 mm, -950 mm]) }
+  block10 = extrude(plan9, 550 mm)
+  sketch plan11 on xy(-400 mm) { outline = rect(140 mm, 140 mm, center: [900 mm, 950 mm]) }
+  block12 = extrude(plan11, 550 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

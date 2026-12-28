@@ -1,0 +1,18 @@
+partdown 3
+part "Roof" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#46627c"
+  made by cut
+
+  // 네 면으로 흐르는 지붕.
+  frame fr1 = place(origin: [-5050 mm, -3550 mm, 2960 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [10100 mm, 0 mm], [10100 mm, 7100 mm], [0 mm, 7100 mm]]) }
+  frame fr3 = place(origin: [-5080 mm, -3580 mm, 3050 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [10160 mm, 0 mm], [10160 mm, 7160 mm], [0 mm, 7160 mm]]) }
+  frame fr5 = place(origin: [-2350 mm, -70 mm, 4750 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [4700 mm, 0 mm], [4700 mm, 140 mm], [0 mm, 140 mm]]) }
+  band7 = loft([ring2, ring4])
+  band8 = loft([ring4, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

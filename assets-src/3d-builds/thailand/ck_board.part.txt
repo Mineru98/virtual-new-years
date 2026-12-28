@@ -1,0 +1,13 @@
+partdown 3
+part "Cutting board" {
+  material "Pine" (density: 520 kg/m3)
+  color "#d0a46c"
+  made by saw then "planing"
+
+  // 도마.
+  sketch plan1 on xy(0 mm) { outline = rect(400 mm, 250 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 22 mm)
+  edge3 = chamfer(edges(block2.top), 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

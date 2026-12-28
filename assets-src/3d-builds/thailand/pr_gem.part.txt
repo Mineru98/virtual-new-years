@@ -1,0 +1,12 @@
+partdown 3
+part "Niche ornament" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c8463a"
+  made by glue
+
+  // 박공의 붉은 장식.
+  sketch plan1 on xz(3240 mm) { outline = polygon([[208.28 mm, 10869.25 mm], [0.86 mm, 10990 mm], [-207.41 mm, 10870.75 mm], [-208.28 mm, 10630.75 mm], [-0.86 mm, 10510 mm], [207.41 mm, 10629.25 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

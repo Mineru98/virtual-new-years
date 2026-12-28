@@ -1,0 +1,13 @@
+partdown 3
+part "Pile band" {
+  material "Larch" (density: 590 kg/m3)
+  color "#4d6b5c"
+  made by "weathering"
+
+  // 물이 닿아 푸르게 변한 자리.
+  sketch ring1 on xy(-900 mm) { outline = polygon([[185 mm, 0 mm], [141.72 mm, 118.92 mm], [32.12 mm, 182.19 mm], [-92.5 mm, 160.21 mm], [-173.84 mm, 63.27 mm], [-173.84 mm, -63.27 mm], [-92.5 mm, -160.21 mm], [32.12 mm, -182.19 mm], [141.72 mm, -118.92 mm]]) }
+  sketch ring2 on xy(180 mm) { outline = polygon([[192 mm, 0 mm], [147.08 mm, 123.42 mm], [33.34 mm, 189.08 mm], [-96 mm, 166.28 mm], [-180.42 mm, 65.67 mm], [-180.42 mm, -65.67 mm], [-96 mm, -166.28 mm], [33.34 mm, -189.08 mm], [147.08 mm, -123.42 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Canoe gunwale" {
+  material "Ash" (density: 680 kg/m3)
+  color "#c23a34"
+  made by "steam bending"
+
+  // 붉은 뱃전.
+  frame start1 = place(origin: [-15 mm, -2700 mm, 660 mm], z: [-0.2946887718, 0.9305961214, -0.217139095], x: [-0.9533422254, -0.3018917047, 0])
+  sketch cross2 on start1 { outline = polygon([[-22 mm, -22 mm], [22 mm, -22 mm], [22 mm, 22 mm], [-22 mm, 22 mm]]) }
+  run3 = sweep(cross2, along: [[-15 mm, -2700 mm, 660 mm], [-110 mm, -2400 mm, 590 mm], [-300 mm, -1700 mm, 480 mm], [-480 mm, 0 mm, 400 mm], [-300 mm, 1700 mm, 480 mm], [-110 mm, 2400 mm, 590 mm], [-15 mm, 2700 mm, 660 mm]], bend: 0)
+  frame start4 = place(origin: [15 mm, -2700 mm, 660 mm], z: [0.2946887718, 0.9305961214, -0.217139095], x: [-0.9533422254, 0.3018917047, 0])
+  sketch cross5 on start4 { outline = polygon([[-22 mm, -22 mm], [22 mm, -22 mm], [22 mm, 22 mm], [-22 mm, 22 mm]]) }
+  run6 = sweep(cross5, along: [[15 mm, -2700 mm, 660 mm], [110 mm, -2400 mm, 590 mm], [300 mm, -1700 mm, 480 mm], [480 mm, 0 mm, 400 mm], [300 mm, 1700 mm, 480 mm], [110 mm, 2400 mm, 590 mm], [15 mm, 2700 mm, 660 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Side girders" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b8452f"
+  made by weld
+
+  // 양옆 보강보: 세모 살이 이어진다.
+  sketch plan1 on xy(7700 mm) { outline = rect(90000 mm, 280 mm, center: [0 mm, -2640 mm]) }
+  block2 = extrude(plan1, 650 mm)
+  sketch plan3 on xy(6420 mm) { outline = rect(90000 mm, 200 mm, center: [0 mm, -2600 mm]) }
+  block4 = extrude(plan3, 200 mm)
+  sketch plan5 on xy(7700 mm) { outline = rect(90000 mm, 280 mm, center: [0 mm, 2640 mm]) }
+  block6 = extrude(plan5, 650 mm)
+  sketch plan7 on xy(6420 mm) { outline = rect(90000 mm, 200 mm, center: [0 mm, 2600 mm]) }
+  block8 = extrude(plan7, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

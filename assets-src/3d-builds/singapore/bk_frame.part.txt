@@ -1,0 +1,35 @@
+partdown 3
+part "Bicycle frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3f7f7a"
+  made by weld
+
+  // 낡은 청록 자전거: 틀, 핸들, 안장, 짐받이.
+  frame start1 = place(origin: [-520 mm, 0 mm, 300 mm], z: [0.9990958407, 0, -0.0425147166], x: [-0.0425147166, 0, -0.9990958407])
+  sketch cross2 on start1 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run3 = extrude(cross2, 470.43 mm)
+  frame start4 = place(origin: [-50 mm, 0 mm, 280 mm], z: [-0.2719570052, 0, 0.9623094031], x: [0.9623094031, -0, 0.2719570052])
+  sketch cross5 on start4 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run6 = extrude(cross5, 478.02 mm)
+  frame start7 = place(origin: [-520 mm, 0 mm, 300 mm], z: [0.7071067812, 0, 0.7071067812], x: [0.7071067812, 0, -0.7071067812])
+  sketch cross8 on start7 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run9 = extrude(cross8, 509.12 mm)
+  frame start10 = place(origin: [-160 mm, 0 mm, 640 mm], z: [0.9934089359, 0, 0.114624108], x: [0.114624108, 0, -0.9934089359])
+  sketch cross11 on start10 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run12 = extrude(cross11, 523.45 mm)
+  frame start13 = place(origin: [-50 mm, 0 mm, 280 mm], z: [0.7772448707, 0, 0.6291982287], x: [0.6291982287, 0, -0.7772448707])
+  sketch cross14 on start13 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run15 = extrude(cross14, 540.37 mm)
+  frame start16 = place(origin: [520 mm, 0 mm, 300 mm], z: [-0.3060091804, 0, 0.9520285613], x: [0.9520285613, -0, 0.3060091804])
+  sketch cross17 on start16 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run18 = extrude(cross17, 588.22 mm)
+  frame start19 = place(origin: [340 mm, -220 mm, 900 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross20 on start19 { outline = polygon([[-11 mm, -11 mm], [11 mm, -11 mm], [11 mm, 11 mm], [-11 mm, 11 mm]]) }
+  run21 = extrude(cross20, 440 mm)
+  sketch plan22 on xy(625 mm) { outline = rect(400 mm, 140 mm, center: [-400 mm, 0 mm]) }
+  block23 = extrude(plan22, 20 mm)
+  sketch plan24 on xy(270 mm) { outline = rect(120 mm, 200 mm, center: [-40 mm, 0 mm]) }
+  block25 = extrude(plan24, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

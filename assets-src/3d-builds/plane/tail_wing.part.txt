@@ -1,0 +1,21 @@
+partdown 3
+part "Tail wing" {
+  material "6061-T6"
+  color "#e4e3dd"
+  made by machine then "riveting" then coat
+
+  // 수평 꼬리날개.
+  frame fr1 = place(origin: [200 mm, 7550 mm, 3840 mm], z: [1, -0, -0], x: [0, 0.728348984, 0.6852063613])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [98.51 mm, 0 mm], [327.29 mm, -130.79 mm], [640.3 mm, -396.43 mm], [1053.29 mm, -854.98 mm], [1499.28 mm, -1398.12 mm], [1486.95 mm, -1411.23 mm], [882.56 mm, -916.78 mm], [384.21 mm, -489.14 mm], [50.53 mm, -125.8 mm]]) }
+  frame fr3 = place(origin: [2200 mm, 8520 mm, 4050 mm], z: [0.9950041653, 0, 0.0998334166], x: [-0.0662343046, 0.7482221816, 0.6601337621])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [67.83 mm, -0 mm], [230.64 mm, -89.57 mm], [456.92 mm, -271.5 mm], [759.84 mm, -585.54 mm], [1088.9 mm, -957.51 mm], [1080.94 mm, -966.49 mm], [644.79 mm, -627.87 mm], [284.34 mm, -334.99 mm], [39.88 mm, -86.15 mm]]) }
+  frame fr5 = place(origin: [3750 mm, 9300 mm, 4220 mm], z: [0.9950041653, 0, 0.0998334166], x: [-0.0640193738, 0.7673220194, 0.6380583345])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [45.61 mm, 0 mm], [158.62 mm, -59.71 mm], [317.92 mm, -180.98 mm], [533.94 mm, -390.31 mm], [769.82 mm, -638.27 mm], [764.82 mm, -644.25 mm], [458.23 mm, -418.53 mm], [204.35 mm, -223.3 mm], [30.2 mm, -57.43 mm]]) }
+  frame fr7 = place(origin: [3920 mm, 9550 mm, 4240 mm], z: [0.9950041653, 0, 0.0998334166], x: [-0.0481800814, 0.8758382566, 0.4801937401])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [27.97 mm, 0 mm], [110.55 mm, -31.46 mm], [235.19 mm, -95.34 mm], [414.19 mm, -205.62 mm], [613.96 mm, -336.25 mm], [612.22 mm, -339.4 mm], [374.03 mm, -220.49 mm], [174.95 mm, -117.64 mm], [31.28 mm, -30.25 mm]]) }
+  band9 = loft([ring2, ring4])
+  band10 = loft([ring4, ring6])
+  band11 = loft([ring6, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

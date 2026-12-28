@@ -1,0 +1,15 @@
+partdown 3
+part "Straw wrapped pot" {
+  material "Thatch" (density: 200 kg/m3)
+  color "#c9a565"
+  made by "weaving"
+
+  // 짚으로 감싼 통과 붉은 끈.
+  sketch ring1 on xy(0 mm) { outline = polygon([[190 mm, 0 mm], [153.71 mm, 111.68 mm], [58.71 mm, 180.7 mm], [-58.71 mm, 180.7 mm], [-153.71 mm, 111.68 mm], [-190 mm, 0 mm], [-153.71 mm, -111.68 mm], [-58.71 mm, -180.7 mm], [58.71 mm, -180.7 mm], [153.71 mm, -111.68 mm]]) }
+  sketch ring2 on xy(200 mm) { outline = polygon([[200 mm, 0 mm], [161.8 mm, 117.56 mm], [61.8 mm, 190.21 mm], [-61.8 mm, 190.21 mm], [-161.8 mm, 117.56 mm], [-200 mm, 0 mm], [-161.8 mm, -117.56 mm], [-61.8 mm, -190.21 mm], [61.8 mm, -190.21 mm], [161.8 mm, -117.56 mm]]) }
+  sketch ring3 on xy(400 mm) { outline = polygon([[190 mm, 0 mm], [153.71 mm, 111.68 mm], [58.71 mm, 180.7 mm], [-58.71 mm, 180.7 mm], [-153.71 mm, 111.68 mm], [-190 mm, 0 mm], [-153.71 mm, -111.68 mm], [-58.71 mm, -180.7 mm], [58.71 mm, -180.7 mm], [153.71 mm, -111.68 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

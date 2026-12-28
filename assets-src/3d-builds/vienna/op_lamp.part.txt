@@ -1,0 +1,18 @@
+partdown 3
+part "Lantern frame" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2e3336"
+  made by forge
+
+  // 아치 사이 벽등.
+  sketch plan1 on xy(420 mm) { outline = rect(50 mm, 440 mm, center: [0 mm, -220 mm]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch ring3 on xy(260 mm) { outline = polygon([[170 mm, -400 mm], [85 mm, -252.78 mm], [-85 mm, -252.78 mm], [-170 mm, -400 mm], [-85 mm, -547.22 mm], [85 mm, -547.22 mm]]) }
+  sketch ring4 on xy(420 mm) { outline = polygon([[30 mm, -400 mm], [15 mm, -374.02 mm], [-15 mm, -374.02 mm], [-30 mm, -400 mm], [-15 mm, -425.98 mm], [15 mm, -425.98 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(-260 mm) { outline = polygon([[50 mm, -400 mm], [25 mm, -356.7 mm], [-25 mm, -356.7 mm], [-50 mm, -400 mm], [-25 mm, -443.3 mm], [25 mm, -443.3 mm]]) }
+  sketch ring7 on xy(-200 mm) { outline = polygon([[120 mm, -400 mm], [60 mm, -296.08 mm], [-60 mm, -296.08 mm], [-120 mm, -400 mm], [-60 mm, -503.92 mm], [60 mm, -503.92 mm]]) }
+  band8 = loft([ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

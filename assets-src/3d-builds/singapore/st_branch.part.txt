@@ -1,0 +1,19 @@
+partdown 3
+part "Glowing branch" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b06be0"
+  made by bend
+
+  // 줄기에서 나팔처럼 벌어지는 빛나는 가지. 끝이 둘로 갈라진다.
+  frame start1 = place(origin: [950 mm, 0 mm, 8600 mm], z: [0.114624108, 0, 0.9934089359], x: [0.9934089359, 0, -0.114624108])
+  sketch cross2 on start1 { outline = polygon([[-85 mm, -51 mm], [85 mm, -51 mm], [0 mm, 85 mm]]) }
+  run3 = sweep(cross2, along: [[950 mm, 0 mm, 8600 mm], [1250 mm, 0 mm, 11200 mm], [2100 mm, 0 mm, 13600 mm], [3700 mm, 0 mm, 15500 mm], [5400 mm, 0 mm, 16600 mm]], bend: 0)
+  frame start4 = place(origin: [3600 mm, 0 mm, 15420 mm], z: [0.7341821157, -0.3501483936, 0.5816981378], x: [0.621011758, 0, -0.783801248])
+  sketch cross5 on start4 { outline = polygon([[-60 mm, -36 mm], [60 mm, -36 mm], [0 mm, 60 mm]]) }
+  run6 = sweep(cross5, along: [[3600 mm, 0 mm, 15420 mm], [4900 mm, -620 mm, 16450 mm], [6900 mm, -1020 mm, 17350 mm]], bend: 0)
+  frame start7 = place(origin: [3600 mm, 0 mm, 15420 mm], z: [0.7341821157, 0.3501483936, 0.5816981378], x: [0.621011758, 0, -0.783801248])
+  sketch cross8 on start7 { outline = polygon([[-60 mm, -36 mm], [60 mm, -36 mm], [0 mm, 60 mm]]) }
+  run9 = sweep(cross8, along: [[3600 mm, 0 mm, 15420 mm], [4900 mm, 620 mm, 16450 mm], [6900 mm, 1020 mm, 17350 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

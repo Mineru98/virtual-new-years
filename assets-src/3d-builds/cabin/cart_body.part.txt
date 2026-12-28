@@ -1,0 +1,13 @@
+partdown 3
+part "Meal cart" {
+  material "6061-T6"
+  color "#dfe2e3"
+  made by bend then "riveting"
+
+  // 기내식 카트: 0.40 x 0.76 x 1.0 m.
+  sketch plan1 on xy(120 mm) { outline = rect(380 mm, 720 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 780 mm)
+  edge3 = chamfer(edges(block2.top), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

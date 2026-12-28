@@ -1,0 +1,15 @@
+partdown 3
+part "Leaves" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4c7a45"
+  made by "growing"
+
+  // 상자 위 잎 덤불.
+  sketch ring1 on xy(-160 mm) { outline = polygon([[100 mm, -220 mm], [50 mm, -150.72 mm], [-50 mm, -150.72 mm], [-100 mm, -220 mm], [-50 mm, -289.28 mm], [50 mm, -289.28 mm]]) }
+  sketch ring2 on xy(-40 mm) { outline = polygon([[270 mm, -220 mm], [135 mm, -32.94 mm], [-135 mm, -32.94 mm], [-270 mm, -220 mm], [-135 mm, -407.06 mm], [135 mm, -407.06 mm]]) }
+  sketch ring3 on xy(120 mm) { outline = polygon([[130 mm, -220 mm], [65 mm, -129.93 mm], [-65 mm, -129.93 mm], [-130 mm, -220 mm], [-65 mm, -310.07 mm], [65 mm, -310.07 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

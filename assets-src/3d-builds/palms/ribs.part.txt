@@ -1,0 +1,25 @@
+partdown 3
+part "Parasol ribs" {
+  material "Pine" (density: 520 kg/m3)
+  color "#c69f70"
+  made by saw then "planing"
+
+  // 우산살.
+  frame start1 = place(origin: [30 mm, 0 mm, 2120 mm], z: [0.9641160298, 0, 0.2654812256], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [0 mm, 12 mm]]) }
+  run3 = extrude(cross2, 715.68 mm)
+  frame start4 = place(origin: [9.27 mm, 28.53 mm, 2120 mm], z: [0.2979256568, 0.9169297148, 0.2654810749], x: [-0.9510573904, 0.3090143041, 0])
+  sketch cross5 on start4 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [0 mm, 12 mm]]) }
+  run6 = extrude(cross5, 715.68 mm)
+  frame start7 = place(origin: [-24.27 mm, 17.63 mm, 2120 mm], z: [-0.7799802585, 0.5667020051, 0.2654800063], x: [-0.5877941972, -0.8090104955, 0])
+  sketch cross8 on start7 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [0 mm, 12 mm]]) }
+  run9 = extrude(cross8, 715.68 mm)
+  frame start10 = place(origin: [-24.27 mm, -17.63 mm, 2120 mm], z: [-0.7799802585, -0.5667020051, 0.2654800063], x: [0.5877941972, -0.8090104955, 0])
+  sketch cross11 on start10 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [0 mm, 12 mm]]) }
+  run12 = extrude(cross11, 715.68 mm)
+  frame start13 = place(origin: [9.27 mm, -28.53 mm, 2120 mm], z: [0.2979256568, -0.9169297148, 0.2654810749], x: [0.9510573904, 0.3090143041, -0])
+  sketch cross14 on start13 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [0 mm, 12 mm]]) }
+  run15 = extrude(cross14, 715.68 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

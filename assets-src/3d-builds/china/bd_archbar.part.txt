@@ -1,0 +1,34 @@
+partdown 3
+part "Arch window bars" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5b4a3a"
+  made by saw then "planing"
+
+  // 아래층 아치창의 살.
+  sketch plan1 on xy(550 mm) { outline = rect(50 mm, 25 mm, center: [-5400 mm, -3792.5 mm]) }
+  block2 = extrude(plan1, 2110 mm)
+  sketch plan3 on xy(1275 mm) { outline = rect(1140 mm, 25 mm, center: [-5400 mm, -3792.5 mm]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on xy(2055 mm) { outline = rect(1140 mm, 25 mm, center: [-5400 mm, -3792.5 mm]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on xy(550 mm) { outline = rect(50 mm, 25 mm, center: [-3600 mm, -3792.5 mm]) }
+  block8 = extrude(plan7, 2110 mm)
+  sketch plan9 on xy(1275 mm) { outline = rect(1140 mm, 25 mm, center: [-3600 mm, -3792.5 mm]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on xy(2055 mm) { outline = rect(1140 mm, 25 mm, center: [-3600 mm, -3792.5 mm]) }
+  block12 = extrude(plan11, 50 mm)
+  sketch plan13 on xy(550 mm) { outline = rect(50 mm, 25 mm, center: [3600 mm, -3792.5 mm]) }
+  block14 = extrude(plan13, 2110 mm)
+  sketch plan15 on xy(1275 mm) { outline = rect(1140 mm, 25 mm, center: [3600 mm, -3792.5 mm]) }
+  block16 = extrude(plan15, 50 mm)
+  sketch plan17 on xy(2055 mm) { outline = rect(1140 mm, 25 mm, center: [3600 mm, -3792.5 mm]) }
+  block18 = extrude(plan17, 50 mm)
+  sketch plan19 on xy(550 mm) { outline = rect(50 mm, 25 mm, center: [5400 mm, -3792.5 mm]) }
+  block20 = extrude(plan19, 2110 mm)
+  sketch plan21 on xy(1275 mm) { outline = rect(1140 mm, 25 mm, center: [5400 mm, -3792.5 mm]) }
+  block22 = extrude(plan21, 50 mm)
+  sketch plan23 on xy(2055 mm) { outline = rect(1140 mm, 25 mm, center: [5400 mm, -3792.5 mm]) }
+  block24 = extrude(plan23, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

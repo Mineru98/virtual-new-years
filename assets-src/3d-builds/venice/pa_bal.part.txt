@@ -1,0 +1,20 @@
+partdown 3
+part "Balcony slab" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e8e0cf"
+  made by carve
+
+  // 발코니 바닥과 받침돌.
+  sketch plan1 on xy(-140 mm) { outline = rect(4600 mm, 800 mm, center: [0 mm, -400 mm]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on yz(-2100 mm) { outline = polygon([[0 mm, -520 mm], [0 mm, -130 mm], [-660 mm, -130 mm], [-600 mm, -260 mm]]) }
+  block4 = extrude(plan3, 200 mm)
+  sketch plan5 on yz(-800 mm) { outline = polygon([[0 mm, -520 mm], [0 mm, -130 mm], [-660 mm, -130 mm], [-600 mm, -260 mm]]) }
+  block6 = extrude(plan5, 200 mm)
+  sketch plan7 on yz(600 mm) { outline = polygon([[0 mm, -520 mm], [0 mm, -130 mm], [-660 mm, -130 mm], [-600 mm, -260 mm]]) }
+  block8 = extrude(plan7, 200 mm)
+  sketch plan9 on yz(1900 mm) { outline = polygon([[0 mm, -520 mm], [0 mm, -130 mm], [-660 mm, -130 mm], [-600 mm, -260 mm]]) }
+  block10 = extrude(plan9, 200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

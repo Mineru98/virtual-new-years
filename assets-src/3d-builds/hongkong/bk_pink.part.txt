@@ -1,0 +1,46 @@
+partdown 3
+part "Flowers, pink" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#ee8fb4"
+  made by "growing"
+
+  // 바깥을 보고 핀 꽃송이들.
+  frame spot1 = place(origin: [-25.97 mm, 36.08 mm, 523.67 mm], z: [-0.2492193918, 0.2657829443, 0.931262112], x: [-0.1445933892, -0.9610370733, 0.2355854314])
+  sketch shape2 on spot1 { outline = polygon([[-85.97 mm, -18.35 mm], [-9.12 mm, -87.43 mm], [80.33 mm, -35.69 mm], [58.77 mm, 65.37 mm], [-44.01 mm, 76.09 mm]]) }
+  bloom3 = extrude(shape2, 1.5 mm)
+  frame spot4 = place(origin: [-18.42 mm, -81.08 mm, 511.39 mm], z: [-0.1860931501, -0.331465925, 0.924932257], x: [0.741204786, -0.6653128418, -0.0892988674])
+  sketch shape5 on spot4 { outline = polygon([[2.27 mm, 86.06 mm], [-81.14 mm, 28.75 mm], [-52.42 mm, -68.29 mm], [48.75 mm, -70.95 mm], [82.54 mm, 24.44 mm]]) }
+  bloom6 = extrude(shape5, 1.5 mm)
+  frame spot7 = place(origin: [126.86 mm, 52.57 mm, 490.88 mm], z: [0.7496007972, 0.2764098728, 0.6014118615], x: [-0.2628442063, 0.958222857, -0.1127913095])
+  sketch shape8 on spot7 { outline = polygon([[-70.52 mm, -16.85 mm], [-5.77 mm, -72.28 mm], [66.96 mm, -27.82 mm], [47.15 mm, 55.08 mm], [-37.81 mm, 61.87 mm]]) }
+  bloom9 = extrude(shape8, 1.5 mm)
+  frame spot10 = place(origin: [-167.12 mm, 53.49 mm, 466.36 mm], z: [-0.687604279, 0.3928613652, 0.6106228813], x: [-0.2858912608, -0.9195336135, 0.2696741009])
+  sketch shape11 on spot10 { outline = polygon([[-34.07 mm, -61.73 mm], [48.18 mm, -51.48 mm], [63.85 mm, 29.91 mm], [-8.72 mm, 69.97 mm], [-69.24 mm, 13.33 mm]]) }
+  bloom12 = extrude(shape11, 1.5 mm)
+  frame spot13 = place(origin: [51.51 mm, -142.9 mm, 454.81 mm], z: [0.2367308193, -0.6861864729, 0.687827481], x: [0.9552702984, 0.0352333865, -0.2936277668])
+  sketch shape14 on spot13 { outline = polygon([[-20.55 mm, -77.02 mm], [66.9 mm, -43.35 mm], [61.9 mm, 50.23 mm], [-28.64 mm, 74.39 mm], [-79.6 mm, -4.25 mm]]) }
+  bloom15 = extrude(shape14, 1.5 mm)
+  frame spot16 = place(origin: [47.97 mm, 150.52 mm, 476.46 mm], z: [0.1196957923, 0.679168246, 0.7241570347], x: [-0.9338981337, -0.1704973105, 0.3142689022])
+  sketch shape17 on spot16 { outline = polygon([[-55.49 mm, -16 mm], [-1.93 mm, -57.72 mm], [54.3 mm, -19.67 mm], [35.49 mm, 45.57 mm], [-32.37 mm, 47.83 mm]]) }
+  bloom18 = extrude(shape17, 1.5 mm)
+  frame spot19 = place(origin: [-113.66 mm, -124.12 mm, 418.02 mm], z: [-0.4471652378, -0.7824303314, 0.4334120748], x: [0.8250684523, -0.5479384828, -0.1379328391])
+  sketch shape20 on spot19 { outline = polygon([[-74.43 mm, 54.51 mm], [-74.85 mm, -53.94 mm], [28.17 mm, -87.85 mm], [92.26 mm, -0.35 mm], [28.85 mm, 87.63 mm]]) }
+  bloom21 = extrude(shape20, 1.5 mm)
+  frame spot22 = place(origin: [183.58 mm, -7.22 mm, 380.41 mm], z: [0.9482854106, 0.1588401067, 0.274817395], x: [-0.117569271, 0.9799721305, -0.1607236448])
+  sketch shape23 on spot22 { outline = polygon([[27.96 mm, -79.84 mm], [84.57 mm, 1.93 mm], [24.3 mm, 81.03 mm], [-69.55 mm, 48.15 mm], [-67.29 mm, -51.27 mm]]) }
+  bloom24 = extrude(shape23, 1.5 mm)
+  frame spot25 = place(origin: [-139.9 mm, 135.92 mm, 405.92 mm], z: [-0.7922086934, 0.5343893698, 0.2946750542], x: [-0.4526823111, -0.8384340369, 0.3034915007])
+  sketch shape26 on spot25 { outline = polygon([[-43 mm, -34.09 mm], [19.13 mm, -51.43 mm], [54.83 mm, 2.3 mm], [14.75 mm, 52.86 mm], [-45.71 mm, 30.36 mm]]) }
+  bloom27 = extrude(shape26, 1.5 mm)
+  frame spot28 = place(origin: [19.16 mm, -206.78 mm, 377.61 mm], z: [0.1409796468, -0.9345628295, 0.3266757673], x: [0.9547310351, 0.0410355824, -0.294626427])
+  sketch shape29 on spot28 { outline = polygon([[-73.81 mm, -36.32 mm], [11.74 mm, -81.42 mm], [81.06 mm, -13.99 mm], [38.36 mm, 72.77 mm], [-57.35 mm, 58.97 mm]]) }
+  bloom30 = extrude(shape29, 1.5 mm)
+  frame spot31 = place(origin: [133.66 mm, 151.66 mm, 391.63 mm], z: [0.5618339991, 0.8157985727, 0.1371686776], x: [-0.8263614995, 0.5457786693, 0.138752716])
+  sketch shape32 on spot31 { outline = polygon([[-84.15 mm, 10.28 mm], [-35.78 mm, -76.85 mm], [62.03 mm, -57.78 mm], [74.12 mm, 41.14 mm], [-16.23 mm, 83.21 mm]]) }
+  bloom33 = extrude(shape32, 1.5 mm)
+  frame spot34 = place(origin: [-187.57 mm, -40.92 mm, 308.77 mm], z: [-0.919060884, -0.2456007179, -0.3082326702], x: [0.2154170548, -0.9679682887, 0.1289685413])
+  sketch shape35 on spot34 { outline = polygon([[67.47 mm, -32.16 mm], [51.43 mm, 54.23 mm], [-35.68 mm, 65.67 mm], [-73.49 mm, -13.64 mm], [-9.74 mm, -74.1 mm]]) }
+  bloom36 = extrude(shape35, 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

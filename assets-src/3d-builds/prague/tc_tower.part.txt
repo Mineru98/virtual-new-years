@@ -1,0 +1,45 @@
+partdown 3
+part "Tower" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#cdbf9f"
+  made by carve
+
+  // 네모 탑: 모서리 버팀기둥과 층 띠.
+  sketch ring1 on xy(-500 mm) { outline = rect(4420 mm, 4420 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(900 mm) { outline = rect(4420 mm, 4420 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(1050 mm) { outline = rect(4100 mm, 4100 mm, center: [0 mm, 0 mm]) }
+  sketch ring4 on xy(17600 mm) { outline = rect(4100 mm, 4100 mm, center: [0 mm, 0 mm]) }
+  sketch ring5 on xy(17900 mm) { outline = rect(4540 mm, 4540 mm, center: [0 mm, 0 mm]) }
+  sketch ring6 on xy(18000 mm) { outline = rect(4700 mm, 4700 mm, center: [0 mm, 0 mm]) }
+  sketch ring7 on xy(18300 mm) { outline = rect(4700 mm, 4700 mm, center: [0 mm, 0 mm]) }
+  band8 = loft([ring1, ring2])
+  band9 = loft([ring2, ring3])
+  band10 = loft([ring3, ring4])
+  band11 = loft([ring4, ring5])
+  band12 = loft([ring5, ring6])
+  band13 = loft([ring6, ring7])
+  sketch plan14 on xy(-500 mm) { outline = rect(730 mm, 730 mm, center: [-1915 mm, -1915 mm]) }
+  block15 = extrude(plan14, 12700 mm)
+  sketch plan16 on xy(-500 mm) { outline = rect(730 mm, 730 mm, center: [-1915 mm, 1915 mm]) }
+  block17 = extrude(plan16, 12700 mm)
+  sketch plan18 on xy(-500 mm) { outline = rect(730 mm, 730 mm, center: [1915 mm, -1915 mm]) }
+  block19 = extrude(plan18, 12700 mm)
+  sketch plan20 on xy(-500 mm) { outline = rect(730 mm, 730 mm, center: [1915 mm, 1915 mm]) }
+  block21 = extrude(plan20, 12700 mm)
+  sketch ring22 on xy(6400 mm) { outline = rect(4140 mm, 4140 mm, center: [0 mm, 0 mm]) }
+  sketch ring23 on xy(6500 mm) { outline = rect(4620 mm, 4620 mm, center: [0 mm, 0 mm]) }
+  sketch ring24 on xy(6680 mm) { outline = rect(4620 mm, 4620 mm, center: [0 mm, 0 mm]) }
+  sketch ring25 on xy(6800 mm) { outline = rect(4140 mm, 4140 mm, center: [0 mm, 0 mm]) }
+  band26 = loft([ring22, ring23])
+  band27 = loft([ring23, ring24])
+  band28 = loft([ring24, ring25])
+  sketch ring29 on xy(12200 mm) { outline = rect(4140 mm, 4140 mm, center: [0 mm, 0 mm]) }
+  sketch ring30 on xy(12300 mm) { outline = rect(4620 mm, 4620 mm, center: [0 mm, 0 mm]) }
+  sketch ring31 on xy(12480 mm) { outline = rect(4620 mm, 4620 mm, center: [0 mm, 0 mm]) }
+  sketch ring32 on xy(12600 mm) { outline = rect(4140 mm, 4140 mm, center: [0 mm, 0 mm]) }
+  band33 = loft([ring29, ring30])
+  band34 = loft([ring30, ring31])
+  band35 = loft([ring31, ring32])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

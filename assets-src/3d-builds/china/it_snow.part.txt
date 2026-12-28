@@ -1,0 +1,15 @@
+partdown 3
+part "Snow foot" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#f3f7fb"
+  made by "falling"
+
+  // 발치에 쌓인 눈.
+  sketch ring1 on xy(-300 mm) { outline = polygon([[3500 mm, 0 mm], [3031.09 mm, 1750 mm], [1750 mm, 3031.09 mm], [0 mm, 3500 mm], [-1750 mm, 3031.09 mm], [-3031.09 mm, 1750 mm], [-3500 mm, 0 mm], [-3031.09 mm, -1750 mm], [-1750 mm, -3031.09 mm], [-0 mm, -3500 mm], [1750 mm, -3031.09 mm], [3031.09 mm, -1750 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[3250 mm, 0 mm], [2814.58 mm, 1625 mm], [1625 mm, 2814.58 mm], [0 mm, 3250 mm], [-1625 mm, 2814.58 mm], [-2814.58 mm, 1625 mm], [-3250 mm, 0 mm], [-2814.58 mm, -1625 mm], [-1625 mm, -2814.58 mm], [-0 mm, -3250 mm], [1625 mm, -2814.58 mm], [2814.58 mm, -1625 mm]]) }
+  sketch ring3 on xy(260 mm) { outline = polygon([[2700 mm, 0 mm], [2338.27 mm, 1350 mm], [1350 mm, 2338.27 mm], [0 mm, 2700 mm], [-1350 mm, 2338.27 mm], [-2338.27 mm, 1350 mm], [-2700 mm, 0 mm], [-2338.27 mm, -1350 mm], [-1350 mm, -2338.27 mm], [-0 mm, -2700 mm], [1350 mm, -2338.27 mm], [2338.27 mm, -1350 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

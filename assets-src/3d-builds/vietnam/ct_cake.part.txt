@@ -1,0 +1,13 @@
+partdown 3
+part "Wrapped rice cake" {
+  material "Leaf" (density: 600 kg/m3)
+  color "#4d7f42"
+  made by fold then "steaming"
+
+  // 네모난 설 떡: 잎으로 싸고 끈으로 묶었다.
+  sketch plan1 on xy(0 mm) { outline = rect(170 mm, 170 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 65 mm)
+  edge3 = chamfer(edges(block2.top), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

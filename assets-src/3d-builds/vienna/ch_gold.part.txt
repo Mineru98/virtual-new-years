@@ -1,0 +1,44 @@
+partdown 3
+part "Chandelier frame" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 샹들리에 뼈대: 줄, 항아리 모양 기둥, 큰 테와 작은 테, 여덟 팔.
+  sketch ring1 on xy(-220 mm) { outline = polygon([[40 mm, 0 mm], [28.28 mm, 28.28 mm], [0 mm, 40 mm], [-28.28 mm, 28.28 mm], [-40 mm, 0 mm], [-28.28 mm, -28.28 mm], [-0 mm, -40 mm], [28.28 mm, -28.28 mm]]) }
+  sketch ring2 on xy(-20 mm) { outline = polygon([[260 mm, 0 mm], [183.85 mm, 183.85 mm], [0 mm, 260 mm], [-183.85 mm, 183.85 mm], [-260 mm, 0 mm], [-183.85 mm, -183.85 mm], [-0 mm, -260 mm], [183.85 mm, -183.85 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(-1300 mm) { outline = rect(36 mm, 36 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 1200 mm)
+  sketch ring6 on xy(-2750 mm) { outline = polygon([[120 mm, 0 mm], [60 mm, 103.92 mm], [-60 mm, 103.92 mm], [-120 mm, 0 mm], [-60 mm, -103.92 mm], [60 mm, -103.92 mm]]) }
+  sketch ring7 on xy(-2400 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  sketch ring8 on xy(-1850 mm) { outline = polygon([[140 mm, 0 mm], [70 mm, 121.24 mm], [-70 mm, 121.24 mm], [-140 mm, 0 mm], [-70 mm, -121.24 mm], [70 mm, -121.24 mm]]) }
+  sketch ring9 on xy(-1500 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  sketch ring10 on xy(-1340 mm) { outline = polygon([[170 mm, 0 mm], [85 mm, 147.22 mm], [-85 mm, 147.22 mm], [-170 mm, 0 mm], [-85 mm, -147.22 mm], [85 mm, -147.22 mm]]) }
+  sketch ring11 on xy(-1240 mm) { outline = polygon([[20 mm, 0 mm], [10 mm, 17.32 mm], [-10 mm, 17.32 mm], [-20 mm, 0 mm], [-10 mm, -17.32 mm], [10 mm, -17.32 mm]]) }
+  band12 = loft([ring6, ring7])
+  band13 = loft([ring7, ring8])
+  band14 = loft([ring8, ring9])
+  band15 = loft([ring9, ring10])
+  band16 = loft([ring10, ring11])
+  frame start17 = place(origin: [39.23 mm, 7.8 mm, -2420 mm], z: [0.900566731, 0.179141123, -0.3960909253], x: [-0.1950979305, 0.980783767, 0])
+  sketch cross18 on start17 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [0 mm, 22 mm]]) }
+  run19 = sweep(cross18, along: [[39.23 mm, 7.8 mm, -2420 mm], [539.43 mm, 107.3 mm, -2640 mm], [1108.29 mm, 220.45 mm, -2320 mm]], bend: 0)
+  frame start20 = place(origin: [12.86 mm, 37.88 mm, -2420 mm], z: [0.295144555, 0.8694818516, -0.3960946873], x: [-0.9469317082, 0.3214348144, 0])
+  sketch cross21 on start20 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [0 mm, 22 mm]]) }
+  run22 = sweep(cross21, along: [[12.86 mm, 37.88 mm, -2420 mm], [176.79 mm, 520.81 mm, -2640 mm], [363.23 mm, 1070.03 mm, -2320 mm]], bend: 0)
+  frame start23 = place(origin: [-26.37 mm, 30.07 mm, -2420 mm], z: [-0.6054215876, 0.6903466071, -0.3960887063], x: [-0.7518377225, -0.6593481925, 0])
+  sketch cross24 on start23 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [0 mm, 22 mm]]) }
+  run25 = sweep(cross24, along: [[-26.37 mm, 30.07 mm, -2420 mm], [-362.64 mm, 413.51 mm, -2640 mm], [-745.06 mm, 849.58 mm, -2320 mm]], bend: 0)
+  frame start26 = place(origin: [-39.23 mm, -7.8 mm, -2420 mm], z: [-0.900566731, -0.179141123, -0.3960909253], x: [0.1950979305, -0.980783767, 0])
+  sketch cross27 on start26 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [0 mm, 22 mm]]) }
+  run28 = sweep(cross27, along: [[-39.23 mm, -7.8 mm, -2420 mm], [-539.43 mm, -107.3 mm, -2640 mm], [-1108.29 mm, -220.45 mm, -2320 mm]], bend: 0)
+  frame start29 = place(origin: [-12.86 mm, -37.88 mm, -2420 mm], z: [-0.295144555, -0.8694818516, -0.3960946873], x: [0.9469317082, -0.3214348144, 0])
+  sketch cross30 on start29 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [0 mm, 22 mm]]) }
+  run31 = sweep(cross30, along: [[-12.86 mm, -37.88 mm, -2420 mm], [-176.79 mm, -520.81 mm, -2640 mm], [-363.23 mm, -1070.03 mm, -2320 mm]], bend: 0)
+  frame start32 = place(origin: [26.37 mm, -30.07 mm, -2420 mm], z: [0.6054215876, -0.6903466071, -0.3960887063], x: [0.7518377225, 0.6593481925, -0])
+  sketch cross33 on start32 { outline = polygon([[-20 mm, -18 mm], [20 mm, -18 mm], [0 mm, 22 mm]]) }
+  run34 = sweep(cross33, along: [[26.37 mm, -30.07 mm, -2420 mm], [362.64 mm, -413.51 mm, -2640 mm], [745.06 mm, -849.58 mm, -2320 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

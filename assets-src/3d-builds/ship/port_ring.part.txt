@@ -1,0 +1,15 @@
+partdown 3
+part "Porthole ring" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#cfd2d4"
+  made by cast
+
+  // 둥근 창의 놋쇠 테.
+  sketch plan1 on yz(-50 mm) { whole = polygon([[235 mm, 0 mm], [203.52 mm, 117.5 mm], [117.5 mm, 203.52 mm], [0 mm, 235 mm], [-117.5 mm, 203.52 mm], [-203.52 mm, 117.5 mm], [-235 mm, 0 mm], [-203.52 mm, -117.5 mm], [-117.5 mm, -203.52 mm], [-0 mm, -235 mm], [117.5 mm, -203.52 mm], [203.52 mm, -117.5 mm]])
+    gaps = polygon([[165 mm, 0 mm], [142.89 mm, 82.5 mm], [82.5 mm, 142.89 mm], [0 mm, 165 mm], [-82.5 mm, 142.89 mm], [-142.89 mm, 82.5 mm], [-165 mm, 0 mm], [-142.89 mm, -82.5 mm], [-82.5 mm, -142.89 mm], [-0 mm, -165 mm], [82.5 mm, -142.89 mm], [142.89 mm, -82.5 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

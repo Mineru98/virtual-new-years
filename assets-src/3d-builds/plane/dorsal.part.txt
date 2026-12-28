@@ -1,0 +1,15 @@
+partdown 3
+part "Dorsal fillet" {
+  material "6061-T6"
+  color "#f3ead8"
+  made by form
+
+  // 꼬리날개 앞의 부드러운 이음새.
+  frame fr1 = place(origin: [-20 mm, 3900 mm, 4580 mm], z: [-0, 0.7071067812, -0.7071067812], x: [1, 0, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [40 mm, 0 mm], [40 mm, -28.28 mm], [0 mm, -28.28 mm]]) }
+  frame fr3 = place(origin: [-130 mm, 7000 mm, 4000 mm], z: [-0, 1, -0], x: [1, 0, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [260 mm, 0 mm], [190 mm, -950 mm], [70 mm, -950 mm]]) }
+  band5 = loft([ring2, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

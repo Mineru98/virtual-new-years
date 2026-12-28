@@ -1,0 +1,16 @@
+partdown 3
+part "Sconce" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 벽 촛대: 판과 두 팔.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-50 mm, 0 mm], [0 mm, -160 mm], [50 mm, 0 mm], [0 mm, 160 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(150 mm) { outline = polygon([[-200 mm, 65 mm], [-120 mm, -10 mm], [120 mm, -10 mm], [200 mm, 65 mm], [100 mm, 30 mm], [-100 mm, 30 mm]]) }
+  block4 = extrude(plan3, 40 mm)
+  sketch plan5 on xy(-10 mm) { outline = rect(30 mm, 170 mm, center: [0 mm, -85 mm]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

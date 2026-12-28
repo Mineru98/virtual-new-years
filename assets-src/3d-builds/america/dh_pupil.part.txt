@@ -1,0 +1,12 @@
+partdown 3
+part "Pupil" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#1a1416"
+  made by cut
+
+  // Pupil
+  sketch plan1 on xy(85 mm) { outline = polygon([[52 mm, 0 mm], [42.07 mm, 30.56 mm], [16.07 mm, 49.45 mm], [-16.07 mm, 49.45 mm], [-42.07 mm, 30.56 mm], [-52 mm, 0 mm], [-42.07 mm, -30.56 mm], [-16.07 mm, -49.45 mm], [16.07 mm, -49.45 mm], [42.07 mm, -30.56 mm]]) }
+  block2 = extrude(plan1, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

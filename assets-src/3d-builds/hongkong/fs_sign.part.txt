@@ -1,0 +1,13 @@
+partdown 3
+part "Blank gold board" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e6b04a"
+  made by coat
+
+  // 글자 없는 금빛 가로판.
+  sketch plan1 on xy(2420 mm) { outline = rect(1600 mm, 40 mm, center: [0 mm, -1280 mm]) }
+  block2 = extrude(plan1, 320 mm)
+  edge3 = chamfer(edges(block2.front), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

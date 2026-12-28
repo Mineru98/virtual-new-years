@@ -1,0 +1,12 @@
+partdown 3
+part "Playing court" {
+  material "Acrylic" (density: 1200 kg/m3)
+  color "#1f5f96"
+  made by "painting"
+
+  // 경기 바닥: 짙은 파랑.
+  sketch plan1 on xy(0 mm) { outline = rect(20600 mm, 9000 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 36 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

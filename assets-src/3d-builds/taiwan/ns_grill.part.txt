@@ -1,0 +1,26 @@
+partdown 3
+part "Charcoal grill" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#33363a"
+  made by weld
+
+  // 숯불 화덕과 석쇠.
+  sketch plan1 on xy(880 mm) { outline = rect(1120 mm, 400 mm, center: [460 mm, -140 mm]) }
+  block2 = extrude(plan1, 150 mm)
+  sketch hole3 on xy(1030 mm) { outline = rect(1060 mm, 340 mm, center: [460 mm, -140 mm]) }
+  gap4 = cut(hole3, depth: 70 mm)
+  sketch plan5 on xy(1030 mm) { outline = rect(12 mm, 380 mm, center: [50 mm, -140 mm]) }
+  block6 = extrude(plan5, 12 mm)
+  sketch plan7 on xy(1030 mm) { outline = rect(12 mm, 380 mm, center: [220 mm, -140 mm]) }
+  block8 = extrude(plan7, 12 mm)
+  sketch plan9 on xy(1030 mm) { outline = rect(12 mm, 380 mm, center: [390 mm, -140 mm]) }
+  block10 = extrude(plan9, 12 mm)
+  sketch plan11 on xy(1030 mm) { outline = rect(12 mm, 380 mm, center: [560 mm, -140 mm]) }
+  block12 = extrude(plan11, 12 mm)
+  sketch plan13 on xy(1030 mm) { outline = rect(12 mm, 380 mm, center: [730 mm, -140 mm]) }
+  block14 = extrude(plan13, 12 mm)
+  sketch plan15 on xy(1030 mm) { outline = rect(12 mm, 380 mm, center: [900 mm, -140 mm]) }
+  block16 = extrude(plan15, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

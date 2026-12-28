@@ -1,0 +1,20 @@
+partdown 3
+part "Syrup kettle" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#c07a45"
+  made by spin
+
+  // 시럽을 졸이는 구리 솥.
+  sketch ring1 on xy(0 mm) { outline = polygon([[160 mm, 0 mm], [129.44 mm, 94.05 mm], [49.44 mm, 152.17 mm], [-49.44 mm, 152.17 mm], [-129.44 mm, 94.05 mm], [-160 mm, 0 mm], [-129.44 mm, -94.05 mm], [-49.44 mm, -152.17 mm], [49.44 mm, -152.17 mm], [129.44 mm, -94.05 mm]]) }
+  sketch ring2 on xy(80 mm) { outline = polygon([[210 mm, 0 mm], [169.89 mm, 123.43 mm], [64.89 mm, 199.72 mm], [-64.89 mm, 199.72 mm], [-169.89 mm, 123.43 mm], [-210 mm, 0 mm], [-169.89 mm, -123.43 mm], [-64.89 mm, -199.72 mm], [64.89 mm, -199.72 mm], [169.89 mm, -123.43 mm]]) }
+  sketch ring3 on xy(260 mm) { outline = polygon([[210 mm, 0 mm], [169.89 mm, 123.43 mm], [64.89 mm, 199.72 mm], [-64.89 mm, 199.72 mm], [-169.89 mm, 123.43 mm], [-210 mm, 0 mm], [-169.89 mm, -123.43 mm], [-64.89 mm, -199.72 mm], [64.89 mm, -199.72 mm], [169.89 mm, -123.43 mm]]) }
+  sketch ring4 on xy(270 mm) { outline = polygon([[230 mm, 0 mm], [186.07 mm, 135.19 mm], [71.07 mm, 218.74 mm], [-71.07 mm, 218.74 mm], [-186.07 mm, 135.19 mm], [-230 mm, 0 mm], [-186.07 mm, -135.19 mm], [-71.07 mm, -218.74 mm], [71.07 mm, -218.74 mm], [186.07 mm, -135.19 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch ring8 on xy(210 mm) { outline = polygon([[185 mm, 0 mm], [149.67 mm, 108.74 mm], [57.17 mm, 175.95 mm], [-57.17 mm, 175.95 mm], [-149.67 mm, 108.74 mm], [-185 mm, 0 mm], [-149.67 mm, -108.74 mm], [-57.17 mm, -175.95 mm], [57.17 mm, -175.95 mm], [149.67 mm, -108.74 mm]]) }
+  sketch ring9 on xy(300 mm) { outline = polygon([[190 mm, 0 mm], [153.71 mm, 111.68 mm], [58.71 mm, 180.7 mm], [-58.71 mm, 180.7 mm], [-153.71 mm, 111.68 mm], [-190 mm, 0 mm], [-153.71 mm, -111.68 mm], [-58.71 mm, -180.7 mm], [58.71 mm, -180.7 mm], [153.71 mm, -111.68 mm]]) }
+  hollow10 = cut(loft: [ring8, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

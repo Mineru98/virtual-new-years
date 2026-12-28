@@ -1,0 +1,12 @@
+partdown 3
+part "Pilaster capital" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Pilaster capital
+  sketch plan1 on xz(0 mm) { outline = polygon([[-250 mm, 0 mm], [250 mm, 0 mm], [330 mm, 260 mm], [-330 mm, 260 mm]]) }
+  block2 = extrude(plan1, 130 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

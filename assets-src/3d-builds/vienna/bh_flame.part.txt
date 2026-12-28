@@ -1,0 +1,16 @@
+partdown 3
+part "Candle flames" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd890"
+  made by mold
+
+  // Candle flames
+  sketch ring1 on xy(170 mm) { outline = polygon([[-124 mm, -170 mm], [-150 mm, -144 mm], [-176 mm, -170 mm], [-150 mm, -196 mm]]) }
+  sketch ring2 on xy(260 mm) { outline = polygon([[-142 mm, -170 mm], [-150 mm, -162 mm], [-158 mm, -170 mm], [-150 mm, -178 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(170 mm) { outline = polygon([[176 mm, -170 mm], [150 mm, -144 mm], [124 mm, -170 mm], [150 mm, -196 mm]]) }
+  sketch ring5 on xy(260 mm) { outline = polygon([[158 mm, -170 mm], [150 mm, -162 mm], [142 mm, -170 mm], [150 mm, -178 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

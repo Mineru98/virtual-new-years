@@ -1,0 +1,13 @@
+partdown 3
+part "Pull rope" {
+  material "Rope" (density: 700 kg/m3)
+  color "#efe2c4"
+  made by "braiding"
+
+  // 앞의 끈.
+  frame start1 = place(origin: [-240 mm, -800 mm, 360 mm], z: [0.3152441625, -0.7092993656, -0.630488325], x: [0.9138115486, 0.4061384661, -0])
+  sketch cross2 on start1 { outline = polygon([[-10 mm, -10 mm], [10 mm, -10 mm], [10 mm, 10 mm], [-10 mm, 10 mm]]) }
+  run3 = sweep(cross2, along: [[-240 mm, -800 mm, 360 mm], [-160 mm, -980 mm, 200 mm], [0 mm, -1050 mm, 140 mm], [160 mm, -980 mm, 200 mm], [240 mm, -800 mm, 360 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

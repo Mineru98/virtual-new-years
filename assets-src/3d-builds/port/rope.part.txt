@@ -1,0 +1,25 @@
+partdown 3
+part "Mooring rope" {
+  material "Rope" (density: 700 kg/m3)
+  color "#d8c39a"
+  made by "braiding"
+
+  // 기둥에 감긴 밧줄.
+  sketch ring1 on xy(130 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  sketch ring2 on xy(155 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring3 on xy(180 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(180 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  sketch ring7 on xy(205 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring8 on xy(230 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(230 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  sketch ring12 on xy(255 mm) { outline = polygon([[150 mm, 0 mm], [121.35 mm, 88.17 mm], [46.35 mm, 142.66 mm], [-46.35 mm, 142.66 mm], [-121.35 mm, 88.17 mm], [-150 mm, 0 mm], [-121.35 mm, -88.17 mm], [-46.35 mm, -142.66 mm], [46.35 mm, -142.66 mm], [121.35 mm, -88.17 mm]]) }
+  sketch ring13 on xy(280 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

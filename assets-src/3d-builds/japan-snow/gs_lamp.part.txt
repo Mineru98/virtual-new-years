@@ -1,0 +1,17 @@
+partdown 3
+part "Porch lantern" {
+  material "Paper" (density: 400 kg/m3)
+  color "#ffcf86"
+  made by glue
+
+  // 처마에 매단 종이등.
+  sketch ring1 on xy(1660 mm) { outline = polygon([[90 mm, 0 mm], [56.11 mm, 70.36 mm], [-20.03 mm, 87.74 mm], [-81.09 mm, 39.05 mm], [-81.09 mm, -39.05 mm], [-20.03 mm, -87.74 mm], [56.11 mm, -70.36 mm]]) }
+  sketch ring2 on xy(1740 mm) { outline = polygon([[140 mm, 0 mm], [87.29 mm, 109.46 mm], [-31.15 mm, 136.49 mm], [-126.14 mm, 60.74 mm], [-126.14 mm, -60.74 mm], [-31.15 mm, -136.49 mm], [87.29 mm, -109.46 mm]]) }
+  sketch ring3 on xy(1920 mm) { outline = polygon([[140 mm, 0 mm], [87.29 mm, 109.46 mm], [-31.15 mm, 136.49 mm], [-126.14 mm, 60.74 mm], [-126.14 mm, -60.74 mm], [-31.15 mm, -136.49 mm], [87.29 mm, -109.46 mm]]) }
+  sketch ring4 on xy(2000 mm) { outline = polygon([[90 mm, 0 mm], [56.11 mm, 70.36 mm], [-20.03 mm, 87.74 mm], [-81.09 mm, 39.05 mm], [-81.09 mm, -39.05 mm], [-20.03 mm, -87.74 mm], [56.11 mm, -70.36 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

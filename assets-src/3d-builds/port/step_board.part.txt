@@ -1,0 +1,14 @@
+partdown 3
+part "Gap edge" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#e4702f"
+  made by mold
+
+  // 건너는 자리의 주황 턱.
+  sketch plan1 on xy(895 mm) { outline = rect(100 mm, 1660 mm, center: [-2440 mm, -5800 mm]) }
+  block2 = extrude(plan1, 15 mm)
+  sketch plan3 on xy(895 mm) { outline = rect(100 mm, 1660 mm, center: [2440 mm, -5800 mm]) }
+  block4 = extrude(plan3, 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

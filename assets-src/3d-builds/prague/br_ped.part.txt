@@ -1,0 +1,18 @@
+partdown 3
+part "Statue pedestal" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#bfb094"
+  made by carve
+
+  // 석상 받침: 층이 진 바로크 받침대.
+  sketch plan1 on xy(500 mm) { outline = rect(1440 mm, 840 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 1160 mm)
+  sketch plan3 on xy(1620 mm) { outline = rect(1600 mm, 1000 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on xy(1760 mm) { outline = rect(1040 mm, 720 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 600 mm)
+  sketch plan7 on xy(2340 mm) { outline = rect(1240 mm, 920 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

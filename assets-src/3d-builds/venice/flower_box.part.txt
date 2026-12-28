@@ -1,0 +1,12 @@
+partdown 3
+part "Flower box" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#9a5a3f"
+  made by mold
+
+  // 창가 꽃 상자.
+  sketch plan1 on xy(-360 mm) { outline = rect(1000 mm, 260 mm, center: [0 mm, -210 mm]) }
+  block2 = extrude(plan1, 240 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

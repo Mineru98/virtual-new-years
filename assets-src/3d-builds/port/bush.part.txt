@@ -1,0 +1,24 @@
+partdown 3
+part "Winter berries" {
+  material "Leaves" (density: 200 kg/m3)
+  color "#4f7a48"
+  made by "growing"
+
+  // 화분의 상록수.
+  sketch ring1 on xy(480 mm) { outline = polygon([[4330 mm, -3550 mm], [4286.07 mm, -3443.93 mm], [4180 mm, -3400 mm], [4073.93 mm, -3443.93 mm], [4030 mm, -3550 mm], [4073.93 mm, -3656.07 mm], [4180 mm, -3700 mm], [4286.07 mm, -3656.07 mm]]) }
+  sketch ring2 on xy(620 mm) { outline = polygon([[4430 mm, -3550 mm], [4356.78 mm, -3373.22 mm], [4180 mm, -3300 mm], [4003.22 mm, -3373.22 mm], [3930 mm, -3550 mm], [4003.22 mm, -3726.78 mm], [4180 mm, -3800 mm], [4356.78 mm, -3726.78 mm]]) }
+  sketch ring3 on xy(850 mm) { outline = polygon([[4392.5 mm, -3550 mm], [4330.26 mm, -3399.74 mm], [4180 mm, -3337.5 mm], [4029.74 mm, -3399.74 mm], [3967.5 mm, -3550 mm], [4029.74 mm, -3700.26 mm], [4180 mm, -3762.5 mm], [4330.26 mm, -3700.26 mm]]) }
+  sketch ring4 on xy(1050 mm) { outline = polygon([[4267.5 mm, -3550 mm], [4241.87 mm, -3488.13 mm], [4180 mm, -3462.5 mm], [4118.13 mm, -3488.13 mm], [4092.5 mm, -3550 mm], [4118.13 mm, -3611.87 mm], [4180 mm, -3637.5 mm], [4241.87 mm, -3611.87 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch ring8 on xy(480 mm) { outline = polygon([[-1168 mm, -3370 mm], [-1206.66 mm, -3276.66 mm], [-1300 mm, -3238 mm], [-1393.34 mm, -3276.66 mm], [-1432 mm, -3370 mm], [-1393.34 mm, -3463.34 mm], [-1300 mm, -3502 mm], [-1206.66 mm, -3463.34 mm]]) }
+  sketch ring9 on xy(620 mm) { outline = polygon([[-1080 mm, -3370 mm], [-1144.44 mm, -3214.44 mm], [-1300 mm, -3150 mm], [-1455.56 mm, -3214.44 mm], [-1520 mm, -3370 mm], [-1455.56 mm, -3525.56 mm], [-1300 mm, -3590 mm], [-1144.44 mm, -3525.56 mm]]) }
+  sketch ring10 on xy(850 mm) { outline = polygon([[-1113 mm, -3370 mm], [-1167.77 mm, -3237.77 mm], [-1300 mm, -3183 mm], [-1432.23 mm, -3237.77 mm], [-1487 mm, -3370 mm], [-1432.23 mm, -3502.23 mm], [-1300 mm, -3557 mm], [-1167.77 mm, -3502.23 mm]]) }
+  sketch ring11 on xy(1050 mm) { outline = polygon([[-1223 mm, -3370 mm], [-1245.55 mm, -3315.55 mm], [-1300 mm, -3293 mm], [-1354.45 mm, -3315.55 mm], [-1377 mm, -3370 mm], [-1354.45 mm, -3424.45 mm], [-1300 mm, -3447 mm], [-1245.55 mm, -3424.45 mm]]) }
+  band12 = loft([ring8, ring9])
+  band13 = loft([ring9, ring10])
+  band14 = loft([ring10, ring11])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

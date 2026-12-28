@@ -1,0 +1,13 @@
+partdown 3
+part "Candle" {
+  material "Wax" (density: 900 kg/m3)
+  color "#fff1d0"
+  made by mold
+
+  // 초.
+  sketch ring1 on xy(30 mm) { outline = polygon([[32 mm, 0 mm], [9.89 mm, 30.43 mm], [-25.89 mm, 18.81 mm], [-25.89 mm, -18.81 mm], [9.89 mm, -30.43 mm]]) }
+  sketch ring2 on xy(90 mm) { outline = polygon([[32 mm, 0 mm], [9.89 mm, 30.43 mm], [-25.89 mm, 18.81 mm], [-25.89 mm, -18.81 mm], [9.89 mm, -30.43 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

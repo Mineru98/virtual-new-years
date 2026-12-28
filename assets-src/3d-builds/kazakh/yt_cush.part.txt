@@ -1,0 +1,13 @@
+partdown 3
+part "Seat cushion" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#2f6f8f"
+  made by sew
+
+  // 방석. 앉는 높이 0.17.
+  sketch plan1 on xy(50 mm) { outline = rect(600 mm, 560 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 120 mm)
+  edge3 = chamfer(edges(block2.top), 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

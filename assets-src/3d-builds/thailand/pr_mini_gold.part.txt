@@ -1,0 +1,29 @@
+partdown 3
+part "Corner tower gold" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0a93c"
+  made by cast
+
+  // 작은 탑의 금빛 첨탑과 감실.
+  sketch ring1 on xy(8300 mm) { outline = polygon([[270 mm, 0 mm], [135 mm, 233.83 mm], [-135 mm, 233.83 mm], [-270 mm, 0 mm], [-135 mm, -233.83 mm], [135 mm, -233.83 mm]]) }
+  sketch ring2 on xy(8500 mm) { outline = polygon([[340 mm, 0 mm], [170 mm, 294.45 mm], [-170 mm, 294.45 mm], [-340 mm, 0 mm], [-170 mm, -294.45 mm], [170 mm, -294.45 mm]]) }
+  sketch ring3 on xy(8800 mm) { outline = polygon([[120 mm, 0 mm], [60 mm, 103.92 mm], [-60 mm, 103.92 mm], [-120 mm, 0 mm], [-60 mm, -103.92 mm], [60 mm, -103.92 mm]]) }
+  sketch ring4 on xy(10800 mm) { outline = polygon([[20 mm, 0 mm], [10 mm, 17.32 mm], [-10 mm, 17.32 mm], [-20 mm, 0 mm], [-10 mm, -17.32 mm], [10 mm, -17.32 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  frame spot8 = place(origin: [-420 mm, -1020 mm, 2350 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch shape9 on spot8 { outline = polygon([[0 mm, 0 mm], [840 mm, 0 mm], [840 mm, 850 mm], [420 mm, 1600 mm], [0 mm, 850 mm]]) }
+  leaf10 = extrude(shape9, 20 mm)
+  frame spot11 = place(origin: [1020 mm, -420 mm, 2350 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch shape12 on spot11 { outline = polygon([[0 mm, 0 mm], [840 mm, 0 mm], [840 mm, 850 mm], [420 mm, 1600 mm], [0 mm, 850 mm]]) }
+  leaf13 = extrude(shape12, 20 mm)
+  frame spot14 = place(origin: [420 mm, 1020 mm, 2350 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch shape15 on spot14 { outline = polygon([[0 mm, 0 mm], [840 mm, 0 mm], [840 mm, 850 mm], [420 mm, 1600 mm], [0 mm, 850 mm]]) }
+  leaf16 = extrude(shape15, 20 mm)
+  frame spot17 = place(origin: [-1020 mm, 420 mm, 2350 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch shape18 on spot17 { outline = polygon([[0 mm, 0 mm], [840 mm, 0 mm], [840 mm, 850 mm], [420 mm, 1600 mm], [0 mm, 850 mm]]) }
+  leaf19 = extrude(shape18, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

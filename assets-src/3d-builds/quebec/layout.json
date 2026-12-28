@@ -1,0 +1,34 @@
+{
+ "chateau": {
+  "name": "chateau",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "ice_castle": {
+  "name": "ice-castle",
+  "offset": [
+   45,
+   0,
+   0
+  ]
+ },
+ "stone_house": {
+  "name": "stone-house",
+  "offset": [
+   62,
+   0,
+   0
+  ]
+ },
+ "maple_stand": {
+  "name": "maple-stand",
+  "offset": [
+   74,
+   0,
+   0
+  ]
+ }
+}

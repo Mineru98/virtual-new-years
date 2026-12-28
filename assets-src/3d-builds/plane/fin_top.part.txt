@@ -1,0 +1,18 @@
+partdown 3
+part "Fin top" {
+  material "6061-T6"
+  color "#e8743a"
+  made by form then coat
+
+  // 수직 꼬리날개를 색 띠별로 나눈 조각.
+  frame fr1 = place(origin: [0 mm, 7610 mm, 5600 mm], z: [0, 0, 1], x: [0.5076923077, 0.8615384615, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [162.5 mm, 0 mm], [610.29 mm, 177.69 mm], [1096.94 mm, 454.89 mm], [1787.12 mm, 938.22 mm], [2419.01 mm, 1410.17 mm], [2405.61 mm, 1432.91 mm], [1686.6 mm, 1108.8 mm], [929.4 mm, 739.2 mm], [451.13 mm, 447.78 mm], [78.73 mm, 142.15 mm]]) }
+  frame fr3 = place(origin: [0 mm, 9000 mm, 7300 mm], z: [0, 0, 1], x: [0.5858469964, 0.8104216784, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [102.42 mm, 0 mm], [362.75 mm, 121.56 mm], [635.33 mm, 311.2 mm], [1010.8 mm, 641.85 mm], [1350.92 mm, 964.73 mm], [1339.68 mm, 980.29 mm], [926.44 mm, 758.55 mm], [494.72 mm, 505.7 mm], [229.18 mm, 306.34 mm], [32.11 mm, 97.25 mm]]) }
+  frame fr5 = place(origin: [0 mm, 9320 mm, 7620 mm], z: [0, 0, 1], x: [0.5240974257, 0.8516583167, 0])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [76.32 mm, 0 mm], [283.41 mm, 85.17 mm], [506.93 mm, 218.02 mm], [822.31 mm, 449.68 mm], [1110.51 mm, 675.88 mm], [1103.8 mm, 686.78 mm], [772 mm, 531.43 mm], [423.08 mm, 354.29 mm], [203.74 mm, 214.62 mm], [34.39 mm, 68.13 mm]]) }
+  band7 = loft([ring2, ring4])
+  band8 = loft([ring4, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

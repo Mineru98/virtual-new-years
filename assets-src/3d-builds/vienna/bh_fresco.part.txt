@@ -1,0 +1,16 @@
+partdown 3
+part "Sky panels" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#a9c2d3"
+  made by "painting"
+
+  // 하늘빛 천장 그림판.
+  sketch plan1 on xy(8985 mm) { outline = polygon([[-9200 mm, -5000 mm], [-4800 mm, -5000 mm], [-3950 mm, -4100 mm], [-3950 mm, 4100 mm], [-4800 mm, 5000 mm], [-9200 mm, 5000 mm], [-10050 mm, 4100 mm], [-10050 mm, -4100 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xy(8985 mm) { outline = polygon([[-2200 mm, -5000 mm], [2200 mm, -5000 mm], [3050 mm, -4100 mm], [3050 mm, 4100 mm], [2200 mm, 5000 mm], [-2200 mm, 5000 mm], [-3050 mm, 4100 mm], [-3050 mm, -4100 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xy(8985 mm) { outline = polygon([[4800 mm, -5000 mm], [9200 mm, -5000 mm], [10050 mm, -4100 mm], [10050 mm, 4100 mm], [9200 mm, 5000 mm], [4800 mm, 5000 mm], [3950 mm, 4100 mm], [3950 mm, -4100 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

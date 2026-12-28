@@ -1,0 +1,30 @@
+partdown 3
+part "Gilded carving" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e6b045"
+  made by carve then coat
+
+  // 박공벽의 금빛 연꽃과 덩굴 무늬.
+  sketch plan1 on xz(2580 mm) { outline = polygon([[315.24 mm, 6367.58 mm], [131.28 mm, 6552.54 mm], [-129.58 mm, 6553.24 mm], [-314.54 mm, 6369.28 mm], [-315.24 mm, 6108.42 mm], [-131.28 mm, 5923.46 mm], [129.58 mm, 5922.76 mm], [314.54 mm, 6106.72 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xz(2580 mm) { outline = polygon([[-866.63 mm, 5910 mm], [-581.63 mm, 5750 mm], [-296.63 mm, 5910 mm], [-661.63 mm, 6250 mm]]) }
+  block4 = extrude(plan3, 40 mm)
+  sketch plan5 on xz(2580 mm) { outline = polygon([[-1401.73 mm, 5706 mm], [-1116.73 mm, 5546 mm], [-831.73 mm, 5706 mm], [-1196.73 mm, 5986 mm]]) }
+  block6 = extrude(plan5, 40 mm)
+  sketch plan7 on xz(2580 mm) { outline = polygon([[-1936.84 mm, 5502 mm], [-1651.84 mm, 5342 mm], [-1366.84 mm, 5502 mm], [-1731.84 mm, 5722 mm]]) }
+  block8 = extrude(plan7, 40 mm)
+  sketch plan9 on xz(2580 mm) { outline = polygon([[-340 mm, 6748 mm], [-100 mm, 6918 mm], [-120 mm, 7734 mm]]) }
+  block10 = extrude(plan9, 40 mm)
+  sketch plan11 on xz(2580 mm) { outline = polygon([[296.63 mm, 5910 mm], [581.63 mm, 5750 mm], [866.63 mm, 5910 mm], [661.63 mm, 6250 mm]]) }
+  block12 = extrude(plan11, 40 mm)
+  sketch plan13 on xz(2580 mm) { outline = polygon([[831.73 mm, 5706 mm], [1116.73 mm, 5546 mm], [1401.73 mm, 5706 mm], [1196.73 mm, 5986 mm]]) }
+  block14 = extrude(plan13, 40 mm)
+  sketch plan15 on xz(2580 mm) { outline = polygon([[1366.84 mm, 5502 mm], [1651.84 mm, 5342 mm], [1936.84 mm, 5502 mm], [1731.84 mm, 5722 mm]]) }
+  block16 = extrude(plan15, 40 mm)
+  sketch plan17 on xz(2580 mm) { outline = polygon([[100 mm, 6918 mm], [340 mm, 6748 mm], [120 mm, 7734 mm]]) }
+  block18 = extrude(plan17, 40 mm)
+  sketch plan19 on xy(4830 mm) { outline = rect(5200 mm, 60 mm, center: [0 mm, -2610 mm]) }
+  block20 = extrude(plan19, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

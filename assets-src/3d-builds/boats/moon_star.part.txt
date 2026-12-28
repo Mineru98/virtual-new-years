@@ -1,0 +1,14 @@
+partdown 3
+part "Hanging star" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd76a"
+  made by mold
+
+  // 초승달 끝에 매달린 작은 별: 밤에 빛난다.
+  sketch plan1 on xz(-25 mm) { outline = polygon([[1300 mm, 1470 mm], [1338.79 mm, 1373.4 mm], [1442.66 mm, 1366.35 mm], [1362.77 mm, 1299.6 mm], [1388.17 mm, 1198.65 mm], [1300 mm, 1254 mm], [1211.83 mm, 1198.65 mm], [1237.23 mm, 1299.6 mm], [1157.34 mm, 1366.35 mm], [1261.21 mm, 1373.4 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on xy(1450 mm) { outline = rect(8 mm, 8 mm, center: [1300 mm, 0 mm]) }
+  block4 = extrude(plan3, 350 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

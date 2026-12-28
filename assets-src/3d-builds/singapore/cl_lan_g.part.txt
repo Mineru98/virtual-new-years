@@ -1,0 +1,21 @@
+partdown 3
+part "Lantern caps and tassel" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // Lantern caps and tassel
+  sketch ring1 on xy(490 mm) { outline = polygon([[140 mm, 0 mm], [98.99 mm, 98.99 mm], [0 mm, 140 mm], [-98.99 mm, 98.99 mm], [-140 mm, 0 mm], [-98.99 mm, -98.99 mm], [-0 mm, -140 mm], [98.99 mm, -98.99 mm]]) }
+  sketch ring2 on xy(560 mm) { outline = polygon([[120 mm, 0 mm], [84.85 mm, 84.85 mm], [0 mm, 120 mm], [-84.85 mm, 84.85 mm], [-120 mm, 0 mm], [-84.85 mm, -84.85 mm], [-0 mm, -120 mm], [84.85 mm, -84.85 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(-50 mm) { outline = polygon([[120 mm, 0 mm], [84.85 mm, 84.85 mm], [0 mm, 120 mm], [-84.85 mm, 84.85 mm], [-120 mm, 0 mm], [-84.85 mm, -84.85 mm], [-0 mm, -120 mm], [84.85 mm, -84.85 mm]]) }
+  sketch ring5 on xy(10 mm) { outline = polygon([[140 mm, 0 mm], [98.99 mm, 98.99 mm], [0 mm, 140 mm], [-98.99 mm, 98.99 mm], [-140 mm, 0 mm], [-98.99 mm, -98.99 mm], [-0 mm, -140 mm], [98.99 mm, -98.99 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch plan7 on xy(550 mm) { outline = rect(16 mm, 16 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 250 mm)
+  sketch ring9 on xy(-420 mm) { outline = polygon([[35 mm, 0 mm], [10.82 mm, 33.29 mm], [-28.32 mm, 20.57 mm], [-28.32 mm, -20.57 mm], [10.82 mm, -33.29 mm]]) }
+  sketch ring10 on xy(-50 mm) { outline = polygon([[22 mm, 0 mm], [6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-17.8 mm, -12.93 mm], [6.8 mm, -20.92 mm]]) }
+  band11 = loft([ring9, ring10])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

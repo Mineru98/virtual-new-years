@@ -1,0 +1,13 @@
+partdown 3
+part "Gas burner" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3f4347"
+  made by cast
+
+  // 휴대용 화구.
+  sketch plan1 on xy(720 mm) { outline = rect(380 mm, 320 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 65 mm)
+  edge3 = chamfer(edges(block2.top), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

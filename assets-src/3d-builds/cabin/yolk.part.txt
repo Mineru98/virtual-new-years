@@ -1,0 +1,15 @@
+partdown 3
+part "Egg yolk" {
+  material "Food" (density: 900 kg/m3)
+  color "#f7b52c"
+  made by "frying"
+
+  // 노른자.
+  sketch ring1 on xy(60 mm) { outline = polygon([[17 mm, 0 mm], [12.02 mm, 12.02 mm], [0 mm, 17 mm], [-12.02 mm, 12.02 mm], [-17 mm, 0 mm], [-12.02 mm, -12.02 mm], [-0 mm, -17 mm], [12.02 mm, -12.02 mm]]) }
+  sketch ring2 on xy(68 mm) { outline = polygon([[14 mm, 0 mm], [9.9 mm, 9.9 mm], [0 mm, 14 mm], [-9.9 mm, 9.9 mm], [-14 mm, 0 mm], [-9.9 mm, -9.9 mm], [-0 mm, -14 mm], [9.9 mm, -9.9 mm]]) }
+  sketch ring3 on xy(72 mm) { outline = polygon([[6 mm, 0 mm], [4.24 mm, 4.24 mm], [0 mm, 6 mm], [-4.24 mm, 4.24 mm], [-6 mm, 0 mm], [-4.24 mm, -4.24 mm], [-0 mm, -6 mm], [4.24 mm, -4.24 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

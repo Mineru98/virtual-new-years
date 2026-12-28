@@ -1,0 +1,12 @@
+partdown 3
+part "Painted triangle, teal" {
+  material "Pine" (density: 520 kg/m3)
+  color "#2f8f8a"
+  made by "painting"
+
+  // Painted triangle, teal
+  sketch plan1 on xz(262 mm) { outline = polygon([[-55 mm, 70 mm], [0 mm, -70 mm], [55 mm, 70 mm]]) }
+  block2 = extrude(plan1, 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

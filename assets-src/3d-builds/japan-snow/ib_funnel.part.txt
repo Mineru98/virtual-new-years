@@ -1,0 +1,13 @@
+partdown 3
+part "Funnel" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#e98a3c"
+  made by bend then weld
+
+  // 굴뚝: 주황에 남색 띠.
+  sketch ring1 on xy(3000 mm) { outline = polygon([[520 mm, 3400 mm], [420.69 mm, 3782.06 mm], [160.69 mm, 4018.19 mm], [-160.69 mm, 4018.19 mm], [-420.69 mm, 3782.06 mm], [-520 mm, 3400 mm], [-420.69 mm, 3017.94 mm], [-160.69 mm, 2781.81 mm], [160.69 mm, 2781.81 mm], [420.69 mm, 3017.94 mm]]) }
+  sketch ring2 on xy(4900 mm) { outline = polygon([[460 mm, 3400 mm], [372.15 mm, 3737.98 mm], [142.15 mm, 3946.86 mm], [-142.15 mm, 3946.86 mm], [-372.15 mm, 3737.98 mm], [-460 mm, 3400 mm], [-372.15 mm, 3062.02 mm], [-142.15 mm, 2853.14 mm], [142.15 mm, 2853.14 mm], [372.15 mm, 3062.02 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

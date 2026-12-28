@@ -1,0 +1,15 @@
+partdown 3
+part "Lantern snow cap" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#f3f7fb"
+  made by "falling"
+
+  // 등 위의 눈.
+  sketch ring1 on xy(510 mm) { outline = polygon([[220 mm, 0 mm], [110 mm, 190.53 mm], [-110 mm, 190.53 mm], [-220 mm, 0 mm], [-110 mm, -190.53 mm], [110 mm, -190.53 mm]]) }
+  sketch ring2 on xy(620 mm) { outline = polygon([[180 mm, 0 mm], [90 mm, 155.88 mm], [-90 mm, 155.88 mm], [-180 mm, 0 mm], [-90 mm, -155.88 mm], [90 mm, -155.88 mm]]) }
+  sketch ring3 on xy(680 mm) { outline = polygon([[30 mm, 0 mm], [15 mm, 25.98 mm], [-15 mm, 25.98 mm], [-30 mm, 0 mm], [-15 mm, -25.98 mm], [15 mm, -25.98 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

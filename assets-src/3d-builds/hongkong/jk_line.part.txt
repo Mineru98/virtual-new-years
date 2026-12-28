@@ -1,0 +1,28 @@
+partdown 3
+part "Lantern rail" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6b4630"
+  made by saw then "planing"
+
+  // 등을 건 나무 난간.
+  frame start1 = place(origin: [-1660 mm, 1700 mm, 2280 mm], z: [0.0272892559, 0.9746162814, 0.2222125122], x: [-0.9996082303, 0.0279890304, 0])
+  sketch cross2 on start1 { outline = polygon([[21.33 mm, 21.1 mm], [-21.1 mm, 21.33 mm], [-21.33 mm, -21.1 mm], [21.1 mm, -21.33 mm]]) }
+  run3 = extrude(cross2, 5130.22 mm)
+  sketch plan4 on xy(900 mm) { outline = rect(60 mm, 60 mm, center: [-1650 mm, 1800 mm]) }
+  block5 = extrude(plan4, 1420 mm)
+  sketch plan6 on xy(1300 mm) { outline = rect(60 mm, 60 mm, center: [-1600 mm, 4000 mm]) }
+  block7 = extrude(plan6, 1520 mm)
+  sketch plan8 on xy(2100 mm) { outline = rect(60 mm, 60 mm, center: [-1520 mm, 6600 mm]) }
+  block9 = extrude(plan8, 1320 mm)
+  frame start10 = place(origin: [1660 mm, 1700 mm, 2280 mm], z: [-0.0272892559, 0.9746162814, 0.2222125122], x: [-0.9996082303, -0.0279890304, 0])
+  sketch cross11 on start10 { outline = polygon([[21.33 mm, 21.1 mm], [-21.1 mm, 21.33 mm], [-21.33 mm, -21.1 mm], [21.1 mm, -21.33 mm]]) }
+  run12 = extrude(cross11, 5130.22 mm)
+  sketch plan13 on xy(900 mm) { outline = rect(60 mm, 60 mm, center: [1650 mm, 1800 mm]) }
+  block14 = extrude(plan13, 1420 mm)
+  sketch plan15 on xy(1300 mm) { outline = rect(60 mm, 60 mm, center: [1600 mm, 4000 mm]) }
+  block16 = extrude(plan15, 1520 mm)
+  sketch plan17 on xy(2100 mm) { outline = rect(60 mm, 60 mm, center: [1520 mm, 6600 mm]) }
+  block18 = extrude(plan17, 1320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Golden niche frame" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0a93c"
+  made by carve then coat
+
+  // 금빛 감실 테와 뾰족한 박공.
+  sketch plan1 on xy(8100 mm) { outline = rect(270 mm, 500 mm, center: [-815 mm, -2950 mm]) }
+  block2 = extrude(plan1, 2000 mm)
+  sketch plan3 on xy(8100 mm) { outline = rect(270 mm, 500 mm, center: [815 mm, -2950 mm]) }
+  block4 = extrude(plan3, 2000 mm)
+  sketch plan5 on xz(2720 mm) { outline = polygon([[-1150 mm, 10050 mm], [1150 mm, 10050 mm], [550 mm, 10750 mm], [0 mm, 11900 mm], [-550 mm, 10750 mm]]) }
+  block6 = extrude(plan5, 520 mm)
+  sketch plan7 on xy(7900 mm) { outline = rect(2100 mm, 600 mm, center: [0 mm, -3000 mm]) }
+  block8 = extrude(plan7, 220 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

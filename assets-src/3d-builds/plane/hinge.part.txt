@@ -1,0 +1,14 @@
+partdown 3
+part "Door hinges" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8d9499"
+  made by saw then "planing"
+
+  // 문짝을 잡는 경첩.
+  sketch plan1 on xy(2550 mm) { outline = rect(240 mm, 140 mm, center: [1540 mm, -6830 mm]) }
+  block2 = extrude(plan1, 80 mm)
+  sketch plan3 on xy(3550 mm) { outline = rect(240 mm, 140 mm, center: [1540 mm, -6830 mm]) }
+  block4 = extrude(plan3, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

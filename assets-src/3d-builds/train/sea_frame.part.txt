@@ -1,0 +1,30 @@
+partdown 3
+part "Sea window frames" {
+  material "6061-T6"
+  color "#aab0b4"
+  made by form
+
+  // 바다 쪽 창 테.
+  sketch plan1 on yz(1325 mm) { whole = polygon([[-2070 mm, 2440 mm], [-2094.12 mm, 2530 mm], [-2160 mm, 2595.88 mm], [-2250 mm, 2620 mm], [-3750 mm, 2620 mm], [-3840 mm, 2595.88 mm], [-3905.88 mm, 2530 mm], [-3930 mm, 2440 mm], [-3930 mm, 1480 mm], [-3905.88 mm, 1390 mm], [-3840 mm, 1324.12 mm], [-3750 mm, 1300 mm], [-2250 mm, 1300 mm], [-2160 mm, 1324.12 mm], [-2094.12 mm, 1390 mm], [-2070 mm, 1480 mm]])
+    gaps = polygon([[-2135 mm, 2425 mm], [-2152.42 mm, 2490 mm], [-2200 mm, 2537.58 mm], [-2265 mm, 2555 mm], [-3735 mm, 2555 mm], [-3800 mm, 2537.58 mm], [-3847.58 mm, 2490 mm], [-3865 mm, 2425 mm], [-3865 mm, 1495 mm], [-3847.58 mm, 1430 mm], [-3800 mm, 1382.42 mm], [-3735 mm, 1365 mm], [-2265 mm, 1365 mm], [-2200 mm, 1382.42 mm], [-2152.42 mm, 1430 mm], [-2135 mm, 1495 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on yz(1325 mm) { whole = polygon([[-70 mm, 2440 mm], [-94.12 mm, 2530 mm], [-160 mm, 2595.88 mm], [-250 mm, 2620 mm], [-1750 mm, 2620 mm], [-1840 mm, 2595.88 mm], [-1905.88 mm, 2530 mm], [-1930 mm, 2440 mm], [-1930 mm, 1480 mm], [-1905.88 mm, 1390 mm], [-1840 mm, 1324.12 mm], [-1750 mm, 1300 mm], [-250 mm, 1300 mm], [-160 mm, 1324.12 mm], [-94.12 mm, 1390 mm], [-70 mm, 1480 mm]])
+    gaps = polygon([[-135 mm, 2425 mm], [-152.42 mm, 2490 mm], [-200 mm, 2537.58 mm], [-265 mm, 2555 mm], [-1735 mm, 2555 mm], [-1800 mm, 2537.58 mm], [-1847.58 mm, 2490 mm], [-1865 mm, 2425 mm], [-1865 mm, 1495 mm], [-1847.58 mm, 1430 mm], [-1800 mm, 1382.42 mm], [-1735 mm, 1365 mm], [-265 mm, 1365 mm], [-200 mm, 1382.42 mm], [-152.42 mm, 1430 mm], [-135 mm, 1495 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 140 mm)
+  sketch plan5 on yz(1325 mm) { whole = polygon([[1930 mm, 2440 mm], [1905.88 mm, 2530 mm], [1840 mm, 2595.88 mm], [1750 mm, 2620 mm], [250 mm, 2620 mm], [160 mm, 2595.88 mm], [94.12 mm, 2530 mm], [70 mm, 2440 mm], [70 mm, 1480 mm], [94.12 mm, 1390 mm], [160 mm, 1324.12 mm], [250 mm, 1300 mm], [1750 mm, 1300 mm], [1840 mm, 1324.12 mm], [1905.88 mm, 1390 mm], [1930 mm, 1480 mm]])
+    gaps = polygon([[1865 mm, 2425 mm], [1847.58 mm, 2490 mm], [1800 mm, 2537.58 mm], [1735 mm, 2555 mm], [265 mm, 2555 mm], [200 mm, 2537.58 mm], [152.42 mm, 2490 mm], [135 mm, 2425 mm], [135 mm, 1495 mm], [152.42 mm, 1430 mm], [200 mm, 1382.42 mm], [265 mm, 1365 mm], [1735 mm, 1365 mm], [1800 mm, 1382.42 mm], [1847.58 mm, 1430 mm], [1865 mm, 1495 mm]])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 140 mm)
+  sketch plan7 on yz(1325 mm) { whole = polygon([[3930 mm, 2440 mm], [3905.88 mm, 2530 mm], [3840 mm, 2595.88 mm], [3750 mm, 2620 mm], [2250 mm, 2620 mm], [2160 mm, 2595.88 mm], [2094.12 mm, 2530 mm], [2070 mm, 2440 mm], [2070 mm, 1480 mm], [2094.12 mm, 1390 mm], [2160 mm, 1324.12 mm], [2250 mm, 1300 mm], [3750 mm, 1300 mm], [3840 mm, 1324.12 mm], [3905.88 mm, 1390 mm], [3930 mm, 1480 mm]])
+    gaps = polygon([[3865 mm, 2425 mm], [3847.58 mm, 2490 mm], [3800 mm, 2537.58 mm], [3735 mm, 2555 mm], [2265 mm, 2555 mm], [2200 mm, 2537.58 mm], [2152.42 mm, 2490 mm], [2135 mm, 2425 mm], [2135 mm, 1495 mm], [2152.42 mm, 1430 mm], [2200 mm, 1382.42 mm], [2265 mm, 1365 mm], [3735 mm, 1365 mm], [3800 mm, 1382.42 mm], [3847.58 mm, 1430 mm], [3865 mm, 1495 mm]])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

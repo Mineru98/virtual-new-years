@@ -1,0 +1,12 @@
+partdown 3
+part "Boarding steps" {
+  material "6061-T6"
+  color "#e9e6de"
+  made by cut then weld
+
+  // 탑승 계단 11단: 한 단 높이 0.20, 디딤 0.27 m. 맨 위는 문턱(2.20)과 같은 평평한 단이다.
+  sketch plan1 on xz(5620 mm) { outline = polygon([[1340 mm, 2060 mm], [1340 mm, 2200 mm], [2300 mm, 2200 mm], [2300 mm, 2000 mm], [2570 mm, 2000 mm], [2570 mm, 1800 mm], [2840 mm, 1800 mm], [2840 mm, 1600 mm], [3110 mm, 1600 mm], [3110 mm, 1400 mm], [3380 mm, 1400 mm], [3380 mm, 1200 mm], [3650 mm, 1200 mm], [3650 mm, 1000 mm], [3920 mm, 1000 mm], [3920 mm, 800 mm], [4190 mm, 800 mm], [4190 mm, 600 mm], [4460 mm, 600 mm], [4460 mm, 400 mm], [4730 mm, 400 mm], [4730 mm, 200 mm], [5000 mm, 200 mm], [5000 mm, 30 mm], [4900 mm, 30 mm], [2320 mm, 1800 mm], [2240 mm, 2060 mm]]) }
+  block2 = extrude(plan1, 1200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

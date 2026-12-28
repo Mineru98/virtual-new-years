@@ -1,0 +1,17 @@
+partdown 3
+part "Tower roof" {
+  material "6061-T6"
+  color "#f7f3ea"
+  made by form then coat
+
+  // 관제실 지붕과 챙.
+  sketch ring1 on xy(8020 mm) { outline = polygon([[11351.57 mm, 2346.23 mm], [10296.23 mm, 3401.57 mm], [8803.77 mm, 3401.57 mm], [7748.43 mm, 2346.23 mm], [7748.43 mm, 853.77 mm], [8803.77 mm, -201.57 mm], [10296.23 mm, -201.57 mm], [11351.57 mm, 853.77 mm]]) }
+  sketch ring2 on xy(8120 mm) { outline = polygon([[11397.76 mm, 2365.37 mm], [10315.37 mm, 3447.76 mm], [8784.63 mm, 3447.76 mm], [7702.24 mm, 2365.37 mm], [7702.24 mm, 834.63 mm], [8784.63 mm, -247.76 mm], [10315.37 mm, -247.76 mm], [11397.76 mm, 834.63 mm]]) }
+  sketch ring3 on xy(8240 mm) { outline = polygon([[11305.37 mm, 2327.1 mm], [10277.1 mm, 3355.37 mm], [8822.9 mm, 3355.37 mm], [7794.63 mm, 2327.1 mm], [7794.63 mm, 872.9 mm], [8822.9 mm, -155.37 mm], [10277.1 mm, -155.37 mm], [11305.37 mm, 872.9 mm]]) }
+  sketch ring4 on xy(8420 mm) { outline = polygon([[10381.49 mm, 1944.42 mm], [9894.42 mm, 2431.49 mm], [9205.58 mm, 2431.49 mm], [8718.51 mm, 1944.42 mm], [8718.51 mm, 1255.58 mm], [9205.58 mm, 768.51 mm], [9894.42 mm, 768.51 mm], [10381.49 mm, 1255.58 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

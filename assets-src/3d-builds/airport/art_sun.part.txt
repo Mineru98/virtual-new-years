@@ -1,0 +1,12 @@
+partdown 3
+part "Sun disc" {
+  material "PLA"
+  color "#ffcb62"
+  made by cut then coat
+
+  // 물결 위의 둥근 해.
+  sketch plan1 on yz(-7330 mm) { outline = polygon([[1320 mm, 2620 mm], [1294.67 mm, 2763.65 mm], [1221.74 mm, 2889.97 mm], [1110 mm, 2983.73 mm], [972.93 mm, 3033.62 mm], [827.07 mm, 3033.62 mm], [690 mm, 2983.73 mm], [578.26 mm, 2889.97 mm], [505.33 mm, 2763.65 mm], [480 mm, 2620 mm], [505.33 mm, 2476.35 mm], [578.26 mm, 2350.03 mm], [690 mm, 2256.27 mm], [827.07 mm, 2206.38 mm], [972.93 mm, 2206.38 mm], [1110 mm, 2256.27 mm], [1221.74 mm, 2350.03 mm], [1294.67 mm, 2476.35 mm]]) }
+  block2 = extrude(plan1, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

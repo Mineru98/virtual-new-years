@@ -1,0 +1,20 @@
+partdown 3
+part "White ridge" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#ded4c2"
+  made by cast
+
+  // 회를 바른 흰 용마루: 양 끝이 살짝 들린다.
+  sketch plan1 on xz(-420 mm) { outline = polygon([[-3220 mm, 5600 mm], [-2600 mm, 5460 mm], [2600 mm, 5460 mm], [3220 mm, 5600 mm], [3200 mm, 5340 mm], [-3200 mm, 5340 mm]]) }
+  block2 = extrude(plan1, 240 mm)
+  sketch plan3 on yz(-3190 mm) { outline = polygon([[-2420 mm, 3920 mm], [300 mm, 5420 mm], [300 mm, 5560 mm], [-2420 mm, 4060 mm]]) }
+  block4 = extrude(plan3, 180 mm)
+  sketch plan5 on yz(-3190 mm) { outline = polygon([[300 mm, 5420 mm], [2800 mm, 3920 mm], [2800 mm, 4060 mm], [300 mm, 5560 mm]]) }
+  block6 = extrude(plan5, 180 mm)
+  sketch plan7 on yz(3010 mm) { outline = polygon([[-2420 mm, 3920 mm], [300 mm, 5420 mm], [300 mm, 5560 mm], [-2420 mm, 4060 mm]]) }
+  block8 = extrude(plan7, 180 mm)
+  sketch plan9 on yz(3010 mm) { outline = polygon([[300 mm, 5420 mm], [2800 mm, 3920 mm], [2800 mm, 4060 mm], [300 mm, 5560 mm]]) }
+  block10 = extrude(plan9, 180 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

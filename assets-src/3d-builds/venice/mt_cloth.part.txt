@@ -1,0 +1,14 @@
+partdown 3
+part "Table runner" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#7a2436"
+  made by sew
+
+  // 붉은 벨벳 천과 금 테두리.
+  sketch plan1 on xy(752 mm) { outline = rect(1020 mm, 715 mm, center: [-90 mm, -57.5 mm]) }
+  block2 = extrude(plan1, 6 mm)
+  sketch plan3 on xy(520 mm) { outline = rect(1020 mm, 12 mm, center: [-90 mm, -414 mm]) }
+  block4 = extrude(plan3, 237 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

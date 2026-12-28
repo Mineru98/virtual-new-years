@@ -1,0 +1,13 @@
+partdown 3
+part "Gas lamp light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a4"
+  made by mold
+
+  // Gas lamp light
+  sketch ring1 on xy(1810 mm) { outline = polygon([[105 mm, 0 mm], [52.5 mm, 90.93 mm], [-52.5 mm, 90.93 mm], [-105 mm, 0 mm], [-52.5 mm, -90.93 mm], [52.5 mm, -90.93 mm]]) }
+  sketch ring2 on xy(2210 mm) { outline = polygon([[200 mm, 0 mm], [100 mm, 173.21 mm], [-100 mm, 173.21 mm], [-200 mm, 0 mm], [-100 mm, -173.21 mm], [100 mm, -173.21 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

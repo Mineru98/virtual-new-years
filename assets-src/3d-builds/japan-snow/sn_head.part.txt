@@ -1,0 +1,16 @@
+partdown 3
+part "Snow sheep head" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#f6f9fc"
+  made by carve
+
+  // 양의 얼굴: 둥근 볼, 늘어진 귀, 이마의 털.
+  head = sculpt([
+    ball([0, 0, 0], d: [1274.4 mm, 1180.0 mm, 1463.2 mm]),
+    ball([0, -389.4 mm, -283.2 mm], d: [967.6 mm, 849.6 mm, 778.8 mm], blend: 236.0 mm),
+    limb([[507.4 mm, 70.8 mm, 247.8 mm], [944.0 mm, 47.2 mm, 141.6 mm], [1191.8 mm, 0, -224.2 mm]], d: [[306.8 mm, 236.0 mm, 283.2 mm], [424.8 mm, 224.2 mm, 389.4 mm], [271.4 mm, 153.4 mm, 271.4 mm]], pair: true, blend: 94.4 mm),
+    ball([0, -70.8 mm, 755.2 mm], d: 731.6 mm, blend: 59.0 mm), ball([389.4 mm, 0, 660.8 mm], d: 590.0 mm, pair: true, blend: 59.0 mm), ball([200.6 mm, 306.8 mm, 731.6 mm], d: 660.8 mm, pair: true, blend: 59.0 mm)
+  ], blend: 106.2 mm, detail: 53.1 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

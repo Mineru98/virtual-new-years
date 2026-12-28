@@ -1,0 +1,23 @@
+partdown 3
+part "Window shelf" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 바다 쪽 창 밑의 긴 나무 선반: 윗면이 바닥에서 0.62.
+  sketch plan1 on xy(1285 mm) { outline = rect(305 mm, 7800 mm, center: [1192.5 mm, 0 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  edge3 = chamfer(edges(block2.top), 10 mm)
+  sketch plan4 on xz(3780 mm) { outline = polygon([[1335 mm, 1060 mm], [1335 mm, 1285 mm], [1100 mm, 1285 mm]]) }
+  block5 = extrude(plan4, 40 mm)
+  sketch plan6 on xz(1980 mm) { outline = polygon([[1335 mm, 1060 mm], [1335 mm, 1285 mm], [1100 mm, 1285 mm]]) }
+  block7 = extrude(plan6, 40 mm)
+  sketch plan8 on xz(-20 mm) { outline = polygon([[1335 mm, 1060 mm], [1335 mm, 1285 mm], [1100 mm, 1285 mm]]) }
+  block9 = extrude(plan8, 40 mm)
+  sketch plan10 on xz(-2020 mm) { outline = polygon([[1335 mm, 1060 mm], [1335 mm, 1285 mm], [1100 mm, 1285 mm]]) }
+  block11 = extrude(plan10, 40 mm)
+  sketch plan12 on xz(-3820 mm) { outline = polygon([[1335 mm, 1060 mm], [1335 mm, 1285 mm], [1100 mm, 1285 mm]]) }
+  block13 = extrude(plan12, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

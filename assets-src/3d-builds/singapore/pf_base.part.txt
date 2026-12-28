@@ -1,0 +1,16 @@
+partdown 3
+part "Float platform" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b3283f"
+  made by saw
+
+  // 장식차 바닥: 두 단.
+  sketch plan1 on xy(300 mm) { outline = rect(2500 mm, 6600 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 520 mm)
+  edge3 = chamfer(edges(block2.top), 50 mm)
+  sketch plan4 on xy(800 mm) { outline = rect(1900 mm, 4200 mm, center: [0 mm, 900 mm]) }
+  block5 = extrude(plan4, 380 mm)
+  edge6 = chamfer(edges(block5.top), 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Brush jar" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#b98a5c"
+  made by mold
+
+  // Brush jar
+  sketch ring1 on xy(0 mm) { outline = polygon([[45 mm, 0 mm], [28.06 mm, 35.18 mm], [-10.01 mm, 43.87 mm], [-40.54 mm, 19.52 mm], [-40.54 mm, -19.52 mm], [-10.01 mm, -43.87 mm], [28.06 mm, -35.18 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[50 mm, 0 mm], [31.17 mm, 39.09 mm], [-11.13 mm, 48.75 mm], [-45.05 mm, 21.69 mm], [-45.05 mm, -21.69 mm], [-11.13 mm, -48.75 mm], [31.17 mm, -39.09 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

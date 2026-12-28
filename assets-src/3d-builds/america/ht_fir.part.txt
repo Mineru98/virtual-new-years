@@ -1,0 +1,13 @@
+partdown 3
+part "Fir garland" {
+  material "Foam" (density: 60 kg/m3)
+  color "#3f6b45"
+  made by "weaving"
+
+  // 앞에 두른 초록 가지 줄.
+  frame start1 = place(origin: [-800 mm, -2950 mm, 1120 mm], z: [0.9486832981, 0, -0.316227766], x: [-0.316227766, 0, -0.9486832981])
+  sketch cross2 on start1 { outline = polygon([[50 mm, 0 mm], [15.45 mm, 47.55 mm], [-40.45 mm, 29.39 mm], [-40.45 mm, -29.39 mm], [15.45 mm, -47.55 mm]]) }
+  run3 = sweep(cross2, along: [[-800 mm, -2950 mm, 1120 mm], [-533.33 mm, -2950 mm, 1031.11 mm], [-266.67 mm, -2950 mm, 977.78 mm], [0 mm, -2950 mm, 960 mm], [266.67 mm, -2950 mm, 977.78 mm], [533.33 mm, -2950 mm, 1031.11 mm], [800 mm, -2950 mm, 1120 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

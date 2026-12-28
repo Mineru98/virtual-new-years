@@ -1,0 +1,12 @@
+partdown 3
+part "Headlamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cc"
+  made by mold
+
+  // 전조등.
+  sketch plan1 on xz(0 mm) { outline = polygon([[120 mm, 0 mm], [97.08 mm, 70.53 mm], [37.08 mm, 114.13 mm], [-37.08 mm, 114.13 mm], [-97.08 mm, 70.53 mm], [-120 mm, 0 mm], [-97.08 mm, -70.53 mm], [-37.08 mm, -114.13 mm], [37.08 mm, -114.13 mm], [97.08 mm, -70.53 mm]]) }
+  block2 = extrude(plan1, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

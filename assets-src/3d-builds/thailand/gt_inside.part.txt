@@ -1,0 +1,12 @@
+partdown 3
+part "Lit hall inside" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#ffca78"
+  made by cast
+
+  // 불 켜진 안쪽.
+  sketch plan1 on xy(900 mm) { outline = rect(3200 mm, 50 mm, center: [0 mm, 225 mm]) }
+  block2 = extrude(plan1, 2700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Road deck" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5a5a5c"
+  made by weld
+
+  // 차도(높이 8.0)와 붉은 보.
+  sketch plan1 on xy(7750 mm) { outline = rect(90000 mm, 5100 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 250 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

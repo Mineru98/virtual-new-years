@@ -1,0 +1,13 @@
+partdown 3
+part "Corner rib" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#dcb870"
+  made by cast
+
+  // 모서리의 금빛 살: 꽃잎 등줄기처럼 위에서 밖으로 말린다.
+  frame start1 = place(origin: [3770 mm, 0 mm, 50 mm], z: [0.2906796273, 0, 0.9568204399], x: [0.9568204399, 0, -0.2906796273])
+  sketch cross2 on start1 { outline = polygon([[-100 mm, -90 mm], [100 mm, -90 mm], [0 mm, 120 mm]]) }
+  run3 = sweep(cross2, along: [[3770 mm, 0 mm, 50 mm], [4970 mm, 0 mm, 4000 mm], [5470 mm, 0 mm, 4300 mm], [5570 mm, 0 mm, 4900 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

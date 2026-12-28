@@ -1,0 +1,26 @@
+partdown 3
+part "Striped roof cloth" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4ead8"
+  made by sew
+
+  // 줄무늬 천 지붕과 앞자락.
+  sketch plan1 on yz(-1190 mm) { outline = polygon([[-920 mm, 2060 mm], [950 mm, 2440 mm], [950 mm, 2470 mm], [-930 mm, 2090 mm]]) }
+  block2 = extrude(plan1, 340 mm)
+  sketch plan3 on xz(920 mm) { outline = polygon([[-1190 mm, 1900 mm], [-1020 mm, 1800 mm], [-850 mm, 1900 mm], [-850 mm, 2080 mm], [-1190 mm, 2080 mm]]) }
+  block4 = extrude(plan3, 20 mm)
+  sketch plan5 on yz(-510 mm) { outline = polygon([[-920 mm, 2060 mm], [950 mm, 2440 mm], [950 mm, 2470 mm], [-930 mm, 2090 mm]]) }
+  block6 = extrude(plan5, 340 mm)
+  sketch plan7 on xz(920 mm) { outline = polygon([[-510 mm, 1900 mm], [-340 mm, 1800 mm], [-170 mm, 1900 mm], [-170 mm, 2080 mm], [-510 mm, 2080 mm]]) }
+  block8 = extrude(plan7, 20 mm)
+  sketch plan9 on yz(170 mm) { outline = polygon([[-920 mm, 2060 mm], [950 mm, 2440 mm], [950 mm, 2470 mm], [-930 mm, 2090 mm]]) }
+  block10 = extrude(plan9, 340 mm)
+  sketch plan11 on xz(920 mm) { outline = polygon([[170 mm, 1900 mm], [340 mm, 1800 mm], [510 mm, 1900 mm], [510 mm, 2080 mm], [170 mm, 2080 mm]]) }
+  block12 = extrude(plan11, 20 mm)
+  sketch plan13 on yz(850 mm) { outline = polygon([[-920 mm, 2060 mm], [950 mm, 2440 mm], [950 mm, 2470 mm], [-930 mm, 2090 mm]]) }
+  block14 = extrude(plan13, 340 mm)
+  sketch plan15 on xz(920 mm) { outline = polygon([[850 mm, 1900 mm], [1020 mm, 1800 mm], [1190 mm, 1900 mm], [1190 mm, 2080 mm], [850 mm, 2080 mm]]) }
+  block16 = extrude(plan15, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

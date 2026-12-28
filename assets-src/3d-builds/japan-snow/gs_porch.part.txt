@@ -1,0 +1,22 @@
+partdown 3
+part "Porch roof" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5d4a3b"
+  made by saw then "planing"
+
+  // 앞 처마: 널지붕과 받침.
+  sketch plan1 on yz(-3750 mm) { outline = polygon([[-5050 mm, 2360 mm], [-4050 mm, 2800 mm], [-4050 mm, 2700 mm], [-5050 mm, 2260 mm]]) }
+  block2 = extrude(plan1, 7500 mm)
+  sketch plan3 on xy(300 mm) { outline = rect(140 mm, 140 mm, center: [-3400 mm, -4830 mm]) }
+  block4 = extrude(plan3, 2120 mm)
+  sketch plan5 on xy(300 mm) { outline = rect(140 mm, 140 mm, center: [-1120 mm, -4830 mm]) }
+  block6 = extrude(plan5, 2120 mm)
+  sketch plan7 on xy(300 mm) { outline = rect(140 mm, 140 mm, center: [1120 mm, -4830 mm]) }
+  block8 = extrude(plan7, 2120 mm)
+  sketch plan9 on xy(300 mm) { outline = rect(140 mm, 140 mm, center: [3400 mm, -4830 mm]) }
+  block10 = extrude(plan9, 2120 mm)
+  sketch plan11 on xy(2240 mm) { outline = rect(7000 mm, 120 mm, center: [0 mm, -4840 mm]) }
+  block12 = extrude(plan11, 120 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

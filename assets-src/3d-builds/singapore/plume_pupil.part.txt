@@ -1,0 +1,12 @@
+partdown 3
+part "Feather eye centre" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c8385c"
+  made by cut
+
+  // Feather eye centre
+  sketch plan1 on xz(28 mm) { outline = polygon([[75 mm, 1800 mm], [53.03 mm, 1853.03 mm], [0 mm, 1875 mm], [-53.03 mm, 1853.03 mm], [-75 mm, 1800 mm], [-53.03 mm, 1746.97 mm], [-0 mm, 1725 mm], [53.03 mm, 1746.97 mm]]) }
+  block2 = extrude(plan1, 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

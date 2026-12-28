@@ -1,0 +1,42 @@
+{
+ "shell_hall": {
+  "name": "shell-hall",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "arch_bridge": {
+  "name": "arch-bridge",
+  "offset": [
+   60,
+   0,
+   0
+  ]
+ },
+ "tennis_court": {
+  "name": "tennis-court",
+  "offset": [
+   110,
+   0,
+   0
+  ]
+ },
+ "surfboard": {
+  "name": "surfboard",
+  "offset": [
+   130,
+   0,
+   0
+  ]
+ },
+ "beach_hut": {
+  "name": "beach-hut",
+  "offset": [
+   134,
+   0,
+   0
+  ]
+ }
+}

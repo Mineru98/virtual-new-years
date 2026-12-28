@@ -1,0 +1,18 @@
+partdown 3
+part "Boat cradle" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#aab0b4"
+  made by cut then weld
+
+  // 구명정 받침대.
+  sketch plan1 on xy(4510 mm) { outline = rect(840 mm, 80 mm, center: [-2750 mm, 8000 mm]) }
+  block2 = extrude(plan1, 360 mm)
+  sketch plan3 on xy(4510 mm) { outline = rect(840 mm, 80 mm, center: [-2750 mm, 9600 mm]) }
+  block4 = extrude(plan3, 360 mm)
+  sketch plan5 on xy(4510 mm) { outline = rect(840 mm, 80 mm, center: [2750 mm, 8000 mm]) }
+  block6 = extrude(plan5, 360 mm)
+  sketch plan7 on xy(4510 mm) { outline = rect(840 mm, 80 mm, center: [2750 mm, 9600 mm]) }
+  block8 = extrude(plan7, 360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Chandelier rings" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 큰 테와 작은 테.
+  sketch plan1 on xy(-2360 mm) { whole = polygon([[1180 mm, 0 mm], [1090.18 mm, 451.57 mm], [834.39 mm, 834.39 mm], [451.57 mm, 1090.18 mm], [0 mm, 1180 mm], [-451.57 mm, 1090.18 mm], [-834.39 mm, 834.39 mm], [-1090.18 mm, 451.57 mm], [-1180 mm, 0 mm], [-1090.18 mm, -451.57 mm], [-834.39 mm, -834.39 mm], [-451.57 mm, -1090.18 mm], [-0 mm, -1180 mm], [451.57 mm, -1090.18 mm], [834.39 mm, -834.39 mm], [1090.18 mm, -451.57 mm]])
+    gaps = polygon([[1090 mm, 0 mm], [1007.03 mm, 417.12 mm], [770.75 mm, 770.75 mm], [417.12 mm, 1007.03 mm], [0 mm, 1090 mm], [-417.12 mm, 1007.03 mm], [-770.75 mm, 770.75 mm], [-1007.03 mm, 417.12 mm], [-1090 mm, 0 mm], [-1007.03 mm, -417.12 mm], [-770.75 mm, -770.75 mm], [-417.12 mm, -1007.03 mm], [-0 mm, -1090 mm], [417.12 mm, -1007.03 mm], [770.75 mm, -770.75 mm], [1007.03 mm, -417.12 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 90 mm)
+  sketch plan3 on xy(-1760 mm) { whole = polygon([[660 mm, 0 mm], [533.95 mm, 387.94 mm], [203.95 mm, 627.7 mm], [-203.95 mm, 627.7 mm], [-533.95 mm, 387.94 mm], [-660 mm, 0 mm], [-533.95 mm, -387.94 mm], [-203.95 mm, -627.7 mm], [203.95 mm, -627.7 mm], [533.95 mm, -387.94 mm]])
+    gaps = polygon([[580 mm, 0 mm], [469.23 mm, 340.92 mm], [179.23 mm, 551.61 mm], [-179.23 mm, 551.61 mm], [-469.23 mm, 340.92 mm], [-580 mm, 0 mm], [-469.23 mm, -340.92 mm], [-179.23 mm, -551.61 mm], [179.23 mm, -551.61 mm], [469.23 mm, -340.92 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

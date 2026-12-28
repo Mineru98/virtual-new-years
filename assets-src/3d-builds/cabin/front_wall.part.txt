@@ -1,0 +1,12 @@
+partdown 3
+part "Front bulkhead" {
+  material "Honeycomb panel" (density: 300 kg/m3)
+  color "#efe7d8"
+  made by layup
+
+  // 객실 앞을 막는 벽.
+  sketch plan1 on xz(4180 mm) { outline = polygon([[1580 mm, -20 mm], [1675 mm, 200 mm], [1720 mm, 560 mm], [1720 mm, 900 mm], [1720 mm, 1460 mm], [1690 mm, 1640 mm], [1620 mm, 1840 mm], [1480 mm, 2040 mm], [1280 mm, 2185 mm], [1060 mm, 2275 mm], [846 mm, 2325 mm], [426 mm, 2370 mm], [-426 mm, 2370 mm], [-846 mm, 2325 mm], [-1060 mm, 2275 mm], [-1280 mm, 2185 mm], [-1480 mm, 2040 mm], [-1620 mm, 1840 mm], [-1690 mm, 1640 mm], [-1720 mm, 1460 mm], [-1720 mm, 900 mm], [-1720 mm, 560 mm], [-1675 mm, 200 mm], [-1580 mm, -20 mm]]) }
+  block2 = extrude(plan1, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

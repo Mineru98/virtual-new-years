@@ -1,0 +1,17 @@
+partdown 3
+part "Hanging lantern light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd890"
+  made by mold
+
+  // Hanging lantern light
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  sketch ring2 on xy(40 mm) { outline = polygon([[85 mm, 0 mm], [42.5 mm, 73.61 mm], [-42.5 mm, 73.61 mm], [-85 mm, 0 mm], [-42.5 mm, -73.61 mm], [42.5 mm, -73.61 mm]]) }
+  sketch ring3 on xy(160 mm) { outline = polygon([[85 mm, 0 mm], [42.5 mm, 73.61 mm], [-42.5 mm, 73.61 mm], [-85 mm, 0 mm], [-42.5 mm, -73.61 mm], [42.5 mm, -73.61 mm]]) }
+  sketch ring4 on xy(200 mm) { outline = polygon([[50 mm, 0 mm], [25 mm, 43.3 mm], [-25 mm, 43.3 mm], [-50 mm, 0 mm], [-25 mm, -43.3 mm], [25 mm, -43.3 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

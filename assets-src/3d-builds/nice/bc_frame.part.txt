@@ -1,0 +1,26 @@
+partdown 3
+part "Chair frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#2f6fae"
+  made by bend then weld
+
+  // 파란 쇠 의자 틀과 팔걸이. 앉는 높이 0.42.
+  frame start1 = place(origin: [-270 mm, -260 mm, 0 mm], z: [0, 0.032241294, 0.9994801143], x: [0, -0.9994801143, 0.032241294])
+  sketch cross2 on start1 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run3 = sweep(cross2, along: [[-270 mm, -260 mm, 0 mm], [-270 mm, -240 mm, 620 mm], [-270 mm, 200 mm, 620 mm], [-270 mm, 300 mm, 0 mm]], bend: 0)
+  frame start4 = place(origin: [-245 mm, -230 mm, 400 mm], z: [0, 0.9993921177, -0.0348625157], x: [-0, 0.0348625157, 0.9993921177])
+  sketch cross5 on start4 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run6 = sweep(cross5, along: [[-245 mm, -230 mm, 400 mm], [-245 mm, 200 mm, 385 mm], [-245 mm, 310 mm, 880 mm]], bend: 0)
+  frame start7 = place(origin: [270 mm, -260 mm, 0 mm], z: [0, 0.032241294, 0.9994801143], x: [0, -0.9994801143, 0.032241294])
+  sketch cross8 on start7 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run9 = sweep(cross8, along: [[270 mm, -260 mm, 0 mm], [270 mm, -240 mm, 620 mm], [270 mm, 200 mm, 620 mm], [270 mm, 300 mm, 0 mm]], bend: 0)
+  frame start10 = place(origin: [245 mm, -230 mm, 400 mm], z: [0, 0.9993921177, -0.0348625157], x: [-0, 0.0348625157, 0.9993921177])
+  sketch cross11 on start10 { outline = polygon([[-13 mm, -13 mm], [13 mm, -13 mm], [13 mm, 13 mm], [-13 mm, 13 mm]]) }
+  run12 = sweep(cross11, along: [[245 mm, -230 mm, 400 mm], [245 mm, 200 mm, 385 mm], [245 mm, 310 mm, 880 mm]], bend: 0)
+  sketch plan13 on xy(385 mm) { outline = rect(560 mm, 30 mm, center: [0 mm, -230 mm]) }
+  block14 = extrude(plan13, 25 mm)
+  sketch plan15 on xy(370 mm) { outline = rect(560 mm, 30 mm, center: [0 mm, 200 mm]) }
+  block16 = extrude(plan15, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

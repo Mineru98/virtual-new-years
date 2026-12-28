@@ -1,0 +1,17 @@
+partdown 3
+part "Rolled taffy" {
+  material "Bread" (density: 350 kg/m3)
+  color "#d9862a"
+  made by "rolling"
+
+  // 막대에 돌돌 만 태피.
+  sketch ring1 on xy(0 mm) { outline = polygon([[18 mm, 0 mm], [11.22 mm, 14.07 mm], [-4.01 mm, 17.55 mm], [-16.22 mm, 7.81 mm], [-16.22 mm, -7.81 mm], [-4.01 mm, -17.55 mm], [11.22 mm, -14.07 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[40 mm, 0 mm], [24.94 mm, 31.27 mm], [-8.9 mm, 39 mm], [-36.04 mm, 17.36 mm], [-36.04 mm, -17.36 mm], [-8.9 mm, -39 mm], [24.94 mm, -31.27 mm]]) }
+  sketch ring3 on xy(50 mm) { outline = polygon([[44 mm, 0 mm], [27.43 mm, 34.4 mm], [-9.79 mm, 42.9 mm], [-39.64 mm, 19.09 mm], [-39.64 mm, -19.09 mm], [-9.79 mm, -42.9 mm], [27.43 mm, -34.4 mm]]) }
+  sketch ring4 on xy(80 mm) { outline = polygon([[30 mm, 0 mm], [18.7 mm, 23.45 mm], [-6.68 mm, 29.25 mm], [-27.03 mm, 13.02 mm], [-27.03 mm, -13.02 mm], [-6.68 mm, -29.25 mm], [18.7 mm, -23.45 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

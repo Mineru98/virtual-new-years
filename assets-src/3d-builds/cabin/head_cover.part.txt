@@ -1,0 +1,21 @@
+partdown 3
+part "Headrest cover" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4ead6"
+  made by cut then sew
+
+  // 머리 받침 천.
+  frame fr1 = place(origin: [-185 mm, 250.68 mm, 905.67 mm], z: [1, -0, -0], x: [0, 0.1668583037, 0.9859808855])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [63.29 mm, 0 mm], [155.93 mm, -0.87 mm], [259.32 mm, -7.72 mm], [295.73 mm, -50.24 mm], [275.34 mm, -102.37 mm], [178.36 mm, -133.39 mm], [87.15 mm, -141.03 mm], [24.51 mm, -144.82 mm]]) }
+  frame fr3 = place(origin: [-173 mm, 247 mm, 900 mm], z: [1, -0, -0], x: [0, 0.1668583037, 0.9859808855])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [65.92 mm, 0 mm], [162.43 mm, -0.91 mm], [270.13 mm, -8.04 mm], [308.05 mm, -52.33 mm], [286.81 mm, -106.64 mm], [185.79 mm, -138.95 mm], [90.79 mm, -146.91 mm], [25.53 mm, -150.86 mm]]) }
+  frame fr5 = place(origin: [173 mm, 247 mm, 900 mm], z: [1, -0, -0], x: [0, 0.1668583037, 0.9859808855])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [65.92 mm, 0 mm], [162.43 mm, -0.91 mm], [270.13 mm, -8.04 mm], [308.05 mm, -52.33 mm], [286.81 mm, -106.64 mm], [185.79 mm, -138.95 mm], [90.79 mm, -146.91 mm], [25.53 mm, -150.86 mm]]) }
+  frame fr7 = place(origin: [185 mm, 250.68 mm, 905.67 mm], z: [1, -0, -0], x: [0, 0.1668583037, 0.9859808855])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [63.29 mm, 0 mm], [155.93 mm, -0.87 mm], [259.32 mm, -7.72 mm], [295.73 mm, -50.24 mm], [275.34 mm, -102.37 mm], [178.36 mm, -133.39 mm], [87.15 mm, -141.03 mm], [24.51 mm, -144.82 mm]]) }
+  band9 = loft([ring2, ring4])
+  band10 = loft([ring4, ring6])
+  band11 = loft([ring6, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Truss bay" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b8452f"
+  made by weld
+
+  // 보강보의 세모 살 한 칸.
+  sketch plan1 on xz(2520 mm) { outline = polygon([[-1500 mm, 6600 mm], [-1300 mm, 6600 mm], [100 mm, 7750 mm], [-100 mm, 7750 mm]]) }
+  block2 = extrude(plan1, 140 mm)
+  sketch plan3 on xz(2520 mm) { outline = polygon([[1300 mm, 6600 mm], [1500 mm, 6600 mm], [100 mm, 7750 mm], [-100 mm, 7750 mm]]) }
+  block4 = extrude(plan3, 140 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

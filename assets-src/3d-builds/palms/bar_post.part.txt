@@ -1,0 +1,19 @@
+partdown 3
+part "Bamboo posts" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c5a463"
+  made by cut
+
+  // 대나무 기둥: 마디가 있다.
+  sketch ring1 on xy(100 mm) { outline = polygon([[62 mm, 0 mm], [31 mm, 53.69 mm], [-31 mm, 53.69 mm], [-62 mm, 0 mm], [-31 mm, -53.69 mm], [31 mm, -53.69 mm]]) }
+  sketch ring2 on xy(850 mm) { outline = polygon([[70 mm, 0 mm], [35 mm, 60.62 mm], [-35 mm, 60.62 mm], [-70 mm, 0 mm], [-35 mm, -60.62 mm], [35 mm, -60.62 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(840 mm) { outline = polygon([[60 mm, 0 mm], [30 mm, 51.96 mm], [-30 mm, 51.96 mm], [-60 mm, 0 mm], [-30 mm, -51.96 mm], [30 mm, -51.96 mm]]) }
+  sketch ring5 on xy(1700 mm) { outline = polygon([[68 mm, 0 mm], [34 mm, 58.89 mm], [-34 mm, 58.89 mm], [-68 mm, 0 mm], [-34 mm, -58.89 mm], [34 mm, -58.89 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(1690 mm) { outline = polygon([[58 mm, 0 mm], [29 mm, 50.23 mm], [-29 mm, 50.23 mm], [-58 mm, 0 mm], [-29 mm, -50.23 mm], [29 mm, -50.23 mm]]) }
+  sketch ring8 on xy(2620 mm) { outline = polygon([[64 mm, 0 mm], [32 mm, 55.43 mm], [-32 mm, 55.43 mm], [-64 mm, 0 mm], [-32 mm, -55.43 mm], [32 mm, -55.43 mm]]) }
+  band9 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

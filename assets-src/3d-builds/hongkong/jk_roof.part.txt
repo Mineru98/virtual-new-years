@@ -1,0 +1,12 @@
+partdown 3
+part "Cabin roof" {
+  material "Pine" (density: 520 kg/m3)
+  color "#5f8a78"
+  made by saw then "planing"
+
+  // 객실의 초록 지붕.
+  sketch plan1 on xz(-5850 mm) { outline = polygon([[-1450 mm, 2300 mm], [0 mm, 2780 mm], [1450 mm, 2300 mm], [1450 mm, 2200 mm], [0 mm, 2660 mm], [-1450 mm, 2200 mm]]) }
+  block2 = extrude(plan1, 3700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Door frame" {
+  material "6061-T6"
+  color "#4e8f8b"
+  made by form then coat
+
+  // 문틀.
+  sketch plan1 on yz(-1468 mm) { whole = polygon([[-660 mm, 660 mm], [660 mm, 660 mm], [660 mm, 2640 mm], [550 mm, 2740 mm], [-550 mm, 2740 mm], [-660 mm, 2640 mm]])
+    gaps = polygon([[-580 mm, 700 mm], [580 mm, 700 mm], [580 mm, 2580 mm], [500 mm, 2660 mm], [-500 mm, 2660 mm], [-580 mm, 2580 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

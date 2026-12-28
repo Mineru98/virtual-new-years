@@ -1,0 +1,12 @@
+partdown 3
+part "Boat floor" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 발밑의 나무 바닥.
+  sketch plan1 on xy(-130 mm) { outline = rect(1400 mm, 990 mm, center: [0 mm, -25 mm]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

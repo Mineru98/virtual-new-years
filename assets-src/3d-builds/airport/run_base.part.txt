@@ -1,0 +1,15 @@
+partdown 3
+part "Runway light base" {
+  material "6061-T6"
+  color "#e4702f"
+  made by cast then coat
+
+  // 활주로 등 받침.
+  sketch ring1 on xy(-50 mm) { outline = polygon([[120 mm, 0 mm], [84.85 mm, 84.85 mm], [0 mm, 120 mm], [-84.85 mm, 84.85 mm], [-120 mm, 0 mm], [-84.85 mm, -84.85 mm], [-0 mm, -120 mm], [84.85 mm, -84.85 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[110 mm, 0 mm], [77.78 mm, 77.78 mm], [0 mm, 110 mm], [-77.78 mm, 77.78 mm], [-110 mm, 0 mm], [-77.78 mm, -77.78 mm], [-0 mm, -110 mm], [77.78 mm, -77.78 mm]]) }
+  sketch ring3 on xy(90 mm) { outline = polygon([[60 mm, 0 mm], [42.43 mm, 42.43 mm], [0 mm, 60 mm], [-42.43 mm, 42.43 mm], [-60 mm, 0 mm], [-42.43 mm, -42.43 mm], [-0 mm, -60 mm], [42.43 mm, -42.43 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

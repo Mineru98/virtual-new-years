@@ -1,0 +1,12 @@
+partdown 3
+part "Desk band" {
+  material "6061-T6"
+  color "#e4702f"
+  made by form then coat
+
+  // 앞의 주황 띠.
+  sketch plan1 on xy(720 mm) { outline = rect(1860 mm, 50 mm, center: [0 mm, -275 mm]) }
+  block2 = extrude(plan1, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

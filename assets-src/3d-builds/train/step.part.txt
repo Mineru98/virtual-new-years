@@ -1,0 +1,15 @@
+partdown 3
+part "Door step" {
+  material "6061-T6"
+  color "#cfd3d5"
+  made by cut
+
+  // 문 앞 발판: 승강장(0.55)과 바닥(0.70) 사이.
+  sketch plan1 on xy(580 mm) { outline = rect(200 mm, 1200 mm, center: [-1500 mm, 0 mm]) }
+  block2 = extrude(plan1, 50 mm)
+  edge3 = chamfer(edges(block2.top), 8 mm)
+  sketch plan4 on xy(680 mm) { outline = rect(130 mm, 1160 mm, center: [-1395 mm, 0 mm]) }
+  block5 = extrude(plan4, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Wavy stair rail" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#efe9dc"
+  made by cast
+
+  // 물결치듯 내려오는 흰 난간과 금빛 끝.
+  frame start1 = place(origin: [-1450 mm, -3700 mm, 1250 mm], z: [0, -0.9932631391, -0.1158806996], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-130 mm, -750 mm], [130 mm, -750 mm], [130 mm, 50 mm], [70 mm, 130 mm], [-70 mm, 130 mm], [-130 mm, 50 mm]]) }
+  run3 = sweep(cross2, along: [[-1450 mm, -3700 mm, 1250 mm], [-1450 mm, -4300 mm, 1180 mm], [-1450 mm, -4800 mm, 720 mm], [-1450 mm, -5400 mm, 550 mm], [-1450 mm, -5850 mm, 620 mm]], bend: 0)
+  frame start4 = place(origin: [1450 mm, -3700 mm, 1250 mm], z: [0, -0.9932631391, -0.1158806996], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[-130 mm, -750 mm], [130 mm, -750 mm], [130 mm, 50 mm], [70 mm, 130 mm], [-70 mm, 130 mm], [-130 mm, 50 mm]]) }
+  run6 = sweep(cross5, along: [[1450 mm, -3700 mm, 1250 mm], [1450 mm, -4300 mm, 1180 mm], [1450 mm, -4800 mm, 720 mm], [1450 mm, -5400 mm, 550 mm], [1450 mm, -5850 mm, 620 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

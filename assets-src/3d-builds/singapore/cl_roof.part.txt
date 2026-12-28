@@ -1,0 +1,14 @@
+partdown 3
+part "Tile bed" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b4532f"
+  made by mold then "firing"
+
+  // 주황 유약 기와 바닥: 처마로 갈수록 완만해지는 휜 지붕.
+  sketch plan1 on yz(-5350 mm) { outline = polygon([[-4350 mm, 4300 mm], [-3262.5 mm, 4600.09 mm], [-2175 mm, 5064.97 mm], [-1087.5 mm, 5622.41 mm], [0 mm, 6250 mm], [0 mm, 6090 mm], [-1087.5 mm, 5462.41 mm], [-2175 mm, 4904.97 mm], [-3262.5 mm, 4440.09 mm], [-4350 mm, 4140 mm]]) }
+  block2 = extrude(plan1, 10700 mm)
+  sketch plan3 on yz(-5350 mm) { outline = polygon([[4350 mm, 4140 mm], [3262.5 mm, 4440.09 mm], [2175 mm, 4904.97 mm], [1087.5 mm, 5462.41 mm], [-0 mm, 6090 mm], [-0 mm, 6250 mm], [1087.5 mm, 5622.41 mm], [2175 mm, 5064.97 mm], [3262.5 mm, 4600.09 mm], [4350 mm, 4300 mm]]) }
+  block4 = extrude(plan3, 10700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

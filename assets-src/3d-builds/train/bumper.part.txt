@@ -1,0 +1,17 @@
+partdown 3
+part "Bumper" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3a4046"
+  made by cut then weld
+
+  // 앞 아래 연결기와 배장기.
+  sketch plan1 on xy(400 mm) { outline = rect(2100 mm, 360 mm, center: [0 mm, -4880 mm]) }
+  block2 = extrude(plan1, 120 mm)
+  sketch plan3 on xy(440 mm) { outline = rect(240 mm, 300 mm, center: [0 mm, -5050 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  edge5 = chamfer(edges(block4.top), 20 mm)
+  sketch plan6 on yz(-950 mm) { outline = polygon([[-5020 mm, 420 mm], [-5120 mm, 260 mm], [-4950 mm, 260 mm], [-4850 mm, 420 mm]]) }
+  block7 = extrude(plan6, 1900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

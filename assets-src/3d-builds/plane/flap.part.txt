@@ -1,0 +1,32 @@
+partdown 3
+part "Flap fairings" {
+  material "6061-T6"
+  color "#cfd0cc"
+  made by form
+
+  // 날개 아래 물방울 모양 덮개.
+  frame fr1 = place(origin: [2730 mm, -200 mm, 2080 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [30 mm, 0 mm], [45 mm, -25.98 mm], [30 mm, -51.96 mm], [-0 mm, -51.96 mm], [-15 mm, -25.98 mm]]) }
+  frame fr3 = place(origin: [2800 mm, 200 mm, 2020 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [100 mm, 0 mm], [150 mm, -86.6 mm], [100 mm, -173.21 mm], [0 mm, -173.21 mm], [-50 mm, -86.6 mm]]) }
+  frame fr5 = place(origin: [2800 mm, 800 mm, 2020 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [100 mm, 0 mm], [150 mm, -86.6 mm], [100 mm, -173.21 mm], [0 mm, -173.21 mm], [-50 mm, -86.6 mm]]) }
+  frame fr7 = place(origin: [2720 mm, 1500 mm, 2100 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [20 mm, 0 mm], [30 mm, -17.32 mm], [20 mm, -34.64 mm], [0 mm, -34.64 mm], [-10 mm, -17.32 mm]]) }
+  band9 = loft([ring2, ring4])
+  band10 = loft([ring4, ring6])
+  band11 = loft([ring6, ring8])
+  frame fr12 = place(origin: [5230 mm, 0 mm, 2320 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring13 on fr12 { outline = polygon([[0 mm, 0 mm], [30 mm, 0 mm], [45 mm, -25.98 mm], [30 mm, -51.96 mm], [0 mm, -51.96 mm], [-15 mm, -25.98 mm]]) }
+  frame fr14 = place(origin: [5300 mm, 400 mm, 2260 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring15 on fr14 { outline = polygon([[0 mm, 0 mm], [100 mm, 0 mm], [150 mm, -86.6 mm], [100 mm, -173.21 mm], [-0 mm, -173.21 mm], [-50 mm, -86.6 mm]]) }
+  frame fr16 = place(origin: [5300 mm, 1000 mm, 2260 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring17 on fr16 { outline = polygon([[0 mm, 0 mm], [100 mm, 0 mm], [150 mm, -86.6 mm], [100 mm, -173.21 mm], [-0 mm, -173.21 mm], [-50 mm, -86.6 mm]]) }
+  frame fr18 = place(origin: [5220 mm, 1700 mm, 2340 mm], z: [-0, 1, -0], x: [-0.5, 0, 0.8660254038])
+  sketch ring19 on fr18 { outline = polygon([[0 mm, 0 mm], [20 mm, 0 mm], [30 mm, -17.32 mm], [20 mm, -34.64 mm], [-0 mm, -34.64 mm], [-10 mm, -17.32 mm]]) }
+  band20 = loft([ring13, ring15])
+  band21 = loft([ring15, ring17])
+  band22 = loft([ring17, ring19])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

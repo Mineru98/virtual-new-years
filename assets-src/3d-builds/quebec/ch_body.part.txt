@@ -1,0 +1,18 @@
+partdown 3
+part "Hotel body" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b98a66"
+  made by mold
+
+  // 붉은 갈색 벽돌 몸체: 긴 날개채, 가운데 큰 탑, 양 끝 누각.
+  sketch plan1 on xy(3000 mm) { outline = rect(27000 mm, 8400 mm, center: [0 mm, 200 mm]) }
+  block2 = extrude(plan1, 9000 mm)
+  sketch plan3 on xy(3000 mm) { outline = rect(8800 mm, 10200 mm, center: [0 mm, -300 mm]) }
+  block4 = extrude(plan3, 15400 mm)
+  sketch plan5 on xy(3000 mm) { outline = rect(4800 mm, 9900 mm, center: [-11800 mm, -50 mm]) }
+  block6 = extrude(plan5, 11200 mm)
+  sketch plan7 on xy(3000 mm) { outline = rect(4800 mm, 9900 mm, center: [11800 mm, -50 mm]) }
+  block8 = extrude(plan7, 11200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

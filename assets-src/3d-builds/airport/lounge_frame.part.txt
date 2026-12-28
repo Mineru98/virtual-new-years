@@ -1,0 +1,24 @@
+partdown 3
+part "Seat frame" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b7bcc0"
+  made by cut then weld
+
+  // 의자 가로대, 다리, 팔걸이.
+  sketch plan1 on xy(270 mm) { outline = rect(2000 mm, 80 mm, center: [0 mm, 10 mm]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on yz(-690 mm) { outline = polygon([[-270 mm, 0 mm], [-270 mm, 30 mm], [-30 mm, 100 mm], [-30 mm, 300 mm], [50 mm, 300 mm], [50 mm, 100 mm], [290 mm, 30 mm], [290 mm, 0 mm]]) }
+  block4 = extrude(plan3, 60 mm)
+  sketch plan5 on yz(630 mm) { outline = polygon([[-270 mm, 0 mm], [-270 mm, 30 mm], [-30 mm, 100 mm], [-30 mm, 300 mm], [50 mm, 300 mm], [50 mm, 100 mm], [290 mm, 30 mm], [290 mm, 0 mm]]) }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on yz(-1010 mm) { outline = polygon([[20 mm, 300 mm], [70 mm, 300 mm], [70 mm, 580 mm], [240 mm, 580 mm], [240 mm, 620 mm], [-200 mm, 620 mm], [-200 mm, 585 mm], [20 mm, 580 mm]]) }
+  block8 = extrude(plan7, 40 mm)
+  sketch plan9 on yz(-350 mm) { outline = polygon([[20 mm, 300 mm], [70 mm, 300 mm], [70 mm, 580 mm], [240 mm, 580 mm], [240 mm, 620 mm], [-200 mm, 620 mm], [-200 mm, 585 mm], [20 mm, 580 mm]]) }
+  block10 = extrude(plan9, 40 mm)
+  sketch plan11 on yz(310 mm) { outline = polygon([[20 mm, 300 mm], [70 mm, 300 mm], [70 mm, 580 mm], [240 mm, 580 mm], [240 mm, 620 mm], [-200 mm, 620 mm], [-200 mm, 585 mm], [20 mm, 580 mm]]) }
+  block12 = extrude(plan11, 40 mm)
+  sketch plan13 on yz(970 mm) { outline = polygon([[20 mm, 300 mm], [70 mm, 300 mm], [70 mm, 580 mm], [240 mm, 580 mm], [240 mm, 620 mm], [-200 mm, 620 mm], [-200 mm, 585 mm], [20 mm, 580 mm]]) }
+  block14 = extrude(plan13, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

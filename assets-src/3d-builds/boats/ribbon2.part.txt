@@ -1,0 +1,14 @@
+partdown 3
+part "Bow ribbons" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f0c04a"
+  made by cut
+
+  // 노란 자락.
+  sketch plan1 on yz(-77 mm) { outline = polygon([[-4560 mm, 1250 mm], [-4510 mm, 1240 mm], [-4460 mm, 740 mm], [-4530 mm, 720 mm]]) }
+  block2 = extrude(plan1, 10 mm)
+  sketch plan3 on yz(67 mm) { outline = polygon([[-4560 mm, 1250 mm], [-4510 mm, 1240 mm], [-4460 mm, 740 mm], [-4530 mm, 720 mm]]) }
+  block4 = extrude(plan3, 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

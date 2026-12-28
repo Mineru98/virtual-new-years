@@ -1,0 +1,25 @@
+partdown 3
+part "Ridge caps" {
+  material "6061-T6"
+  color "#2f475d"
+  made by bend
+
+  // 용마루와 추녀 덮개.
+  frame start1 = place(origin: [-2400 mm, 0 mm, 4770 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[-90 mm, -30 mm], [90 mm, -30 mm], [50 mm, 35 mm], [-50 mm, 35 mm]]) }
+  run3 = extrude(cross2, 4800 mm)
+  frame start4 = place(origin: [5060 mm, -3560 mm, 3050 mm], z: [-0.5697679716, 0.7379651588, 0.3616239524], x: [-0.7915329075, -0.6111265469, 0])
+  sketch cross5 on start4 { outline = polygon([[-90 mm, -30 mm], [90 mm, -30 mm], [50 mm, 35 mm], [-50 mm, 35 mm]]) }
+  run6 = extrude(cross5, 4756.32 mm)
+  frame start7 = place(origin: [-5060 mm, -3560 mm, 3050 mm], z: [0.5697679716, 0.7379651588, 0.3616239524], x: [-0.7915329075, 0.6111265469, 0])
+  sketch cross8 on start7 { outline = polygon([[-90 mm, -30 mm], [90 mm, -30 mm], [50 mm, 35 mm], [-50 mm, 35 mm]]) }
+  run9 = extrude(cross8, 4756.32 mm)
+  frame start10 = place(origin: [5060 mm, 3560 mm, 3050 mm], z: [-0.5697679716, -0.7379651588, 0.3616239524], x: [0.7915329075, -0.6111265469, 0])
+  sketch cross11 on start10 { outline = polygon([[-90 mm, -30 mm], [90 mm, -30 mm], [50 mm, 35 mm], [-50 mm, 35 mm]]) }
+  run12 = extrude(cross11, 4756.32 mm)
+  frame start13 = place(origin: [-5060 mm, 3560 mm, 3050 mm], z: [0.5697679716, -0.7379651588, 0.3616239524], x: [0.7915329075, 0.6111265469, -0])
+  sketch cross14 on start13 { outline = polygon([[-90 mm, -30 mm], [90 mm, -30 mm], [50 mm, 35 mm], [-50 mm, 35 mm]]) }
+  run15 = extrude(cross14, 4756.32 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

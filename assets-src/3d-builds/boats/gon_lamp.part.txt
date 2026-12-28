@@ -1,0 +1,17 @@
+partdown 3
+part "Boat lantern" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a8"
+  made by mold
+
+  // 뱃머리의 작은 등: 밤에 빛난다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [31.17 mm, 39.09 mm], [-11.13 mm, 48.75 mm], [-45.05 mm, 21.69 mm], [-45.05 mm, -21.69 mm], [-11.13 mm, -48.75 mm], [31.17 mm, -39.09 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[75 mm, 0 mm], [46.76 mm, 58.64 mm], [-16.69 mm, 73.12 mm], [-67.57 mm, 32.54 mm], [-67.57 mm, -32.54 mm], [-16.69 mm, -73.12 mm], [46.76 mm, -58.64 mm]]) }
+  sketch ring3 on xy(150 mm) { outline = polygon([[60 mm, 0 mm], [37.41 mm, 46.91 mm], [-13.35 mm, 58.5 mm], [-54.06 mm, 26.03 mm], [-54.06 mm, -26.03 mm], [-13.35 mm, -58.5 mm], [37.41 mm, -46.91 mm]]) }
+  sketch ring4 on xy(190 mm) { outline = polygon([[20 mm, 0 mm], [12.47 mm, 15.64 mm], [-4.45 mm, 19.5 mm], [-18.02 mm, 8.68 mm], [-18.02 mm, -8.68 mm], [-4.45 mm, -19.5 mm], [12.47 mm, -15.64 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

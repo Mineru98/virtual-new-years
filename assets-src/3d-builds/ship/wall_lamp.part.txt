@@ -1,0 +1,17 @@
+partdown 3
+part "Wall lamps" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a8"
+  made by mold
+
+  // 문 양옆 벽등.
+  sketch ring1 on xy(-140 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring2 on xy(-80 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring3 on xy(80 mm) { outline = polygon([[75 mm, 0 mm], [53.03 mm, 53.03 mm], [0 mm, 75 mm], [-53.03 mm, 53.03 mm], [-75 mm, 0 mm], [-53.03 mm, -53.03 mm], [-0 mm, -75 mm], [53.03 mm, -53.03 mm]]) }
+  sketch ring4 on xy(130 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Snowflake key" {
+  material "Ice" (density: 917 kg/m3)
+  color "#fff4cf"
+  made by carve
+
+  // 아치 꼭대기의 작은 얼음 별.
+  sketch plan1 on xz(2950 mm) { outline = polygon([[0 mm, 3980.77 mm], [64.66 mm, 3809.76 mm], [247.27 mm, 3801.11 mm], [104.62 mm, 3686.78 mm], [152.82 mm, 3510.42 mm], [0 mm, 3610.77 mm], [-152.82 mm, 3510.42 mm], [-104.62 mm, 3686.78 mm], [-247.27 mm, 3801.11 mm], [-64.66 mm, 3809.76 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

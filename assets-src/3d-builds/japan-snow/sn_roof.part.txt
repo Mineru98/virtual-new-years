@@ -1,0 +1,15 @@
+partdown 3
+part "Snow roof" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#ffffff"
+  made by carve
+
+  // 두툼한 눈 지붕과 굴뚝.
+  sketch plan1 on xz(-1100 mm) { outline = polygon([[-280 mm, 1360 mm], [1000 mm, 2620 mm], [2280 mm, 1360 mm], [2360 mm, 1600 mm], [1000 mm, 2960 mm], [-360 mm, 1600 mm]]) }
+  block2 = extrude(plan1, 2200 mm)
+  sketch plan3 on xy(2200 mm) { outline = rect(380 mm, 400 mm, center: [1610 mm, 350 mm]) }
+  block4 = extrude(plan3, 950 mm)
+  edge5 = chamfer(edges(block4.top), 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

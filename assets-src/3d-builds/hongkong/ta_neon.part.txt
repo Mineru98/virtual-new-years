@@ -1,0 +1,12 @@
+partdown 3
+part "Roof light band" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ff6f8f"
+  made by bend
+
+  // 옥상을 두른 분홍 네온.
+  sketch plan1 on xy(42700 mm) { outline = rect(8120 mm, 60 mm, center: [0 mm, -4030 mm]) }
+  block2 = extrude(plan1, 250 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

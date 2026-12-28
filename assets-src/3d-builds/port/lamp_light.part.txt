@@ -1,0 +1,15 @@
+partdown 3
+part "Lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a8"
+  made by mold
+
+  // 선착장 등: 밤에 빛난다.
+  sketch ring1 on xy(-150 mm) { outline = polygon([[50 mm, 0 mm], [38.3 mm, 32.14 mm], [8.68 mm, 49.24 mm], [-25 mm, 43.3 mm], [-46.98 mm, 17.1 mm], [-46.98 mm, -17.1 mm], [-25 mm, -43.3 mm], [8.68 mm, -49.24 mm], [38.3 mm, -32.14 mm]]) }
+  sketch ring2 on xy(-80 mm) { outline = polygon([[115 mm, 0 mm], [88.1 mm, 73.92 mm], [19.97 mm, 113.25 mm], [-57.5 mm, 99.59 mm], [-108.06 mm, 39.33 mm], [-108.06 mm, -39.33 mm], [-57.5 mm, -99.59 mm], [19.97 mm, -113.25 mm], [88.1 mm, -73.92 mm]]) }
+  sketch ring3 on xy(-15 mm) { outline = polygon([[120 mm, 0 mm], [91.93 mm, 77.13 mm], [20.84 mm, 118.18 mm], [-60 mm, 103.92 mm], [-112.76 mm, 41.04 mm], [-112.76 mm, -41.04 mm], [-60 mm, -103.92 mm], [20.84 mm, -118.18 mm], [91.93 mm, -77.13 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

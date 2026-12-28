@@ -1,0 +1,17 @@
+partdown 3
+part "House body" {
+  material "Plaster" (density: 1400 kg/m3)
+  color "#dcae6a"
+  made by "plastering"
+
+  // 노란 회벽 몸체.
+  sketch ring1 on xy(-1500 mm) { outline = rect(8760 mm, 5660 mm, center: [0 mm, 0 mm]) }
+  sketch ring2 on xy(400 mm) { outline = rect(8760 mm, 5660 mm, center: [0 mm, 0 mm]) }
+  sketch ring3 on xy(460 mm) { outline = rect(8600 mm, 5500 mm, center: [0 mm, 0 mm]) }
+  sketch ring4 on xy(9700 mm) { outline = rect(8600 mm, 5500 mm, center: [0 mm, 0 mm]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

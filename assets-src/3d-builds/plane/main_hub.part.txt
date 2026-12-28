@@ -1,0 +1,17 @@
+partdown 3
+part "Wheel hub" {
+  material "6061-T6"
+  color "#cfd2d4"
+  made by cast
+
+  // 바퀴 가운데 은빛 허브.
+  sketch ring1 on xy(-168 mm) { outline = polygon([[129 mm, 0 mm], [91.22 mm, 91.22 mm], [0 mm, 129 mm], [-91.22 mm, 91.22 mm], [-129 mm, 0 mm], [-91.22 mm, -91.22 mm], [-0 mm, -129 mm], [91.22 mm, -91.22 mm]]) }
+  sketch ring2 on xy(-150 mm) { outline = polygon([[275.2 mm, 0 mm], [194.6 mm, 194.6 mm], [0 mm, 275.2 mm], [-194.6 mm, 194.6 mm], [-275.2 mm, 0 mm], [-194.6 mm, -194.6 mm], [-0 mm, -275.2 mm], [194.6 mm, -194.6 mm]]) }
+  sketch ring3 on xy(150 mm) { outline = polygon([[275.2 mm, 0 mm], [194.6 mm, 194.6 mm], [0 mm, 275.2 mm], [-194.6 mm, 194.6 mm], [-275.2 mm, 0 mm], [-194.6 mm, -194.6 mm], [-0 mm, -275.2 mm], [194.6 mm, -194.6 mm]]) }
+  sketch ring4 on xy(168 mm) { outline = polygon([[129 mm, 0 mm], [91.22 mm, 91.22 mm], [0 mm, 129 mm], [-91.22 mm, 91.22 mm], [-129 mm, 0 mm], [-91.22 mm, -91.22 mm], [-0 mm, -129 mm], [91.22 mm, -91.22 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

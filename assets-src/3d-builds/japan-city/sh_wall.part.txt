@@ -1,0 +1,16 @@
+partdown 3
+part "Inner walls" {
+  material "Lime plaster" (density: 1600 kg/m3)
+  color "#e8d9bd"
+  made by cast as "Plastering"
+
+  // 안쪽 벽. 밤에 은은하게 밝다.
+  sketch plan1 on xy(100 mm) { outline = rect(4840 mm, 80 mm, center: [0 mm, 1500 mm]) }
+  block2 = extrude(plan1, 3300 mm)
+  sketch plan3 on xy(100 mm) { outline = rect(80 mm, 1950 mm, center: [-2440 mm, 525 mm]) }
+  block4 = extrude(plan3, 3300 mm)
+  sketch plan5 on xy(100 mm) { outline = rect(80 mm, 1950 mm, center: [2440 mm, 525 mm]) }
+  block6 = extrude(plan5, 3300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

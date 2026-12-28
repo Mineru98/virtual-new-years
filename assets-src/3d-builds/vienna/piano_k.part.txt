@@ -1,0 +1,12 @@
+partdown 3
+part "Piano keys" {
+  material "Ivory white resin" (density: 1200 kg/m3)
+  color "#fbf7ee"
+  made by cut
+
+  // Piano keys
+  sketch plan1 on xy(720 mm) { outline = rect(1280 mm, 140 mm, center: [0 mm, -100 mm]) }
+  block2 = extrude(plan1, 15 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

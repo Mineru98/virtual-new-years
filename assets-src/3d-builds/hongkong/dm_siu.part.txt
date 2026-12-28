@@ -1,0 +1,15 @@
+partdown 3
+part "Pork dumpling" {
+  material "Food" (density: 900 kg/m3)
+  color "#efc24e"
+  made by fold then "steaming"
+
+  // 노란 피의 열린 만두.
+  sketch ring1 on xy(0 mm) { outline = polygon([[24 mm, 0 mm], [14.96 mm, 18.76 mm], [-5.34 mm, 23.4 mm], [-21.62 mm, 10.41 mm], [-21.62 mm, -10.41 mm], [-5.34 mm, -23.4 mm], [14.96 mm, -18.76 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[32 mm, 0 mm], [19.95 mm, 25.02 mm], [-7.12 mm, 31.2 mm], [-28.83 mm, 13.88 mm], [-28.83 mm, -13.88 mm], [-7.12 mm, -31.2 mm], [19.95 mm, -25.02 mm]]) }
+  sketch ring3 on xy(38 mm) { outline = polygon([[27 mm, 0 mm], [16.83 mm, 21.11 mm], [-6.01 mm, 26.32 mm], [-24.33 mm, 11.71 mm], [-24.33 mm, -11.71 mm], [-6.01 mm, -26.32 mm], [16.83 mm, -21.11 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

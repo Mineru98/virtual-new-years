@@ -1,0 +1,14 @@
+partdown 3
+part "Shingle roof" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6a4630"
+  made by saw
+
+  // 널 지붕.
+  sketch plan1 on xz(-1100 mm) { outline = polygon([[0 mm, 3020 mm], [-1860 mm, 1900 mm], [-1900 mm, 1970 mm], [0 mm, 3120 mm]]) }
+  block2 = extrude(plan1, 2360 mm)
+  sketch plan3 on xz(-1100 mm) { outline = polygon([[0 mm, 3120 mm], [1900 mm, 1970 mm], [1860 mm, 1900 mm], [0 mm, 3020 mm]]) }
+  block4 = extrude(plan3, 2360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

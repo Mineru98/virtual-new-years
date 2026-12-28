@@ -1,0 +1,16 @@
+partdown 3
+part "Striped awning" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f7f2e6"
+  made by sew
+
+  // 파랑과 흰 줄무늬 차양.
+  sketch plan1 on yz(-700 mm) { outline = polygon([[0 mm, 3120 mm], [-1050 mm, 2740 mm], [-1050 mm, 2460 mm], [0 mm, 3060 mm]]) }
+  block2 = extrude(plan1, 280 mm)
+  sketch plan3 on yz(-140 mm) { outline = polygon([[0 mm, 3120 mm], [-1050 mm, 2740 mm], [-1050 mm, 2460 mm], [0 mm, 3060 mm]]) }
+  block4 = extrude(plan3, 280 mm)
+  sketch plan5 on yz(420 mm) { outline = polygon([[0 mm, 3120 mm], [-1050 mm, 2740 mm], [-1050 mm, 2460 mm], [0 mm, 3060 mm]]) }
+  block6 = extrude(plan5, 280 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Window shade" {
+  material "PLA"
+  color "#f1ebdc"
+  made by thermoform
+
+  // 창 덮개 한 장: 창 구멍보다 조금 크다. 안쪽이 -X.
+  sketch plan1 on yz(-6 mm) { outline = polygon([[235 mm, 180 mm], [199.85 mm, 264.85 mm], [115 mm, 300 mm], [-115 mm, 300 mm], [-199.85 mm, 264.85 mm], [-235 mm, 180 mm], [-235 mm, -180 mm], [-199.85 mm, -264.85 mm], [-115 mm, -300 mm], [115 mm, -300 mm], [199.85 mm, -264.85 mm], [235 mm, -180 mm]]) }
+  block2 = extrude(plan1, 12 mm)
+  sketch plan3 on xy(-255 mm) { outline = rect(14 mm, 200 mm, center: [-11 mm, 0 mm]) }
+  block4 = extrude(plan3, 23 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

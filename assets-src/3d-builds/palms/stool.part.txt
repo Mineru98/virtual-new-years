@@ -1,0 +1,22 @@
+partdown 3
+part "Stool" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a5774c"
+  made by saw then "planing"
+
+  // 높은 의자: 둥근 앉는 판과 다리 셋.
+  sketch ring1 on xy(660 mm) { outline = polygon([[150 mm, 0 mm], [106.07 mm, 106.07 mm], [0 mm, 150 mm], [-106.07 mm, 106.07 mm], [-150 mm, 0 mm], [-106.07 mm, -106.07 mm], [-0 mm, -150 mm], [106.07 mm, -106.07 mm]]) }
+  sketch ring2 on xy(720 mm) { outline = polygon([[185 mm, 0 mm], [130.81 mm, 130.81 mm], [0 mm, 185 mm], [-130.81 mm, 130.81 mm], [-185 mm, 0 mm], [-130.81 mm, -130.81 mm], [-0 mm, -185 mm], [130.81 mm, -130.81 mm]]) }
+  band3 = loft([ring1, ring2])
+  frame start4 = place(origin: [175.52 mm, 95.89 mm, -100 mm], z: [-0.113024763, -0.0617540723, 0.9916712346], x: [0.4794255386, -0.8775825619, -0.0000074007])
+  sketch cross5 on start4 { outline = polygon([[24 mm, 0 mm], [-12 mm, 20.78 mm], [-12 mm, -20.78 mm]]) }
+  run6 = extrude(cross5, 776.47 mm)
+  frame start7 = place(origin: [-170.8 mm, 104.06 mm, -100 mm], z: [0.1099854225, -0.0670086831, 0.9916718425], x: [0.5202960232, 0.8539859766, -0.0000005065])
+  sketch cross8 on start7 { outline = polygon([[24 mm, 0 mm], [-12 mm, 20.78 mm], [-12 mm, -20.78 mm]]) }
+  run9 = extrude(cross8, 776.47 mm)
+  frame start10 = place(origin: [-4.72 mm, -199.94 mm, -100 mm], z: [0.0030394116, 0.1287499903, 0.9916724268], x: [-0.9997215618, 0.0235965853, 0.0000005094])
+  sketch cross11 on start10 { outline = polygon([[24 mm, 0 mm], [-12 mm, 20.78 mm], [-12 mm, -20.78 mm]]) }
+  run12 = extrude(cross11, 776.47 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

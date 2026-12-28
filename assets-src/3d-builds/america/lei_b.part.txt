@@ -1,0 +1,12 @@
+partdown 3
+part "Lei flower" {
+  material "Foam" (density: 60 kg/m3)
+  color "#fff3e4"
+  made by "growing"
+
+  // 다섯 잎 꽃.
+  sketch plan1 on xy(0 mm) { outline = polygon([[52 mm, 0 mm], [26.7 mm, 19.4 mm], [16.07 mm, 49.45 mm], [-10.2 mm, 31.38 mm], [-42.07 mm, 30.56 mm], [-33 mm, 0 mm], [-42.07 mm, -30.56 mm], [-10.2 mm, -31.38 mm], [16.07 mm, -49.45 mm], [26.7 mm, -19.4 mm]]) }
+  block2 = extrude(plan1, 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

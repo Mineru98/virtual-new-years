@@ -1,0 +1,13 @@
+partdown 3
+part "Basket" {
+  material "Rattan" (density: 400 kg/m3)
+  color "#b98a55"
+  made by "weaving"
+
+  // 앞 바구니와 꽃.
+  sketch ring1 on xy(620 mm) { outline = polygon([[610 mm, 0 mm], [576.11 mm, 70.36 mm], [499.97 mm, 87.74 mm], [438.91 mm, 39.05 mm], [438.91 mm, -39.05 mm], [499.97 mm, -87.74 mm], [576.11 mm, -70.36 mm]]) }
+  sketch ring2 on xy(840 mm) { outline = polygon([[655 mm, 0 mm], [604.17 mm, 105.55 mm], [489.96 mm, 131.62 mm], [398.37 mm, 58.57 mm], [398.37 mm, -58.57 mm], [489.96 mm, -131.62 mm], [604.17 mm, -105.55 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

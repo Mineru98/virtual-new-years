@@ -1,0 +1,22 @@
+partdown 3
+part "Current collector" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#33363a"
+  made by weld
+
+  // 지붕의 마름모 집전기.
+  frame start1 = place(origin: [-420 mm, -550 mm, 3200 mm], z: [0.0422507844, 0.9053739519, 0.4225078442], x: [0, -0.4228854653, 0.90618314])
+  sketch cross2 on start1 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run3 = sweep(cross2, along: [[-420 mm, -550 mm, 3200 mm], [-378 mm, 350 mm, 3620 mm], [-420 mm, -350 mm, 4020 mm]], bend: 0)
+  frame start4 = place(origin: [420 mm, -550 mm, 3200 mm], z: [-0.0422507844, 0.9053739519, 0.4225078442], x: [0, -0.4228854653, 0.90618314])
+  sketch cross5 on start4 { outline = polygon([[-18 mm, -18 mm], [18 mm, -18 mm], [18 mm, 18 mm], [-18 mm, 18 mm]]) }
+  run6 = sweep(cross5, along: [[420 mm, -550 mm, 3200 mm], [378 mm, 350 mm, 3620 mm], [420 mm, -350 mm, 4020 mm]], bend: 0)
+  sketch plan7 on xy(4000 mm) { outline = rect(1240 mm, 100 mm, center: [0 mm, -350 mm]) }
+  block8 = extrude(plan7, 40 mm)
+  sketch plan9 on xy(3180 mm) { outline = rect(920 mm, 80 mm, center: [0 mm, -560 mm]) }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on xy(3600 mm) { outline = rect(800 mm, 60 mm, center: [0 mm, 350 mm]) }
+  block12 = extrude(plan11, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

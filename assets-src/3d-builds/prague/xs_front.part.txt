@@ -1,0 +1,14 @@
+partdown 3
+part "Scalloped fascia" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b4352f"
+  made by saw
+
+  // 앞 처마의 물결 장식판과 별.
+  sketch plan1 on xz(1270 mm) { outline = polygon([[0 mm, 3130 mm], [-1900 mm, 1990 mm], [-1880 mm, 1810 mm], [-1566.67 mm, 1918.33 mm], [-1253.33 mm, 2186.67 mm], [-940 mm, 2295 mm], [-626.67 mm, 2563.33 mm], [-313.33 mm, 2671.67 mm], [-0 mm, 2940 mm]]) }
+  block2 = extrude(plan1, 35 mm)
+  sketch plan3 on xz(1270 mm) { outline = polygon([[0 mm, 2940 mm], [313.33 mm, 2671.67 mm], [626.67 mm, 2563.33 mm], [940 mm, 2295 mm], [1253.33 mm, 2186.67 mm], [1566.67 mm, 1918.33 mm], [1880 mm, 1810 mm], [1900 mm, 1990 mm], [0 mm, 3130 mm]]) }
+  block4 = extrude(plan3, 35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

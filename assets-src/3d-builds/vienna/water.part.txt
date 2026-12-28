@@ -1,0 +1,13 @@
+partdown 3
+part "Water glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#cfe3ea"
+  made by mold
+
+  // 물 한 잔.
+  sketch ring1 on xy(6 mm) { outline = polygon([[18 mm, 0 mm], [11.22 mm, 14.07 mm], [-4.01 mm, 17.55 mm], [-16.22 mm, 7.81 mm], [-16.22 mm, -7.81 mm], [-4.01 mm, -17.55 mm], [11.22 mm, -14.07 mm]]) }
+  sketch ring2 on xy(85 mm) { outline = polygon([[24 mm, 0 mm], [14.96 mm, 18.76 mm], [-5.34 mm, 23.4 mm], [-21.62 mm, 10.41 mm], [-21.62 mm, -10.41 mm], [-5.34 mm, -23.4 mm], [14.96 mm, -18.76 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

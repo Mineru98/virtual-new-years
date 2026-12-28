@@ -1,0 +1,32 @@
+partdown 3
+part "Step edges" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#e8743a"
+  made by mold
+
+  // 계단 끝의 주황 미끄럼막이.
+  sketch plan1 on xy(2180 mm) { outline = rect(61 mm, 1140 mm, center: [2275.5 mm, -6220 mm]) }
+  block2 = extrude(plan1, 28 mm)
+  sketch plan3 on xy(1980 mm) { outline = rect(61 mm, 1140 mm, center: [2545.5 mm, -6220 mm]) }
+  block4 = extrude(plan3, 28 mm)
+  sketch plan5 on xy(1780 mm) { outline = rect(61 mm, 1140 mm, center: [2815.5 mm, -6220 mm]) }
+  block6 = extrude(plan5, 28 mm)
+  sketch plan7 on xy(1580 mm) { outline = rect(61 mm, 1140 mm, center: [3085.5 mm, -6220 mm]) }
+  block8 = extrude(plan7, 28 mm)
+  sketch plan9 on xy(1380 mm) { outline = rect(61 mm, 1140 mm, center: [3355.5 mm, -6220 mm]) }
+  block10 = extrude(plan9, 28 mm)
+  sketch plan11 on xy(1180 mm) { outline = rect(61 mm, 1140 mm, center: [3625.5 mm, -6220 mm]) }
+  block12 = extrude(plan11, 28 mm)
+  sketch plan13 on xy(980 mm) { outline = rect(61 mm, 1140 mm, center: [3895.5 mm, -6220 mm]) }
+  block14 = extrude(plan13, 28 mm)
+  sketch plan15 on xy(780 mm) { outline = rect(61 mm, 1140 mm, center: [4165.5 mm, -6220 mm]) }
+  block16 = extrude(plan15, 28 mm)
+  sketch plan17 on xy(580 mm) { outline = rect(61 mm, 1140 mm, center: [4435.5 mm, -6220 mm]) }
+  block18 = extrude(plan17, 28 mm)
+  sketch plan19 on xy(380 mm) { outline = rect(61 mm, 1140 mm, center: [4705.5 mm, -6220 mm]) }
+  block20 = extrude(plan19, 28 mm)
+  sketch plan21 on xy(180 mm) { outline = rect(61 mm, 1140 mm, center: [4975.5 mm, -6220 mm]) }
+  block22 = extrude(plan21, 28 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

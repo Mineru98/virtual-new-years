@@ -1,0 +1,25 @@
+partdown 3
+part "Gold rim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 금빛 테두리와 눈가 장식.
+  sketch plan1 on xz(6 mm) { whole = polygon([[-32.5 mm, -9 mm], [-62.5 mm, 45 mm], [-137.5 mm, 55 mm], [-182.5 mm, 37 mm], [-162.5 mm, -23 mm], [-87.5 mm, -35 mm], [-52.5 mm, -29 mm]])
+    gaps = polygon([[-45 mm, 2 mm], [-75 mm, 34 mm], [-125 mm, 44 mm], [-170 mm, 26 mm], [-150 mm, -12 mm], [-100 mm, -24 mm], [-65 mm, -18 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 6 mm)
+  sketch plan3 on xz(6 mm) { whole = polygon([[32.5 mm, -9 mm], [62.5 mm, 45 mm], [137.5 mm, 55 mm], [182.5 mm, 37 mm], [162.5 mm, -23 mm], [87.5 mm, -35 mm], [52.5 mm, -29 mm]])
+    gaps = polygon([[45 mm, 2 mm], [75 mm, 34 mm], [125 mm, 44 mm], [170 mm, 26 mm], [150 mm, -12 mm], [100 mm, -24 mm], [65 mm, -18 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 6 mm)
+  sketch plan5 on xz(0 mm) { whole = polygon([[0 mm, 87.97 mm], [51.75 mm, 122.13 mm], [124.2 mm, 142.83 mm], [207 mm, 146.97 mm], [271.17 mm, 124.2 mm], [271.17 mm, 62.1 mm], [243.22 mm, -10.35 mm], [191.47 mm, -64.17 mm], [124.2 mm, -87.97 mm], [72.45 mm, -74.52 mm], [43.47 mm, -103.5 mm], [0 mm, -95.22 mm], [-43.47 mm, -103.5 mm], [-72.45 mm, -74.52 mm], [-124.2 mm, -87.97 mm], [-191.47 mm, -64.17 mm], [-243.22 mm, -10.35 mm], [-271.17 mm, 62.1 mm], [-271.17 mm, 124.2 mm], [-207 mm, 146.97 mm], [-124.2 mm, 142.83 mm], [-51.75 mm, 122.13 mm]])
+    gaps = polygon([[0 mm, 81.17 mm], [47.75 mm, 112.69 mm], [114.6 mm, 131.79 mm], [191 mm, 135.61 mm], [250.21 mm, 114.6 mm], [250.21 mm, 57.3 mm], [224.42 mm, -9.55 mm], [176.68 mm, -59.21 mm], [114.6 mm, -81.17 mm], [66.85 mm, -68.76 mm], [40.11 mm, -95.5 mm], [0 mm, -87.86 mm], [-40.11 mm, -95.5 mm], [-66.85 mm, -68.76 mm], [-114.6 mm, -81.17 mm], [-176.68 mm, -59.21 mm], [-224.42 mm, -9.55 mm], [-250.21 mm, 57.3 mm], [-250.21 mm, 114.6 mm], [-191 mm, 135.61 mm], [-114.6 mm, 131.79 mm], [-47.75 mm, 112.69 mm]])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

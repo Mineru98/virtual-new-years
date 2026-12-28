@@ -1,0 +1,13 @@
+partdown 3
+part "Cart wheel" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#2a2a2d"
+  made by mold
+
+  // 계단차 바퀴.
+  sketch ring1 on xy(-50 mm) { outline = polygon([[170 mm, 0 mm], [147.22 mm, 85 mm], [85 mm, 147.22 mm], [0 mm, 170 mm], [-85 mm, 147.22 mm], [-147.22 mm, 85 mm], [-170 mm, 0 mm], [-147.22 mm, -85 mm], [-85 mm, -147.22 mm], [-0 mm, -170 mm], [85 mm, -147.22 mm], [147.22 mm, -85 mm]]) }
+  sketch ring2 on xy(50 mm) { outline = polygon([[170 mm, 0 mm], [147.22 mm, 85 mm], [85 mm, 147.22 mm], [0 mm, 170 mm], [-85 mm, 147.22 mm], [-147.22 mm, 85 mm], [-170 mm, 0 mm], [-147.22 mm, -85 mm], [-85 mm, -147.22 mm], [-0 mm, -170 mm], [85 mm, -147.22 mm], [147.22 mm, -85 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

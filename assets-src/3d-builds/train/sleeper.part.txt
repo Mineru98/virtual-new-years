@@ -1,0 +1,24 @@
+partdown 3
+part "Sleepers" {
+  material "Oak" (density: 720 kg/m3)
+  color "#6e5139"
+  made by saw
+
+  // 침목.
+  sketch plan1 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, -1714.29 mm]) }
+  block2 = extrude(plan1, 125 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, -1142.86 mm]) }
+  block4 = extrude(plan3, 125 mm)
+  sketch plan5 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, -571.43 mm]) }
+  block6 = extrude(plan5, 125 mm)
+  sketch plan7 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 125 mm)
+  sketch plan9 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, 571.43 mm]) }
+  block10 = extrude(plan9, 125 mm)
+  sketch plan11 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, 1142.86 mm]) }
+  block12 = extrude(plan11, 125 mm)
+  sketch plan13 on xy(0 mm) { outline = rect(1960 mm, 220 mm, center: [0 mm, 1714.29 mm]) }
+  block14 = extrude(plan13, 125 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Aft stairs" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d9dcde"
+  made by cut then weld
+
+  // 뒤 갑판에서 윗갑판으로 오르는 계단.
+  sketch plan1 on yz(-2900 mm) { outline = polygon([[15100 mm, 1900 mm], [15100 mm, 2140 mm], [14830 mm, 2140 mm], [14830 mm, 2380 mm], [14560 mm, 2380 mm], [14560 mm, 2620 mm], [14290 mm, 2620 mm], [14290 mm, 2860 mm], [14020 mm, 2860 mm], [14020 mm, 3100 mm], [13750 mm, 3100 mm], [13750 mm, 3340 mm], [13480 mm, 3340 mm], [13480 mm, 3580 mm], [13210 mm, 3580 mm], [13210 mm, 3820 mm], [12940 mm, 3820 mm], [12940 mm, 4060 mm], [12670 mm, 4060 mm], [12670 mm, 4300 mm], [12400 mm, 4300 mm], [12400 mm, 4540 mm], [12130 mm, 4300 mm], [14950 mm, 1900 mm]]) }
+  block2 = extrude(plan1, 900 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

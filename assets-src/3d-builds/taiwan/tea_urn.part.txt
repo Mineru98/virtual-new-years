@@ -1,0 +1,21 @@
+partdown 3
+part "Tea urn" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d9dee0"
+  made by spin
+
+  // 차를 담는 큰 통과 뚜껑, 꼭지.
+  sketch ring1 on xy(0 mm) { outline = polygon([[145 mm, 0 mm], [111.08 mm, 93.2 mm], [25.18 mm, 142.8 mm], [-72.5 mm, 125.57 mm], [-136.26 mm, 49.59 mm], [-136.26 mm, -49.59 mm], [-72.5 mm, -125.57 mm], [25.18 mm, -142.8 mm], [111.08 mm, -93.2 mm]]) }
+  sketch ring2 on xy(350 mm) { outline = polygon([[152 mm, 0 mm], [116.44 mm, 97.7 mm], [26.39 mm, 149.69 mm], [-76 mm, 131.64 mm], [-142.83 mm, 51.99 mm], [-142.83 mm, -51.99 mm], [-76 mm, -131.64 mm], [26.39 mm, -149.69 mm], [116.44 mm, -97.7 mm]]) }
+  sketch ring3 on xy(410 mm) { outline = polygon([[110 mm, 0 mm], [84.26 mm, 70.71 mm], [19.1 mm, 108.33 mm], [-55 mm, 95.26 mm], [-103.37 mm, 37.62 mm], [-103.37 mm, -37.62 mm], [-55 mm, -95.26 mm], [19.1 mm, -108.33 mm], [84.26 mm, -70.71 mm]]) }
+  sketch ring4 on xy(450 mm) { outline = polygon([[30 mm, 0 mm], [22.98 mm, 19.28 mm], [5.21 mm, 29.54 mm], [-15 mm, 25.98 mm], [-28.19 mm, 10.26 mm], [-28.19 mm, -10.26 mm], [-15 mm, -25.98 mm], [5.21 mm, -29.54 mm], [22.98 mm, -19.28 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+  sketch plan8 on xy(60 mm) { outline = rect(36 mm, 70 mm, center: [0 mm, -175 mm]) }
+  block9 = extrude(plan8, 30 mm)
+  sketch plan10 on xy(30 mm) { outline = rect(44 mm, 30 mm, center: [0 mm, -210 mm]) }
+  block11 = extrude(plan10, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

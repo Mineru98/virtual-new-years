@@ -1,0 +1,12 @@
+partdown 3
+part "Sun disc" {
+  material "6061-T6"
+  color "#ffc45c"
+  made by form then coat
+
+  // 꼬리날개 양쪽의 둥근 해 그림.
+  sketch plan1 on yz(-190 mm) { outline = polygon([[9580 mm, 6320 mm], [9557.49 mm, 6462.15 mm], [9492.15 mm, 6590.38 mm], [9390.38 mm, 6692.15 mm], [9262.15 mm, 6757.49 mm], [9120 mm, 6780 mm], [8977.85 mm, 6757.49 mm], [8849.62 mm, 6692.15 mm], [8747.85 mm, 6590.38 mm], [8682.51 mm, 6462.15 mm], [8660 mm, 6320 mm], [8682.51 mm, 6177.85 mm], [8747.85 mm, 6049.62 mm], [8849.62 mm, 5947.85 mm], [8977.85 mm, 5882.51 mm], [9120 mm, 5860 mm], [9262.15 mm, 5882.51 mm], [9390.38 mm, 5947.85 mm], [9492.15 mm, 6049.62 mm], [9557.49 mm, 6177.85 mm]]) }
+  block2 = extrude(plan1, 380 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

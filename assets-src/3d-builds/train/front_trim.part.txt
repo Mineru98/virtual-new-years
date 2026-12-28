@@ -1,0 +1,25 @@
+partdown 3
+part "Front window trim" {
+  material "6061-T6"
+  color "#aab0b4"
+  made by form
+
+  // 앞창 테.
+  sketch plan1 on xz(4990 mm) { whole = polygon([[-390 mm, 2360 mm], [-431.01 mm, 2458.99 mm], [-530 mm, 2500 mm], [-1070 mm, 2500 mm], [-1168.99 mm, 2458.99 mm], [-1210 mm, 2360 mm], [-1210 mm, 1700 mm], [-1168.99 mm, 1601.01 mm], [-1070 mm, 1560 mm], [-530 mm, 1560 mm], [-431.01 mm, 1601.01 mm], [-390 mm, 1700 mm]])
+    gaps = polygon([[-445 mm, 2355 mm], [-471.36 mm, 2418.64 mm], [-535 mm, 2445 mm], [-1065 mm, 2445 mm], [-1128.64 mm, 2418.64 mm], [-1155 mm, 2355 mm], [-1155 mm, 1705 mm], [-1128.64 mm, 1641.36 mm], [-1065 mm, 1615 mm], [-535 mm, 1615 mm], [-471.36 mm, 1641.36 mm], [-445 mm, 1705 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 55 mm)
+  sketch plan3 on xz(4990 mm) { whole = polygon([[410 mm, 2360 mm], [368.99 mm, 2458.99 mm], [270 mm, 2500 mm], [-270 mm, 2500 mm], [-368.99 mm, 2458.99 mm], [-410 mm, 2360 mm], [-410 mm, 1700 mm], [-368.99 mm, 1601.01 mm], [-270 mm, 1560 mm], [270 mm, 1560 mm], [368.99 mm, 1601.01 mm], [410 mm, 1700 mm]])
+    gaps = polygon([[355 mm, 2355 mm], [328.64 mm, 2418.64 mm], [265 mm, 2445 mm], [-265 mm, 2445 mm], [-328.64 mm, 2418.64 mm], [-355 mm, 2355 mm], [-355 mm, 1705 mm], [-328.64 mm, 1641.36 mm], [-265 mm, 1615 mm], [265 mm, 1615 mm], [328.64 mm, 1641.36 mm], [355 mm, 1705 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 55 mm)
+  sketch plan5 on xz(4990 mm) { whole = polygon([[1210 mm, 2360 mm], [1168.99 mm, 2458.99 mm], [1070 mm, 2500 mm], [530 mm, 2500 mm], [431.01 mm, 2458.99 mm], [390 mm, 2360 mm], [390 mm, 1700 mm], [431.01 mm, 1601.01 mm], [530 mm, 1560 mm], [1070 mm, 1560 mm], [1168.99 mm, 1601.01 mm], [1210 mm, 1700 mm]])
+    gaps = polygon([[1155 mm, 2355 mm], [1128.64 mm, 2418.64 mm], [1065 mm, 2445 mm], [535 mm, 2445 mm], [471.36 mm, 2418.64 mm], [445 mm, 2355 mm], [445 mm, 1705 mm], [471.36 mm, 1641.36 mm], [535 mm, 1615 mm], [1065 mm, 1615 mm], [1128.64 mm, 1641.36 mm], [1155 mm, 1705 mm]])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 55 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Mast ball" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#e0ab4a"
+  made by coat
+
+  // 돛대 끝의 금빛 구슬.
+  sketch ring1 on xy(7270 mm) { outline = polygon([[-70 mm, -4600 mm], [-85 mm, -4574.02 mm], [-115 mm, -4574.02 mm], [-130 mm, -4600 mm], [-115 mm, -4625.98 mm], [-85 mm, -4625.98 mm]]) }
+  sketch ring2 on xy(7390 mm) { outline = polygon([[10 mm, -4600 mm], [-45 mm, -4504.74 mm], [-155 mm, -4504.74 mm], [-210 mm, -4600 mm], [-155 mm, -4695.26 mm], [-45 mm, -4695.26 mm]]) }
+  sketch ring3 on xy(7510 mm) { outline = polygon([[-80 mm, -4600 mm], [-90 mm, -4582.68 mm], [-110 mm, -4582.68 mm], [-120 mm, -4600 mm], [-110 mm, -4617.32 mm], [-90 mm, -4617.32 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

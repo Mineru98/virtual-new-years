@@ -1,0 +1,17 @@
+partdown 3
+part "Steamer lid" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#cfa565"
+  made by "weaving"
+
+  // 엮은 대나무 뚜껑.
+  sketch ring1 on xy(0 mm) { outline = polygon([[138 mm, 0 mm], [116.09 mm, 74.61 mm], [57.33 mm, 125.53 mm], [-19.64 mm, 136.6 mm], [-90.37 mm, 104.29 mm], [-132.41 mm, 38.88 mm], [-132.41 mm, -38.88 mm], [-90.37 mm, -104.29 mm], [-19.64 mm, -136.6 mm], [57.33 mm, -125.53 mm], [116.09 mm, -74.61 mm]]) }
+  sketch ring2 on xy(28 mm) { outline = polygon([[138 mm, 0 mm], [116.09 mm, 74.61 mm], [57.33 mm, 125.53 mm], [-19.64 mm, 136.6 mm], [-90.37 mm, 104.29 mm], [-132.41 mm, 38.88 mm], [-132.41 mm, -38.88 mm], [-90.37 mm, -104.29 mm], [-19.64 mm, -136.6 mm], [57.33 mm, -125.53 mm], [116.09 mm, -74.61 mm]]) }
+  sketch ring3 on xy(52 mm) { outline = polygon([[20 mm, 0 mm], [16.83 mm, 10.81 mm], [8.31 mm, 18.19 mm], [-2.85 mm, 19.8 mm], [-13.1 mm, 15.11 mm], [-19.19 mm, 5.63 mm], [-19.19 mm, -5.63 mm], [-13.1 mm, -15.11 mm], [-2.85 mm, -19.8 mm], [8.31 mm, -18.19 mm], [16.83 mm, -10.81 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch plan6 on xy(45 mm) { outline = rect(60 mm, 24 mm, center: [0 mm, 0 mm]) }
+  block7 = extrude(plan6, 23 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Bamboo stand" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c9a45e"
+  made by cut
+
+  // 대나무 받침 다리.
+  frame start1 = place(origin: [236.95 mm, 129.44 mm, 0 mm], z: [-0.6900687332, -0.3769644847, 0.6178211074], x: [0.479404204, -0.8775942167, 0])
+  sketch cross2 on start1 { outline = polygon([[22 mm, 0 mm], [6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-17.8 mm, -12.93 mm], [6.8 mm, -20.92 mm]]) }
+  run3 = extrude(cross2, 534.14 mm)
+  frame start4 = place(origin: [-231.36 mm, 139.19 mm, 0 mm], z: [0.6737791731, -0.4053646018, 0.6178196869], x: [0.5155212926, 0.8568767688, -0])
+  sketch cross5 on start4 { outline = polygon([[22 mm, 0 mm], [6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-17.8 mm, -12.93 mm], [6.8 mm, -20.92 mm]]) }
+  run6 = extrude(cross5, 534.14 mm)
+  frame start7 = place(origin: [-3.34 mm, -269.98 mm, 0 mm], z: [0.0097353385, 0.7862596366, 0.6178195587], x: [-0.9999233539, 0.0123808878, 0])
+  sketch cross8 on start7 { outline = polygon([[22 mm, 0 mm], [6.8 mm, 20.92 mm], [-17.8 mm, 12.93 mm], [-17.8 mm, -12.93 mm], [6.8 mm, -20.92 mm]]) }
+  run9 = extrude(cross8, 534.14 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

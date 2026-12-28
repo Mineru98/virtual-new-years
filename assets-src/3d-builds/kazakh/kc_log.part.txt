@@ -1,0 +1,12 @@
+partdown 3
+part "Log course" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b07a4c"
+  made by turn
+
+  // 벽에 가로로 쌓은 통나무 줄. 모서리에서 엇갈려 나온다.
+  sketch plan1 on yz(-3850 mm) { outline = polygon([[135 mm, 0 mm], [84.17 mm, 105.55 mm], [-30.04 mm, 131.62 mm], [-121.63 mm, 58.57 mm], [-121.63 mm, -58.57 mm], [-30.04 mm, -131.62 mm], [84.17 mm, -105.55 mm]]) }
+  block2 = extrude(plan1, 7700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Wooden cake mould" {
+  material "Pine" (density: 520 kg/m3)
+  color "#b98a5c"
+  made by saw then "planing"
+
+  // 네모난 떡 틀.
+  sketch plan1 on xy(0 mm) { whole = rect(210 mm, 210 mm)
+    gaps = rect(178 mm, 178 mm)
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

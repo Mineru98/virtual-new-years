@@ -1,0 +1,18 @@
+partdown 3
+part "Rose sprig" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4f7d4a"
+  made by "growing"
+
+  // Rose sprig
+  sketch ring1 on xy(60 mm) { outline = polygon([[4 mm, 0 mm], [-2 mm, 3.46 mm], [-2 mm, -3.46 mm]]) }
+  sketch ring2 on xy(130 mm) { outline = polygon([[4 mm, 0 mm], [-2 mm, 3.46 mm], [-2 mm, -3.46 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(90 mm) { outline = polygon([[12 mm, 0 mm], [0 mm, 12 mm], [-12 mm, 0 mm], [-0 mm, -12 mm]]) }
+  sketch ring5 on xy(120 mm) { outline = polygon([[28 mm, 0 mm], [0 mm, 28 mm], [-28 mm, 0 mm], [-0 mm, -28 mm]]) }
+  sketch ring6 on xy(135 mm) { outline = polygon([[6 mm, 0 mm], [0 mm, 6 mm], [-6 mm, 0 mm], [-0 mm, -6 mm]]) }
+  band7 = loft([ring4, ring5])
+  band8 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

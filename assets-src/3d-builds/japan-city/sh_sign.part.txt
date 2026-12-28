@@ -1,0 +1,13 @@
+partdown 3
+part "Blank canvas sign" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c23a2c"
+  made by cut then sew
+
+  // 글자 없는 붉은 천 간판. 글자는 게임에서 그린다.
+  sketch plan1 on xy(2720 mm) { outline = rect(3500 mm, 40 mm, center: [0 mm, -680 mm]) }
+  block2 = extrude(plan1, 540 mm)
+  edge3 = chamfer(edges(block2.front), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

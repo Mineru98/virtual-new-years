@@ -1,0 +1,17 @@
+partdown 3
+part "Garden tree" {
+  material "Foam" (density: 60 kg/m3)
+  color "#4f7f4a"
+  made by "growing"
+
+  // 정원 나무.
+  sketch ring1 on xy(0 mm) { outline = polygon([[250 mm, 0 mm], [125 mm, 216.51 mm], [-125 mm, 216.51 mm], [-250 mm, 0 mm], [-125 mm, -216.51 mm], [125 mm, -216.51 mm]]) }
+  sketch ring2 on xy(900 mm) { outline = polygon([[950 mm, 0 mm], [475 mm, 822.72 mm], [-475 mm, 822.72 mm], [-950 mm, 0 mm], [-475 mm, -822.72 mm], [475 mm, -822.72 mm]]) }
+  sketch ring3 on xy(1700 mm) { outline = polygon([[750 mm, 0 mm], [375 mm, 649.52 mm], [-375 mm, 649.52 mm], [-750 mm, 0 mm], [-375 mm, -649.52 mm], [375 mm, -649.52 mm]]) }
+  sketch ring4 on xy(2400 mm) { outline = polygon([[150 mm, 0 mm], [75 mm, 129.9 mm], [-75 mm, 129.9 mm], [-150 mm, 0 mm], [-75 mm, -129.9 mm], [75 mm, -129.9 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

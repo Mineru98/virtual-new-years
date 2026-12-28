@@ -1,0 +1,13 @@
+partdown 3
+part "Blank light box" {
+  material "Paper" (density: 400 kg/m3)
+  color "#fff0cf"
+  made by glue
+
+  // 글자 없는 불 켜진 간판.
+  sketch plan1 on xy(2280 mm) { outline = rect(1900 mm, 100 mm, center: [0 mm, -630 mm]) }
+  block2 = extrude(plan1, 340 mm)
+  edge3 = chamfer(edges(block2.front), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

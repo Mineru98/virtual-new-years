@@ -1,0 +1,49 @@
+partdown 3
+part "Corner tower" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#e9e2d2"
+  made by mold then "stacking"
+
+  // 모서리를 접은 네모 단을 쌓았다.
+  sketch rib1 on xy(0 mm) { outline = polygon([[1450 mm, 957 mm], [1160 mm, 1160 mm], [957 mm, 1450 mm], [-957 mm, 1450 mm], [-1160 mm, 1160 mm], [-1450 mm, 957 mm], [-1450 mm, -957 mm], [-1160 mm, -1160 mm], [-957 mm, -1450 mm], [957 mm, -1450 mm], [1160 mm, -1160 mm], [1450 mm, -957 mm]]) }
+  sketch rib2 on xy(450 mm) { outline = polygon([[1450 mm, 957 mm], [1160 mm, 1160 mm], [957 mm, 1450 mm], [-957 mm, 1450 mm], [-1160 mm, 1160 mm], [-1450 mm, 957 mm], [-1450 mm, -957 mm], [-1160 mm, -1160 mm], [-957 mm, -1450 mm], [957 mm, -1450 mm], [1160 mm, -1160 mm], [1450 mm, -957 mm]]) }
+  sketch rib3 on xy(600 mm) { outline = polygon([[1220 mm, 805.2 mm], [976 mm, 976 mm], [805.2 mm, 1220 mm], [-805.2 mm, 1220 mm], [-976 mm, 976 mm], [-1220 mm, 805.2 mm], [-1220 mm, -805.2 mm], [-976 mm, -976 mm], [-805.2 mm, -1220 mm], [805.2 mm, -1220 mm], [976 mm, -976 mm], [1220 mm, -805.2 mm]]) }
+  sketch rib4 on xy(1750 mm) { outline = polygon([[1180 mm, 778.8 mm], [944 mm, 944 mm], [778.8 mm, 1180 mm], [-778.8 mm, 1180 mm], [-944 mm, 944 mm], [-1180 mm, 778.8 mm], [-1180 mm, -778.8 mm], [-944 mm, -944 mm], [-778.8 mm, -1180 mm], [778.8 mm, -1180 mm], [944 mm, -944 mm], [1180 mm, -778.8 mm]]) }
+  sketch rib5 on xy(2000 mm) { outline = polygon([[1420 mm, 937.2 mm], [1136 mm, 1136 mm], [937.2 mm, 1420 mm], [-937.2 mm, 1420 mm], [-1136 mm, 1136 mm], [-1420 mm, 937.2 mm], [-1420 mm, -937.2 mm], [-1136 mm, -1136 mm], [-937.2 mm, -1420 mm], [937.2 mm, -1420 mm], [1136 mm, -1136 mm], [1420 mm, -937.2 mm]]) }
+  sketch rib6 on xy(2300 mm) { outline = polygon([[1000 mm, 660 mm], [800 mm, 800 mm], [660 mm, 1000 mm], [-660 mm, 1000 mm], [-800 mm, 800 mm], [-1000 mm, 660 mm], [-1000 mm, -660 mm], [-800 mm, -800 mm], [-660 mm, -1000 mm], [660 mm, -1000 mm], [800 mm, -800 mm], [1000 mm, -660 mm]]) }
+  sketch rib7 on xy(3750 mm) { outline = polygon([[950 mm, 627 mm], [760 mm, 760 mm], [627 mm, 950 mm], [-627 mm, 950 mm], [-760 mm, 760 mm], [-950 mm, 627 mm], [-950 mm, -627 mm], [-760 mm, -760 mm], [-627 mm, -950 mm], [627 mm, -950 mm], [760 mm, -760 mm], [950 mm, -627 mm]]) }
+  sketch rib8 on xy(4000 mm) { outline = polygon([[1140 mm, 752.4 mm], [912 mm, 912 mm], [752.4 mm, 1140 mm], [-752.4 mm, 1140 mm], [-912 mm, 912 mm], [-1140 mm, 752.4 mm], [-1140 mm, -752.4 mm], [-912 mm, -912 mm], [-752.4 mm, -1140 mm], [752.4 mm, -1140 mm], [912 mm, -912 mm], [1140 mm, -752.4 mm]]) }
+  sketch rib9 on xy(4250 mm) { outline = polygon([[880 mm, 580.8 mm], [704 mm, 704 mm], [580.8 mm, 880 mm], [-580.8 mm, 880 mm], [-704 mm, 704 mm], [-880 mm, 580.8 mm], [-880 mm, -580.8 mm], [-704 mm, -704 mm], [-580.8 mm, -880 mm], [580.8 mm, -880 mm], [704 mm, -704 mm], [880 mm, -580.8 mm]]) }
+  sketch rib10 on xy(4800 mm) { outline = polygon([[950 mm, 627 mm], [760 mm, 760 mm], [627 mm, 950 mm], [-627 mm, 950 mm], [-760 mm, 760 mm], [-950 mm, 627 mm], [-950 mm, -627 mm], [-760 mm, -760 mm], [-627 mm, -950 mm], [627 mm, -950 mm], [760 mm, -760 mm], [950 mm, -627 mm]]) }
+  sketch rib11 on xy(5020 mm) { outline = polygon([[817 mm, 539.22 mm], [653.6 mm, 653.6 mm], [539.22 mm, 817 mm], [-539.22 mm, 817 mm], [-653.6 mm, 653.6 mm], [-817 mm, 539.22 mm], [-817 mm, -539.22 mm], [-653.6 mm, -653.6 mm], [-539.22 mm, -817 mm], [539.22 mm, -817 mm], [653.6 mm, -653.6 mm], [817 mm, -539.22 mm]]) }
+  sketch rib12 on xy(5580 mm) { outline = polygon([[920 mm, 607.2 mm], [736 mm, 736 mm], [607.2 mm, 920 mm], [-607.2 mm, 920 mm], [-736 mm, 736 mm], [-920 mm, 607.2 mm], [-920 mm, -607.2 mm], [-736 mm, -736 mm], [-607.2 mm, -920 mm], [607.2 mm, -920 mm], [736 mm, -736 mm], [920 mm, -607.2 mm]]) }
+  sketch rib13 on xy(5800 mm) { outline = polygon([[791.2 mm, 522.19 mm], [632.96 mm, 632.96 mm], [522.19 mm, 791.2 mm], [-522.19 mm, 791.2 mm], [-632.96 mm, 632.96 mm], [-791.2 mm, 522.19 mm], [-791.2 mm, -522.19 mm], [-632.96 mm, -632.96 mm], [-522.19 mm, -791.2 mm], [522.19 mm, -791.2 mm], [632.96 mm, -632.96 mm], [791.2 mm, -522.19 mm]]) }
+  sketch rib14 on xy(6360 mm) { outline = polygon([[840 mm, 554.4 mm], [672 mm, 672 mm], [554.4 mm, 840 mm], [-554.4 mm, 840 mm], [-672 mm, 672 mm], [-840 mm, 554.4 mm], [-840 mm, -554.4 mm], [-672 mm, -672 mm], [-554.4 mm, -840 mm], [554.4 mm, -840 mm], [672 mm, -672 mm], [840 mm, -554.4 mm]]) }
+  sketch rib15 on xy(6580 mm) { outline = polygon([[722.4 mm, 476.78 mm], [577.92 mm, 577.92 mm], [476.78 mm, 722.4 mm], [-476.78 mm, 722.4 mm], [-577.92 mm, 577.92 mm], [-722.4 mm, 476.78 mm], [-722.4 mm, -476.78 mm], [-577.92 mm, -577.92 mm], [-476.78 mm, -722.4 mm], [476.78 mm, -722.4 mm], [577.92 mm, -577.92 mm], [722.4 mm, -476.78 mm]]) }
+  sketch rib16 on xy(7140 mm) { outline = polygon([[700 mm, 462 mm], [560 mm, 560 mm], [462 mm, 700 mm], [-462 mm, 700 mm], [-560 mm, 560 mm], [-700 mm, 462 mm], [-700 mm, -462 mm], [-560 mm, -560 mm], [-462 mm, -700 mm], [462 mm, -700 mm], [560 mm, -560 mm], [700 mm, -462 mm]]) }
+  sketch rib17 on xy(7360 mm) { outline = polygon([[602 mm, 397.32 mm], [481.6 mm, 481.6 mm], [397.32 mm, 602 mm], [-397.32 mm, 602 mm], [-481.6 mm, 481.6 mm], [-602 mm, 397.32 mm], [-602 mm, -397.32 mm], [-481.6 mm, -481.6 mm], [-397.32 mm, -602 mm], [397.32 mm, -602 mm], [481.6 mm, -481.6 mm], [602 mm, -397.32 mm]]) }
+  sketch rib18 on xy(7920 mm) { outline = polygon([[500 mm, 330 mm], [400 mm, 400 mm], [330 mm, 500 mm], [-330 mm, 500 mm], [-400 mm, 400 mm], [-500 mm, 330 mm], [-500 mm, -330 mm], [-400 mm, -400 mm], [-330 mm, -500 mm], [330 mm, -500 mm], [400 mm, -400 mm], [500 mm, -330 mm]]) }
+  sketch rib19 on xy(8140 mm) { outline = polygon([[430 mm, 283.8 mm], [344 mm, 344 mm], [283.8 mm, 430 mm], [-283.8 mm, 430 mm], [-344 mm, 344 mm], [-430 mm, 283.8 mm], [-430 mm, -283.8 mm], [-344 mm, -344 mm], [-283.8 mm, -430 mm], [283.8 mm, -430 mm], [344 mm, -344 mm], [430 mm, -283.8 mm]]) }
+  sketch rib20 on xy(8350 mm) { outline = polygon([[240 mm, 158.4 mm], [192 mm, 192 mm], [158.4 mm, 240 mm], [-158.4 mm, 240 mm], [-192 mm, 192 mm], [-240 mm, 158.4 mm], [-240 mm, -158.4 mm], [-192 mm, -192 mm], [-158.4 mm, -240 mm], [158.4 mm, -240 mm], [192 mm, -192 mm], [240 mm, -158.4 mm]]) }
+  hull21 = loft([rib1, rib2])
+  hull22 = loft([rib2, rib3])
+  hull23 = loft([rib3, rib4])
+  hull24 = loft([rib4, rib5])
+  hull25 = loft([rib5, rib6])
+  hull26 = loft([rib6, rib7])
+  hull27 = loft([rib7, rib8])
+  hull28 = loft([rib8, rib9])
+  hull29 = loft([rib9, rib10])
+  hull30 = loft([rib10, rib11])
+  hull31 = loft([rib11, rib12])
+  hull32 = loft([rib12, rib13])
+  hull33 = loft([rib13, rib14])
+  hull34 = loft([rib14, rib15])
+  hull35 = loft([rib15, rib16])
+  hull36 = loft([rib16, rib17])
+  hull37 = loft([rib17, rib18])
+  hull38 = loft([rib18, rib19])
+  hull39 = loft([rib19, rib20])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

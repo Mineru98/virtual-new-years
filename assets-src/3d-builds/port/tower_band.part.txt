@@ -1,0 +1,13 @@
+partdown 3
+part "Tower band" {
+  material "Plaster" (density: 1200 kg/m3)
+  color "#e4702f"
+  made by "plastering"
+
+  // 탑의 주황 띠.
+  sketch ring1 on xy(4720 mm) { outline = polygon([[4328.55 mm, 1550 mm], [4269.53 mm, 1884.68 mm], [4099.61 mm, 2179 mm], [3839.27 mm, 2397.45 mm], [3519.92 mm, 2513.68 mm], [3180.08 mm, 2513.68 mm], [2860.73 mm, 2397.45 mm], [2600.39 mm, 2179 mm], [2430.47 mm, 1884.68 mm], [2371.45 mm, 1550 mm], [2430.47 mm, 1215.32 mm], [2600.39 mm, 921 mm], [2860.73 mm, 702.55 mm], [3180.08 mm, 586.32 mm], [3519.92 mm, 586.32 mm], [3839.27 mm, 702.55 mm], [4099.61 mm, 921 mm], [4269.53 mm, 1215.32 mm]]) }
+  sketch ring2 on xy(5020 mm) { outline = polygon([[4317.64 mm, 1550 mm], [4259.28 mm, 1880.95 mm], [4091.25 mm, 2171.98 mm], [3833.82 mm, 2388 mm], [3518.03 mm, 2502.94 mm], [3181.97 mm, 2502.94 mm], [2866.18 mm, 2388 mm], [2608.75 mm, 2171.98 mm], [2440.72 mm, 1880.95 mm], [2382.36 mm, 1550 mm], [2440.72 mm, 1219.05 mm], [2608.75 mm, 928.02 mm], [2866.18 mm, 712 mm], [3181.97 mm, 597.06 mm], [3518.03 mm, 597.06 mm], [3833.82 mm, 712 mm], [4091.25 mm, 928.02 mm], [4259.28 mm, 1219.05 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

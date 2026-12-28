@@ -1,0 +1,17 @@
+partdown 3
+part "Roof" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#5b5f66"
+  made by "roofing"
+
+  // Roof
+  sketch plan1 on xz(-3150 mm) { outline = polygon([[0 mm, 9000 mm], [-2860 mm, 6320 mm], [-2920 mm, 6440 mm], [0 mm, 9180 mm]]) }
+  block2 = extrude(plan1, 5700 mm)
+  sketch plan3 on xz(-3150 mm) { outline = polygon([[0 mm, 9180 mm], [2920 mm, 6440 mm], [2860 mm, 6320 mm], [0 mm, 9000 mm]]) }
+  block4 = extrude(plan3, 5700 mm)
+  sketch ring5 on xy(6300 mm) { outline = polygon([[-2328 mm, -2450 mm], [-1690 mm, -3330 mm], [-150 mm, -3330 mm], [488 mm, -2450 mm]]) }
+  sketch ring6 on xy(6720 mm) { outline = polygon([[-1368 mm, -2450 mm], [-1165 mm, -2730 mm], [-675 mm, -2730 mm], [-472 mm, -2450 mm]]) }
+  bay_roof = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

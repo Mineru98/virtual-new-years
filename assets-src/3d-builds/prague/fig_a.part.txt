@@ -1,0 +1,17 @@
+partdown 3
+part "Figure with a raised hand" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#6d6557"
+  made by carve
+
+  // 오래된 사암 조각상. 옷자락이 흐르는 사람 모양이고 특정 인물이 아니다.
+  body = sculpt([
+    limb([[0, 0, 0], [30 mm, 0, 480 mm], [-20 mm, 10 mm, 980 mm], [0, 0, 1330 mm]], d: [520 mm, 400 mm, 300 mm, 360 mm]),
+    ball([10 mm, -20 mm, 1610 mm], d: [185 mm, 205 mm, 240 mm], blend: 30 mm),
+    limb([[140 mm, 0, 1330 mm], [290 mm, -90 mm, 1080 mm], [120 mm, -270 mm, 1130 mm]], d: 105 mm),
+    limb([[-140 mm, 0, 1330 mm], [-330 mm, -60 mm, 1500 mm], [-360 mm, -100 mm, 1860 mm]], d: 95 mm),
+    limb([[180 mm, 60 mm, 1250 mm], [330 mm, 120 mm, 700 mm], [300 mm, 100 mm, 60 mm]], d: [160 mm, 220 mm, 260 mm])
+  ], blend: 55 mm, detail: 42 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

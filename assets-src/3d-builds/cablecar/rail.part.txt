@@ -1,0 +1,20 @@
+partdown 3
+part "Hand rails" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#cfd3d5"
+  made by bend then weld
+
+  // 앞창과 옆창의 손잡이 봉.
+  frame start1 = place(origin: [-620 mm, -860 mm, 900 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch cross2 on start1 { outline = polygon([[16 mm, 0 mm], [8 mm, 13.86 mm], [-8 mm, 13.86 mm], [-16 mm, 0 mm], [-8 mm, -13.86 mm], [8 mm, -13.86 mm]]) }
+  run3 = extrude(cross2, 1240 mm)
+  sketch plan4 on xy(885 mm) { outline = rect(20 mm, 70 mm, center: [-600 mm, -885 mm]) }
+  block5 = extrude(plan4, 30 mm)
+  sketch plan6 on xy(885 mm) { outline = rect(20 mm, 70 mm, center: [600 mm, -885 mm]) }
+  block7 = extrude(plan6, 30 mm)
+  frame start8 = place(origin: [-860 mm, -550 mm, 900 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch cross9 on start8 { outline = polygon([[16 mm, 0 mm], [8 mm, 13.86 mm], [-8 mm, 13.86 mm], [-16 mm, 0 mm], [-8 mm, -13.86 mm], [8 mm, -13.86 mm]]) }
+  run10 = extrude(cross9, 1000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

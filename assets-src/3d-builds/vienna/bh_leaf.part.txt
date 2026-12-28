@@ -1,0 +1,12 @@
+partdown 3
+part "Open door leaf" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f6efe1"
+  made by saw
+
+  // 활짝 열린 흰 문짝과 금 판.
+  sketch plan1 on xy(20 mm) { outline = rect(1250 mm, 70 mm, center: [625 mm, 0 mm]) }
+  block2 = extrude(plan1, 2600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

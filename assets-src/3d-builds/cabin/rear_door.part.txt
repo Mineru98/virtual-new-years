@@ -1,0 +1,16 @@
+partdown 3
+part "Rear door" {
+  material "Honeycomb panel" (density: 300 kg/m3)
+  color "#e9e2d2"
+  made by layup
+
+  // 뒤쪽 가운데의 접이문.
+  sketch plan1 on xy(30 mm) { outline = rect(355 mm, 60 mm, center: [-182.5 mm, 4180 mm]) }
+  block2 = extrude(plan1, 1830 mm)
+  edge3 = chamfer(edges(block2.front), 10 mm)
+  sketch plan4 on xy(30 mm) { outline = rect(355 mm, 60 mm, center: [182.5 mm, 4180 mm]) }
+  block5 = extrude(plan4, 1830 mm)
+  edge6 = chamfer(edges(block5.front), 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

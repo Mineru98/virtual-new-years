@@ -1,0 +1,19 @@
+partdown 3
+part "Corner turret" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b8a88b"
+  made by carve
+
+  // 네 귀의 여덟모 작은 탑.
+  sketch ring1 on xy(12300 mm) { outline = polygon([[184.78 mm, 76.54 mm], [76.54 mm, 184.78 mm], [-76.54 mm, 184.78 mm], [-184.78 mm, 76.54 mm], [-184.78 mm, -76.54 mm], [-76.54 mm, -184.78 mm], [76.54 mm, -184.78 mm], [184.78 mm, -76.54 mm]]) }
+  sketch ring2 on xy(13100 mm) { outline = polygon([[508.13 mm, 210.48 mm], [210.48 mm, 508.13 mm], [-210.48 mm, 508.13 mm], [-508.13 mm, 210.48 mm], [-508.13 mm, -210.48 mm], [-210.48 mm, -508.13 mm], [210.48 mm, -508.13 mm], [508.13 mm, -210.48 mm]]) }
+  sketch ring3 on xy(15200 mm) { outline = polygon([[508.13 mm, 210.48 mm], [210.48 mm, 508.13 mm], [-210.48 mm, 508.13 mm], [-508.13 mm, 210.48 mm], [-508.13 mm, -210.48 mm], [-210.48 mm, -508.13 mm], [210.48 mm, -508.13 mm], [508.13 mm, -210.48 mm]]) }
+  sketch ring4 on xy(15280 mm) { outline = polygon([[609.76 mm, 252.57 mm], [252.57 mm, 609.76 mm], [-252.57 mm, 609.76 mm], [-609.76 mm, 252.57 mm], [-609.76 mm, -252.57 mm], [-252.57 mm, -609.76 mm], [252.57 mm, -609.76 mm], [609.76 mm, -252.57 mm]]) }
+  sketch ring5 on xy(15400 mm) { outline = polygon([[609.76 mm, 252.57 mm], [252.57 mm, 609.76 mm], [-252.57 mm, 609.76 mm], [-609.76 mm, 252.57 mm], [-609.76 mm, -252.57 mm], [-252.57 mm, -609.76 mm], [252.57 mm, -609.76 mm], [609.76 mm, -252.57 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

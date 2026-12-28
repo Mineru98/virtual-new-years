@@ -1,0 +1,12 @@
+partdown 3
+part "Half ice block" {
+  material "Ice" (density: 917 kg/m3)
+  color "#bfe4f6"
+  made by saw
+
+  // Half ice block
+  sketch plan1 on xz(0 mm) { outline = polygon([[-205 mm, 20 mm], [205 mm, 20 mm], [205 mm, 460 mm], [-205 mm, 460 mm]]) }
+  block2 = extrude(plan1, 110 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

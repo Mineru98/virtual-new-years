@@ -1,0 +1,12 @@
+partdown 3
+part "Cap tiles" {
+  material "Fired clay" (density: 1900 kg/m3)
+  color "#b0563e"
+  made by mold
+
+  // 윗단 기와.
+  sketch plan1 on yz(-2600 mm) { outline = polygon([[-160 mm, 3080 mm], [460 mm, 3080 mm], [150 mm, 3300 mm]]) }
+  block2 = extrude(plan1, 5200 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

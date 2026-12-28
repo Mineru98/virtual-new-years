@@ -1,0 +1,19 @@
+partdown 3
+part "Red lantern" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#e2392c"
+  made by sew
+
+  // 둥근 붉은 등.
+  sketch ring1 on xy(0 mm) { outline = polygon([[130 mm, 0 mm], [105.17 mm, 76.41 mm], [40.17 mm, 123.64 mm], [-40.17 mm, 123.64 mm], [-105.17 mm, 76.41 mm], [-130 mm, 0 mm], [-105.17 mm, -76.41 mm], [-40.17 mm, -123.64 mm], [40.17 mm, -123.64 mm], [105.17 mm, -76.41 mm]]) }
+  sketch ring2 on xy(120 mm) { outline = polygon([[270 mm, 0 mm], [218.43 mm, 158.7 mm], [83.43 mm, 256.79 mm], [-83.43 mm, 256.79 mm], [-218.43 mm, 158.7 mm], [-270 mm, 0 mm], [-218.43 mm, -158.7 mm], [-83.43 mm, -256.79 mm], [83.43 mm, -256.79 mm], [218.43 mm, -158.7 mm]]) }
+  sketch ring3 on xy(250 mm) { outline = polygon([[300 mm, 0 mm], [242.71 mm, 176.34 mm], [92.71 mm, 285.32 mm], [-92.71 mm, 285.32 mm], [-242.71 mm, 176.34 mm], [-300 mm, 0 mm], [-242.71 mm, -176.34 mm], [-92.71 mm, -285.32 mm], [92.71 mm, -285.32 mm], [242.71 mm, -176.34 mm]]) }
+  sketch ring4 on xy(380 mm) { outline = polygon([[270 mm, 0 mm], [218.43 mm, 158.7 mm], [83.43 mm, 256.79 mm], [-83.43 mm, 256.79 mm], [-218.43 mm, 158.7 mm], [-270 mm, 0 mm], [-218.43 mm, -158.7 mm], [-83.43 mm, -256.79 mm], [83.43 mm, -256.79 mm], [218.43 mm, -158.7 mm]]) }
+  sketch ring5 on xy(500 mm) { outline = polygon([[130 mm, 0 mm], [105.17 mm, 76.41 mm], [40.17 mm, 123.64 mm], [-40.17 mm, 123.64 mm], [-105.17 mm, 76.41 mm], [-130 mm, 0 mm], [-105.17 mm, -76.41 mm], [-40.17 mm, -123.64 mm], [40.17 mm, -123.64 mm], [105.17 mm, -76.41 mm]]) }
+  band6 = loft([ring1, ring2])
+  band7 = loft([ring2, ring3])
+  band8 = loft([ring3, ring4])
+  band9 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

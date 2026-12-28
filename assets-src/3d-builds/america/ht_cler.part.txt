@@ -1,0 +1,12 @@
+partdown 3
+part "Clerestory" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7d1f2a"
+  made by saw
+
+  // 채광 지붕의 작은 창.
+  sketch plan1 on xy(2500 mm) { outline = rect(1080 mm, 4440 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 270 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

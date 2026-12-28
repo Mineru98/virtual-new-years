@@ -1,0 +1,15 @@
+partdown 3
+part "Shell disc" {
+  material "Shell" (density: 2700 kg/m3)
+  color "#fff3dc"
+  made by cut
+
+  // 가운데 조개 장식과 구슬.
+  sketch ring1 on xy(0 mm) { outline = polygon([[62 mm, 0 mm], [50.16 mm, 36.44 mm], [19.16 mm, 58.97 mm], [-19.16 mm, 58.97 mm], [-50.16 mm, 36.44 mm], [-62 mm, 0 mm], [-50.16 mm, -36.44 mm], [-19.16 mm, -58.97 mm], [19.16 mm, -58.97 mm], [50.16 mm, -36.44 mm]]) }
+  sketch ring2 on xy(16 mm) { outline = polygon([[55 mm, 0 mm], [44.5 mm, 32.33 mm], [17 mm, 52.31 mm], [-17 mm, 52.31 mm], [-44.5 mm, 32.33 mm], [-55 mm, 0 mm], [-44.5 mm, -32.33 mm], [-17 mm, -52.31 mm], [17 mm, -52.31 mm], [44.5 mm, -32.33 mm]]) }
+  sketch ring3 on xy(26 mm) { outline = polygon([[20 mm, 0 mm], [16.18 mm, 11.76 mm], [6.18 mm, 19.02 mm], [-6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-20 mm, 0 mm], [-16.18 mm, -11.76 mm], [-6.18 mm, -19.02 mm], [6.18 mm, -19.02 mm], [16.18 mm, -11.76 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Deck" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8f7a62"
+  made by saw then "planing"
+
+  // 갑판.
+  sketch rib1 on xz(7300 mm) { outline = polygon([[-720 mm, 1530 mm], [-720 mm, 1450 mm], [720 mm, 1450 mm], [720 mm, 1530 mm]]) }
+  sketch rib2 on xz(6200 mm) { outline = polygon([[-1420 mm, 1300 mm], [-1420 mm, 1220 mm], [1420 mm, 1220 mm], [1420 mm, 1300 mm]]) }
+  sketch rib3 on xz(4600 mm) { outline = polygon([[-1890 mm, 1100 mm], [-1890 mm, 1020 mm], [1890 mm, 1020 mm], [1890 mm, 1100 mm]]) }
+  sketch rib4 on xz(2000 mm) { outline = polygon([[-2070 mm, 940 mm], [-2070 mm, 860 mm], [2070 mm, 860 mm], [2070 mm, 940 mm]]) }
+  sketch rib5 on xz(-3000 mm) { outline = polygon([[-2070 mm, 900 mm], [-2070 mm, 820 mm], [2070 mm, 820 mm], [2070 mm, 900 mm]]) }
+  sketch rib6 on xz(-6400 mm) { outline = polygon([[-1950 mm, 980 mm], [-1950 mm, 900 mm], [1950 mm, 900 mm], [1950 mm, 980 mm]]) }
+  sketch rib7 on xz(-7900 mm) { outline = polygon([[-1620 mm, 1100 mm], [-1620 mm, 1020 mm], [1620 mm, 1020 mm], [1620 mm, 1100 mm]]) }
+  hull8 = loft([rib1, rib2])
+  hull9 = loft([rib2, rib3])
+  hull10 = loft([rib3, rib4])
+  hull11 = loft([rib4, rib5])
+  hull12 = loft([rib5, rib6])
+  hull13 = loft([rib6, rib7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

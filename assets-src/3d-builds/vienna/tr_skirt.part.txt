@@ -1,0 +1,16 @@
+partdown 3
+part "Undercarriage" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#26282b"
+  made by weld
+
+  // 바닥 틀과 바퀴 덮개, 완충기.
+  sketch plan1 on xy(240 mm) { outline = rect(1700 mm, 8600 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on xy(300 mm) { outline = rect(1100 mm, 160 mm, center: [0 mm, -4900 mm]) }
+  block4 = extrude(plan3, 160 mm)
+  sketch plan5 on xy(300 mm) { outline = rect(1100 mm, 160 mm, center: [0 mm, 4900 mm]) }
+  block6 = extrude(plan5, 160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

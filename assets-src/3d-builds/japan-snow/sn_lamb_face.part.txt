@@ -1,0 +1,16 @@
+partdown 3
+part "Lamb face" {
+  material "Packed snow" (density: 400 kg/m3)
+  color "#7f95ad"
+  made by carve
+
+  // 아기 양의 눈과 코.
+  sketch plan1 on xz(495 mm) { outline = polygon([[-168 mm, 660 mm], [-184 mm, 687.71 mm], [-216 mm, 687.71 mm], [-232 mm, 660 mm], [-216 mm, 632.29 mm], [-184 mm, 632.29 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+  sketch plan3 on xz(495 mm) { outline = polygon([[-8 mm, 660 mm], [-24 mm, 687.71 mm], [-56 mm, 687.71 mm], [-72 mm, 660 mm], [-56 mm, 632.29 mm], [-24 mm, 632.29 mm]]) }
+  block4 = extrude(plan3, 30 mm)
+  sketch plan5 on xz(515 mm) { outline = polygon([[-160 mm, 600 mm], [-80 mm, 600 mm], [-120 mm, 550 mm]]) }
+  block6 = extrude(plan5, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

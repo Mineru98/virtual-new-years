@@ -1,0 +1,12 @@
+partdown 3
+part "Round window light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd998"
+  made by cast
+
+  // Round window light
+  sketch plan1 on xz(0 mm) { outline = polygon([[290 mm, 0 mm], [251.15 mm, 145 mm], [145 mm, 251.15 mm], [0 mm, 290 mm], [-145 mm, 251.15 mm], [-251.15 mm, 145 mm], [-290 mm, 0 mm], [-251.15 mm, -145 mm], [-145 mm, -251.15 mm], [-0 mm, -290 mm], [145 mm, -251.15 mm], [251.15 mm, -145 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Carved red front" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8e2420"
+  made by carve
+
+  // 앞벽의 붉은 나무 판.
+  sketch plan1 on xy(600 mm) { outline = rect(8600 mm, 100 mm, center: [0 mm, -1230 mm]) }
+  block2 = extrude(plan1, 3700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

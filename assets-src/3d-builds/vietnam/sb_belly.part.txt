@@ -1,0 +1,29 @@
+partdown 3
+part "Bridge underside" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#c5694a"
+  made by bend then weld
+
+  // 노을빛으로 칠한 배 모양 몸통. 끝이 얇다.
+  sketch rib1 on yz(220 mm) { outline = polygon([[-2830 mm, 2440 mm], [-2280.8 mm, 2300 mm], [-1719.2 mm, 2300 mm], [-1170 mm, 2440 mm], [-1170 mm, 2550 mm], [-1220 mm, 2550 mm], [-1220 mm, 2450 mm], [-2780 mm, 2450 mm], [-2780 mm, 2550 mm], [-2830 mm, 2550 mm]]) }
+  sketch rib2 on yz(1220 mm) { outline = polygon([[-2163.61 mm, 2097.92 mm], [-1584.54 mm, 1899.29 mm], [-989.34 mm, 1899.29 mm], [-410.27 mm, 2097.92 mm], [-410.27 mm, 2207.92 mm], [-460.27 mm, 2207.92 mm], [-460.27 mm, 2107.92 mm], [-2113.61 mm, 2107.92 mm], [-2113.61 mm, 2207.92 mm], [-2163.61 mm, 2207.92 mm]]) }
+  sketch rib3 on yz(2220 mm) { outline = polygon([[-1591.81 mm, 1778.61 mm], [-982.88 mm, 1536.54 mm], [-354.08 mm, 1536.54 mm], [254.86 mm, 1778.61 mm], [254.86 mm, 1888.61 mm], [204.86 mm, 1888.61 mm], [204.86 mm, 1788.61 mm], [-1541.81 mm, 1788.61 mm], [-1541.81 mm, 1888.61 mm], [-1591.81 mm, 1888.61 mm]]) }
+  sketch rib4 on yz(3220 mm) { outline = polygon([[-1140.13 mm, 1483.48 mm], [-501.33 mm, 1202.3 mm], [161.07 mm, 1202.3 mm], [799.87 mm, 1483.48 mm], [799.87 mm, 1593.48 mm], [749.87 mm, 1593.48 mm], [749.87 mm, 1493.48 mm], [-1090.13 mm, 1493.48 mm], [-1090.13 mm, 1593.48 mm], [-1140.13 mm, 1593.48 mm]]) }
+  sketch rib5 on yz(4220 mm) { outline = polygon([[-826.88 mm, 1214.29 mm], [-158.21 mm, 896.57 mm], [537.79 mm, 896.57 mm], [1206.45 mm, 1214.29 mm], [1206.45 mm, 1324.29 mm], [1156.45 mm, 1324.29 mm], [1156.45 mm, 1224.29 mm], [-776.88 mm, 1224.29 mm], [-776.88 mm, 1324.29 mm], [-826.88 mm, 1324.29 mm]]) }
+  sketch rib6 on yz(5220 mm) { outline = polygon([[-660.64 mm, 973.27 mm], [37.89 mm, 620.82 mm], [767.49 mm, 620.82 mm], [1466.02 mm, 973.27 mm], [1466.02 mm, 1083.27 mm], [1416.02 mm, 1083.27 mm], [1416.02 mm, 983.27 mm], [-610.64 mm, 983.27 mm], [-610.64 mm, 1083.27 mm], [-660.64 mm, 1083.27 mm]]) }
+  sketch rib7 on yz(6220 mm) { outline = polygon([[-638.87 mm, 763.44 mm], [89.53 mm, 377.62 mm], [852.73 mm, 377.62 mm], [1581.13 mm, 763.44 mm], [1581.13 mm, 873.44 mm], [1531.13 mm, 873.44 mm], [1531.13 mm, 773.44 mm], [-588.87 mm, 773.44 mm], [-588.87 mm, 873.44 mm], [-638.87 mm, 873.44 mm]]) }
+  sketch rib8 on yz(7220 mm) { outline = polygon([[-747.68 mm, 589.19 mm], [10.58 mm, 171.12 mm], [807.38 mm, 171.12 mm], [1565.65 mm, 589.19 mm], [1565.65 mm, 699.19 mm], [1515.65 mm, 699.19 mm], [1515.65 mm, 599.19 mm], [-697.68 mm, 599.19 mm], [-697.68 mm, 699.19 mm], [-747.68 mm, 699.19 mm]]) }
+  sketch rib9 on yz(8220 mm) { outline = polygon([[-962.73 mm, 458.03 mm], [-174.6 mm, 8.6 mm], [655.8 mm, 8.6 mm], [1443.94 mm, 458.03 mm], [1443.94 mm, 568.03 mm], [1393.94 mm, 568.03 mm], [1393.94 mm, 468.03 mm], [-912.73 mm, 468.03 mm], [-912.73 mm, 568.03 mm], [-962.73 mm, 568.03 mm]]) }
+  sketch rib10 on yz(9220 mm) { outline = polygon([[-1250 mm, 390 mm], [-432 mm, -90 mm], [432 mm, -90 mm], [1250 mm, 390 mm], [1250 mm, 500 mm], [1200 mm, 500 mm], [1200 mm, 400 mm], [-1200 mm, 400 mm], [-1200 mm, 500 mm], [-1250 mm, 500 mm]]) }
+  hull11 = loft([rib1, rib2])
+  hull12 = loft([rib2, rib3])
+  hull13 = loft([rib3, rib4])
+  hull14 = loft([rib4, rib5])
+  hull15 = loft([rib5, rib6])
+  hull16 = loft([rib6, rib7])
+  hull17 = loft([rib7, rib8])
+  hull18 = loft([rib8, rib9])
+  hull19 = loft([rib9, rib10])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

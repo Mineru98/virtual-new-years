@@ -1,0 +1,16 @@
+partdown 3
+part "Upper spirelet" {
+  material "Slate" (density: 2700 kg/m3)
+  color "#343a42"
+  made by "roofing"
+
+  // 큰 뾰족탑 중간의 작은 탑.
+  sketch ring1 on xy(22400 mm) { outline = polygon([[260 mm, 0 mm], [80.34 mm, 247.27 mm], [-210.34 mm, 152.82 mm], [-210.34 mm, -152.82 mm], [80.34 mm, -247.27 mm]]) }
+  sketch ring2 on xy(23400 mm) { outline = polygon([[260 mm, 0 mm], [80.34 mm, 247.27 mm], [-210.34 mm, 152.82 mm], [-210.34 mm, -152.82 mm], [80.34 mm, -247.27 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(23380 mm) { outline = polygon([[340 mm, 0 mm], [105.07 mm, 323.36 mm], [-275.07 mm, 199.85 mm], [-275.07 mm, -199.85 mm], [105.07 mm, -323.36 mm]]) }
+  sketch ring5 on xy(25300 mm) { outline = polygon([[20 mm, 0 mm], [6.18 mm, 19.02 mm], [-16.18 mm, 11.76 mm], [-16.18 mm, -11.76 mm], [6.18 mm, -19.02 mm]]) }
+  band6 = loft([ring4, ring5])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

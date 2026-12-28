@@ -1,0 +1,12 @@
+partdown 3
+part "Blank flag" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#fbf6ea"
+  made by cut then sew
+
+  // 빈 깃발 천 1.6 x 1.05: 배 뒤로 물결치며 날린다.
+  sketch plan1 on xy(-525 mm) { outline = polygon([[6 mm, 0 mm], [22.98 mm, 160 mm], [39.98 mm, 320 mm], [30.37 mm, 480 mm], [-7.27 mm, 640 mm], [-47.14 mm, 800 mm], [-55.33 mm, 960 mm], [-17.76 mm, 1120 mm], [44.9 mm, 1280 mm], [88.74 mm, 1440 mm], [77.86 mm, 1600 mm], [89.86 mm, 1600 mm], [100.74 mm, 1440 mm], [56.9 mm, 1280 mm], [-5.76 mm, 1120 mm], [-43.33 mm, 960 mm], [-35.14 mm, 800 mm], [4.73 mm, 640 mm], [42.37 mm, 480 mm], [51.98 mm, 320 mm], [34.98 mm, 160 mm], [18 mm, 0 mm]]) }
+  block2 = extrude(plan1, 1050 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

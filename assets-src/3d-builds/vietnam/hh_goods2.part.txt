@@ -1,0 +1,26 @@
+partdown 3
+part "Silk rolls and bowls" {
+  material "Silk" (density: 300 kg/m3)
+  color "#5a9a8c"
+  made by sew
+
+  // 선반의 비단 두루마리.
+  sketch plan1 on yz(-740 mm) { outline = polygon([[35 mm, 1665 mm], [-16.82 mm, 1736.33 mm], [-100.68 mm, 1709.08 mm], [-100.68 mm, 1620.92 mm], [-16.82 mm, 1593.67 mm]]) }
+  block2 = extrude(plan1, 150 mm)
+  sketch plan3 on yz(-740 mm) { outline = polygon([[-100 mm, 985 mm], [-155.28 mm, 1061.08 mm], [-244.72 mm, 1032.02 mm], [-244.72 mm, 937.98 mm], [-155.28 mm, 908.92 mm]]) }
+  block4 = extrude(plan3, 150 mm)
+  sketch plan5 on yz(-190 mm) { outline = polygon([[35 mm, 1665 mm], [-16.82 mm, 1736.33 mm], [-100.68 mm, 1709.08 mm], [-100.68 mm, 1620.92 mm], [-16.82 mm, 1593.67 mm]]) }
+  block6 = extrude(plan5, 150 mm)
+  sketch plan7 on yz(-190 mm) { outline = polygon([[-100 mm, 985 mm], [-155.28 mm, 1061.08 mm], [-244.72 mm, 1032.02 mm], [-244.72 mm, 937.98 mm], [-155.28 mm, 908.92 mm]]) }
+  block8 = extrude(plan7, 150 mm)
+  sketch plan9 on yz(360 mm) { outline = polygon([[35 mm, 1665 mm], [-16.82 mm, 1736.33 mm], [-100.68 mm, 1709.08 mm], [-100.68 mm, 1620.92 mm], [-16.82 mm, 1593.67 mm]]) }
+  block10 = extrude(plan9, 150 mm)
+  sketch plan11 on yz(360 mm) { outline = polygon([[-100 mm, 985 mm], [-155.28 mm, 1061.08 mm], [-244.72 mm, 1032.02 mm], [-244.72 mm, 937.98 mm], [-155.28 mm, 908.92 mm]]) }
+  block12 = extrude(plan11, 150 mm)
+  sketch plan13 on yz(910 mm) { outline = polygon([[35 mm, 1665 mm], [-16.82 mm, 1736.33 mm], [-100.68 mm, 1709.08 mm], [-100.68 mm, 1620.92 mm], [-16.82 mm, 1593.67 mm]]) }
+  block14 = extrude(plan13, 150 mm)
+  sketch plan15 on yz(910 mm) { outline = polygon([[-100 mm, 985 mm], [-155.28 mm, 1061.08 mm], [-244.72 mm, 1032.02 mm], [-244.72 mm, 937.98 mm], [-155.28 mm, 908.92 mm]]) }
+  block16 = extrude(plan15, 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

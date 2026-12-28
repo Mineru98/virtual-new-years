@@ -1,0 +1,18 @@
+partdown 3
+part "Rice bowl" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#33383d"
+  made by mold
+
+  // 비빔밥 그릇.
+  sketch ring1 on xy(0 mm) { outline = polygon([[40 mm, 0 mm], [34.64 mm, 20 mm], [20 mm, 34.64 mm], [0 mm, 40 mm], [-20 mm, 34.64 mm], [-34.64 mm, 20 mm], [-40 mm, 0 mm], [-34.64 mm, -20 mm], [-20 mm, -34.64 mm], [-0 mm, -40 mm], [20 mm, -34.64 mm], [34.64 mm, -20 mm]]) }
+  sketch ring2 on xy(30 mm) { outline = polygon([[70 mm, 0 mm], [60.62 mm, 35 mm], [35 mm, 60.62 mm], [0 mm, 70 mm], [-35 mm, 60.62 mm], [-60.62 mm, 35 mm], [-70 mm, 0 mm], [-60.62 mm, -35 mm], [-35 mm, -60.62 mm], [-0 mm, -70 mm], [35 mm, -60.62 mm], [60.62 mm, -35 mm]]) }
+  sketch ring3 on xy(58 mm) { outline = polygon([[82 mm, 0 mm], [71.01 mm, 41 mm], [41 mm, 71.01 mm], [0 mm, 82 mm], [-41 mm, 71.01 mm], [-71.01 mm, 41 mm], [-82 mm, 0 mm], [-71.01 mm, -41 mm], [-41 mm, -71.01 mm], [-0 mm, -82 mm], [41 mm, -71.01 mm], [71.01 mm, -41 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(30 mm) { outline = polygon([[60 mm, 0 mm], [51.96 mm, 30 mm], [30 mm, 51.96 mm], [0 mm, 60 mm], [-30 mm, 51.96 mm], [-51.96 mm, 30 mm], [-60 mm, 0 mm], [-51.96 mm, -30 mm], [-30 mm, -51.96 mm], [-0 mm, -60 mm], [30 mm, -51.96 mm], [51.96 mm, -30 mm]]) }
+  sketch ring7 on xy(60 mm) { outline = polygon([[77 mm, 0 mm], [66.68 mm, 38.5 mm], [38.5 mm, 66.68 mm], [0 mm, 77 mm], [-38.5 mm, 66.68 mm], [-66.68 mm, 38.5 mm], [-77 mm, 0 mm], [-66.68 mm, -38.5 mm], [-38.5 mm, -66.68 mm], [-0 mm, -77 mm], [38.5 mm, -66.68 mm], [66.68 mm, -38.5 mm]]) }
+  hollow8 = cut(loft: [ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Rafters" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a4a30"
+  made by saw then "planing"
+
+  // 처마 밑 서까래.
+  frame start1 = place(origin: [-2760 mm, -2810 mm, 7560.68 mm], z: [0, -0.9434545278, -0.3315019669], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run3 = extrude(cross2, 286.18 mm)
+  frame start4 = place(origin: [-1840 mm, -1890 mm, 7903.88 mm], z: [0, -0.9088149253, -0.4171995104], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run6 = extrude(cross5, 1309.4 mm)
+  frame start7 = place(origin: [-920 mm, -1550 mm, 8097.01 mm], z: [0, -0.8890790549, -0.4577536828], x: [1, 0, -0])
+  sketch cross8 on start7 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run9 = extrude(cross8, 1720.88 mm)
+  frame start10 = place(origin: [-0 mm, -1550 mm, 8097.01 mm], z: [0, -0.8868155151, -0.4621236222], x: [1, 0, -0])
+  sketch cross11 on start10 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run12 = extrude(cross11, 1725.27 mm)
+  frame start13 = place(origin: [920 mm, -1550 mm, 8097.01 mm], z: [0, -0.8890790549, -0.4577536828], x: [1, 0, -0])
+  sketch cross14 on start13 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run15 = extrude(cross14, 1720.88 mm)
+  frame start16 = place(origin: [1840 mm, -1890 mm, 7903.88 mm], z: [0, -0.9088149253, -0.4171995104], x: [1, 0, -0])
+  sketch cross17 on start16 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run18 = extrude(cross17, 1309.4 mm)
+  frame start19 = place(origin: [2760 mm, -2810 mm, 7560.68 mm], z: [0, -0.9434545278, -0.3315019669], x: [1, 0, -0])
+  sketch cross20 on start19 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run21 = extrude(cross20, 286.18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

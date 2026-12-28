@@ -1,0 +1,17 @@
+partdown 3
+part "Golden lip" {
+  material "Gold leaf on wood" (density: 700 kg/m3)
+  color "#dcb870"
+  made by cast
+
+  // 단 위 끝의 금빛 처마.
+  sketch ring1 on xy(3930 mm) { outline = polygon([[4554.73 mm, 1886.63 mm], [1886.63 mm, 4554.73 mm], [-1886.63 mm, 4554.73 mm], [-4554.73 mm, 1886.63 mm], [-4554.73 mm, -1886.63 mm], [-1886.63 mm, -4554.73 mm], [1886.63 mm, -4554.73 mm], [4554.73 mm, -1886.63 mm]]) }
+  sketch ring2 on xy(4130 mm) { outline = polygon([[4831.89 mm, 2001.43 mm], [2001.43 mm, 4831.89 mm], [-2001.43 mm, 4831.89 mm], [-4831.89 mm, 2001.43 mm], [-4831.89 mm, -2001.43 mm], [-2001.43 mm, -4831.89 mm], [2001.43 mm, -4831.89 mm], [4831.89 mm, -2001.43 mm]]) }
+  sketch ring3 on xy(4430 mm) { outline = polygon([[4776.46 mm, 1978.47 mm], [1978.47 mm, 4776.46 mm], [-1978.47 mm, 4776.46 mm], [-4776.46 mm, 1978.47 mm], [-4776.46 mm, -1978.47 mm], [-1978.47 mm, -4776.46 mm], [1978.47 mm, -4776.46 mm], [4776.46 mm, -1978.47 mm]]) }
+  sketch ring4 on xy(4600 mm) { outline = polygon([[3556.94 mm, 1473.33 mm], [1473.33 mm, 3556.94 mm], [-1473.33 mm, 3556.94 mm], [-3556.94 mm, 1473.33 mm], [-3556.94 mm, -1473.33 mm], [-1473.33 mm, -3556.94 mm], [1473.33 mm, -3556.94 mm], [3556.94 mm, -1473.33 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

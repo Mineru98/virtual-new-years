@@ -1,0 +1,17 @@
+partdown 3
+part "Lotus bud post" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#efe8d8"
+  made by carve
+
+  // 난간 모서리의 연꽃 봉오리.
+  sketch ring1 on xy(0 mm) { outline = polygon([[148.49 mm, 148.49 mm], [-148.49 mm, 148.49 mm], [-148.49 mm, -148.49 mm], [148.49 mm, -148.49 mm]]) }
+  sketch ring2 on xy(620 mm) { outline = polygon([[148.49 mm, 148.49 mm], [-148.49 mm, 148.49 mm], [-148.49 mm, -148.49 mm], [148.49 mm, -148.49 mm]]) }
+  sketch ring3 on xy(840 mm) { outline = polygon([[190.92 mm, 190.92 mm], [-190.92 mm, 190.92 mm], [-190.92 mm, -190.92 mm], [190.92 mm, -190.92 mm]]) }
+  sketch ring4 on xy(1250 mm) { outline = polygon([[21.21 mm, 21.21 mm], [-21.21 mm, 21.21 mm], [-21.21 mm, -21.21 mm], [21.21 mm, -21.21 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

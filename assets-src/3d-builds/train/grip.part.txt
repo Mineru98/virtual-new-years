@@ -1,0 +1,22 @@
+partdown 3
+part "Grips" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#3a3330"
+  made by mold
+
+  // 손잡이 고무.
+  frame start1 = place(origin: [-515 mm, -442 mm, 1068 mm], z: [-0.5759388155, 0.7871163812, -0.2207765459], x: [-0.8070303257, -0.5905099944, 0])
+  sketch cross2 on start1 { outline = polygon([[23 mm, 0 mm], [11.5 mm, 19.92 mm], [-11.5 mm, 19.92 mm], [-23 mm, 0 mm], [-11.5 mm, -19.92 mm], [11.5 mm, -19.92 mm]]) }
+  run3 = extrude(cross2, 104.18 mm)
+  frame start4 = place(origin: [-145 mm, -442 mm, 1068 mm], z: [0.5759388155, 0.7871163812, -0.2207765459], x: [-0.8070303257, 0.5905099944, 0])
+  sketch cross5 on start4 { outline = polygon([[23 mm, 0 mm], [11.5 mm, 19.92 mm], [-11.5 mm, 19.92 mm], [-23 mm, 0 mm], [-11.5 mm, -19.92 mm], [11.5 mm, -19.92 mm]]) }
+  run6 = extrude(cross5, 104.18 mm)
+  frame start7 = place(origin: [145 mm, -442 mm, 1068 mm], z: [-0.5759388155, 0.7871163812, -0.2207765459], x: [-0.8070303257, -0.5905099944, 0])
+  sketch cross8 on start7 { outline = polygon([[23 mm, 0 mm], [11.5 mm, 19.92 mm], [-11.5 mm, 19.92 mm], [-23 mm, 0 mm], [-11.5 mm, -19.92 mm], [11.5 mm, -19.92 mm]]) }
+  run9 = extrude(cross8, 104.18 mm)
+  frame start10 = place(origin: [515 mm, -442 mm, 1068 mm], z: [0.5759388155, 0.7871163812, -0.2207765459], x: [-0.8070303257, 0.5905099944, 0])
+  sketch cross11 on start10 { outline = polygon([[23 mm, 0 mm], [11.5 mm, 19.92 mm], [-11.5 mm, 19.92 mm], [-23 mm, 0 mm], [-11.5 mm, -19.92 mm], [11.5 mm, -19.92 mm]]) }
+  run12 = extrude(cross11, 104.18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

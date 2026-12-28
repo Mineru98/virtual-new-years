@@ -1,0 +1,15 @@
+partdown 3
+part "Milk foam" {
+  material "Bread" (density: 350 kg/m3)
+  color "#fff6e6"
+  made by "whipping"
+
+  // 우유 거품과 커피.
+  sketch ring1 on xy(54 mm) { outline = polygon([[34 mm, 0 mm], [24.04 mm, 24.04 mm], [0 mm, 34 mm], [-24.04 mm, 24.04 mm], [-34 mm, 0 mm], [-24.04 mm, -24.04 mm], [-0 mm, -34 mm], [24.04 mm, -24.04 mm]]) }
+  sketch ring2 on xy(68 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring3 on xy(80 mm) { outline = polygon([[12 mm, 0 mm], [8.49 mm, 8.49 mm], [0 mm, 12 mm], [-8.49 mm, 8.49 mm], [-12 mm, 0 mm], [-8.49 mm, -8.49 mm], [-0 mm, -12 mm], [8.49 mm, -8.49 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Blue glass tower" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#3f6f8f"
+  made by cast
+
+  // 푸른 유리 몸: 위로 갈수록 세 번 물러난다.
+  sketch plan1 on xy(-500 mm) { outline = polygon([[-4900 mm, -5000 mm], [4900 mm, -5000 mm], [6000 mm, -3900 mm], [6000 mm, 3900 mm], [4900 mm, 5000 mm], [-4900 mm, 5000 mm], [-6000 mm, 3900 mm], [-6000 mm, -3900 mm]]) }
+  block2 = extrude(plan1, 40500 mm)
+  sketch plan3 on xy(39900 mm) { outline = polygon([[-3700 mm, -3900 mm], [3700 mm, -3900 mm], [4800 mm, -2800 mm], [4800 mm, 2800 mm], [3700 mm, 3900 mm], [-3700 mm, 3900 mm], [-4800 mm, 2800 mm], [-4800 mm, -2800 mm]]) }
+  block4 = extrude(plan3, 9100 mm)
+  sketch plan5 on xy(48900 mm) { outline = polygon([[-2300 mm, -2700 mm], [2300 mm, -2700 mm], [3400 mm, -1600 mm], [3400 mm, 1600 mm], [2300 mm, 2700 mm], [-2300 mm, 2700 mm], [-3400 mm, 1600 mm], [-3400 mm, -1600 mm]]) }
+  block6 = extrude(plan5, 5100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

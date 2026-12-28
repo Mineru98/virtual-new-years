@@ -1,0 +1,22 @@
+partdown 3
+part "Noren pattern" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f4ead6"
+  made by cut then sew
+
+  // 천 가운데의 흰 동그라미 무늬.
+  sketch plan1 on xz(490 mm) { outline = polygon([[-1743 mm, 2180 mm], [-1765.92 mm, 2250.53 mm], [-1825.92 mm, 2294.13 mm], [-1900.08 mm, 2294.13 mm], [-1960.08 mm, 2250.53 mm], [-1983 mm, 2180 mm], [-1960.08 mm, 2109.47 mm], [-1900.08 mm, 2065.87 mm], [-1825.92 mm, 2065.87 mm], [-1765.92 mm, 2109.47 mm]]) }
+  block2 = extrude(plan1, 6 mm)
+  sketch plan3 on xz(510 mm) { outline = polygon([[-998 mm, 2180 mm], [-1020.92 mm, 2250.53 mm], [-1080.92 mm, 2294.13 mm], [-1155.08 mm, 2294.13 mm], [-1215.08 mm, 2250.53 mm], [-1238 mm, 2180 mm], [-1215.08 mm, 2109.47 mm], [-1155.08 mm, 2065.87 mm], [-1080.92 mm, 2065.87 mm], [-1020.92 mm, 2109.47 mm]]) }
+  block4 = extrude(plan3, 6 mm)
+  sketch plan5 on xz(490 mm) { outline = polygon([[-253 mm, 2180 mm], [-275.92 mm, 2250.53 mm], [-335.92 mm, 2294.13 mm], [-410.08 mm, 2294.13 mm], [-470.08 mm, 2250.53 mm], [-493 mm, 2180 mm], [-470.08 mm, 2109.47 mm], [-410.08 mm, 2065.87 mm], [-335.92 mm, 2065.87 mm], [-275.92 mm, 2109.47 mm]]) }
+  block6 = extrude(plan5, 6 mm)
+  sketch plan7 on xz(510 mm) { outline = polygon([[492 mm, 2180 mm], [469.08 mm, 2250.53 mm], [409.08 mm, 2294.13 mm], [334.92 mm, 2294.13 mm], [274.92 mm, 2250.53 mm], [252 mm, 2180 mm], [274.92 mm, 2109.47 mm], [334.92 mm, 2065.87 mm], [409.08 mm, 2065.87 mm], [469.08 mm, 2109.47 mm]]) }
+  block8 = extrude(plan7, 6 mm)
+  sketch plan9 on xz(490 mm) { outline = polygon([[1237 mm, 2180 mm], [1214.08 mm, 2250.53 mm], [1154.08 mm, 2294.13 mm], [1079.92 mm, 2294.13 mm], [1019.92 mm, 2250.53 mm], [997 mm, 2180 mm], [1019.92 mm, 2109.47 mm], [1079.92 mm, 2065.87 mm], [1154.08 mm, 2065.87 mm], [1214.08 mm, 2109.47 mm]]) }
+  block10 = extrude(plan9, 6 mm)
+  sketch plan11 on xz(510 mm) { outline = polygon([[1982 mm, 2180 mm], [1959.08 mm, 2250.53 mm], [1899.08 mm, 2294.13 mm], [1824.92 mm, 2294.13 mm], [1764.92 mm, 2250.53 mm], [1742 mm, 2180 mm], [1764.92 mm, 2109.47 mm], [1824.92 mm, 2065.87 mm], [1899.08 mm, 2065.87 mm], [1959.08 mm, 2109.47 mm]]) }
+  block12 = extrude(plan11, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

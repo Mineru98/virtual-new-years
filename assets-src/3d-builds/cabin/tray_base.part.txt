@@ -1,0 +1,20 @@
+partdown 3
+part "Meal tray" {
+  material "PLA"
+  color "#e8a25c"
+  made by thermoform
+
+  // 기내식 쟁반 0.42 x 0.30: 턱이 있다.
+  frame fr1 = place(origin: [192.5 mm, 102.5 mm, 0 mm], z: [0, 0, 1], x: [-0.3826834324, 0.9238795325, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [22.96 mm, -0 mm], [39.2 mm, 16.24 mm], [163.57 mm, 316.5 mm], [163.57 mm, 339.46 mm], [147.33 mm, 355.69 mm], [-42.06 mm, 434.14 mm], [-65.02 mm, 434.14 mm], [-81.26 mm, 417.91 mm], [-205.63 mm, 117.65 mm], [-205.63 mm, 94.69 mm], [-189.4 mm, 78.45 mm]]) }
+  frame fr3 = place(origin: [210 mm, 110 mm, 20 mm], z: [0, 0, 1], x: [-0.3826834324, 0.9238795325, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [30.61 mm, 0 mm], [52.26 mm, 21.65 mm], [182.37 mm, 335.77 mm], [182.37 mm, 366.38 mm], [160.73 mm, 388.03 mm], [-42.53 mm, 472.22 mm], [-73.14 mm, 472.22 mm], [-94.79 mm, 450.57 mm], [-224.9 mm, 136.45 mm], [-224.9 mm, 105.84 mm], [-203.25 mm, 84.19 mm]]) }
+  band5 = loft([ring2, ring4])
+  frame fr6 = place(origin: [186 mm, 98 mm, 7 mm], z: [0, 0, 1], x: [-0.3826834324, 0.9238795325, 0])
+  sketch ring7 on fr6 { outline = polygon([[0 mm, 0 mm], [21.43 mm, 0 mm], [36.58 mm, 15.15 mm], [157.51 mm, 307.1 mm], [157.51 mm, 328.53 mm], [142.36 mm, 343.68 mm], [-38.72 mm, 418.69 mm], [-60.15 mm, 418.69 mm], [-75.31 mm, 403.54 mm], [-196.23 mm, 111.59 mm], [-196.23 mm, 90.16 mm], [-181.08 mm, 75.01 mm]]) }
+  frame fr8 = place(origin: [204 mm, 108 mm, 21 mm], z: [0, 0, 1], x: [-0.3826834324, 0.9238795325, 0])
+  sketch ring9 on fr8 { outline = polygon([[0 mm, 0 mm], [27.55 mm, 0 mm], [47.04 mm, 19.48 mm], [175.62 mm, 329.91 mm], [175.62 mm, 357.46 mm], [156.13 mm, 376.94 mm], [-43.42 mm, 459.6 mm], [-70.98 mm, 459.6 mm], [-90.46 mm, 440.12 mm], [-219.04 mm, 129.7 mm], [-219.04 mm, 102.14 mm], [-199.56 mm, 82.66 mm]]) }
+  hollow10 = cut(loft: [ring7, ring9])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

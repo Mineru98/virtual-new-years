@@ -1,0 +1,13 @@
+partdown 3
+part "Blue rimmed plate" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#e8eef0"
+  made by mold
+
+  // 푸른 테 접시.
+  sketch ring1 on xy(0 mm) { outline = polygon([[70 mm, 0 mm], [58.89 mm, 37.84 mm], [29.08 mm, 63.67 mm], [-9.96 mm, 69.29 mm], [-45.84 mm, 52.9 mm], [-67.16 mm, 19.72 mm], [-67.16 mm, -19.72 mm], [-45.84 mm, -52.9 mm], [-9.96 mm, -69.29 mm], [29.08 mm, -63.67 mm], [58.89 mm, -37.84 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[125 mm, 0 mm], [105.16 mm, 67.58 mm], [51.93 mm, 113.7 mm], [-17.79 mm, 123.73 mm], [-81.86 mm, 94.47 mm], [-119.94 mm, 35.22 mm], [-119.94 mm, -35.22 mm], [-81.86 mm, -94.47 mm], [-17.79 mm, -123.73 mm], [51.93 mm, -113.7 mm], [105.16 mm, -67.58 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

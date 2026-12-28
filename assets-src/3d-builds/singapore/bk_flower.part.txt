@@ -1,0 +1,19 @@
+partdown 3
+part "Flowers" {
+  material "Foam" (density: 60 kg/m3)
+  color "#e2647f"
+  made by "growing"
+
+  // Flowers
+  sketch ring1 on xy(840 mm) { outline = polygon([[520 mm, 40 mm], [485.45 mm, 87.55 mm], [429.55 mm, 69.39 mm], [429.55 mm, 10.61 mm], [485.45 mm, -7.55 mm]]) }
+  sketch ring2 on xy(910 mm) { outline = polygon([[495 mm, 40 mm], [477.73 mm, 63.78 mm], [449.77 mm, 54.69 mm], [449.77 mm, 25.31 mm], [477.73 mm, 16.22 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(850 mm) { outline = polygon([[630 mm, 30 mm], [595.45 mm, 77.55 mm], [539.55 mm, 59.39 mm], [539.55 mm, 0.61 mm], [595.45 mm, -17.55 mm]]) }
+  sketch ring5 on xy(920 mm) { outline = polygon([[605 mm, 30 mm], [587.73 mm, 53.78 mm], [559.77 mm, 44.69 mm], [559.77 mm, 15.31 mm], [587.73 mm, 6.22 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch ring7 on xy(860 mm) { outline = polygon([[570 mm, -60 mm], [535.45 mm, -12.45 mm], [479.55 mm, -30.61 mm], [479.55 mm, -89.39 mm], [535.45 mm, -107.55 mm]]) }
+  sketch ring8 on xy(930 mm) { outline = polygon([[545 mm, -60 mm], [527.73 mm, -36.22 mm], [499.77 mm, -45.31 mm], [499.77 mm, -74.69 mm], [527.73 mm, -83.78 mm]]) }
+  band9 = loft([ring7, ring8])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

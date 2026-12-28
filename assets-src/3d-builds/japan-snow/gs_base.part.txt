@@ -1,0 +1,13 @@
+partdown 3
+part "Stone footing" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#8d867c"
+  made by carve
+
+  // 돌 기단.
+  sketch plan1 on xy(-400 mm) { outline = rect(7200 mm, 9350 mm, center: [0 mm, -325 mm]) }
+  block2 = extrude(plan1, 720 mm)
+  edge3 = chamfer(edges(block2.top), 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

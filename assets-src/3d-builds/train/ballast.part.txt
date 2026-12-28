@@ -1,0 +1,12 @@
+partdown 3
+part "Ballast" {
+  material "Concrete" (density: 2300 kg/m3)
+  color "#8d8478"
+  made by "crushing"
+
+  // 자갈 바닥 4 m 한 토막.
+  sketch plan1 on xz(-2000 mm) { outline = polygon([[-1450 mm, -250 mm], [-1020 mm, 90 mm], [1020 mm, 90 mm], [1450 mm, -250 mm]]) }
+  block2 = extrude(plan1, 4000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

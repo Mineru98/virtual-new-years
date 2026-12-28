@@ -1,0 +1,16 @@
+partdown 3
+part "Light posts" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f0e6"
+  made by cut then weld
+
+  // 전구 줄을 거는 갑판 기둥 둘.
+  frame start1 = place(origin: [-3980 mm, -9200 mm, 2380 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross2 on start1 { outline = polygon([[40 mm, 0 mm], [20 mm, 34.64 mm], [-20 mm, 34.64 mm], [-40 mm, 0 mm], [-20 mm, -34.64 mm], [20 mm, -34.64 mm]]) }
+  run3 = extrude(cross2, 2670 mm)
+  frame start4 = place(origin: [3980 mm, -9200 mm, 2380 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cross5 on start4 { outline = polygon([[40 mm, 0 mm], [20 mm, 34.64 mm], [-20 mm, 34.64 mm], [-40 mm, 0 mm], [-20 mm, -34.64 mm], [20 mm, -34.64 mm]]) }
+  run6 = extrude(cross5, 2670 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

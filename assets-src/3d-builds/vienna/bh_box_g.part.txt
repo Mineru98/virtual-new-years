@@ -1,0 +1,12 @@
+partdown 3
+part "Lit passage" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffcf8a"
+  made by cast
+
+  // 문 안쪽의 따뜻한 빛.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-770 mm, 0 mm], [770 mm, 0 mm], [770 mm, 1760 mm], [666.84 mm, 2145 mm], [385 mm, 2426.84 mm], [0 mm, 2530 mm], [-385 mm, 2426.84 mm], [-666.84 mm, 2145 mm], [-770 mm, 1760 mm]]) }
+  block2 = extrude(plan1, 18 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

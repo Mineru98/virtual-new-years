@@ -1,0 +1,17 @@
+partdown 3
+part "Terrace globe lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0cc"
+  made by mold
+
+  // 단 위의 둥근 등.
+  sketch ring1 on xy(950 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  sketch ring2 on xy(1100 mm) { outline = polygon([[200 mm, 0 mm], [100 mm, 173.21 mm], [-100 mm, 173.21 mm], [-200 mm, 0 mm], [-100 mm, -173.21 mm], [100 mm, -173.21 mm]]) }
+  sketch ring3 on xy(1240 mm) { outline = polygon([[200 mm, 0 mm], [100 mm, 173.21 mm], [-100 mm, 173.21 mm], [-200 mm, 0 mm], [-100 mm, -173.21 mm], [100 mm, -173.21 mm]]) }
+  sketch ring4 on xy(1380 mm) { outline = polygon([[100 mm, 0 mm], [50 mm, 86.6 mm], [-50 mm, 86.6 mm], [-100 mm, 0 mm], [-50 mm, -86.6 mm], [50 mm, -86.6 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

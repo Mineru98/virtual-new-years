@@ -1,0 +1,30 @@
+partdown 3
+part "Roof parapet" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#d3c6ae"
+  made by carve
+
+  // 지붕 난간: 기둥 사이 낮은 벽.
+  sketch plan1 on xy(9800 mm) { outline = rect(4500 mm, 220 mm, center: [-4550 mm, -3690 mm]) }
+  block2 = extrude(plan1, 520 mm)
+  sketch plan3 on xy(9800 mm) { outline = rect(4500 mm, 220 mm, center: [4550 mm, -3690 mm]) }
+  block4 = extrude(plan3, 520 mm)
+  sketch plan5 on xy(9800 mm) { outline = rect(220 mm, 7500 mm, center: [-6690 mm, 50 mm]) }
+  block6 = extrude(plan5, 520 mm)
+  sketch plan7 on xy(9800 mm) { outline = rect(400 mm, 380 mm, center: [-6620 mm, -3690 mm]) }
+  block8 = extrude(plan7, 750 mm)
+  sketch plan9 on xy(9800 mm) { outline = rect(400 mm, 380 mm, center: [-4500 mm, -3690 mm]) }
+  block10 = extrude(plan9, 750 mm)
+  sketch plan11 on xy(9800 mm) { outline = rect(400 mm, 380 mm, center: [-2500 mm, -3690 mm]) }
+  block12 = extrude(plan11, 750 mm)
+  sketch plan13 on xy(9800 mm) { outline = rect(220 mm, 7500 mm, center: [6690 mm, 50 mm]) }
+  block14 = extrude(plan13, 520 mm)
+  sketch plan15 on xy(9800 mm) { outline = rect(400 mm, 380 mm, center: [6620 mm, -3690 mm]) }
+  block16 = extrude(plan15, 750 mm)
+  sketch plan17 on xy(9800 mm) { outline = rect(400 mm, 380 mm, center: [4500 mm, -3690 mm]) }
+  block18 = extrude(plan17, 750 mm)
+  sketch plan19 on xy(9800 mm) { outline = rect(400 mm, 380 mm, center: [2500 mm, -3690 mm]) }
+  block20 = extrude(plan19, 750 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

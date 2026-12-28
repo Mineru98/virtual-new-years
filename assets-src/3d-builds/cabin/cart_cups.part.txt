@@ -1,0 +1,18 @@
+partdown 3
+part "Cart cups" {
+  material "Paper" (density: 700 kg/m3)
+  color "#f4f0e6"
+  made by fold
+
+  // 컵 묶음과 냅킨.
+  sketch ring1 on xy(0 mm) { outline = polygon([[-72 mm, -100 mm], [-80.2 mm, -80.2 mm], [-100 mm, -72 mm], [-119.8 mm, -80.2 mm], [-128 mm, -100 mm], [-119.8 mm, -119.8 mm], [-100 mm, -128 mm], [-80.2 mm, -119.8 mm]]) }
+  sketch ring2 on xy(150 mm) { outline = polygon([[-63 mm, -100 mm], [-73.84 mm, -73.84 mm], [-100 mm, -63 mm], [-126.16 mm, -73.84 mm], [-137 mm, -100 mm], [-126.16 mm, -126.16 mm], [-100 mm, -137 mm], [-73.84 mm, -126.16 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch ring4 on xy(0 mm) { outline = polygon([[-72 mm, 0 mm], [-80.2 mm, 19.8 mm], [-100 mm, 28 mm], [-119.8 mm, 19.8 mm], [-128 mm, 0 mm], [-119.8 mm, -19.8 mm], [-100 mm, -28 mm], [-80.2 mm, -19.8 mm]]) }
+  sketch ring5 on xy(100 mm) { outline = polygon([[-63 mm, 0 mm], [-73.84 mm, 26.16 mm], [-100 mm, 37 mm], [-126.16 mm, 26.16 mm], [-137 mm, 0 mm], [-126.16 mm, -26.16 mm], [-100 mm, -37 mm], [-73.84 mm, -26.16 mm]]) }
+  band6 = loft([ring4, ring5])
+  sketch plan7 on xy(0 mm) { outline = rect(120 mm, 120 mm, center: [40 mm, 80 mm]) }
+  block8 = extrude(plan7, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

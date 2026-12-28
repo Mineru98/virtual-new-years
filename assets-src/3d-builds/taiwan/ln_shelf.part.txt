@@ -1,0 +1,16 @@
+partdown 3
+part "Shop counter" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a5d3a"
+  made by saw then "planing"
+
+  // 가게 선반과 상.
+  sketch plan1 on xy(850 mm) { outline = rect(2600 mm, 400 mm, center: [-300 mm, -220 mm]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(150 mm) { outline = rect(2500 mm, 40 mm, center: [-300 mm, -360 mm]) }
+  block4 = extrude(plan3, 700 mm)
+  sketch plan5 on xy(1550 mm) { outline = rect(3400 mm, 220 mm, center: [0 mm, -10 mm]) }
+  block6 = extrude(plan5, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

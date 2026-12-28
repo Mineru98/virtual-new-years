@@ -1,0 +1,18 @@
+partdown 3
+part "Rider rail" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#e8b850"
+  made by bend
+
+  // 뒤쪽에 서는 사람을 위한 손잡이.
+  sketch plan1 on xy(1150 mm) { outline = rect(50 mm, 50 mm, center: [-850 mm, 2955 mm]) }
+  block2 = extrude(plan1, 800 mm)
+  sketch plan3 on xy(1150 mm) { outline = rect(50 mm, 50 mm, center: [0 mm, 2955 mm]) }
+  block4 = extrude(plan3, 800 mm)
+  sketch plan5 on xy(1150 mm) { outline = rect(50 mm, 50 mm, center: [850 mm, 2955 mm]) }
+  block6 = extrude(plan5, 800 mm)
+  sketch plan7 on xy(1920 mm) { outline = rect(1760 mm, 70 mm, center: [0 mm, 2955 mm]) }
+  block8 = extrude(plan7, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

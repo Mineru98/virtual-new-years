@@ -1,0 +1,12 @@
+partdown 3
+part "Road lamp" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fff0c8"
+  made by mold
+
+  // 차도 등.
+  sketch plan1 on xy(1550 mm) { outline = rect(280 mm, 280 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

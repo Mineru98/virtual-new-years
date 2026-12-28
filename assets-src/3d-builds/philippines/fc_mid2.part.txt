@@ -1,0 +1,12 @@
+partdown 3
+part "Feather" {
+  material "Foam" (density: 60 kg/m3)
+  color "#f7e3b0"
+  made by "growing"
+
+  // 깃털 하나. 길이 0.4 m.
+  sketch plan1 on xz(-4 mm) { outline = polygon([[-8 mm, 0 mm], [8 mm, 0 mm], [31.5 mm, 120 mm], [42 mm, 240 mm], [30.24 mm, 344 mm], [0 mm, 400 mm], [-30.24 mm, 344 mm], [-42 mm, 240 mm], [-31.5 mm, 120 mm]]) }
+  block2 = extrude(plan1, 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

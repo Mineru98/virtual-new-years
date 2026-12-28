@@ -1,0 +1,20 @@
+partdown 3
+part "Seat pads" {
+  material "Leather" (density: 900 kg/m3)
+  color "#b8322f"
+  made by sew
+
+  // 두 사람 자리의 붉은 방석과 등받이.
+  sketch plan1 on xy(-2070 mm) { outline = rect(600 mm, 470 mm, center: [-325 mm, 35 mm]) }
+  block2 = extrude(plan1, 70 mm)
+  edge3 = chamfer(edges(block2.top), 20 mm)
+  sketch plan4 on yz(-625 mm) { outline = polygon([[235 mm, -1980 mm], [295 mm, -1990 mm], [325 mm, -1480 mm], [265 mm, -1470 mm]]) }
+  block5 = extrude(plan4, 600 mm)
+  sketch plan6 on xy(-2070 mm) { outline = rect(600 mm, 470 mm, center: [325 mm, 35 mm]) }
+  block7 = extrude(plan6, 70 mm)
+  edge8 = chamfer(edges(block7.top), 20 mm)
+  sketch plan9 on yz(25 mm) { outline = polygon([[235 mm, -1980 mm], [295 mm, -1990 mm], [325 mm, -1480 mm], [265 mm, -1470 mm]]) }
+  block10 = extrude(plan9, 600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

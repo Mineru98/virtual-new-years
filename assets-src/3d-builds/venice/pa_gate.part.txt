@@ -1,0 +1,19 @@
+partdown 3
+part "Water gate frame" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e6dfd0"
+  made by carve
+
+  // 창틀과 살. 벽에서 조금 나온다.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-925 mm, 0 mm], [925 mm, 0 mm], [925 mm, 1047.9 mm], [813.43 mm, 1680.64 mm], [492.18 mm, 2237.06 mm], [0 mm, 2650.05 mm], [-492.18 mm, 2237.06 mm], [-813.43 mm, 1680.64 mm], [-925 mm, 1047.9 mm]])
+    gaps = polygon([[-725 mm, -200 mm], [725 mm, -200 mm], [725 mm, 1194.3 mm], [637.55 mm, 1690.23 mm], [385.76 mm, 2126.34 mm], [0 mm, 2450.04 mm], [-385.76 mm, 2126.34 mm], [-637.55 mm, 1690.23 mm], [-725 mm, 1194.3 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 180 mm)
+  sketch plan3 on xy(-10 mm) { outline = rect(50 mm, 45 mm, center: [0 mm, -22.5 mm]) }
+  block4 = extrude(plan3, 2412.33 mm)
+  sketch plan5 on xy(1169.3 mm) { outline = rect(1470 mm, 42 mm, center: [0 mm, -21 mm]) }
+  block6 = extrude(plan5, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Rusticated ground floor" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#b7a88f"
+  made by carve
+
+  // 아래층의 거친 줄눈 돌.
+  sketch plan1 on xy(350 mm) { outline = rect(13520 mm, 7520 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 420 mm)
+  sketch plan3 on xy(850 mm) { outline = rect(13520 mm, 7520 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 420 mm)
+  sketch plan5 on xy(1350 mm) { outline = rect(13520 mm, 7520 mm, center: [0 mm, 0 mm]) }
+  block6 = extrude(plan5, 420 mm)
+  sketch plan7 on xy(1850 mm) { outline = rect(13520 mm, 7520 mm, center: [0 mm, 0 mm]) }
+  block8 = extrude(plan7, 420 mm)
+  sketch plan9 on xy(2350 mm) { outline = rect(13520 mm, 7520 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 420 mm)
+  sketch plan11 on xy(2850 mm) { outline = rect(13520 mm, 7520 mm, center: [0 mm, 0 mm]) }
+  block12 = extrude(plan11, 420 mm)
+  sketch plan13 on xy(-500 mm) { outline = rect(13600 mm, 7600 mm, center: [0 mm, 0 mm]) }
+  block14 = extrude(plan13, 820 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

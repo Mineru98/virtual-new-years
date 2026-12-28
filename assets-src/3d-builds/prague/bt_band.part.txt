@@ -1,0 +1,27 @@
+partdown 3
+part "Stone bands and gallery" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b8a88b"
+  made by carve
+
+  // 층을 나누는 띠와 톱니 난간이 있는 전망 회랑.
+  sketch plan1 on xy(6200 mm) { outline = rect(7880 mm, 6280 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 220 mm)
+  sketch plan3 on xy(9750 mm) { outline = rect(7880 mm, 6280 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 220 mm)
+  sketch ring5 on xy(12600 mm) { outline = rect(7600 mm, 6000 mm, center: [0 mm, 0 mm]) }
+  sketch ring6 on xy(13050 mm) { outline = rect(8300 mm, 6700 mm, center: [0 mm, 0 mm]) }
+  sketch ring7 on xy(13350 mm) { outline = rect(8300 mm, 6700 mm, center: [0 mm, 0 mm]) }
+  band8 = loft([ring5, ring6])
+  band9 = loft([ring6, ring7])
+  sketch plan10 on xy(13300 mm) { outline = rect(8300 mm, 250 mm, center: [0 mm, -3225 mm]) }
+  block11 = extrude(plan10, 700 mm)
+  sketch plan12 on xy(13300 mm) { outline = rect(250 mm, 6400 mm, center: [-4025 mm, 0 mm]) }
+  block13 = extrude(plan12, 700 mm)
+  sketch plan14 on xy(13300 mm) { outline = rect(8300 mm, 250 mm, center: [0 mm, 3225 mm]) }
+  block15 = extrude(plan14, 700 mm)
+  sketch plan16 on xy(13300 mm) { outline = rect(250 mm, 6400 mm, center: [4025 mm, 0 mm]) }
+  block17 = extrude(plan16, 700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

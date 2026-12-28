@@ -1,0 +1,17 @@
+partdown 3
+part "Side window frame" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#e6dfd0"
+  made by carve
+
+  // 얇은 창틀과 가운데 살.
+  sketch plan1 on xz(0 mm) { whole = polygon([[-440 mm, -110 mm], [440 mm, -110 mm], [440 mm, 897.92 mm], [386.93 mm, 1198.9 mm], [234.12 mm, 1463.57 mm], [0 mm, 1660.02 mm], [-234.12 mm, 1463.57 mm], [-386.93 mm, 1198.9 mm], [-440 mm, 897.92 mm]])
+    gaps = polygon([[-330 mm, 0 mm], [330 mm, 0 mm], [330 mm, 978.44 mm], [290.2 mm, 1204.17 mm], [175.59 mm, 1402.68 mm], [0 mm, 1550.02 mm], [-175.59 mm, 1402.68 mm], [-290.2 mm, 1204.17 mm], [-330 mm, 978.44 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 40 mm)
+  sketch plan3 on xy(-10 mm) { outline = rect(44 mm, 38 mm, center: [0 mm, -19 mm]) }
+  block4 = extrude(plan3, 1498 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

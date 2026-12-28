@@ -1,0 +1,12 @@
+partdown 3
+part "Striped pole" {
+  material "Pine" (density: 520 kg/m3)
+  color "#f2ece0"
+  made by turn
+
+  // 줄무늬 배 말뚝. 곧은 육각 기둥으로 만들고 Blender에서 비틀어 비스듬한 줄을 칠한다.
+  sketch plan1 on xy(-1000 mm) { outline = polygon([[85 mm, 0 mm], [42.5 mm, 73.61 mm], [-42.5 mm, 73.61 mm], [-85 mm, 0 mm], [-42.5 mm, -73.61 mm], [42.5 mm, -73.61 mm]]) }
+  block2 = extrude(plan1, 4160 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

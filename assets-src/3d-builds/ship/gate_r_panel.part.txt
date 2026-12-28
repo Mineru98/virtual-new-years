@@ -1,0 +1,32 @@
+partdown 3
+part "Side gate" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#f4f0e6"
+  made by cut then weld
+
+  // 배에 오르는 옆문. 뱃머리 쪽 기둥의 경첩으로 열린다.
+  sketch plan1 on xy(1982 mm) { outline = rect(36 mm, 1380 mm, center: [-4435 mm, -3660 mm]) }
+  block2 = extrude(plan1, 36 mm)
+  sketch plan3 on xy(2402 mm) { outline = rect(36 mm, 1380 mm, center: [-4435 mm, -3660 mm]) }
+  block4 = extrude(plan3, 36 mm)
+  sketch plan5 on xy(2782 mm) { outline = rect(36 mm, 1380 mm, center: [-4435 mm, -3660 mm]) }
+  block6 = extrude(plan5, 36 mm)
+  sketch plan7 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -4330 mm]) }
+  block8 = extrude(plan7, 800 mm)
+  sketch plan9 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -4138.57 mm]) }
+  block10 = extrude(plan9, 800 mm)
+  sketch plan11 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -3947.14 mm]) }
+  block12 = extrude(plan11, 800 mm)
+  sketch plan13 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -3755.71 mm]) }
+  block14 = extrude(plan13, 800 mm)
+  sketch plan15 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -3564.29 mm]) }
+  block16 = extrude(plan15, 800 mm)
+  sketch plan17 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -3372.86 mm]) }
+  block18 = extrude(plan17, 800 mm)
+  sketch plan19 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -3181.43 mm]) }
+  block20 = extrude(plan19, 800 mm)
+  sketch plan21 on xy(2000 mm) { outline = rect(24 mm, 24 mm, center: [-4435 mm, -2990 mm]) }
+  block22 = extrude(plan21, 800 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

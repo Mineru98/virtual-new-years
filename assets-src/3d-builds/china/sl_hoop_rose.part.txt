@@ -1,0 +1,12 @@
+partdown 3
+part "Lit ice arch over the slide" {
+  material "Ice" (density: 917 kg/m3)
+  color "#f29fc4"
+  made by carve
+
+  // 미끄럼길을 건너는 색 얼음 아치. 앉은 사람 머리 위로 넉넉하다.
+  sketch plan1 on xz(-3160 mm) { outline = polygon([[1620 mm, -350 mm], [1620 mm, 4325.38 mm], [1522.3 mm, 4879.46 mm], [1240.99 mm, 5366.7 mm], [810 mm, 5728.35 mm], [281.31 mm, 5920.77 mm], [-281.31 mm, 5920.77 mm], [-810 mm, 5728.35 mm], [-1240.99 mm, 5366.7 mm], [-1522.3 mm, 4879.46 mm], [-1620 mm, 4325.38 mm], [-1620 mm, -350 mm], [-1300 mm, -350 mm], [-1300 mm, 4325.38 mm], [-1221.6 mm, 4770.01 mm], [-995.86 mm, 5161.01 mm], [-650 mm, 5451.22 mm], [-225.74 mm, 5605.63 mm], [225.74 mm, 5605.63 mm], [650 mm, 5451.22 mm], [995.86 mm, 5161.01 mm], [1221.6 mm, 4770.01 mm], [1300 mm, 4325.38 mm], [1300 mm, -350 mm]]) }
+  block2 = extrude(plan1, 320 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

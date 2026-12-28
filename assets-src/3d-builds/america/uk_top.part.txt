@@ -1,0 +1,12 @@
+partdown 3
+part "Ukulele top" {
+  material "Pine" (density: 520 kg/m3)
+  color "#c98a4c"
+  made by saw
+
+  // 밝은 앞판.
+  sketch plan1 on xz(24 mm) { outline = polygon([[0 mm, -130.95 mm], [53.35 mm, -126.1 mm], [89.24 mm, -97 mm], [97 mm, -53.35 mm], [81.48 mm, -9.7 mm], [64.02 mm, 21.34 mm], [62.08 mm, 44.62 mm], [71.78 mm, 77.6 mm], [65.96 mm, 108.64 mm], [38.8 mm, 128.04 mm], [0 mm, 133.86 mm], [-38.8 mm, 128.04 mm], [-65.96 mm, 108.64 mm], [-71.78 mm, 77.6 mm], [-62.08 mm, 44.62 mm], [-64.02 mm, 21.34 mm], [-81.48 mm, -9.7 mm], [-97 mm, -53.35 mm], [-89.24 mm, -97 mm], [-53.35 mm, -126.1 mm]]) }
+  block2 = extrude(plan1, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

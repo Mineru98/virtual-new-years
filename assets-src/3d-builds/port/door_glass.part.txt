@@ -1,0 +1,12 @@
+partdown 3
+part "Door glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe0a6"
+  made by cut
+
+  // 문 유리.
+  sketch plan1 on xy(700 mm) { outline = rect(1400 mm, 55 mm, center: [0 mm, -3007.5 mm]) }
+  block2 = extrude(plan1, 1500 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

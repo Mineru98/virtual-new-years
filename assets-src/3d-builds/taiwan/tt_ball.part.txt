@@ -1,0 +1,15 @@
+partdown 3
+part "Spire light" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffe2a8"
+  made by mold
+
+  // 첨탑의 둥근 등.
+  sketch ring1 on xy(52000 mm) { outline = polygon([[350 mm, 0 mm], [247.49 mm, 247.49 mm], [0 mm, 350 mm], [-247.49 mm, 247.49 mm], [-350 mm, 0 mm], [-247.49 mm, -247.49 mm], [-0 mm, -350 mm], [247.49 mm, -247.49 mm]]) }
+  sketch ring2 on xy(52350 mm) { outline = polygon([[580 mm, 0 mm], [410.12 mm, 410.12 mm], [0 mm, 580 mm], [-410.12 mm, 410.12 mm], [-580 mm, 0 mm], [-410.12 mm, -410.12 mm], [-0 mm, -580 mm], [410.12 mm, -410.12 mm]]) }
+  sketch ring3 on xy(52700 mm) { outline = polygon([[350 mm, 0 mm], [247.49 mm, 247.49 mm], [0 mm, 350 mm], [-247.49 mm, 247.49 mm], [-350 mm, 0 mm], [-247.49 mm, -247.49 mm], [-0 mm, -350 mm], [247.49 mm, -247.49 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

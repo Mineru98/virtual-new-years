@@ -1,0 +1,12 @@
+partdown 3
+part "Window ice rim" {
+  material "Ice" (density: 917 kg/m3)
+  color "#eaf7fd"
+  made by carve
+
+  // 창을 두른 얼음 테.
+  sketch plan1 on xz(1930.48 mm) { outline = polygon([[340 mm, 4900 mm], [340 mm, 5950 mm], [275.07 mm, 6149.85 mm], [105.07 mm, 6273.36 mm], [-105.07 mm, 6273.36 mm], [-275.07 mm, 6149.85 mm], [-340 mm, 5950 mm], [-340 mm, 4900 mm], [-230 mm, 4900 mm], [-230 mm, 5950 mm], [-186.07 mm, 6085.19 mm], [-71.07 mm, 6168.74 mm], [71.07 mm, 6168.74 mm], [186.07 mm, 6085.19 mm], [230 mm, 5950 mm], [230 mm, 4900 mm]]) }
+  block2 = extrude(plan1, 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

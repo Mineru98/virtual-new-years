@@ -1,0 +1,12 @@
+partdown 3
+part "Red bow" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#c4322f"
+  made by sew
+
+  // Red bow
+  sketch plan1 on xz(50 mm) { outline = polygon([[0 mm, 20 mm], [120 mm, 80 mm], [120 mm, -60 mm], [0 mm, -20 mm], [-120 mm, -60 mm], [-120 mm, 80 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

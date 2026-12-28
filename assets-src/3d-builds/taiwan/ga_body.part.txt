@@ -1,0 +1,18 @@
+partdown 3
+part "Goat body lantern" {
+  material "Paper" (density: 400 kg/m3)
+  color "#fff0d2"
+  made by glue then "drying"
+
+  // 종이를 바른 산양 몸: 속에서 빛이 난다.
+  body = sculpt([
+    limb([[0, 644.8 mm, 1123.2 mm], [0, 62.4 mm, 1092.0 mm], [0, -395.2 mm, 1175.2 mm]], d: [[665.6 mm, 665.6 mm, 728.0 mm], [748.8 mm, 686.4 mm, 790.4 mm], [644.8 mm, 624.0 mm, 728.0 mm]]),
+    limb([[0, -499.2 mm, 1331.2 mm], [0, -717.6 mm, 1705.6 mm], [0, -811.2 mm, 2007.2 mm]], d: [488.8 mm, 364.0 mm, 343.2 mm], blend: 166.4 mm),
+    limb([[0, -821.6 mm, 2090.4 mm], [0, -1050.4 mm, 2007.2 mm], [0, -1258.4 mm, 1892.8 mm]], d: [[353.6 mm, 395.2 mm, 374.4 mm], [291.2 mm, 312.0 mm, 280.8 mm], [197.6 mm, 187.2 mm, 187.2 mm]], blend: 93.6 mm),
+    limb([[197.6 mm, -436.8 mm, 936.0 mm], [208.0 mm, -457.6 mm, 499.2 mm], [208.0 mm, -447.2 mm, 135.2 mm]], d: [249.6 mm, 156.0 mm, 145.6 mm], pair: true, blend: 83.2 mm),
+    limb([[197.6 mm, 624.0 mm, 936.0 mm], [218.4 mm, 717.6 mm, 520.0 mm], [208.0 mm, 644.8 mm, 135.2 mm]], d: [301.6 mm, 166.4 mm, 145.6 mm], pair: true, blend: 83.2 mm),
+    limb([[0, 925.6 mm, 1352.0 mm], [0, 1081.6 mm, 1528.8 mm]], d: [176.8 mm, 93.6 mm], blend: 62.4 mm)
+  ], blend: 93.6 mm, detail: 64.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

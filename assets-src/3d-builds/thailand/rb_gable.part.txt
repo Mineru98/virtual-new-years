@@ -1,0 +1,12 @@
+partdown 3
+part "Gable board" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8f2a20"
+  made by saw then "planing"
+
+  // 박공벽: 붉은 바탕.
+  sketch plan1 on xz(2530 mm) { outline = polygon([[-2270 mm, 4400 mm], [-2270 mm, 4875.66 mm], [-1816 mm, 5249 mm], [-1362 mm, 5703.11 mm], [-908 mm, 6237.97 mm], [-454 mm, 6853.6 mm], [-0 mm, 7550 mm], [454 mm, 6853.6 mm], [908 mm, 6237.97 mm], [1362 mm, 5703.11 mm], [1816 mm, 5249 mm], [2270 mm, 4875.66 mm], [2270 mm, 4400 mm]]) }
+  block2 = extrude(plan1, 100 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

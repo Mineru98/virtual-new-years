@@ -1,0 +1,30 @@
+partdown 3
+part "Cast iron foot" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#2d2b2b"
+  made by cast
+
+  // 무쇠 외다리와 세 발.
+  sketch ring1 on xy(60 mm) { outline = polygon([[50 mm, 0 mm], [35.36 mm, 35.36 mm], [0 mm, 50 mm], [-35.36 mm, 35.36 mm], [-50 mm, 0 mm], [-35.36 mm, -35.36 mm], [-0 mm, -50 mm], [35.36 mm, -35.36 mm]]) }
+  sketch ring2 on xy(140 mm) { outline = polygon([[30 mm, 0 mm], [21.21 mm, 21.21 mm], [0 mm, 30 mm], [-21.21 mm, 21.21 mm], [-30 mm, 0 mm], [-21.21 mm, -21.21 mm], [-0 mm, -30 mm], [21.21 mm, -21.21 mm]]) }
+  sketch ring3 on xy(220 mm) { outline = polygon([[45 mm, 0 mm], [31.82 mm, 31.82 mm], [0 mm, 45 mm], [-31.82 mm, 31.82 mm], [-45 mm, 0 mm], [-31.82 mm, -31.82 mm], [-0 mm, -45 mm], [31.82 mm, -31.82 mm]]) }
+  sketch ring4 on xy(300 mm) { outline = polygon([[22 mm, 0 mm], [15.56 mm, 15.56 mm], [0 mm, 22 mm], [-15.56 mm, 15.56 mm], [-22 mm, 0 mm], [-15.56 mm, -15.56 mm], [-0 mm, -22 mm], [15.56 mm, -15.56 mm]]) }
+  sketch ring5 on xy(580 mm) { outline = polygon([[24 mm, 0 mm], [16.97 mm, 16.97 mm], [0 mm, 24 mm], [-16.97 mm, 16.97 mm], [-24 mm, 0 mm], [-16.97 mm, -16.97 mm], [-0 mm, -24 mm], [16.97 mm, -16.97 mm]]) }
+  sketch ring6 on xy(690 mm) { outline = polygon([[100 mm, 0 mm], [70.71 mm, 70.71 mm], [0 mm, 100 mm], [-70.71 mm, 70.71 mm], [-100 mm, 0 mm], [-70.71 mm, -70.71 mm], [-0 mm, -100 mm], [70.71 mm, -70.71 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+  frame start12 = place(origin: [17.55 mm, 9.59 mm, 120 mm], z: [0.8580982843, 0.468790142, -0.2095307548], x: [-0.4794325586, 0.8775787268, 0])
+  sketch cross13 on start12 { outline = polygon([[-25 mm, -15 mm], [25 mm, -15 mm], [15 mm, 18 mm], [-15 mm, 18 mm]]) }
+  run14 = sweep(cross13, along: [[17.55 mm, 9.59 mm, 120 mm], [140.41 mm, 76.71 mm, 90 mm], [228.17 mm, 124.65 mm, 15 mm]], bend: 0)
+  frame start15 = place(origin: [-17.03 mm, 10.48 mm, 120 mm], z: [-0.8327811791, 0.5124216296, -0.2095222691], x: [-0.5240535883, -0.851685292, 0])
+  sketch cross16 on start15 { outline = polygon([[-25 mm, -15 mm], [25 mm, -15 mm], [15 mm, 18 mm], [-15 mm, 18 mm]]) }
+  run17 = sweep(cross16, along: [[-17.03 mm, 10.48 mm, 120 mm], [-136.27 mm, 83.85 mm, 90 mm], [-221.44 mm, 136.25 mm, 15 mm]], bend: 0)
+  frame start18 = place(origin: [-0.65 mm, -19.99 mm, 120 mm], z: [-0.031638178, -0.9772914454, -0.2095243576], x: [0.9994763953, -0.0323563787, 0])
+  sketch cross19 on start18 { outline = polygon([[-25 mm, -15 mm], [25 mm, -15 mm], [15 mm, 18 mm], [-15 mm, 18 mm]]) }
+  run20 = sweep(cross19, along: [[-0.65 mm, -19.99 mm, 120 mm], [-5.18 mm, -159.92 mm, 90 mm], [-8.42 mm, -259.86 mm, 15 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Blankets" {
+  material "Wool" (density: 200 kg/m3)
+  color "#c85a44"
+  made by fold
+
+  // 옷장 위에 개어 둔 담요는 없고, 조리대 끝에 쌓은 담요 세 장.
+  sketch plan1 on xy(955 mm) { outline = rect(180 mm, 280 mm, center: [-1510 mm, 3660 mm]) }
+  block2 = extrude(plan1, 40 mm)
+  edge3 = chamfer(edges(block2.top), 12 mm)
+  sketch plan4 on xy(1000 mm) { outline = rect(175 mm, 280 mm, center: [-1502.5 mm, 3660 mm]) }
+  block5 = extrude(plan4, 40 mm)
+  edge6 = chamfer(edges(block5.top), 12 mm)
+  sketch plan7 on xy(1045 mm) { outline = rect(170 mm, 280 mm, center: [-1495 mm, 3660 mm]) }
+  block8 = extrude(plan7, 40 mm)
+  edge9 = chamfer(edges(block8.top), 12 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

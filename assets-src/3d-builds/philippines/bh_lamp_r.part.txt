@@ -1,0 +1,15 @@
+partdown 3
+part "Lantern ring" {
+  material "Shell" (density: 2700 kg/m3)
+  color "#e2548a"
+  made by glue
+
+  // Lantern ring
+  sketch plan1 on xz(-20 mm) { whole = polygon([[360 mm, 0 mm], [311.77 mm, 180 mm], [180 mm, 311.77 mm], [0 mm, 360 mm], [-180 mm, 311.77 mm], [-311.77 mm, 180 mm], [-360 mm, 0 mm], [-311.77 mm, -180 mm], [-180 mm, -311.77 mm], [-0 mm, -360 mm], [180 mm, -311.77 mm], [311.77 mm, -180 mm]])
+    gaps = polygon([[310 mm, 0 mm], [268.47 mm, 155 mm], [155 mm, 268.47 mm], [0 mm, 310 mm], [-155 mm, 268.47 mm], [-268.47 mm, 155 mm], [-310 mm, 0 mm], [-268.47 mm, -155 mm], [-155 mm, -268.47 mm], [-0 mm, -310 mm], [155 mm, -268.47 mm], [268.47 mm, -155 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

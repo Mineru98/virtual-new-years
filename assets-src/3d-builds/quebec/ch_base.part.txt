@@ -1,0 +1,18 @@
+partdown 3
+part "Stone ground floor" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#b9b2a4"
+  made by carve
+
+  // 회색 돌로 쌓은 아래층.
+  sketch plan1 on xy(-500 mm) { outline = rect(27400 mm, 8900 mm, center: [0 mm, 150 mm]) }
+  block2 = extrude(plan1, 3600 mm)
+  sketch plan3 on xy(-500 mm) { outline = rect(9200 mm, 10700 mm, center: [0 mm, -350 mm]) }
+  block4 = extrude(plan3, 3600 mm)
+  sketch plan5 on xy(-500 mm) { outline = rect(5200 mm, 10300 mm, center: [-11800 mm, -50 mm]) }
+  block6 = extrude(plan5, 3600 mm)
+  sketch plan7 on xy(-500 mm) { outline = rect(5200 mm, 10300 mm, center: [11800 mm, -50 mm]) }
+  block8 = extrude(plan7, 3600 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

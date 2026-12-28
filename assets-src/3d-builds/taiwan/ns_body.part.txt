@@ -1,0 +1,12 @@
+partdown 3
+part "Stall body" {
+  material "Pine" (density: 520 kg/m3)
+  color "#e8a531"
+  made by saw then "planing"
+
+  // 노란 수레 앞판.
+  sketch plan1 on xy(220 mm) { outline = rect(2300 mm, 840 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 620 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

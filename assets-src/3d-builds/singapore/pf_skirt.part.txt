@@ -1,0 +1,12 @@
+partdown 3
+part "Petal skirt" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#f0b7c4"
+  made by sew
+
+  // 꽃잎 모양 치마 자락.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-220 mm, 520 mm], [-200 mm, 180 mm], [0 mm, 20 mm], [200 mm, 180 mm], [220 mm, 520 mm]]) }
+  block2 = extrude(plan1, 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Rafters" {
+  material "Pine" (density: 520 kg/m3)
+  color "#8a4a30"
+  made by saw then "planing"
+
+  // 처마 밑 서까래.
+  frame start1 = place(origin: [-1840 mm, -1890 mm, 9877.67 mm], z: [0, -0.9078644625, -0.4192637806], x: [1, 0, -0])
+  sketch cross2 on start1 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run3 = extrude(cross2, 1002.35 mm)
+  frame start4 = place(origin: [-920 mm, -1370 mm, 10194 mm], z: [0, -0.8733352954, -0.4871195559], x: [1, 0, -0])
+  sketch cross5 on start4 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run6 = extrude(cross5, 1637.4 mm)
+  frame start7 = place(origin: [-0 mm, -1370 mm, 10194 mm], z: [0, -0.8701952736, -0.492706998], x: [1, 0, -0])
+  sketch cross8 on start7 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run9 = extrude(cross8, 1643.31 mm)
+  frame start10 = place(origin: [920 mm, -1370 mm, 10194 mm], z: [0, -0.8733352954, -0.4871195559], x: [1, 0, -0])
+  sketch cross11 on start10 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run12 = extrude(cross11, 1637.4 mm)
+  frame start13 = place(origin: [1840 mm, -1890 mm, 9877.67 mm], z: [0, -0.9078644625, -0.4192637806], x: [1, 0, -0])
+  sketch cross14 on start13 { outline = polygon([[-50 mm, -55 mm], [50 mm, -55 mm], [50 mm, 55 mm], [-50 mm, 55 mm]]) }
+  run15 = extrude(cross14, 1002.35 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

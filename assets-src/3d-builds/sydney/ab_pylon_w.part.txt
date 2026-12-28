@@ -1,0 +1,12 @@
+partdown 3
+part "Pylon window" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#ffd59a"
+  made by cast
+
+  // Pylon window
+  sketch plan1 on xz(0 mm) { outline = polygon([[-275 mm, 0 mm], [275 mm, 0 mm], [275 mm, 1925 mm], [194.45 mm, 2119.45 mm], [0 mm, 2200 mm], [-194.45 mm, 2119.45 mm], [-275 mm, 1925 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

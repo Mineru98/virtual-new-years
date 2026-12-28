@@ -1,0 +1,13 @@
+partdown 3
+part "Ice plough" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f2a22"
+  made by bend then weld
+
+  // 얼음을 밀어내는 굵은 뱃머리 쇠.
+  frame start1 = place(origin: [0 mm, -8020 mm, 2050 mm], z: [0, 0.0607571136, -0.9981525801], x: [-0, 0.9981525801, 0.0607571136])
+  sketch cross2 on start1 { outline = polygon([[-100 mm, -70 mm], [100 mm, -70 mm], [100 mm, 70 mm], [-100 mm, 70 mm]]) }
+  run3 = sweep(cross2, along: [[0 mm, -8020 mm, 2050 mm], [0 mm, -7950 mm, 900 mm], [0 mm, -7350 mm, -100 mm], [0 mm, -6300 mm, -620 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Ice lantern" {
+  material "Ice" (density: 917 kg/m3)
+  color "#ffd58a"
+  made by carve
+
+  // 끝자리 양옆의 얼음 등.
+  sketch ring1 on xy(0 mm) { outline = polygon([[200 mm, 0 mm], [100 mm, 173.21 mm], [-100 mm, 173.21 mm], [-200 mm, 0 mm], [-100 mm, -173.21 mm], [100 mm, -173.21 mm]]) }
+  sketch ring2 on xy(520 mm) { outline = polygon([[170 mm, 0 mm], [85 mm, 147.22 mm], [-85 mm, 147.22 mm], [-170 mm, 0 mm], [-85 mm, -147.22 mm], [85 mm, -147.22 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

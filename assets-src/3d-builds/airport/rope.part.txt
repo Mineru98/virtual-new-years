@@ -1,0 +1,16 @@
+partdown 3
+part "Velvet rope" {
+  material "Canvas" (density: 500 kg/m3)
+  color "#b8423c"
+  made by sew
+
+  // 기둥에서 수속대로 이어진 줄.
+  frame start1 = place(origin: [-1150 mm, -950 mm, 760 mm], z: [0.2293358875, 0.8475456712, -0.4786140261], x: [-0.9652860443, 0.2611950473, 0])
+  sketch cross2 on start1 { outline = polygon([[-14 mm, -14 mm], [14 mm, -14 mm], [14 mm, 14 mm], [-14 mm, 14 mm]]) }
+  run3 = sweep(cross2, along: [[-1150 mm, -950 mm, 760 mm], [-1113.2 mm, -814 mm, 683.2 mm], [-1076.4 mm, -678 mm, 644.8 mm], [-1039.6 mm, -542 mm, 644.8 mm], [-1002.8 mm, -406 mm, 683.2 mm], [-966 mm, -270 mm, 760 mm]], bend: 0)
+  frame start4 = place(origin: [1150 mm, -950 mm, 760 mm], z: [-0.2293358875, 0.8475456712, -0.4786140261], x: [-0.9652860443, -0.2611950473, 0])
+  sketch cross5 on start4 { outline = polygon([[-14 mm, -14 mm], [14 mm, -14 mm], [14 mm, 14 mm], [-14 mm, 14 mm]]) }
+  run6 = sweep(cross5, along: [[1150 mm, -950 mm, 760 mm], [1113.2 mm, -814 mm, 683.2 mm], [1076.4 mm, -678 mm, 644.8 mm], [1039.6 mm, -542 mm, 644.8 mm], [1002.8 mm, -406 mm, 683.2 mm], [966 mm, -270 mm, 760 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

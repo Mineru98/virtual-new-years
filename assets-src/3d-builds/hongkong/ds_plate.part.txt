@@ -1,0 +1,13 @@
+partdown 3
+part "White plate" {
+  material "Stoneware" (density: 2300 kg/m3)
+  color "#f4f1ea"
+  made by mold
+
+  // 접시.
+  sketch ring1 on xy(0 mm) { outline = polygon([[50 mm, 0 mm], [40.45 mm, 29.39 mm], [15.45 mm, 47.55 mm], [-15.45 mm, 47.55 mm], [-40.45 mm, 29.39 mm], [-50 mm, 0 mm], [-40.45 mm, -29.39 mm], [-15.45 mm, -47.55 mm], [15.45 mm, -47.55 mm], [40.45 mm, -29.39 mm]]) }
+  sketch ring2 on xy(14 mm) { outline = polygon([[95 mm, 0 mm], [76.86 mm, 55.84 mm], [29.36 mm, 90.35 mm], [-29.36 mm, 90.35 mm], [-76.86 mm, 55.84 mm], [-95 mm, 0 mm], [-76.86 mm, -55.84 mm], [-29.36 mm, -90.35 mm], [29.36 mm, -90.35 mm], [76.86 mm, -55.84 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

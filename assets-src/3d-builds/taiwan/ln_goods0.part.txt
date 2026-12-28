@@ -1,0 +1,31 @@
+partdown 3
+part "Jars and boxes" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#e8b04a"
+  made by mold
+
+  // 선반의 단지와 상자.
+  sketch ring1 on xy(1590 mm) { outline = polygon([[-1425 mm, -20 mm], [-1476.82 mm, 51.33 mm], [-1560.68 mm, 24.08 mm], [-1560.68 mm, -64.08 mm], [-1476.82 mm, -91.33 mm]]) }
+  sketch ring2 on xy(1800 mm) { outline = polygon([[-1425 mm, -20 mm], [-1476.82 mm, 51.33 mm], [-1560.68 mm, 24.08 mm], [-1560.68 mm, -64.08 mm], [-1476.82 mm, -91.33 mm]]) }
+  sketch ring3 on xy(1860 mm) { outline = polygon([[-1450 mm, -20 mm], [-1484.55 mm, 27.55 mm], [-1540.45 mm, 9.39 mm], [-1540.45 mm, -49.39 mm], [-1484.55 mm, -67.55 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch plan6 on xy(910 mm) { outline = rect(200 mm, 200 mm, center: [-1500 mm, -220 mm]) }
+  block7 = extrude(plan6, 110 mm)
+  sketch ring8 on xy(1590 mm) { outline = polygon([[-375 mm, -20 mm], [-426.82 mm, 51.33 mm], [-510.68 mm, 24.08 mm], [-510.68 mm, -64.08 mm], [-426.82 mm, -91.33 mm]]) }
+  sketch ring9 on xy(1800 mm) { outline = polygon([[-375 mm, -20 mm], [-426.82 mm, 51.33 mm], [-510.68 mm, 24.08 mm], [-510.68 mm, -64.08 mm], [-426.82 mm, -91.33 mm]]) }
+  sketch ring10 on xy(1860 mm) { outline = polygon([[-400 mm, -20 mm], [-434.55 mm, 27.55 mm], [-490.45 mm, 9.39 mm], [-490.45 mm, -49.39 mm], [-434.55 mm, -67.55 mm]]) }
+  band11 = loft([ring8, ring9])
+  band12 = loft([ring9, ring10])
+  sketch plan13 on xy(910 mm) { outline = rect(200 mm, 200 mm, center: [-450 mm, -220 mm]) }
+  block14 = extrude(plan13, 110 mm)
+  sketch ring15 on xy(1590 mm) { outline = polygon([[675 mm, -20 mm], [623.18 mm, 51.33 mm], [539.32 mm, 24.08 mm], [539.32 mm, -64.08 mm], [623.18 mm, -91.33 mm]]) }
+  sketch ring16 on xy(1800 mm) { outline = polygon([[675 mm, -20 mm], [623.18 mm, 51.33 mm], [539.32 mm, 24.08 mm], [539.32 mm, -64.08 mm], [623.18 mm, -91.33 mm]]) }
+  sketch ring17 on xy(1860 mm) { outline = polygon([[650 mm, -20 mm], [615.45 mm, 27.55 mm], [559.55 mm, 9.39 mm], [559.55 mm, -49.39 mm], [615.45 mm, -67.55 mm]]) }
+  band18 = loft([ring15, ring16])
+  band19 = loft([ring16, ring17])
+  sketch plan20 on xy(910 mm) { outline = rect(200 mm, 200 mm, center: [600 mm, -220 mm]) }
+  block21 = extrude(plan20, 110 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Surfboard" {
+  material "Foam" (density: 60 kg/m3)
+  color "#f4efe2"
+  made by "shaping"
+
+  // 서프보드: 가운데가 도톰하고 가장자리가 얇다.
+  sketch ring1 on xy(-35 mm) { outline = polygon([[0 mm, -883.5 mm], [80 mm, -799.8 mm], [152 mm, -576.6 mm], [196 mm, -232.5 mm], [200 mm, 93 mm], [180 mm, 465 mm], [136 mm, 744 mm], [80 mm, 837 mm], [-80 mm, 837 mm], [-136 mm, 744 mm], [-180 mm, 465 mm], [-200 mm, 93 mm], [-196 mm, -232.5 mm], [-152 mm, -576.6 mm], [-80 mm, -799.8 mm]]) }
+  sketch ring2 on xy(0 mm) { outline = polygon([[0 mm, -950 mm], [100 mm, -860 mm], [190 mm, -620 mm], [245 mm, -250 mm], [250 mm, 100 mm], [225 mm, 500 mm], [170 mm, 800 mm], [100 mm, 900 mm], [-100 mm, 900 mm], [-170 mm, 800 mm], [-225 mm, 500 mm], [-250 mm, 100 mm], [-245 mm, -250 mm], [-190 mm, -620 mm], [-100 mm, -860 mm]]) }
+  sketch ring3 on xy(32 mm) { outline = polygon([[0 mm, -883.5 mm], [80 mm, -799.8 mm], [152 mm, -576.6 mm], [196 mm, -232.5 mm], [200 mm, 93 mm], [180 mm, 465 mm], [136 mm, 744 mm], [80 mm, 837 mm], [-80 mm, 837 mm], [-136 mm, 744 mm], [-180 mm, 465 mm], [-200 mm, 93 mm], [-196 mm, -232.5 mm], [-152 mm, -576.6 mm], [-80 mm, -799.8 mm]]) }
+  under = loft([ring1, ring2])
+  deck = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,50 @@
+{
+ "old_bridge": {
+  "name": "old-bridge",
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "bridge_tower": {
+  "name": "bridge-tower",
+  "offset": [
+   30,
+   0,
+   0
+  ]
+ },
+ "twin_church": {
+  "name": "twin-church",
+  "offset": [
+   50,
+   0,
+   0
+  ]
+ },
+ "xmas_stall": {
+  "name": "xmas-stall",
+  "offset": [
+   66,
+   0,
+   0
+  ]
+ },
+ "old_house": {
+  "name": "old-house",
+  "offset": [
+   82,
+   0,
+   0
+  ]
+ },
+ "old_house_b": {
+  "name": "old-house-b",
+  "offset": [
+   92,
+   0,
+   0
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Stone base" {
+  material "Limestone" (density: 2300 kg/m3)
+  color "#a39a8c"
+  made by carve
+
+  // 돌 기단.
+  sketch plan1 on xy(-400 mm) { outline = rect(5000 mm, 5550 mm, center: [0 mm, 225 mm]) }
+  block2 = extrude(plan1, 1320 mm)
+  sketch plan3 on xy(-400 mm) { outline = polygon([[-2276.8 mm, -2450 mm], [-1662 mm, -3298 mm], [-178 mm, -3298 mm], [436.8 mm, -2450 mm]]) }
+  block4 = extrude(plan3, 1360 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

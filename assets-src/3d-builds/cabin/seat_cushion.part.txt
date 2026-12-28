@@ -1,0 +1,27 @@
+partdown 3
+part "Seat cushion" {
+  material "Foam" (density: 60 kg/m3)
+  color "#31506b"
+  made by mold then sew
+
+  // 앉는 쿠션: 윗면 0.42.
+  frame fr1 = place(origin: [-285 mm, 228.35 mm, 297.41 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [405 mm, 0 mm], [454.5 mm, -22.5 mm], [469.8 mm, -63 mm], [445.5 mm, -103.5 mm], [342 mm, -124.2 mm], [162 mm, -117 mm], [0 mm, -103.5 mm]]) }
+  frame fr3 = place(origin: [-255 mm, 260 mm, 290 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [450 mm, 0 mm], [505 mm, -25 mm], [522 mm, -70 mm], [495 mm, -115 mm], [380 mm, -138 mm], [180 mm, -130 mm], [0 mm, -115 mm]]) }
+  frame fr5 = place(origin: [-170 mm, 260 mm, 290 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [450 mm, 0 mm], [505 mm, -25 mm], [522 mm, -70 mm], [495 mm, -115 mm], [380 mm, -138 mm], [180 mm, -130 mm], [0 mm, -115 mm]]) }
+  frame fr7 = place(origin: [170 mm, 260 mm, 290 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [450 mm, 0 mm], [505 mm, -25 mm], [522 mm, -70 mm], [495 mm, -115 mm], [380 mm, -138 mm], [180 mm, -130 mm], [0 mm, -115 mm]]) }
+  frame fr9 = place(origin: [255 mm, 260 mm, 290 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring10 on fr9 { outline = polygon([[0 mm, 0 mm], [450 mm, 0 mm], [505 mm, -25 mm], [522 mm, -70 mm], [495 mm, -115 mm], [380 mm, -138 mm], [180 mm, -130 mm], [0 mm, -115 mm]]) }
+  frame fr11 = place(origin: [285 mm, 228.35 mm, 297.41 mm], z: [1, -0, -0], x: [0, -1, 0])
+  sketch ring12 on fr11 { outline = polygon([[0 mm, 0 mm], [405 mm, 0 mm], [454.5 mm, -22.5 mm], [469.8 mm, -63 mm], [445.5 mm, -103.5 mm], [342 mm, -124.2 mm], [162 mm, -117 mm], [0 mm, -103.5 mm]]) }
+  band13 = loft([ring2, ring4])
+  band14 = loft([ring4, ring6])
+  band15 = loft([ring6, ring8])
+  band16 = loft([ring8, ring10])
+  band17 = loft([ring10, ring12])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Hut roof" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#a8553f"
+  made by bend
+
+  // 골함석 지붕.
+  sketch plan1 on xz(-1220 mm) { outline = polygon([[0 mm, 2980 mm], [-1240 mm, 1980 mm], [-1280 mm, 2050 mm], [0 mm, 3090 mm]]) }
+  block2 = extrude(plan1, 2400 mm)
+  sketch plan3 on xz(-1220 mm) { outline = polygon([[0 mm, 3090 mm], [1280 mm, 2050 mm], [1240 mm, 1980 mm], [0 mm, 2980 mm]]) }
+  block4 = extrude(plan3, 2400 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

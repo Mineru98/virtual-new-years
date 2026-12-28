@@ -1,0 +1,56 @@
+partdown 3
+part "Gondola hull" {
+  material "Pine" (density: 520 kg/m3)
+  color "#17191d"
+  made by "steam bending" then coat
+
+  // 검은 곤돌라 선체: 앞뒤 끝이 높이 들렸다. 길이 8 m.
+  frame fr1 = place(origin: [0 mm, -4100 mm, 980 mm], z: [-0, 1, -0], x: [0.8682431421, 0, 0.4961389384])
+  sketch ring2 on fr1 { outline = polygon([[0 mm, 0 mm], [7.26 mm, 0 mm], [29.28 mm, -28.88 mm], [63.78 mm, -83.8 mm], [102.33 mm, -148.84 mm], [76.28 mm, -163.73 mm], [39.82 mm, -97.49 mm], [10.01 mm, -39.89 mm], [-3.68 mm, -6.25 mm]]) }
+  frame fr3 = place(origin: [0 mm, -3750 mm, 520 mm], z: [-0, 1, -0], x: [0.9632357448, 0, 0.2686575887])
+  sketch ring4 on fr3 { outline = polygon([[0 mm, 0 mm], [30.52 mm, -0 mm], [74.13 mm, -72.97 mm], [125.92 mm, -211.76 mm], [177.58 mm, -376.12 mm], [42.72 mm, -413.73 mm], [1.85 mm, -246.36 mm], [-25.66 mm, -100.8 mm], [-26.12 mm, -15.8 mm]]) }
+  frame fr5 = place(origin: [0 mm, -3200 mm, 120 mm], z: [-0, 1, -0], x: [0.9922116545, 0, 0.1245633679])
+  sketch ring6 on fr5 { outline = polygon([[0 mm, 0 mm], [93.13 mm, 0 mm], [177.43 mm, -106.33 mm], [242.73 mm, -308.57 mm], [290.53 mm, -548.08 mm], [-146.04 mm, -602.89 mm], [-158.92 mm, -358.99 mm], [-145.64 mm, -146.89 mm], [-90.24 mm, -23.02 mm]]) }
+  frame fr7 = place(origin: [0 mm, -2400 mm, -100 mm], z: [-0, 1, -0], x: [0.9973777029, 0, 0.0723720782])
+  sketch ring8 on fr7 { outline = polygon([[0 mm, 0 mm], [176.86 mm, 0 mm], [320.17 mm, -117.94 mm], [412.25 mm, -342.26 mm], [465.22 mm, -607.93 mm], [-372.58 mm, -668.72 mm], [-358.52 mm, -398.19 mm], [-299.8 mm, -162.92 mm], [-175.01 mm, -25.53 mm]]) }
+  frame fr9 = place(origin: [0 mm, -1200 mm, -220 mm], z: [-0, 1, -0], x: [0.9987176697, 0, 0.0506262413])
+  sketch ring10 on fr9 { outline = polygon([[0 mm, 0 mm], [260.73 mm, 0 mm], [465.56 mm, -121.79 mm], [589.05 mm, -353.43 mm], [652.62 mm, -627.77 mm], [-585.79 mm, -690.54 mm], [-550.29 mm, -411.19 mm], [-450.86 mm, -168.24 mm], [-259.4 mm, -26.37 mm]]) }
+  frame fr11 = place(origin: [0 mm, 0 mm, -250 mm], z: [-0, 1, -0], x: [0.9989936079, 0, 0.0448527742])
+  sketch ring12 on fr11 { outline = polygon([[0 mm, 0 mm], [294.3 mm, 0 mm], [523.99 mm, -121.82 mm], [660.52 mm, -353.53 mm], [728.9 mm, -627.94 mm], [-669.69 mm, -690.73 mm], [-626.18 mm, -411.3 mm], [-510.97 mm, -168.29 mm], [-293.11 mm, -26.37 mm]]) }
+  frame fr13 = place(origin: [0 mm, 1200 mm, -220 mm], z: [-0, 1, -0], x: [0.9987964207, 0, 0.0490480385])
+  sketch ring14 on fr13 { outline = polygon([[0 mm, 0 mm], [269.12 mm, 0 mm], [480.15 mm, -121.8 mm], [606.87 mm, -353.46 mm], [671.6 mm, -627.81 mm], [-606.86 mm, -690.6 mm], [-569.32 mm, -411.22 mm], [-465.91 mm, -168.25 mm], [-267.83 mm, -26.37 mm]]) }
+  frame fr15 = place(origin: [0 mm, 2300 mm, -100 mm], z: [-0, 1, -0], x: [0.997812496, 0, 0.0661076602])
+  sketch ring16 on fr15 { outline = polygon([[0 mm, 0 mm], [193.62 mm, 0 mm], [348.96 mm, -117.99 mm], [446.81 mm, -342.41 mm], [501.3 mm, -608.19 mm], [-416.68 mm, -669.01 mm], [-397.74 mm, -398.36 mm], [-330.35 mm, -163 mm], [-191.93 mm, -25.54 mm]]) }
+  frame fr17 = place(origin: [0 mm, 3100 mm, 160 mm], z: [-0, 1, -0], x: [0.9947518103, 0, 0.1023173291])
+  sketch ring18 on fr17 { outline = polygon([[0 mm, 0 mm], [105.55 mm, 0 mm], [196.18 mm, -99.25 mm], [260.84 mm, -288.02 mm], [303.94 mm, -511.59 mm], [-193.44 mm, -562.75 mm], [-196.75 mm, -335.09 mm], [-171.87 mm, -137.11 mm], [-103.34 mm, -21.49 mm]]) }
+  frame fr19 = place(origin: [0 mm, 3650 mm, 560 mm], z: [-0, 1, -0], x: [0.9778024141, 0, 0.2095290887])
+  sketch ring20 on fr19 { outline = polygon([[0 mm, 0 mm], [34.36 mm, 0 mm], [74.48 mm, -65.04 mm], [115.72 mm, -188.74 mm], [153.65 mm, -335.25 mm], [-2.79 mm, -368.77 mm], [-28.22 mm, -219.59 mm], [-41.29 mm, -89.85 mm], [-31.35 mm, -14.08 mm]]) }
+  frame fr21 = place(origin: [0 mm, 3950 mm, 860 mm], z: [-0, 1, -0], x: [0.8858315353, 0, 0.4640069947])
+  sketch ring22 on fr21 { outline = polygon([[0 mm, 0 mm], [9.48 mm, -0 mm], [35.57 mm, -36.01 mm], [75.51 mm, -104.49 mm], [119.8 mm, -185.6 mm], [84.36 mm, -204.16 mm], [42.91 mm, -121.57 mm], [9.35 mm, -49.74 mm], [-5.4 mm, -7.8 mm]]) }
+  band23 = loft([ring2, ring4])
+  band24 = loft([ring4, ring6])
+  band25 = loft([ring6, ring8])
+  band26 = loft([ring8, ring10])
+  band27 = loft([ring10, ring12])
+  band28 = loft([ring12, ring14])
+  band29 = loft([ring14, ring16])
+  band30 = loft([ring16, ring18])
+  band31 = loft([ring18, ring20])
+  band32 = loft([ring20, ring22])
+  frame fr33 = place(origin: [0 mm, -2050 mm, 0 mm], z: [-0, 1, -0], x: [0.9982665587, 0, 0.0588547177])
+  sketch ring34 on fr33 { outline = polygon([[0 mm, 0 mm], [176.71 mm, 0 mm], [316.99 mm, -95.91 mm], [403.48 mm, -278.34 mm], [449.88 mm, -494.38 mm], [-388.67 mm, -543.82 mm], [-367.98 mm, -323.82 mm], [-303.53 mm, -132.49 mm], [-175.48 mm, -20.76 mm]]) }
+  frame fr35 = place(origin: [0 mm, -1200 mm, -120 mm], z: [-0, 1, -0], x: [0.9988281453, 0, 0.0483976879])
+  sketch ring36 on fr35 { outline = polygon([[0 mm, 0 mm], [239.68 mm, 0 mm], [427.48 mm, -107.04 mm], [540.07 mm, -310.63 mm], [597.4 mm, -551.73 mm], [-541.26 mm, -606.91 mm], [-507.5 mm, -361.39 mm], [-415.13 mm, -147.86 mm], [-238.56 mm, -23.17 mm]]) }
+  frame fr37 = place(origin: [0 mm, 0 mm, -150 mm], z: [-0, 1, -0], x: [0.9990984847, 0, 0.0424525363])
+  sketch ring38 on fr37 { outline = polygon([[0 mm, 0 mm], [273.25 mm, 0 mm], [485.98 mm, -107.07 mm], [611.74 mm, -310.71 mm], [674.04 mm, -551.88 mm], [-624.79 mm, -607.07 mm], [-583.18 mm, -361.48 mm], [-475.15 mm, -147.9 mm], [-272.26 mm, -23.18 mm]]) }
+  frame fr39 = place(origin: [0 mm, 1200 mm, -120 mm], z: [-0, 1, -0], x: [0.9989061184, 0, 0.0467607384])
+  sketch ring40 on fr39 { outline = polygon([[0 mm, 0 mm], [248.07 mm, 0 mm], [442.09 mm, -107.04 mm], [557.94 mm, -310.65 mm], [616.48 mm, -551.78 mm], [-562.23 mm, -606.95 mm], [-526.48 mm, -361.41 mm], [-430.16 mm, -147.88 mm], [-246.99 mm, -23.17 mm]]) }
+  frame fr41 = place(origin: [0 mm, 2000 mm, 0 mm], z: [-0, 1, -0], x: [0.9983590031, 0, 0.0572651809])
+  sketch ring42 on fr41 { outline = polygon([[0 mm, 0 mm], [185.1 mm, 0 mm], [331.74 mm, -97.76 mm], [421.74 mm, -283.71 mm], [469.63 mm, -503.93 mm], [-408.93 mm, -554.33 mm], [-386.53 mm, -330.08 mm], [-318.39 mm, -135.05 mm], [-183.89 mm, -21.17 mm]]) }
+  hollow43 = cut(loft: [ring34, ring36])
+  hollow44 = cut(loft: [ring36, ring38])
+  hollow45 = cut(loft: [ring38, ring40])
+  hollow46 = cut(loft: [ring40, ring42])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Mouth and tongue" {
+  material "Papier mache" (density: 400 kg/m3)
+  color "#7a1220"
+  made by mold
+
+  // 어두운 입속.
+  body = sculpt([
+    ball([0 mm, 20.0 mm, -120.0 mm], d: [620.0 mm, 700.0 mm, 360.0 mm])
+  ], blend: 30 mm, detail: 45 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

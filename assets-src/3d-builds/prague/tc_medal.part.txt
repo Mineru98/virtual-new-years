@@ -1,0 +1,12 @@
+partdown 3
+part "Golden medallion" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 박공의 금빛 해 무늬.
+  sketch plan1 on xz(0 mm) { outline = polygon([[620 mm, 0 mm], [399.44 mm, 129.79 mm], [501.59 mm, 364.43 mm], [246.87 mm, 339.79 mm], [191.59 mm, 589.66 mm], [0 mm, 420 mm], [-191.59 mm, 589.66 mm], [-246.87 mm, 339.79 mm], [-501.59 mm, 364.43 mm], [-399.44 mm, 129.79 mm], [-620 mm, 0 mm], [-399.44 mm, -129.79 mm], [-501.59 mm, -364.43 mm], [-246.87 mm, -339.79 mm], [-191.59 mm, -589.66 mm], [-0 mm, -420 mm], [191.59 mm, -589.66 mm], [246.87 mm, -339.79 mm], [501.59 mm, -364.43 mm], [399.44 mm, -129.79 mm]]) }
+  block2 = extrude(plan1, 80 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

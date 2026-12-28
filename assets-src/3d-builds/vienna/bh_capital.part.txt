@@ -1,0 +1,18 @@
+partdown 3
+part "Gilded capital" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 금빛 기둥머리와 발.
+  sketch ring1 on xy(3860 mm) { outline = polygon([[150 mm, 0 mm], [75 mm, 129.9 mm], [-75 mm, 129.9 mm], [-150 mm, 0 mm], [-75 mm, -129.9 mm], [75 mm, -129.9 mm]]) }
+  sketch ring2 on xy(4200 mm) { outline = polygon([[270 mm, 0 mm], [135 mm, 233.83 mm], [-135 mm, 233.83 mm], [-270 mm, 0 mm], [-135 mm, -233.83 mm], [135 mm, -233.83 mm]]) }
+  band3 = loft([ring1, ring2])
+  sketch plan4 on xy(4190 mm) { outline = rect(540 mm, 540 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 210 mm)
+  sketch ring6 on xy(330 mm) { outline = polygon([[240 mm, 0 mm], [120 mm, 207.85 mm], [-120 mm, 207.85 mm], [-240 mm, 0 mm], [-120 mm, -207.85 mm], [120 mm, -207.85 mm]]) }
+  sketch ring7 on xy(450 mm) { outline = polygon([[180 mm, 0 mm], [90 mm, 155.88 mm], [-90 mm, 155.88 mm], [-180 mm, 0 mm], [-90 mm, -155.88 mm], [90 mm, -155.88 mm]]) }
+  band8 = loft([ring6, ring7])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

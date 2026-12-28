@@ -1,0 +1,12 @@
+partdown 3
+part "Tower ice window" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#8fd0ff"
+  made by cut
+
+  // 탑의 빛나는 창.
+  sketch plan1 on xz(0 mm) { outline = polygon([[-275 mm, 0 mm], [275 mm, 0 mm], [275 mm, 873.7 mm], [201.31 mm, 1148.7 mm], [0 mm, 1350.01 mm], [-201.31 mm, 1148.7 mm], [-275 mm, 873.7 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

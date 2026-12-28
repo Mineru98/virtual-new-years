@@ -1,0 +1,21 @@
+partdown 3
+part "Brick walls" {
+  material "Brick" (density: 1900 kg/m3)
+  color "#a4553d"
+  made by mold then "stacking"
+
+  // 붉은 벽돌 벽. 앞에 큰 아치문 둘과 창이 있다.
+  sketch plan1 on xz(3100 mm) { whole = polygon([[-4400 mm, -500 mm], [4400 mm, -500 mm], [4400 mm, 3550 mm], [0 mm, 5550 mm], [-4400 mm, 3550 mm]])
+    gaps = polygon([[-3050 mm, 100 mm], [-1350 mm, 100 mm], [-1350 mm, 1550 mm], [-1463.88 mm, 1975 mm], [-1775 mm, 2286.12 mm], [-2200 mm, 2400 mm], [-2625 mm, 2286.12 mm], [-2936.12 mm, 1975 mm], [-3050 mm, 1550 mm]]) + polygon([[1350 mm, 100 mm], [3050 mm, 100 mm], [3050 mm, 1550 mm], [2936.12 mm, 1975 mm], [2625 mm, 2286.12 mm], [2200 mm, 2400 mm], [1775 mm, 2286.12 mm], [1463.88 mm, 1975 mm], [1350 mm, 1550 mm]]) + polygon([[-475 mm, 950 mm], [475 mm, 950 mm], [475 mm, 1950 mm], [411.36 mm, 2187.5 mm], [237.5 mm, 2361.36 mm], [0 mm, 2425 mm], [-237.5 mm, 2361.36 mm], [-411.36 mm, 2187.5 mm], [-475 mm, 1950 mm]]) + polygon([[420 mm, 3850 mm], [339.79 mm, 4096.87 mm], [129.79 mm, 4249.44 mm], [-129.79 mm, 4249.44 mm], [-339.79 mm, 4096.87 mm], [-420 mm, 3850 mm], [-339.79 mm, 3603.13 mm], [-129.79 mm, 3450.56 mm], [129.79 mm, 3450.56 mm], [339.79 mm, 3603.13 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 300 mm)
+  sketch plan3 on xz(-3400 mm) { outline = polygon([[-4400 mm, -500 mm], [4400 mm, -500 mm], [4400 mm, 3550 mm], [0 mm, 5550 mm], [-4400 mm, 3550 mm]]) }
+  block4 = extrude(plan3, 300 mm)
+  sketch plan5 on xy(-500 mm) { outline = rect(300 mm, 6600 mm, center: [-4250 mm, 0 mm]) }
+  block6 = extrude(plan5, 4050 mm)
+  sketch plan7 on xy(-500 mm) { outline = rect(300 mm, 6600 mm, center: [4250 mm, 0 mm]) }
+  block8 = extrude(plan7, 4050 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

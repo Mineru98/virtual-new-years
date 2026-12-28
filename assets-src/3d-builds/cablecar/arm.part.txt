@@ -1,0 +1,24 @@
+partdown 3
+part "Cross arm" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#23395d"
+  made by cut then weld then coat
+
+  // 줄을 받치는 가로 팔.
+  sketch plan1 on xz(-130 mm) { outline = polygon([[-1780 mm, 10160 mm], [-300 mm, 9900 mm], [300 mm, 9900 mm], [1780 mm, 10160 mm], [1780 mm, 10340 mm], [-1780 mm, 10340 mm]]) }
+  block2 = extrude(plan1, 260 mm)
+  sketch plan3 on xy(10300 mm) { outline = rect(200 mm, 200 mm, center: [0 mm, 0 mm]) }
+  block4 = extrude(plan3, 700 mm)
+  sketch plan5 on xy(10340 mm) { outline = rect(100 mm, 1500 mm, center: [-1720 mm, 0 mm]) }
+  block6 = extrude(plan5, 140 mm)
+  frame start7 = place(origin: [0 mm, 0 mm, 10920 mm], z: [-0.949794781, 0, -0.3128735749], x: [-0.3128735749, 0, 0.949794781])
+  sketch cross8 on start7 { outline = polygon([[-22 mm, -22 mm], [22 mm, -22 mm], [22 mm, 22 mm], [-22 mm, 22 mm]]) }
+  run9 = extrude(cross8, 1789.86 mm)
+  sketch plan10 on xy(10340 mm) { outline = rect(100 mm, 1500 mm, center: [1720 mm, 0 mm]) }
+  block11 = extrude(plan10, 140 mm)
+  frame start12 = place(origin: [0 mm, 0 mm, 10920 mm], z: [0.949794781, 0, -0.3128735749], x: [-0.3128735749, 0, -0.949794781])
+  sketch cross13 on start12 { outline = polygon([[-22 mm, -22 mm], [22 mm, -22 mm], [22 mm, 22 mm], [-22 mm, 22 mm]]) }
+  run14 = extrude(cross13, 1789.86 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

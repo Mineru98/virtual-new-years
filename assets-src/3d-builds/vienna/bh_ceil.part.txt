@@ -1,0 +1,40 @@
+partdown 3
+part "Ceiling frames" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d3a648"
+  made by "gilding"
+
+  // 천장의 금테.
+  sketch plan1 on xy(8955 mm) { whole = polygon([[-9310 mm, -5175 mm], [-4690 mm, -5175 mm], [-3797.5 mm, -4243.5 mm], [-3797.5 mm, 4243.5 mm], [-4690 mm, 5175 mm], [-9310 mm, 5175 mm], [-10202.5 mm, 4243.5 mm], [-10202.5 mm, -4243.5 mm]])
+    gaps = polygon([[-9200 mm, -5000 mm], [-4800 mm, -5000 mm], [-3950 mm, -4100 mm], [-3950 mm, 4100 mm], [-4800 mm, 5000 mm], [-9200 mm, 5000 mm], [-10050 mm, 4100 mm], [-10050 mm, -4100 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(8960 mm) { whole = polygon([[-5450 mm, 0 mm], [-5567.99 mm, 593.16 mm], [-5903.98 mm, 1096.02 mm], [-6406.84 mm, 1432.01 mm], [-7000 mm, 1550 mm], [-7593.16 mm, 1432.01 mm], [-8096.02 mm, 1096.02 mm], [-8432.01 mm, 593.16 mm], [-8550 mm, 0 mm], [-8432.01 mm, -593.16 mm], [-8096.02 mm, -1096.02 mm], [-7593.16 mm, -1432.01 mm], [-7000 mm, -1550 mm], [-6406.84 mm, -1432.01 mm], [-5903.98 mm, -1096.02 mm], [-5567.99 mm, -593.16 mm]])
+    gaps = polygon([[-5600 mm, 0 mm], [-5706.57 mm, 535.76 mm], [-6010.05 mm, 989.95 mm], [-6464.24 mm, 1293.43 mm], [-7000 mm, 1400 mm], [-7535.76 mm, 1293.43 mm], [-7989.95 mm, 989.95 mm], [-8293.43 mm, 535.76 mm], [-8400 mm, 0 mm], [-8293.43 mm, -535.76 mm], [-7989.95 mm, -989.95 mm], [-7535.76 mm, -1293.43 mm], [-7000 mm, -1400 mm], [-6464.24 mm, -1293.43 mm], [-6010.05 mm, -989.95 mm], [-5706.57 mm, -535.76 mm]])
+    outline = whole - gaps
+   }
+  block4 = extrude(plan3, 40 mm)
+  sketch plan5 on xy(8955 mm) { whole = polygon([[-2310 mm, -5175 mm], [2310 mm, -5175 mm], [3202.5 mm, -4243.5 mm], [3202.5 mm, 4243.5 mm], [2310 mm, 5175 mm], [-2310 mm, 5175 mm], [-3202.5 mm, 4243.5 mm], [-3202.5 mm, -4243.5 mm]])
+    gaps = polygon([[-2200 mm, -5000 mm], [2200 mm, -5000 mm], [3050 mm, -4100 mm], [3050 mm, 4100 mm], [2200 mm, 5000 mm], [-2200 mm, 5000 mm], [-3050 mm, 4100 mm], [-3050 mm, -4100 mm]])
+    outline = whole - gaps
+   }
+  block6 = extrude(plan5, 60 mm)
+  sketch plan7 on xy(8960 mm) { whole = polygon([[1550 mm, 0 mm], [1432.01 mm, 593.16 mm], [1096.02 mm, 1096.02 mm], [593.16 mm, 1432.01 mm], [0 mm, 1550 mm], [-593.16 mm, 1432.01 mm], [-1096.02 mm, 1096.02 mm], [-1432.01 mm, 593.16 mm], [-1550 mm, 0 mm], [-1432.01 mm, -593.16 mm], [-1096.02 mm, -1096.02 mm], [-593.16 mm, -1432.01 mm], [-0 mm, -1550 mm], [593.16 mm, -1432.01 mm], [1096.02 mm, -1096.02 mm], [1432.01 mm, -593.16 mm]])
+    gaps = polygon([[1400 mm, 0 mm], [1293.43 mm, 535.76 mm], [989.95 mm, 989.95 mm], [535.76 mm, 1293.43 mm], [0 mm, 1400 mm], [-535.76 mm, 1293.43 mm], [-989.95 mm, 989.95 mm], [-1293.43 mm, 535.76 mm], [-1400 mm, 0 mm], [-1293.43 mm, -535.76 mm], [-989.95 mm, -989.95 mm], [-535.76 mm, -1293.43 mm], [-0 mm, -1400 mm], [535.76 mm, -1293.43 mm], [989.95 mm, -989.95 mm], [1293.43 mm, -535.76 mm]])
+    outline = whole - gaps
+   }
+  block8 = extrude(plan7, 40 mm)
+  sketch plan9 on xy(8955 mm) { whole = polygon([[4690 mm, -5175 mm], [9310 mm, -5175 mm], [10202.5 mm, -4243.5 mm], [10202.5 mm, 4243.5 mm], [9310 mm, 5175 mm], [4690 mm, 5175 mm], [3797.5 mm, 4243.5 mm], [3797.5 mm, -4243.5 mm]])
+    gaps = polygon([[4800 mm, -5000 mm], [9200 mm, -5000 mm], [10050 mm, -4100 mm], [10050 mm, 4100 mm], [9200 mm, 5000 mm], [4800 mm, 5000 mm], [3950 mm, 4100 mm], [3950 mm, -4100 mm]])
+    outline = whole - gaps
+   }
+  block10 = extrude(plan9, 60 mm)
+  sketch plan11 on xy(8960 mm) { whole = polygon([[8550 mm, 0 mm], [8432.01 mm, 593.16 mm], [8096.02 mm, 1096.02 mm], [7593.16 mm, 1432.01 mm], [7000 mm, 1550 mm], [6406.84 mm, 1432.01 mm], [5903.98 mm, 1096.02 mm], [5567.99 mm, 593.16 mm], [5450 mm, 0 mm], [5567.99 mm, -593.16 mm], [5903.98 mm, -1096.02 mm], [6406.84 mm, -1432.01 mm], [7000 mm, -1550 mm], [7593.16 mm, -1432.01 mm], [8096.02 mm, -1096.02 mm], [8432.01 mm, -593.16 mm]])
+    gaps = polygon([[8400 mm, 0 mm], [8293.43 mm, 535.76 mm], [7989.95 mm, 989.95 mm], [7535.76 mm, 1293.43 mm], [7000 mm, 1400 mm], [6464.24 mm, 1293.43 mm], [6010.05 mm, 989.95 mm], [5706.57 mm, 535.76 mm], [5600 mm, 0 mm], [5706.57 mm, -535.76 mm], [6010.05 mm, -989.95 mm], [6464.24 mm, -1293.43 mm], [7000 mm, -1400 mm], [7535.76 mm, -1293.43 mm], [7989.95 mm, -989.95 mm], [8293.43 mm, -535.76 mm]])
+    outline = whole - gaps
+   }
+  block12 = extrude(plan11, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

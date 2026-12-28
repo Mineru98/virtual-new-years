@@ -1,0 +1,74 @@
+partdown 3
+part "Window frames" {
+  material "Pine" (density: 520 kg/m3)
+  color "#fbf6ea"
+  made by saw then coat
+
+  // 창틀과 문틀, 창살.
+  sketch plan1 on xz(3000 mm) { whole = polygon([[1360 mm, 910 mm], [4140 mm, 910 mm], [4140 mm, 2540 mm], [1360 mm, 2540 mm]])
+    gaps = polygon([[1450 mm, 1000 mm], [4050 mm, 1000 mm], [4050 mm, 2450 mm], [1450 mm, 2450 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xy(1000 mm) { outline = rect(40 mm, 50 mm, center: [2100 mm, -3025 mm]) }
+  block4 = extrude(plan3, 1450 mm)
+  sketch plan5 on xy(1000 mm) { outline = rect(40 mm, 50 mm, center: [2750 mm, -3025 mm]) }
+  block6 = extrude(plan5, 1450 mm)
+  sketch plan7 on xy(1000 mm) { outline = rect(40 mm, 50 mm, center: [3400 mm, -3025 mm]) }
+  block8 = extrude(plan7, 1450 mm)
+  sketch plan9 on xy(1966 mm) { outline = rect(2600 mm, 50 mm, center: [2750 mm, -3025 mm]) }
+  block10 = extrude(plan9, 40 mm)
+  sketch plan11 on xz(3000 mm) { whole = polygon([[-3690 mm, 1090 mm], [-1660 mm, 1090 mm], [-1660 mm, 2290 mm], [-3690 mm, 2290 mm]])
+    gaps = polygon([[-3600 mm, 1180 mm], [-1750 mm, 1180 mm], [-1750 mm, 2200 mm], [-3600 mm, 2200 mm]])
+    outline = whole - gaps
+   }
+  block12 = extrude(plan11, 70 mm)
+  sketch plan13 on xy(1180 mm) { outline = rect(40 mm, 50 mm, center: [-2675 mm, -3025 mm]) }
+  block14 = extrude(plan13, 1020 mm)
+  sketch plan15 on xy(1853.6 mm) { outline = rect(1850 mm, 50 mm, center: [-2675 mm, -3025 mm]) }
+  block16 = extrude(plan15, 40 mm)
+  sketch plan17 on xz(-3070 mm) { whole = polygon([[-3890 mm, 1010 mm], [-2110 mm, 1010 mm], [-2110 mm, 2490 mm], [-3890 mm, 2490 mm]])
+    gaps = polygon([[-3800 mm, 1100 mm], [-2200 mm, 1100 mm], [-2200 mm, 2400 mm], [-3800 mm, 2400 mm]])
+    outline = whole - gaps
+   }
+  block18 = extrude(plan17, 70 mm)
+  sketch plan19 on xy(1100 mm) { outline = rect(40 mm, 50 mm, center: [-3266.67 mm, 3025 mm]) }
+  block20 = extrude(plan19, 1300 mm)
+  sketch plan21 on xy(1100 mm) { outline = rect(40 mm, 50 mm, center: [-2733.33 mm, 3025 mm]) }
+  block22 = extrude(plan21, 1300 mm)
+  sketch plan23 on xy(1964 mm) { outline = rect(1600 mm, 50 mm, center: [-3000 mm, 3025 mm]) }
+  block24 = extrude(plan23, 40 mm)
+  sketch plan25 on xz(-3070 mm) { whole = polygon([[-890 mm, 1010 mm], [890 mm, 1010 mm], [890 mm, 2490 mm], [-890 mm, 2490 mm]])
+    gaps = polygon([[-800 mm, 1100 mm], [800 mm, 1100 mm], [800 mm, 2400 mm], [-800 mm, 2400 mm]])
+    outline = whole - gaps
+   }
+  block26 = extrude(plan25, 70 mm)
+  sketch plan27 on xy(1100 mm) { outline = rect(40 mm, 50 mm, center: [-266.67 mm, 3025 mm]) }
+  block28 = extrude(plan27, 1300 mm)
+  sketch plan29 on xy(1100 mm) { outline = rect(40 mm, 50 mm, center: [266.67 mm, 3025 mm]) }
+  block30 = extrude(plan29, 1300 mm)
+  sketch plan31 on xy(1964 mm) { outline = rect(1600 mm, 50 mm, center: [0 mm, 3025 mm]) }
+  block32 = extrude(plan31, 40 mm)
+  sketch plan33 on xy(1050 mm) { outline = rect(120 mm, 1240 mm, center: [-4500 mm, -1600 mm]) }
+  block34 = extrude(plan33, 1400 mm)
+  sketch plan35 on xy(1100 mm) { outline = rect(180 mm, 40 mm, center: [-4500 mm, -1600 mm]) }
+  block36 = extrude(plan35, 1300 mm)
+  sketch plan37 on xy(1050 mm) { outline = rect(120 mm, 1240 mm, center: [-4500 mm, 300 mm]) }
+  block38 = extrude(plan37, 1400 mm)
+  sketch plan39 on xy(1100 mm) { outline = rect(180 mm, 40 mm, center: [-4500 mm, 300 mm]) }
+  block40 = extrude(plan39, 1300 mm)
+  sketch plan41 on xy(1050 mm) { outline = rect(120 mm, 1240 mm, center: [-4500 mm, 2000 mm]) }
+  block42 = extrude(plan41, 1400 mm)
+  sketch plan43 on xy(1100 mm) { outline = rect(180 mm, 40 mm, center: [-4500 mm, 2000 mm]) }
+  block44 = extrude(plan43, 1300 mm)
+  sketch plan45 on xy(1050 mm) { outline = rect(120 mm, 1240 mm, center: [4500 mm, -1600 mm]) }
+  block46 = extrude(plan45, 1400 mm)
+  sketch plan47 on xy(1100 mm) { outline = rect(180 mm, 40 mm, center: [4500 mm, -1600 mm]) }
+  block48 = extrude(plan47, 1300 mm)
+  sketch plan49 on xy(1050 mm) { outline = rect(120 mm, 1240 mm, center: [4500 mm, 300 mm]) }
+  block50 = extrude(plan49, 1400 mm)
+  sketch plan51 on xy(1100 mm) { outline = rect(180 mm, 40 mm, center: [4500 mm, 300 mm]) }
+  block52 = extrude(plan51, 1300 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

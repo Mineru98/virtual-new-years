@@ -1,0 +1,18 @@
+partdown 3
+part "Bamboo beams" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c5a463"
+  made by cut
+
+  // 대나무 가로대.
+  sketch plan1 on yz(-1750 mm) { outline = polygon([[-970 mm, 2360 mm], [-1000 mm, 2390 mm], [-1030 mm, 2360 mm], [-1000 mm, 2330 mm]]) }
+  block2 = extrude(plan1, 3500 mm)
+  frame start3 = place(origin: [-1700 mm, -1150 mm, 2290 mm], z: [0, 0.9922778767, 0.1240347346], x: [-1, 0, 0])
+  sketch cross4 on start3 { outline = polygon([[30 mm, 0 mm], [0 mm, 30 mm], [-30 mm, 0 mm], [-0 mm, -30 mm]]) }
+  run5 = extrude(cross4, 2015.56 mm)
+  frame start6 = place(origin: [1700 mm, -1150 mm, 2290 mm], z: [0, 0.9922778767, 0.1240347346], x: [-1, 0, 0])
+  sketch cross7 on start6 { outline = polygon([[30 mm, 0 mm], [0 mm, 30 mm], [-30 mm, 0 mm], [-0 mm, -30 mm]]) }
+  run8 = extrude(cross7, 2015.56 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

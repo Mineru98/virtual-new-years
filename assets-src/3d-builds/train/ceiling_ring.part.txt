@@ -1,0 +1,13 @@
+partdown 3
+part "Lamp rings" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d8b45c"
+  made by spin
+
+  // 천장 등 테.
+  sketch ring1 on xy(-20 mm) { outline = polygon([[175 mm, 0 mm], [141.58 mm, 102.86 mm], [54.08 mm, 166.43 mm], [-54.08 mm, 166.43 mm], [-141.58 mm, 102.86 mm], [-175 mm, 0 mm], [-141.58 mm, -102.86 mm], [-54.08 mm, -166.43 mm], [54.08 mm, -166.43 mm], [141.58 mm, -102.86 mm]]) }
+  sketch ring2 on xy(30 mm) { outline = polygon([[175 mm, 0 mm], [141.58 mm, 102.86 mm], [54.08 mm, 166.43 mm], [-54.08 mm, 166.43 mm], [-141.58 mm, 102.86 mm], [-175 mm, 0 mm], [-141.58 mm, -102.86 mm], [-54.08 mm, -166.43 mm], [54.08 mm, -166.43 mm], [141.58 mm, -102.86 mm]]) }
+  band3 = loft([ring1, ring2])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

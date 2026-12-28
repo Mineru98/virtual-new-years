@@ -1,0 +1,12 @@
+partdown 3
+part "Ski mark" {
+  material "PLA"
+  color "#f7f1e4"
+  made by cut
+
+  // 앞의 크림색 줄무늬.
+  sketch plan1 on xy(16 mm) { outline = rect(68 mm, 320 mm, center: [0 mm, -460 mm]) }
+  block2 = extrude(plan1, 11.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

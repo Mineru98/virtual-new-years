@@ -1,0 +1,22 @@
+partdown 3
+part "Bench legs" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#f4f0e6"
+  made by cast
+
+  // 의자 다리와 팔걸이.
+  sketch plan1 on yz(-2695 mm) { outline = polygon([[-5840 mm, 2285 mm], [-5400 mm, 2285 mm], [-5260 mm, 2790 mm], [-5210 mm, 2790 mm], [-5345 mm, 2260 mm], [-5330 mm, 1900 mm], [-5390 mm, 1900 mm], [-5440 mm, 2220 mm], [-5760 mm, 2220 mm], [-5810 mm, 1900 mm], [-5870 mm, 1900 mm]]) }
+  block2 = extrude(plan1, 50 mm)
+  sketch plan3 on yz(-1775 mm) { outline = polygon([[-5840 mm, 2285 mm], [-5400 mm, 2285 mm], [-5260 mm, 2790 mm], [-5210 mm, 2790 mm], [-5345 mm, 2260 mm], [-5330 mm, 1900 mm], [-5390 mm, 1900 mm], [-5440 mm, 2220 mm], [-5760 mm, 2220 mm], [-5810 mm, 1900 mm], [-5870 mm, 1900 mm]]) }
+  block4 = extrude(plan3, 50 mm)
+  sketch plan5 on yz(-855 mm) { outline = polygon([[-5840 mm, 2285 mm], [-5400 mm, 2285 mm], [-5260 mm, 2790 mm], [-5210 mm, 2790 mm], [-5345 mm, 2260 mm], [-5330 mm, 1900 mm], [-5390 mm, 1900 mm], [-5440 mm, 2220 mm], [-5760 mm, 2220 mm], [-5810 mm, 1900 mm], [-5870 mm, 1900 mm]]) }
+  block6 = extrude(plan5, 50 mm)
+  sketch plan7 on yz(805 mm) { outline = polygon([[-5840 mm, 2285 mm], [-5400 mm, 2285 mm], [-5260 mm, 2790 mm], [-5210 mm, 2790 mm], [-5345 mm, 2260 mm], [-5330 mm, 1900 mm], [-5390 mm, 1900 mm], [-5440 mm, 2220 mm], [-5760 mm, 2220 mm], [-5810 mm, 1900 mm], [-5870 mm, 1900 mm]]) }
+  block8 = extrude(plan7, 50 mm)
+  sketch plan9 on yz(1725 mm) { outline = polygon([[-5840 mm, 2285 mm], [-5400 mm, 2285 mm], [-5260 mm, 2790 mm], [-5210 mm, 2790 mm], [-5345 mm, 2260 mm], [-5330 mm, 1900 mm], [-5390 mm, 1900 mm], [-5440 mm, 2220 mm], [-5760 mm, 2220 mm], [-5810 mm, 1900 mm], [-5870 mm, 1900 mm]]) }
+  block10 = extrude(plan9, 50 mm)
+  sketch plan11 on yz(2645 mm) { outline = polygon([[-5840 mm, 2285 mm], [-5400 mm, 2285 mm], [-5260 mm, 2790 mm], [-5210 mm, 2790 mm], [-5345 mm, 2260 mm], [-5330 mm, 1900 mm], [-5390 mm, 1900 mm], [-5440 mm, 2220 mm], [-5760 mm, 2220 mm], [-5810 mm, 1900 mm], [-5870 mm, 1900 mm]]) }
+  block12 = extrude(plan11, 50 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

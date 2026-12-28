@@ -1,0 +1,15 @@
+partdown 3
+part "Lotus bud" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#c8bfb0"
+  made by carve
+
+  // 연꽃 봉오리 머리.
+  sketch ring1 on xy(800 mm) { outline = polygon([[80 mm, 0 mm], [40 mm, 69.28 mm], [-40 mm, 69.28 mm], [-80 mm, 0 mm], [-40 mm, -69.28 mm], [40 mm, -69.28 mm]]) }
+  sketch ring2 on xy(920 mm) { outline = polygon([[145 mm, 0 mm], [72.5 mm, 125.57 mm], [-72.5 mm, 125.57 mm], [-145 mm, 0 mm], [-72.5 mm, -125.57 mm], [72.5 mm, -125.57 mm]]) }
+  sketch ring3 on xy(1120 mm) { outline = polygon([[20 mm, 0 mm], [10 mm, 17.32 mm], [-10 mm, 17.32 mm], [-20 mm, 0 mm], [-10 mm, -17.32 mm], [10 mm, -17.32 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

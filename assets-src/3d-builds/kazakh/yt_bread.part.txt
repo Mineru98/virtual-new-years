@@ -1,0 +1,15 @@
+partdown 3
+part "Fried bread" {
+  material "Bread" (density: 350 kg/m3)
+  color "#d99a4a"
+  made by "frying"
+
+  // 바우르삭: 동글동글 튀긴 빵.
+  sketch ring1 on xy(0 mm) { outline = polygon([[26 mm, 0 mm], [13 mm, 22.52 mm], [-13 mm, 22.52 mm], [-26 mm, 0 mm], [-13 mm, -22.52 mm], [13 mm, -22.52 mm]]) }
+  sketch ring2 on xy(18 mm) { outline = polygon([[34 mm, 0 mm], [17 mm, 29.44 mm], [-17 mm, 29.44 mm], [-34 mm, 0 mm], [-17 mm, -29.44 mm], [17 mm, -29.44 mm]]) }
+  sketch ring3 on xy(40 mm) { outline = polygon([[16 mm, 0 mm], [8 mm, 13.86 mm], [-8 mm, 13.86 mm], [-16 mm, 0 mm], [-8 mm, -13.86 mm], [8 mm, -13.86 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Balcony floor" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a9452f"
+  made by saw then "planing"
+
+  // 층마다 두른 툇마루.
+  sketch plan1 on xy(5880 mm) { outline = rect(4000 mm, 450 mm, center: [0 mm, -1775 mm]) }
+  block2 = extrude(plan1, 290 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

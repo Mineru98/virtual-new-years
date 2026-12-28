@@ -1,0 +1,24 @@
+partdown 3
+part "Stand posts" {
+  material "Pine" (density: 520 kg/m3)
+  color "#7b5030"
+  made by saw
+
+  // 지붕을 받치는 기둥과 간판 틀.
+  sketch plan1 on xy(-200 mm) { outline = rect(90 mm, 90 mm, center: [-1320 mm, -500 mm]) }
+  block2 = extrude(plan1, 2350 mm)
+  sketch plan3 on xy(-200 mm) { outline = rect(90 mm, 90 mm, center: [-1320 mm, 780 mm]) }
+  block4 = extrude(plan3, 2550 mm)
+  sketch plan5 on xy(-200 mm) { outline = rect(90 mm, 90 mm, center: [1320 mm, -500 mm]) }
+  block6 = extrude(plan5, 2350 mm)
+  sketch plan7 on xy(-200 mm) { outline = rect(90 mm, 90 mm, center: [1320 mm, 780 mm]) }
+  block8 = extrude(plan7, 2550 mm)
+  sketch plan9 on xy(2060 mm) { outline = rect(2800 mm, 90 mm, center: [0 mm, -505 mm]) }
+  block10 = extrude(plan9, 100 mm)
+  sketch plan11 on xy(2260 mm) { outline = rect(2800 mm, 90 mm, center: [0 mm, 785 mm]) }
+  block12 = extrude(plan11, 100 mm)
+  sketch plan13 on xy(300 mm) { outline = rect(2600 mm, 50 mm, center: [0 mm, 775 mm]) }
+  block14 = extrude(plan13, 1000 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

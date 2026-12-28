@@ -1,0 +1,18 @@
+partdown 3
+part "Bench frame" {
+  material "Pine" (density: 520 kg/m3)
+  color "#a87648"
+  made by saw then grind
+
+  // 의자의 나무 틀, 등판, 팔걸이.
+  sketch plan1 on yz(-670 mm) { outline = polygon([[300 mm, 300 mm], [345 mm, 980 mm], [372 mm, 980 mm], [330 mm, 300 mm]]) }
+  block2 = extrude(plan1, 1340 mm)
+  sketch plan3 on xy(200 mm) { outline = rect(1300 mm, 500 mm, center: [0 mm, 50 mm]) }
+  block4 = extrude(plan3, 85 mm)
+  sketch plan5 on yz(-720 mm) { outline = polygon([[-240 mm, 0 mm], [-240 mm, 600 mm], [-270 mm, 620 mm], [-260 mm, 655 mm], [300 mm, 655 mm], [345 mm, 1000 mm], [385 mm, 1000 mm], [330 mm, 550 mm], [330 mm, 0 mm], [260 mm, 0 mm], [260 mm, 170 mm], [-170 mm, 170 mm], [-170 mm, 0 mm]]) }
+  block6 = extrude(plan5, 40 mm)
+  sketch plan7 on yz(680 mm) { outline = polygon([[-240 mm, 0 mm], [-240 mm, 600 mm], [-270 mm, 620 mm], [-260 mm, 655 mm], [300 mm, 655 mm], [345 mm, 1000 mm], [385 mm, 1000 mm], [330 mm, 550 mm], [330 mm, 0 mm], [260 mm, 0 mm], [260 mm, 170 mm], [-170 mm, 170 mm], [-170 mm, 0 mm]]) }
+  block8 = extrude(plan7, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

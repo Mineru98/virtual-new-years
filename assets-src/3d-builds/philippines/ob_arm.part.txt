@@ -1,0 +1,13 @@
+partdown 3
+part "Outrigger arm" {
+  material "Bamboo" (density: 700 kg/m3)
+  color "#c9a45e"
+  made by bend
+
+  // 몸통과 균형대를 잇는 굽은 대나무 팔.
+  frame start1 = place(origin: [-2020 mm, 0 mm, 120 mm], z: [0.6839411289, 0, 0.7295372041], x: [0.7295372041, 0, -0.6839411289])
+  sketch cross2 on start1 { outline = polygon([[45 mm, 0 mm], [13.91 mm, 42.8 mm], [-36.41 mm, 26.45 mm], [-36.41 mm, -26.45 mm], [13.91 mm, -42.8 mm]]) }
+  run3 = sweep(cross2, along: [[-2020 mm, 0 mm, 120 mm], [-1720 mm, 0 mm, 440 mm], [-900 mm, 0 mm, 700 mm], [900 mm, 0 mm, 700 mm], [1720 mm, 0 mm, 440 mm], [2020 mm, 0 mm, 120 mm]], bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

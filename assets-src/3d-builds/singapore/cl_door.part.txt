@@ -1,0 +1,14 @@
+partdown 3
+part "Main doors" {
+  material "Pine" (density: 520 kg/m3)
+  color "#6f1a1a"
+  made by saw
+
+  // 두 짝 큰 문: 금 못이 줄지어 박혀 있다.
+  sketch plan1 on xy(0 mm) { outline = rect(1030 mm, 70 mm, center: [-535 mm, -35 mm]) }
+  block2 = extrude(plan1, 2700 mm)
+  sketch plan3 on xy(0 mm) { outline = rect(1030 mm, 70 mm, center: [535 mm, -35 mm]) }
+  block4 = extrude(plan3, 2700 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

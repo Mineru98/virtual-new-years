@@ -1,0 +1,20 @@
+partdown 3
+part "Giant column" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#e2d7c1"
+  made by turn
+
+  // 두 층을 잇는 큰 기둥: 받침과 머리가 있다.
+  sketch plan1 on xy(3640 mm) { outline = rect(540 mm, 540 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 180 mm)
+  sketch ring3 on xy(3810 mm) { outline = polygon([[220 mm, 0 mm], [168.53 mm, 141.41 mm], [38.2 mm, 216.66 mm], [-110 mm, 190.53 mm], [-206.73 mm, 75.24 mm], [-206.73 mm, -75.24 mm], [-110 mm, -190.53 mm], [38.2 mm, -216.66 mm], [168.53 mm, -141.41 mm]]) }
+  sketch ring4 on xy(8980 mm) { outline = polygon([[190 mm, 0 mm], [145.55 mm, 122.13 mm], [32.99 mm, 187.11 mm], [-95 mm, 164.54 mm], [-178.54 mm, 64.98 mm], [-178.54 mm, -64.98 mm], [-95 mm, -164.54 mm], [32.99 mm, -187.11 mm], [145.55 mm, -122.13 mm]]) }
+  band5 = loft([ring3, ring4])
+  sketch ring6 on xy(8960 mm) { outline = polygon([[200 mm, 0 mm], [141.42 mm, 141.42 mm], [0 mm, 200 mm], [-141.42 mm, 141.42 mm], [-200 mm, 0 mm], [-141.42 mm, -141.42 mm], [-0 mm, -200 mm], [141.42 mm, -141.42 mm]]) }
+  sketch ring7 on xy(9240 mm) { outline = polygon([[300 mm, 0 mm], [212.13 mm, 212.13 mm], [0 mm, 300 mm], [-212.13 mm, 212.13 mm], [-300 mm, 0 mm], [-212.13 mm, -212.13 mm], [-0 mm, -300 mm], [212.13 mm, -212.13 mm]]) }
+  band8 = loft([ring6, ring7])
+  sketch plan9 on xy(9230 mm) { outline = rect(580 mm, 580 mm, center: [0 mm, 0 mm]) }
+  block10 = extrude(plan9, 150 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

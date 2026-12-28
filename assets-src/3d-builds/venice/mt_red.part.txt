@@ -1,0 +1,12 @@
+partdown 3
+part "Paint" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c23b3b"
+  made by cast
+
+  // Paint
+  sketch plan1 on xy(52 mm) { outline = polygon([[34 mm, 0 mm], [21.2 mm, 26.58 mm], [-7.57 mm, 33.15 mm], [-30.63 mm, 14.75 mm], [-30.63 mm, -14.75 mm], [-7.57 mm, -33.15 mm], [21.2 mm, -26.58 mm]]) }
+  block2 = extrude(plan1, 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
