@@ -28,7 +28,7 @@ export class Moments implements Activity {
     const gap = flatDistance(motion.position, partner.position);
     if (this.hands.role && motion.speed > 0.5) {
       this.walked += motion.speed * dt;
-      if (this.walked > 25) stage.stamp('hands');
+      if (this.walked > 20) stage.stamp('hands');
     }
     const onIce = world.onIce(motion.position.x, motion.position.z);
     if (onIce && !this.spoke) {

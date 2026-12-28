@@ -49,9 +49,9 @@ export class Rest implements Activity {
     benches.forEach((spot, i) => {
       this.add({ id: `bench-${i}`, label: '벤치에 앉기', seats: free(spot, 0.35, 0.42, 0.03), heading: spot[2], stamp: names[i] === 'beach' ? 'bench' : undefined });
     });
-    iceSeats.forEach((spot, i) => this.add({ id: `ice-${i}`, label: '얼음 의자에 앉기', seats: free(spot, 0.3, 0.43, 0.05), heading: spot[2], view: spot[2] + Math.PI, distance: 5, stamp: 'ice', line: '얼음 성에 불이 켜지는 밤에 오면 더 예뻐요.' }));
-    this.add({ id: 'cafe', label: '툇마루에 걸터앉기', seats: pair('cafe', 0.35, 0.5, 2.68), heading: layout.cafe[2], stamp: 'hanok', line: '처마 끝으로 햇살이 들어와요.' });
-    this.add({ id: 'home', label: '툇마루에 걸터앉기', seats: pair('homeA', 0.35, 0.5, 2.02), heading: layout.homeA[2], stamp: 'hanok' });
+    iceSeats.forEach((spot, i) => this.add({ id: `ice-${i}`, label: '얼음 의자에 앉기', seats: free(spot, 0.3, 0.43, 0.05), heading: spot[2], view: spot[2] + Math.PI, distance: 5, stamp: 'ice', line: '얼음 성은 불이 켜지는 밤에 가장 예뻐요.' }));
+    this.add({ id: 'cafe', label: '툇마루에 걸터앉기', seats: pair('cafe', 0.35, 0.5, 2.68), heading: layout.cafe[2], view: layout.cafe[2] + Math.PI - 0.45, distance: 4.4, stamp: 'hanok', line: '처마 끝으로 햇살이 들어와요.' });
+    this.add({ id: 'home', label: '툇마루에 걸터앉기', seats: pair('homeA', 0.35, 0.5, 2.02), heading: layout.homeA[2], view: layout.homeA[2] + Math.PI + 0.45, distance: 4.4, stamp: 'hanok' });
     this.add({ id: 'onsen', label: '노천탕에 발 담그기', seats: pair('onsen', 0.35, 0.42, -1.05), heading: layout.onsen[2], distance: 4.2, stamp: 'onsen', line: '따뜻한 물에 발을 담갔어요. 눈 덮인 산이 보여요.' });
   }
 
