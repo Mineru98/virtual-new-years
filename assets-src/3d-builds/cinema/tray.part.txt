@@ -1,0 +1,14 @@
+partdown 3
+part "Warming tray" {
+  material "Aluminum" (density: 2700 kg/m3)
+  color "#c9ced3"
+  made by bend
+
+  // 튀긴 옥수수가 쌓이는 쟁반과 앞턱.
+  sketch plan1 on xy(765 mm) { outline = rect(630 mm, 470 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 15 mm)
+  sketch plan3 on xy(765 mm) { outline = rect(630 mm, 12 mm, center: [0 mm, -232 mm]) }
+  block4 = extrude(plan3, 75 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

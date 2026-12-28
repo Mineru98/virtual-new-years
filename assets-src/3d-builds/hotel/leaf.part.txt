@@ -1,0 +1,15 @@
+partdown 3
+part "Strawberry leaves" {
+  material "Cake" (density: 500 kg/m3)
+  color "#5f9a48"
+  made by "growing"
+
+  // 꼭지의 잎 다섯과 줄기.
+  sketch plan1 on xy(55.5 mm) { outline = polygon([[24 mm, 0 mm], [6.88 mm, 5 mm], [7.42 mm, 22.83 mm], [-2.63 mm, 8.08 mm], [-19.42 mm, 14.11 mm], [-8.5 mm, 0 mm], [-19.42 mm, -14.11 mm], [-2.63 mm, -8.08 mm], [7.42 mm, -22.83 mm], [6.88 mm, -5 mm]]) }
+  block2 = extrude(plan1, 3.5 mm)
+  sketch ring3 on xy(55 mm) { outline = polygon([[4 mm, 0 mm], [2 mm, 3.46 mm], [-2 mm, 3.46 mm], [-4 mm, 0 mm], [-2 mm, -3.46 mm], [2 mm, -3.46 mm]]) }
+  sketch ring4 on xy(70 mm) { outline = polygon([[2.8 mm, 0 mm], [1.4 mm, 2.42 mm], [-1.4 mm, 2.42 mm], [-2.8 mm, 0 mm], [-1.4 mm, -2.42 mm], [1.4 mm, -2.42 mm]]) }
+  band5 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

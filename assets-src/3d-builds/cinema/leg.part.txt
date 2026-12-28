@@ -1,0 +1,21 @@
+partdown 3
+part "Front leg" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d9ab4c"
+  made by turn
+
+  // 앞다리 두 개와 바퀴 축.
+  sketch ring1 on xy(0 mm) { outline = polygon([[22 mm, 0 mm], [19.05 mm, 11 mm], [11 mm, 19.05 mm], [0 mm, 22 mm], [-11 mm, 19.05 mm], [-19.05 mm, 11 mm], [-22 mm, 0 mm], [-19.05 mm, -11 mm], [-11 mm, -19.05 mm], [-0 mm, -22 mm], [11 mm, -19.05 mm], [19.05 mm, -11 mm]]) }
+  sketch ring2 on xy(20 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  sketch ring3 on xy(50 mm) { outline = polygon([[16 mm, 0 mm], [13.86 mm, 8 mm], [8 mm, 13.86 mm], [0 mm, 16 mm], [-8 mm, 13.86 mm], [-13.86 mm, 8 mm], [-16 mm, 0 mm], [-13.86 mm, -8 mm], [-8 mm, -13.86 mm], [-0 mm, -16 mm], [8 mm, -13.86 mm], [13.86 mm, -8 mm]]) }
+  sketch ring4 on xy(160 mm) { outline = polygon([[22 mm, 0 mm], [19.05 mm, 11 mm], [11 mm, 19.05 mm], [0 mm, 22 mm], [-11 mm, 19.05 mm], [-19.05 mm, 11 mm], [-22 mm, 0 mm], [-19.05 mm, -11 mm], [-11 mm, -19.05 mm], [-0 mm, -22 mm], [11 mm, -19.05 mm], [19.05 mm, -11 mm]]) }
+  sketch ring5 on xy(240 mm) { outline = polygon([[16 mm, 0 mm], [13.86 mm, 8 mm], [8 mm, 13.86 mm], [0 mm, 16 mm], [-8 mm, 13.86 mm], [-13.86 mm, 8 mm], [-16 mm, 0 mm], [-13.86 mm, -8 mm], [-8 mm, -13.86 mm], [-0 mm, -16 mm], [8 mm, -13.86 mm], [13.86 mm, -8 mm]]) }
+  sketch ring6 on xy(300 mm) { outline = polygon([[26 mm, 0 mm], [22.52 mm, 13 mm], [13 mm, 22.52 mm], [0 mm, 26 mm], [-13 mm, 22.52 mm], [-22.52 mm, 13 mm], [-26 mm, 0 mm], [-22.52 mm, -13 mm], [-13 mm, -22.52 mm], [-0 mm, -26 mm], [13 mm, -22.52 mm], [22.52 mm, -13 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

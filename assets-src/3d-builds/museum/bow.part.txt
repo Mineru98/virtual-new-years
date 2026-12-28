@@ -1,0 +1,15 @@
+partdown 3
+part "Ribbon bow" {
+  material "Silk" (density: 400 kg/m3)
+  color "#c98a94"
+  made by cut then sew
+
+  // 가슴부터 치마까지 내려오는 리본.
+  bow = sculpt([
+    ball([0, -6 mm, 0], d: [16 mm, 16 mm, 16 mm]),
+    slab(spline([[4 mm, 0], [24 mm, 17 mm], [44 mm, 15 mm], [46 mm, -8 mm], [26 mm, -13 mm]]), 14 mm, on: xz, round: 12 mm, pair: true),
+    slab(polygon([[2 mm, -4 mm], [14 mm, -46 mm], [28 mm, -40 mm], [10 mm, -2 mm]], corner: 2 mm), 7 mm, on: xz, round: 5 mm, pair: true)
+  ], blend: 4 mm, detail: 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

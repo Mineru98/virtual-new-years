@@ -1,0 +1,17 @@
+partdown 3
+part "Lower cabinet" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#b8322c"
+  made by laser then bend
+
+  // 아래 붉은 장: 옥수수와 봉투를 넣는 곳. 앞뒤 옆에 액자처럼 들어간 판이 있다.
+  sketch plan1 on xy(300 mm) { outline = rect(660 mm, 480 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 440 mm)
+  edge3 = fillet(edges(block2.sides), 12 mm)
+  sketch front_in on xz(240 mm) { outline = rect(560 mm, 320 mm, center: [0, 520 mm], corner: 24 mm) }
+  front_panel = cut(front_in, depth: 10 mm)
+  sketch side_in on yz(330 mm) { outline = rect(380 mm, 320 mm, center: [0, 520 mm], corner: 24 mm) }
+  side_panel = cut(side_in, depth: 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

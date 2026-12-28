@@ -1,0 +1,12 @@
+partdown 3
+part "Jade bead" {
+  material "Jade" (density: 3300 kg/m3)
+  color "#4f9b76"
+  made by grind then polish
+
+  // 새싹 사이마다 얹은 옥구슬.
+  sketch half on xz { outline = path([0, 0], arc([0, 17 mm], through: [8.5 mm, 8.5 mm]), line([0, 0])) }
+  bead = revolve(half, axis: y)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

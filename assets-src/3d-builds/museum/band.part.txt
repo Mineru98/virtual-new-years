@@ -1,0 +1,20 @@
+partdown 3
+part "Crown band" {
+  material "Gold leaf on brass" (density: 8500 kg/m3)
+  color "#e2b04a"
+  made by form then solder
+
+  // 금관의 머리띠: 위아래에 구슬 띠를 두르고 가운데가 살짝 부른 고리.
+  sketch section on xz {
+    strip = polygon([[103.50 mm, 2.00 mm], [106.50 mm, 2.00 mm], [109.00 mm, 20.00 mm], [108.00 mm, 38.00 mm], [105.00 mm, 38.00 mm], [106.00 mm, 20.00 mm]])
+    low = circle(d: 7 mm, center: [105.00 mm, 3.00 mm])
+    high = circle(d: 7 mm, center: [106.50 mm, 38.00 mm])
+    outline = strip + low + high
+  }
+  band = revolve(section, axis: y)
+  sketch stud on xz(106.00 mm) { dot = ellipse(13 mm, 13 mm, center: [0, 20 mm]) }
+  studs = extrude(stud, 6 mm)
+  ring_of_studs = spin(studs, count: 14, about: z)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

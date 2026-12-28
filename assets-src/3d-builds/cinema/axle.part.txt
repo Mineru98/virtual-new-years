@@ -1,0 +1,15 @@
+partdown 3
+part "Axle" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#5d5348"
+  made by turn
+
+  // 두 바퀴를 잇는 축과 받침.
+  rod = tube(along: [[-400 mm, 60 mm, 265 mm], [400 mm, 60 mm, 265 mm]], d: 24 mm)
+  sketch plan1 on xy(250 mm) { outline = rect(40 mm, 80 mm, center: [-240 mm, 60 mm]) }
+  block2 = extrude(plan1, 60 mm)
+  sketch plan3 on xy(250 mm) { outline = rect(40 mm, 80 mm, center: [240 mm, 60 mm]) }
+  block4 = extrude(plan3, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

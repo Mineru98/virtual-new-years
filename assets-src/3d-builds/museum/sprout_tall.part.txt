@@ -1,0 +1,23 @@
+partdown 3
+part "Tall sprout" {
+  material "Gold leaf on brass" (density: 8500 kg/m3)
+  color "#ecc05c"
+  made by laser then form
+
+  // 앞 가운데의 가장 큰 새싹. 끝에 해가 맺혀 있다.
+  sketch plate on xz(-1.50 mm) {
+    stem = polygon([[-6.00 mm, 0.00 mm], [6.00 mm, 0.00 mm], [2.60 mm, 108.00 mm], [-2.60 mm, 108.00 mm]])
+    a = spline([[0.00 mm, 15.00 mm], [11.25 mm, 20.40 mm], [25.00 mm, 37.68 mm], [27.00 mm, 69.00 mm], [15.50 mm, 53.88 mm], [5.00 mm, 44.70 mm], [0.00 mm, 33.36 mm]])
+    b = spline([[0.00 mm, 54.00 mm], [8.55 mm, 58.80 mm], [19.00 mm, 74.16 mm], [20.52 mm, 102.00 mm], [11.78 mm, 88.56 mm], [3.80 mm, 80.40 mm], [0.00 mm, 70.32 mm]])
+    sun = circle(d: 30.00 mm, center: [0.00 mm, 120.00 mm])
+    ray = polygon([[-3.40 mm, 132.00 mm], [3.40 mm, 132.00 mm], [0.00 mm, 153.00 mm]])
+    rays = spin(turn(move(ray, by: [0.00 mm, -120.00 mm]), 0 deg), count: 9)
+    outline = stem + a + mirror(a, across: y) + b + mirror(b, across: y) + sun + move(rays, by: [0.00 mm, 120.00 mm])
+  }
+  sheet = extrude(plate, 3 mm)
+  sketch bead_plan on xz(1 mm) {
+    beads = repeat(circle(d: 8 mm), at: [[0.00 mm, 120.00 mm], [0.00 mm, 45.00 mm], [0.00 mm, 81.00 mm], [21.00 mm, 54.00 mm], [-21.00 mm, 54.00 mm], [16.00 mm, 87.00 mm], [-16.00 mm, 87.00 mm]])
+  }
+  beads = extrude(bead_plan, 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

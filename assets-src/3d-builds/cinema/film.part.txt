@@ -1,0 +1,12 @@
+partdown 3
+part "Wound film" {
+  material "Acetate film" (density: 1300 kg/m3)
+  color "#3a2b26"
+  made by cut then "winding"
+
+  // 감개에 감긴 필름.
+  sketch roll on yz(-17 mm) { outline = circle(d: 300 mm) }
+  roll_ = extrude(roll, 34 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

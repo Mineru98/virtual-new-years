@@ -1,0 +1,12 @@
+partdown 3
+part "Mannequin stand" {
+  material "Walnut" (density: 640 kg/m3)
+  color "#6b4a33"
+  made by turn then "oiling"
+
+  // 마네킹 받침: 둥근 나무 발판, 기둥, 목 위의 둥근 마개.
+  sketch half on xz { outline = polygon([[0, 0], [150 mm, 0], [150 mm, 14 mm], [120 mm, 24 mm], [30 mm, 34 mm], [16 mm, 60 mm], [16 mm, 1150 mm], [0, 1150 mm]]) }
+  post = revolve(half, axis: y)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Spoked wheel" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#d9ab4c"
+  made by bend then weld
+
+  // 큰 수레바퀴: 테, 살 여덟, 바퀴통. 축은 X.
+  sketch plan1 on yz(-14 mm) { whole = polygon([[265 mm, 0 mm], [258.36 mm, 58.97 mm], [238.76 mm, 114.98 mm], [207.19 mm, 165.22 mm], [165.22 mm, 207.19 mm], [114.98 mm, 238.76 mm], [58.97 mm, 258.36 mm], [0 mm, 265 mm], [-58.97 mm, 258.36 mm], [-114.98 mm, 238.76 mm], [-165.22 mm, 207.19 mm], [-207.19 mm, 165.22 mm], [-238.76 mm, 114.98 mm], [-258.36 mm, 58.97 mm], [-265 mm, 0 mm], [-258.36 mm, -58.97 mm], [-238.76 mm, -114.98 mm], [-207.19 mm, -165.22 mm], [-165.22 mm, -207.19 mm], [-114.98 mm, -238.76 mm], [-58.97 mm, -258.36 mm], [-0 mm, -265 mm], [58.97 mm, -258.36 mm], [114.98 mm, -238.76 mm], [165.22 mm, -207.19 mm], [207.19 mm, -165.22 mm], [238.76 mm, -114.98 mm], [258.36 mm, -58.97 mm]])
+    gaps = polygon([[237 mm, 0 mm], [231.06 mm, 52.74 mm], [213.53 mm, 102.83 mm], [185.29 mm, 147.77 mm], [147.77 mm, 185.29 mm], [102.83 mm, 213.53 mm], [52.74 mm, 231.06 mm], [0 mm, 237 mm], [-52.74 mm, 231.06 mm], [-102.83 mm, 213.53 mm], [-147.77 mm, 185.29 mm], [-185.29 mm, 147.77 mm], [-213.53 mm, 102.83 mm], [-231.06 mm, 52.74 mm], [-237 mm, 0 mm], [-231.06 mm, -52.74 mm], [-213.53 mm, -102.83 mm], [-185.29 mm, -147.77 mm], [-147.77 mm, -185.29 mm], [-102.83 mm, -213.53 mm], [-52.74 mm, -231.06 mm], [-0 mm, -237 mm], [52.74 mm, -231.06 mm], [102.83 mm, -213.53 mm], [147.77 mm, -185.29 mm], [185.29 mm, -147.77 mm], [213.53 mm, -102.83 mm], [231.06 mm, -52.74 mm]])
+    outline = whole - gaps
+   }
+  block2 = extrude(plan1, 28 mm)
+  sketch plan3 on yz(-8 mm) { outline = polygon([[-246.37 mm, -58.1 mm], [249.55 mm, 42.42 mm], [246.37 mm, 58.1 mm], [-249.55 mm, -42.42 mm]]) }
+  block4 = extrude(plan3, 16 mm)
+  sketch plan5 on yz(-8 mm) { outline = polygon([[-133.12 mm, -215.29 mm], [146.46 mm, 206.45 mm], [133.12 mm, 215.29 mm], [-146.46 mm, -206.45 mm]]) }
+  block6 = extrude(plan5, 16 mm)
+  sketch plan7 on yz(-8 mm) { outline = polygon([[58.1 mm, -246.37 mm], [-42.42 mm, 249.55 mm], [-58.1 mm, 246.37 mm], [42.42 mm, -249.55 mm]]) }
+  block8 = extrude(plan7, 16 mm)
+  sketch plan9 on yz(-8 mm) { outline = polygon([[215.29 mm, -133.12 mm], [-206.45 mm, 146.46 mm], [-215.29 mm, 133.12 mm], [206.45 mm, -146.46 mm]]) }
+  block10 = extrude(plan9, 16 mm)
+  sketch plan11 on yz(-28 mm) { outline = polygon([[42 mm, 0 mm], [37.84 mm, 18.22 mm], [26.19 mm, 32.84 mm], [9.35 mm, 40.95 mm], [-9.35 mm, 40.95 mm], [-26.19 mm, 32.84 mm], [-37.84 mm, 18.22 mm], [-42 mm, 0 mm], [-37.84 mm, -18.22 mm], [-26.19 mm, -32.84 mm], [-9.35 mm, -40.95 mm], [9.35 mm, -40.95 mm], [26.19 mm, -32.84 mm], [37.84 mm, -18.22 mm]]) }
+  block12 = extrude(plan11, 56 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

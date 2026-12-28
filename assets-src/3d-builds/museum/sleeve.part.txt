@@ -1,0 +1,11 @@
+partdown 3
+part "Puff sleeve" {
+  material "Silk" (density: 400 kg/m3)
+  color "#dfe6ee"
+  made by cut then sew
+
+  // 둥근 퍼프 소매.
+  puff = sculpt([ball([0, 0, 0], d: [118 mm, 112 mm, 130 mm]), limb([[6 mm, 0, -40 mm], [16 mm, -4 mm, -120 mm]], d: [74 mm, 62 mm])], blend: 14 mm, detail: 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

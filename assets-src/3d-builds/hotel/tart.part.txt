@@ -1,0 +1,13 @@
+partdown 3
+part "Tart shell" {
+  material "Cake" (density: 500 kg/m3)
+  color "#d49a58"
+  made by "baking"
+
+  // 물결 테 타르트 껍질.
+  sketch low on xy(0 mm) { outline = polygon([[34.32 mm, 0 mm], [35.41 mm, 9.49 mm], [29.72 mm, 17.16 mm], [25.92 mm, 25.92 mm], [17.16 mm, 29.72 mm], [9.49 mm, 35.41 mm], [0 mm, 34.32 mm], [-9.49 mm, 35.41 mm], [-17.16 mm, 29.72 mm], [-25.92 mm, 25.92 mm], [-29.72 mm, 17.16 mm], [-35.41 mm, 9.49 mm], [-34.32 mm, 0 mm], [-35.41 mm, -9.49 mm], [-29.72 mm, -17.16 mm], [-25.92 mm, -25.92 mm], [-17.16 mm, -29.72 mm], [-9.49 mm, -35.41 mm], [-0 mm, -34.32 mm], [9.49 mm, -35.41 mm], [17.16 mm, -29.72 mm], [25.92 mm, -25.92 mm], [29.72 mm, -17.16 mm], [35.41 mm, -9.49 mm]]) }
+  sketch high on xy(24 mm) { outline = polygon([[44 mm, 0 mm], [45.4 mm, 12.16 mm], [38.11 mm, 22 mm], [33.23 mm, 33.23 mm], [22 mm, 38.11 mm], [12.16 mm, 45.4 mm], [0 mm, 44 mm], [-12.16 mm, 45.4 mm], [-22 mm, 38.11 mm], [-33.23 mm, 33.23 mm], [-38.11 mm, 22 mm], [-45.4 mm, 12.16 mm], [-44 mm, 0 mm], [-45.4 mm, -12.16 mm], [-38.11 mm, -22 mm], [-33.23 mm, -33.23 mm], [-22 mm, -38.11 mm], [-12.16 mm, -45.4 mm], [-0 mm, -44 mm], [12.16 mm, -45.4 mm], [22 mm, -38.11 mm], [33.23 mm, -33.23 mm], [38.11 mm, -22 mm], [45.4 mm, -12.16 mm]]) }
+  shell_body = loft([low, high])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

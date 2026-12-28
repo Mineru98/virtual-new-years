@@ -1,0 +1,16 @@
+partdown 3
+part "Lens" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#cfa75a"
+  made by turn
+
+  // 놋쇠 렌즈통: 세 단으로 좁아지는 관.
+  sketch a on xz(188 mm) { outline = circle(d: 96 mm, center: [0, 1110 mm]) }
+  barrel = extrude(a, 60 mm)
+  sketch b on xz(246 mm) { outline = circle(d: 76 mm, center: [0, 1110 mm]) }
+  barrel2 = extrude(b, 70 mm)
+  sketch c on xz(314 mm) { outline = circle(d: 90 mm, center: [0, 1110 mm]) - circle(d: 66 mm, center: [0, 1110 mm]) }
+  rim = extrude(c, 22 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

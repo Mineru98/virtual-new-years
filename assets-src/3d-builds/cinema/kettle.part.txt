@@ -1,0 +1,17 @@
+partdown 3
+part "Popping kettle" {
+  material "Aluminum" (density: 2700 kg/m3)
+  color "#c9ced3"
+  made by spin then "polishing"
+
+  // 매달린 솥: 볼록한 배와 테. 기울이면 튀긴 옥수수가 쏟아진다.
+  sketch half on xz { outline = path([0, 1090 mm], line([55 mm, 1090 mm]), spline([[88 mm, 1112 mm], [98 mm, 1150 mm], [90 mm, 1190 mm]], smooth: start), line([98 mm, 1194 mm]), line([98 mm, 1204 mm]), line([0, 1204 mm])) }
+  pot = revolve(half, axis: y)
+  sketch scoop on xz { hollow = polygon([[0, 1130 mm], [70 mm, 1140 mm], [82 mm, 1206 mm], [0, 1206 mm]]) }
+  inside_ = cut(scoop, axis: y)
+  ear = tube(along: [[-94 mm, 0, 1160 mm], [-126 mm, 0, 1160 mm]], d: 22 mm)
+  ear2 = tube(along: [[94 mm, 0, 1160 mm], [126 mm, 0, 1160 mm]], d: 22 mm)
+  grip = tube(along: [[126 mm, 0, 1160 mm], [150 mm, 0, 1160 mm], [150 mm, -70 mm, 1160 mm]], d: 12 mm, bend: 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

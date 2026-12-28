@@ -1,0 +1,20 @@
+partdown 3
+part "Film reel" {
+  material "Aluminum" (density: 2700 kg/m3)
+  color "#b9bec3"
+  made by stamp then rivet
+
+  // 필름 감개: 둥근 판 둘과 감긴 필름, 구멍 다섯. 축은 X이다.
+  sketch side_plan on yz(-22 mm) { disc = circle(d: 380 mm)
+    holes = repeat(circle(d: 96 mm), at: ring(center: [0, 0], d: 220 mm, count: 5))
+    outline = disc - holes }
+  side_a = extrude(side_plan, 5 mm)
+  sketch side_plan2 on yz(17 mm) { disc2 = circle(d: 380 mm)
+    holes2 = repeat(circle(d: 96 mm), at: ring(center: [0, 0], d: 220 mm, count: 5))
+    outline = disc2 - holes2 }
+  side_b = extrude(side_plan2, 5 mm)
+  sketch hub_plan on yz(-30 mm) { outline = circle(d: 60 mm) }
+  hub = extrude(hub_plan, 60 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
