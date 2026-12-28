@@ -46,7 +46,7 @@
 
 ## 확인하기
 - 개발 서버는 이미 127.0.0.1:5199에 떠 있다(끄지 말 것). 고치면 저절로 반영된다.
-- `cd ~/lab && timeout 110 node play.mjs ~/work/steps/room.mjs <id>` (가로), `... <id> 1` (세로), 뒤에 시각(분)과 놀거리 이름을 붙이면 그 놀거리의 단계를 끝까지 눌러 본다: `... museum 1 1200 love`. 사진은 `/root/work/shots/`, `python3 ~/lab/sheet.py <열> <너비> 이름...`이 `/root/work/sheet.jpg` 한 장으로 모은다. **sheet.jpg는 여럿이 함께 쓰므로 만든 뒤 자기 이름으로 복사해서 본다**(`cp /root/work/sheet.jpg /root/work/sheet-<id>.jpg`를 같은 명령에서).
+- `cd ~/lab && timeout 170 node play.mjs ~/work/steps/room.mjs <id>` (가로), `... <id> 1` (세로), 뒤에 시각(분)과 놀거리 이름을 붙이면 그 놀거리의 단계를 끝까지 눌러 본다: `... museum 1 1200 love`. 사진은 `/root/work/shots/`, `python3 ~/lab/sheet.py <열> <너비> 이름...`이 `/root/work/sheet.jpg` 한 장으로 모은다. **sheet.jpg는 여럿이 함께 쓰므로 만든 뒤 자기 이름으로 복사해서 본다**(`cp /root/work/sheet.jpg /root/work/sheet-<id>.jpg`를 같은 명령에서).
 - 단계의 `game`은 시험에서 '시험 결과'라는 글자로 넘어간다. 어떤 결과가 와도 오류가 나지 않아야 한다. 작은 놀이 창이 필요하면 `page.click('.prompt .main')`으로 직접 열어 확인하는 짧은 스크립트를 쓴다.
 - 겉모습은 섬의 그 자리에서 본다: `~/work/steps/front.mjs <id>`.
 - `npx tsc --noEmit`에 오류가 없어야 한다(다른 사람의 파일 오류는 무시).
