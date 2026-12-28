@@ -12,6 +12,7 @@ const SLOW_FRAME_MS = 20.5;
 const FAST_FRAME_MS = 17.2;
 const RAISE_COOLDOWN_S = 14;
 const THROTTLE_LOCK_S = 40;
+const WARM_LIMIT_MS = 5000;
 /** 사진은 화면보다 선명하게 찍는다. 큰 화면에서는 메모리를 너무 많이 쓰지 않도록 화소 수를 제한한다. */
 const PHOTO_RATIO = 3;
 const PHOTO_PIXELS = 3.2e6;
@@ -68,6 +69,13 @@ export class Engine {
   onResize(handler: (width: number, height: number) => void): void {
     this.resizers.add(handler);
     handler(this.canvas.clientWidth, this.canvas.clientHeight);
+  }
+
+  /** 첫 화면이 멈칫하지 않도록 셰이더를 미리 만들어 둔다. 오래 걸리면 기다리지 않고 넘어간다. */
+  async warm(): Promise<void> {
+    const limit = new Promise<void>((resolve) => window.setTimeout(resolve, WARM_LIMIT_MS));
+    const ready = this.renderer.compileAsync(this.scene, this.camera).catch((error: unknown) => console.warn('셰이더를 미리 만들지 못했습니다', error));
+    await Promise.race([ready, limit]);
   }
 
   start(): void {

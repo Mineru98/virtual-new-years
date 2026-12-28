@@ -5,7 +5,7 @@ import { layout } from '../world/landmarks';
 import { tune } from '../world/air';
 import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from './activity';
 
-const REACH = 2.5;
+const REACH = 3.3;
 const TOSS_SECONDS = 1.35;
 const STEP_SECONDS = 0.28;
 
@@ -97,7 +97,7 @@ export class Yut implements Activity {
   prompts(player: Vector3): Prompt[] {
     if (this.playing) {
       const free = this.turn === 'me' && this.toss === null && !this.moving;
-      return free ? [{ label: '윷 던지기', at: this.stage.world.landmarks.at('yut', 0, 0, 0.62), distance: 0, act: () => this.throw() }] : [];
+      return free ? [{ label: '윷 던지기', at: this.stage.world.landmarks.at('yut', 0, 0, 0.8), distance: 0, act: () => this.throw() }] : [];
     }
     if (this.stage.held) return [];
     const distance = flatDistance(player, this.at);
@@ -133,8 +133,8 @@ export class Yut implements Activity {
     stage.hold('idle');
     stage.companion?.strike({ at: where(theirSide).toArray(), heading: face(theirSide), clip: 'idle' });
     const tall = stage.engine.camera.aspect < 1;
-    this.shot.position.copy(landmarks.at('yut', 0, tall ? 2.5 : 1.5, tall ? 1.7 : 1.35));
-    this.shot.target.copy(landmarks.at('yut', 0, 0.1, -0.08));
+    this.shot.position.copy(landmarks.at('yut', 0, tall ? 2.5 : 1.75, tall ? 1.7 : 1.5));
+    this.shot.target.copy(landmarks.at('yut', 0, 0.06, 0.02));
     if (mine) stage.sync.sendEvent({ type: 'yut', throw: 0, turn: 0 });
     stage.say(mine ? '빨간 말이 내 말이에요. 먼저 한 바퀴를 돌면 이겨요.' : `${stage.partnerName} 님이 윷판을 펼쳤어요. 빨간 말이 내 말이에요.`);
   }

@@ -1,6 +1,7 @@
 import { Vector3, type Object3D } from 'three';
 import type { WorldEvent } from '../net/messages';
 import { Companion } from '../player/buddy';
+import type { Shot } from '../player/camera-rig';
 import { layout } from '../world/landmarks';
 import { coast } from '../world/places';
 import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from './activity';
@@ -28,6 +29,7 @@ export class Bell implements Activity {
   private said = 0;
   private show = 0;
   private nextShell = 0;
+  private readonly sky = { position: new Vector3(), target: new Vector3() };
 
   constructor(private readonly stage: Stage) {
     const { landmarks, terrain } = stage.world;
@@ -54,6 +56,11 @@ export class Bell implements Activity {
         other: this.zero === null && this.show <= 0 ? { label: '새해 카운트다운 시작하기', act: () => this.begin() } : undefined,
       },
     ];
+  }
+
+  /** 자정이 되면 잠깐 바다 위의 불꽃을 올려다본다. */
+  get view(): Shot | null {
+    return this.show > SHOW - 9 && this.stage.motion.speed < 0.6 ? skyView(this.stage, this.sky) : null;
   }
 
   private get above(): Vector3 {
@@ -186,13 +193,24 @@ export class Bell implements Activity {
     const finale = this.show < 6;
     this.nextShell = finale ? 0.35 : 0.7 + Math.random() * 0.9;
     const z = Math.max(-200, Math.min(190, stage.motion.position.z)) + (Math.random() - 0.5) * 90;
-    burst(stage, new Vector3(coast(z) + 30 + Math.random() * 40, 0, z), Math.random() * 1e6);
+    burst(stage, new Vector3(coast(z) + 65 + Math.random() * 50, 0, z), Math.random() * 1e6);
   }
+}
+
+/** 두 사람의 뒷모습 너머로 바다 위의 하늘을 올려다보는 구도 */
+export function skyView({ motion, partner, engine, world }: Stage, look: Shot): Shot {
+  const { x, y, z } = motion.position;
+  const side = partner && flatDistance(partner.position, motion.position) < 5 ? (partner.position.z - z) / 2 : 0;
+  const back = engine.camera.aspect < 1 ? 5.4 : 4.6;
+  look.position.set(x - back, 0, z + side);
+  look.position.y = Math.max(y, world.terrain.heightAt(x - back, z + side)) + 0.55;
+  look.target.copy(look.position).add(new Vector3(1, engine.camera.aspect < 1 ? 0.36 : 0.27, 0));
+  return look;
 }
 
 /** 불꽃 하나를 쏘고, 거리에 맞게 늦춰서 소리를 낸다. */
 export function burst(stage: Stage, at: Vector3, seed: number): void {
-  const height = 58 + (seed % 100) * 0.34;
+  const height = 44 + (seed % 100) * 0.28;
   const wait = stage.world.fireworks.launch(at, height, seed);
   const distance = Math.hypot(flatDistance(stage.motion.position, at), height);
   const near = 1 / (1 + (distance / 140) ** 2);

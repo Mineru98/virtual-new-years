@@ -151,7 +151,9 @@ export class World {
     this.flora.update(dt, camera);
     this.lights.update(dt, time, focus, camera.position);
     this.turnBeacon(dt, time);
-    (this.grass.material as unknown as { uniforms: { uFocus: { value: Vector3 } } }).uniforms.uFocus.value.copy(camera.position);
+    const { uFocus, uPlayer } = (this.grass.material as unknown as { uniforms: Record<'uFocus' | 'uPlayer', { value: Vector3 }> }).uniforms;
+    uFocus.value.copy(camera.position);
+    uPlayer.value.copy(focus);
   }
 
   /** 등대의 불빛이 천천히 돈다. */

@@ -20,7 +20,7 @@ export const places = {
   lighthouse: { x: 138, z: -236 },
   observatory: { x: -222, z: -72 },
   pond: { x: -262, z: 28 },
-  camp: { x: -206, z: 62 },
+  camp: { x: -176, z: 44 },
   village: { x: -88, z: 176 },
   belfry: { x: -58, z: 142 },
   harbor: { x: 52, z: 178 },

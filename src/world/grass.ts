@@ -74,11 +74,11 @@ export function createGrass(count: number, heights: Texture, cover: Texture): Me
 
   const material = new ShaderMaterial({
     side: DoubleSide,
-    uniforms: { ...air, uMap: { value: drawBlades() }, uHeights: { value: heights }, uCover: { value: cover }, uFocus: { value: new Vector3() } },
+    uniforms: { ...air, uMap: { value: drawBlades() }, uHeights: { value: heights }, uCover: { value: cover }, uFocus: { value: new Vector3() }, uPlayer: { value: new Vector3() } },
     vertexShader: /* glsl */ `
 attribute vec4 seed;
 uniform sampler2D uHeights, uCover, uNoise;
-uniform vec3 uFocus;
+uniform vec3 uFocus, uPlayer;
 uniform float uTime;
 varying vec2 vUv;
 varying vec3 vWorld;
@@ -94,6 +94,10 @@ void main() {
   float far = distance(at, uFocus.xz);
   float keep = step(0.3 + seed.z * 0.5, cov.r * (0.65 + 0.5 * patchy)) * step(cov.g, 0.42 + seed.w * 0.2) * smoothstep(${REACH.toFixed(1)}, ${(REACH * 0.72).toFixed(1)}, far);
   float size = keep * mix(0.62, 1.25, seed.w) * mix(0.72, 1.32, tall);
+  // 카메라와 캐릭터 사이의 풀은 눕혀서 두 사람을 가리지 않게 한다.
+  vec2 sight = uPlayer.xz - uFocus.xz;
+  float along = clamp(dot(at - uFocus.xz, sight) / max(dot(sight, sight), 0.01), 0.0, 1.0);
+  size *= mix(0.16, 1.0, smoothstep(0.7, 2.1, distance(at, uFocus.xz + sight * along)));
   float a = seed.z * 6.283;
   vec3 p = position * vec3(1.35, 1.0, 1.35) * size;
   p.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * p.xz;

@@ -1220,7 +1220,13 @@ input.wish {
   }
 
   .headline {
-    top: calc(var(--safe-top) + 58px);
+    top: calc(var(--safe-top) + 50px);
+    font-size: 26px;
+  }
+
+  .headline small {
+    margin-top: 2px;
+    font-size: 14px;
   }
 
   .toast {

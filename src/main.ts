@@ -60,6 +60,7 @@ async function start(): Promise<void> {
   const loadAvatar = async (who: Who) => new Avatar(await assets.model(`character-${who}.glb`));
   const [world, a, b] = await Promise.all([World.load(engine, assets), loadAvatar('a'), loadAvatar('b')]);
   game = new Game(engine, world, { a, b }, new Sound(), lobby, ui, canvas, profile.who);
+  await engine.warm();
   engine.start();
   lobby.progress = 1;
   world.furnish(assets).then(

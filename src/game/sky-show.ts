@@ -5,7 +5,8 @@ import { outputChunk } from '../world/air';
 import { coast, places } from '../world/places';
 import type { World } from '../world/world';
 import { flatDistance, type Activity, type Prompt, type Stage, type Tool } from './activity';
-import { burst } from './bell';
+import type { Shot } from '../player/camera-rig';
+import { burst, skyView } from './bell';
 import type { Rest } from './rest';
 
 const REACH = 2.4;
@@ -106,6 +107,9 @@ export class SkyShow implements Activity {
   private readonly fireworkAt: Vector3;
   private readonly swarmAt: Vector3;
   private cooldown = 0;
+  /** 쏘아 올린 불꽃을 더 올려다볼 시간(초) */
+  private gazing = 0;
+  private readonly sky = { position: new Vector3(), target: new Vector3() };
 
   constructor(
     private readonly stage: Stage,
@@ -115,6 +119,10 @@ export class SkyShow implements Activity {
     this.lanternAt = landmarks.at('lantern', 0, 0, 0);
     this.fireworkAt = landmarks.at('firework', 0, 0, 0);
     this.swarmAt = new Vector3(places.plaza.x - 2, 0, places.plaza.z + 1).setY(stage.world.terrain.heightAt(places.plaza.x - 2, places.plaza.z + 1));
+  }
+
+  get view(): Shot | null {
+    return this.gazing > 0 ? skyView(this.stage, this.sky) : null;
   }
 
   get spots(): Vector3[] {
@@ -151,12 +159,13 @@ export class SkyShow implements Activity {
       return;
     }
     const { x, z } = stage.motion.position;
-    const across = z + (Math.random() - 0.5) * 70;
-    const at = new Vector3(Math.max(coast(across) + 26, x + 45) + Math.random() * 30, 0, across);
+    const across = z + (Math.random() - 0.5) * 60;
+    const at = new Vector3(Math.max(coast(across) + 70, x + 85) + Math.random() * 35, 0, across);
     const seed = Math.floor(Math.random() * 1e6);
     burst(stage, at, seed);
     stage.sync.sendEvent({ type: 'firework', at: [Math.round(at.x), 0, Math.round(at.z)], seed });
     stage.stamp('firework');
+    this.gazing = 6.5;
   }
 
   private swarm(): void {
@@ -203,6 +212,9 @@ export class SkyShow implements Activity {
     const at = motion.position.clone().addScaledVector(ahead, 0.42).add(new Vector3(0, 0.72, 0));
     this.look.position.copy(at).addScaledVector(ahead, -3.6).addScaledVector(aside, 0.8).setY(motion.position.y + 0.9);
     this.look.target.copy(at);
+    // 혼자 둘러볼 때는 상대가 등불을 가리지 않게 옆으로 비켜선다.
+    const beside = motion.position.clone().addScaledVector(aside, -0.85).addScaledVector(ahead, 0.1);
+    this.stage.companion?.strike({ at: beside.setY(this.stage.world.terrain.heightAt(beside.x, beside.z)).toArray(), heading: heading + 0.25, clip: 'idle' });
     const lantern = this.launch(at, wish, this.look.position);
     sync.sendEvent({ type: 'lantern', at: [at.x, at.y, at.z], wish });
     sound.sparkle();
@@ -247,6 +259,7 @@ export class SkyShow implements Activity {
 
   update(dt: number, time: number): void {
     this.cooldown = Math.max(0, this.cooldown - dt);
+    this.gazing = this.stage.motion.speed > 0.6 ? 0 : this.gazing - dt;
     for (const lantern of [...this.flying]) {
       lantern.age += dt;
       const air = Math.max(0, lantern.age - HOLD_SECONDS);
@@ -263,6 +276,7 @@ export class SkyShow implements Activity {
     this.look.target.lerp(this.watching.lantern.body.position, 1 - Math.exp(-3 * dt));
     if (this.watching.left > 0 && this.stage.motion.speed < 0.6) return;
     this.watching = null;
+    this.stage.companion?.relax();
     if (this.stage.rig.shot === this.look) this.stage.rig.shot = null;
   }
 }
