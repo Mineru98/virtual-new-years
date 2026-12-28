@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # 배포하는 중에 끊으면 다음 배포가 실패할 수 있어서 끝날 때까지 기다린다.
+  cancel-in-progress: false
 
 jobs:
   deploy:
