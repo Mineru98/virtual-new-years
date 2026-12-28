@@ -428,16 +428,21 @@ void main() {
   return motes;
 }
 
-/** 굴뚝 연기. 모든 굴뚝을 한 번에 그린다. */
-export function createSmoke(chimneys: Vector3[]): InstancedMesh {
+/** 굴뚝 연기나 뜨거운 물의 김. 자리마다 크기를 정할 수 있고 한 번에 그린다. */
+export function createSmoke(chimneys: { at: Vector3; size: number }[]): InstancedMesh {
   const puffs = 9;
   const count = Math.max(1, chimneys.length * puffs);
   const geometry = new PlaneGeometry(1, 1);
   const origin = new InstancedBufferAttribute(new Float32Array(count * 4), 4);
-  chimneys.forEach((at, i) => {
-    for (let k = 0; k < puffs; k++) origin.setXYZW(i * puffs + k, at.x, at.y, at.z, (k + i * 0.37) / puffs);
+  const sizes = new InstancedBufferAttribute(new Float32Array(count), 1);
+  chimneys.forEach(({ at, size }, i) => {
+    for (let k = 0; k < puffs; k++) {
+      origin.setXYZW(i * puffs + k, at.x, at.y, at.z, (k + i * 0.37) / puffs);
+      sizes.setX(i * puffs + k, size);
+    }
   });
   geometry.setAttribute('origin', origin);
+  geometry.setAttribute('size', sizes);
   const mesh = new InstancedMesh(
     geometry,
     new ShaderMaterial({
@@ -446,16 +451,17 @@ export function createSmoke(chimneys: Vector3[]): InstancedMesh {
       uniforms: { ...air },
       vertexShader: /* glsl */ `
 attribute vec4 origin;
+attribute float size;
 uniform float uTime;
 varying vec2 vUv;
 varying float vFade;
 varying vec3 vWorld;
 void main() {
   float life = fract(origin.w + uTime * 0.065);
-  float size = 0.4 + life * 2.4;
-  vec3 center = origin.xyz + vec3(life * life * 2.6 + sin(uTime * 0.6 + origin.w * 20.0) * 0.18 * life, life * 4.6, life * 0.8);
+  float wide = (0.4 + life * 2.4) * size;
+  vec3 center = origin.xyz + vec3(life * life * 2.6 + sin(uTime * 0.6 + origin.w * 20.0) * 0.18 * life, life * 4.6, life * 0.8) * size;
   float turn = origin.w * 40.0 + life * 1.5;
-  vec2 corner = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * position.xy * size;
+  vec2 corner = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * position.xy * wide;
   vec4 view = viewMatrix * vec4(center, 1.0);
   view.xy += corner;
   gl_Position = projectionMatrix * view;

@@ -48,7 +48,7 @@ export type WorldEvent =
   | { type: 'travel'; place: string }
   | { type: 'horn' }
   | { type: 'ride'; name: RideName; step: 'go' | 'stop'; at: number }
-  | { type: 'firework'; seed: number }
+  | { type: 'firework'; at: Vec3; seed: number }
   | { type: 'countdown'; at: number }
   | { type: 'yut'; throw: number; turn: number }
   | { type: 'show'; name: string };

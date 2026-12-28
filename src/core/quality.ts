@@ -13,14 +13,16 @@ export interface Quality {
   shadowReach: number;
   grass: number;
   trees: number;
+  /** 한 번에 주변을 비추는 등불의 수 */
+  lights: number;
   /** 표면 질감 한 장의 크기 */
   surface: number;
 }
 
 const presets: Record<Tier, Omit<Quality, 'tier'>> = {
-  0: { maxPixelRatio: 1.25, minPixelRatio: 0.75, hdr: false, antialias: false, shadowSize: 1024, shadowReach: 26, grass: 4200, trees: 520, surface: 256 },
-  1: { maxPixelRatio: 1.6, minPixelRatio: 0.9, hdr: false, antialias: true, shadowSize: 1024, shadowReach: 30, grass: 8000, trees: 760, surface: 512 },
-  2: { maxPixelRatio: 2, minPixelRatio: 1, hdr: true, antialias: true, shadowSize: 2048, shadowReach: 42, grass: 14000, trees: 980, surface: 512 },
+  0: { maxPixelRatio: 1.25, minPixelRatio: 0.75, hdr: false, antialias: false, shadowSize: 1024, shadowReach: 26, grass: 4200, trees: 520, lights: 1, surface: 256 },
+  1: { maxPixelRatio: 1.6, minPixelRatio: 0.9, hdr: false, antialias: true, shadowSize: 1024, shadowReach: 30, grass: 8000, trees: 760, lights: 2, surface: 512 },
+  2: { maxPixelRatio: 2, minPixelRatio: 1, hdr: true, antialias: true, shadowSize: 2048, shadowReach: 42, grass: 14000, trees: 980, lights: 3, surface: 512 },
 };
 
 function gpuName(): string {

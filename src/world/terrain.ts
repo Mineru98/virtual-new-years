@@ -148,7 +148,9 @@ export class Terrain {
       const x = from.x + (to.x - from.x) * t;
       const y = from.y + (to.y - from.y) * t;
       const z = from.z + (to.z - from.z) * t;
-      if (this.land.heightAt(x, z) > y - 0.15 || this.blocked(x, z, margin)) return (i - 1) / steps;
+      const ground = this.land.heightAt(x, z);
+      // 건물보다 높이 떠 있으면 벽을 신경 쓰지 않는다.
+      if (ground > y - 0.15 || (y < ground + 8 && this.blocked(x, z, margin))) return (i - 1) / steps;
     }
     return 1;
   }

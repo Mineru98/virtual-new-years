@@ -9,7 +9,7 @@ import { shareLink } from '../net/share';
 import { Sync } from '../net/sync';
 import type { Transport } from '../net/transport';
 import { clipNames, type Avatar, type ClipName } from '../player/avatar';
-import { Companion, type Buddy } from '../player/buddy';
+import { Companion, rideClip, type Buddy } from '../player/buddy';
 import { CameraRig, type Shot } from '../player/camera-rig';
 import { Input } from '../player/input';
 import { Motion, wrapAngle } from '../player/motion';
@@ -608,12 +608,14 @@ export class Game {
 
   private updateMe(dt: number): void {
     const avatar = this.avatars[this.who];
-    if (this.play?.activities.some(({ ride }) => ride)) {
+    const ride = this.play?.activities.reduce((found, activity) => found || (activity.ride ?? 0), 0) ?? 0;
+    if (ride) {
       // 탈것에 앉아 있으면 자리는 탈것이 정한다.
-      avatar.setBase('sit');
+      const clip = rideClip(ride);
+      avatar.setBase(clip);
       avatar.update(dt);
       this.sound.setSkating(0);
-      this.sendPose(dt, 'sit');
+      this.sendPose(dt, clip);
       return;
     }
     const clip = this.move(dt);
@@ -634,7 +636,7 @@ export class Game {
     const pushed = this.input.move.length();
     if (this.held) {
       this.heldFor -= dt;
-      if (this.heldFor <= 0 || (this.mode === 'walk' && pushed > 0.45)) this.release();
+      if (this.heldFor <= 0 || (this.mode === 'walk' && pushed > 0.45 && !play?.activities.some(({ steering }) => steering))) this.release();
     }
     if (this.walkTo) this.stepAside(dt);
     if (this.held) {

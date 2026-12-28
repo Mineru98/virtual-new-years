@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import type { Together } from '../net/messages';
+import { rideNames, type Together } from '../net/messages';
 import type { Terrain } from '../world/terrain';
 import { clipNames, type Avatar, type ClipName } from './avatar';
 import { wrapAngle, type Motion } from './motion';
@@ -19,6 +19,9 @@ export interface Buddy {
   readonly real: boolean;
   update(dt: number): void;
 }
+
+/** 탈것에서 하는 동작. 열기구에서는 서 있는다. */
+export const rideClip = (ride: number): ClipName => (rideNames[ride >> 1] === 'balloon' ? 'idle' : 'sit');
 
 const NEAR = 1.5;
 const FAR = 2.7;
@@ -68,7 +71,7 @@ export class Companion implements Buddy {
   update(dt: number): void {
     this.avatar.update(dt);
     if (this.ride > 0) {
-      this.avatar.setBase('sit');
+      this.avatar.setBase(rideClip(this.ride));
       return;
     }
     const before = this.position.clone();

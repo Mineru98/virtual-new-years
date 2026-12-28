@@ -81,6 +81,8 @@ export interface Activity {
   readonly item?: number;
   /** 탈것 번호 * 2 + 자리. 타고 있지 않으면 0이다. */
   readonly ride?: number;
+  /** true이면 조이스틱을 놀거리에서 쓴다. 밀어도 걸어 나가지 않는다. */
+  readonly steering?: boolean;
   /** 카메라가 따라갈 곳. 없으면 내 캐릭터를 따라간다. */
   readonly focus?: Vector3 | null;
   update(dt: number, time: number): void;

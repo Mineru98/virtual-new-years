@@ -1,19 +1,23 @@
-import { Group, Mesh, Vector3, type DataArrayTexture, type Object3D, type Points } from 'three';
+import { AdditiveBlending, CylinderGeometry, Group, Mesh, MeshStandardMaterial, PlaneGeometry, ShaderMaterial, Vector3, type DataArrayTexture, type Object3D, type Points } from 'three';
 import type { Assets } from '../core/assets';
 import type { Engine } from '../core/engine';
-import { air } from './air';
+import { air, hazeChunk, outputChunk, tune } from './air';
 import { createBackdrop } from './backdrop';
+import { createBlossom } from './blossom';
 import { Daylight } from './daylight';
-import { createMotes, Hearts, SnowBursts, SnowMarks } from './effects';
+import { createFire, createMotes, createSmoke, Hearts, SnowBursts, SnowMarks } from './effects';
+import { Fireworks } from './fireworks';
 import { Flora } from './flora';
 import { createGrass } from './grass';
 import { Ground } from './ground';
 import { createIce, onPond } from './ice';
 import { Landmarks } from './landmarks';
 import { Landscape } from './landscape';
+import { NightLights } from './night-lights';
 import { createPropMaterial, dress } from './props';
 import { createRoads } from './road';
 import { createSky } from './sky';
+import { SkyLanterns } from './sky-lanterns';
 import { loadSurfaces } from './surfaces';
 import { Terrain } from './terrain';
 import { createSea } from './water';
@@ -30,6 +34,13 @@ export class World {
   readonly hearts: Hearts;
   readonly bursts: SnowBursts;
   readonly prints = new SnowMarks('foot', 90);
+  readonly fireworks: Fireworks;
+  readonly lanterns = new SkyLanterns();
+  readonly lights: NightLights;
+  private readonly beam: Mesh;
+  /** 등대의 불이 켜져 있으면 1에 가까워진다. */
+  private beaconLevel = 0;
+  beacon = false;
   private readonly pointScale: () => number;
   private motes: Points | null = null;
   private readonly props = new Map<string, Object3D>();
@@ -48,6 +59,9 @@ export class World {
     this.pointScale = pointScale;
     this.hearts = new Hearts(pointScale);
     this.bursts = new SnowBursts(pointScale);
+    this.fireworks = new Fireworks(pointScale);
+    this.lights = new NightLights(quality.lights);
+    this.beam = createBeam();
     this.daylight = new Daylight(renderer, scene, quality);
     const heights = land.heightTexture();
     const cover = land.coverTexture();
@@ -58,6 +72,8 @@ export class World {
     const prop = createPropMaterial(surfaces);
     this.car = dress(models.car, prop);
     this.landmarks = new Landmarks(this.terrain, prop);
+    this.decorate();
+    this.group.add(this.fireworks.points, this.lanterns.mesh, this.lights.group, this.beam);
     this.group.add(this.landmarks.group, createIce(this.terrain), this.hearts.points, this.bursts.points, this.prints.mesh);
     this.group.add(createSky(pointScale), createBackdrop(), this.ground.group, createRoads(land, surfaces), this.flora.group, this.grass, createSea(heights), this.daylight.group);
     scene.add(this.group);
@@ -70,6 +86,28 @@ export class World {
     ]);
     assets.done('surfaces.webp');
     return new World(engine, surfaces, { car });
+  }
+
+  /** 불, 김, 꽃처럼 모델에 없는 것을 더한다. */
+  private decorate(): void {
+    const { landmarks, lights } = this;
+    for (const lamp of landmarks.lights) lights.add(lamp);
+    const fireAt = landmarks.at('bonfire', 0, 0, 0);
+    lights.add({ at: landmarks.at('bonfire', 0, 0.9, 0), color: '#ff8a3c', power: 26, reach: 13, flicker: true, always: true });
+    lights.add({ at: landmarks.at('brazier', 0, 0.9, 0), color: '#ff7a30', power: 9, reach: 7, flicker: true, always: true });
+    this.group.add(createFire(fireAt, this.pointScale));
+    addLogs(landmarks.spots.get('bonfire') as Group);
+    const steam = [
+      { at: landmarks.at('homeA', 4.95, 2.52, -0.55), size: 1 },
+      { at: landmarks.at('homeB', 4.95, 2.52, -0.55), size: 1 },
+      { at: landmarks.at('soup', -0.6, 1.05, 0.02), size: 0.3 },
+      { at: landmarks.at('bun', -0.4, 1, 0.2), size: 0.2 },
+      { at: landmarks.at('soban', 0, 0.75, 0.15), size: 0.16 },
+      ...[-0.9, -0.2, 0.5, 1.1].map((x, i) => ({ at: landmarks.at('onsen', x, 0.2, i % 2 ? 0.4 : -0.3), size: 0.42 })),
+    ];
+    this.group.add(createSmoke(steam));
+    (landmarks.spots.get('onsen') as Group).add(createPool());
+    createBlossom(landmarks.spots.get('blossom') as Group, this.pointScale);
   }
 
   /** 들어온 뒤에 건물과 소품을 내려받아 놓는다. */
@@ -111,6 +149,113 @@ export class World {
     this.daylight.update(dt, this.minutes, focus);
     this.ground.update(camera.position);
     this.flora.update(dt, camera);
+    this.lights.update(dt, time, focus);
+    this.turnBeacon(dt, time);
     (this.grass.material as unknown as { uniforms: { uFocus: { value: Vector3 } } }).uniforms.uFocus.value.copy(camera.position);
   }
+
+  /** 등대의 불빛이 천천히 돈다. */
+  private turnBeacon(dt: number, time: number): void {
+    this.beaconLevel += ((this.beacon ? 1 : 0) - this.beaconLevel) * (1 - Math.exp(-2 * dt));
+    const { beam, landmarks } = this;
+    beam.visible = this.beaconLevel > 0.02;
+    const angle = time * 0.55;
+    const lamp = landmarks.parts.get('lighthouse-lamp');
+    if (lamp && this.beaconLevel > 0.02) lamp.rotation.y = angle;
+    if (!beam.visible) return;
+    beam.position.copy(landmarks.at('lighthouse', 0, 11.96, 0));
+    beam.rotation.y = angle;
+    (beam.material as ShaderMaterial).uniforms.uPower.value = this.beaconLevel;
+  }
+}
+
+/** 모닥불의 장작 */
+function addLogs(place: Group): void {
+  const logs = new Group();
+  const bark = tune(new MeshStandardMaterial({ color: '#4a3324', roughness: 0.95 }), undefined, 'plain');
+  const stone = tune(new MeshStandardMaterial({ color: '#7d7b7c', roughness: 0.9 }), undefined, 'plain');
+  for (let i = 0; i < 5; i++) {
+    const log = new Mesh(new CylinderGeometry(0.055, 0.07, 0.8, 7), bark);
+    const angle = (i / 5) * Math.PI * 2;
+    log.position.set(Math.cos(angle) * 0.17, 0.2, Math.sin(angle) * 0.17);
+    log.rotation.set(Math.sin(angle) * -0.95, 0, Math.cos(angle) * 0.95);
+    log.castShadow = true;
+    logs.add(log);
+  }
+  for (let i = 0; i < 9; i++) {
+    const rock = new Mesh(new CylinderGeometry(0.09, 0.14, 0.17, 6), stone);
+    const angle = (i / 9) * Math.PI * 2;
+    rock.position.set(Math.cos(angle) * 0.56, 0.05, Math.sin(angle) * 0.56);
+    rock.rotation.set(0.2, angle * 3, 0.15);
+    rock.castShadow = true;
+    logs.add(rock);
+  }
+  place.add(logs);
+}
+
+/** 노천탕의 물 */
+function createPool(): Mesh {
+  const water = new Mesh(
+    new PlaneGeometry(2.66, 1.86, 1, 1).rotateX(-Math.PI / 2),
+    tune(
+      new MeshStandardMaterial({ color: '#7fc4bd', roughness: 0.08, metalness: 0, transparent: true, opacity: 0.82, envMapIntensity: 1.2 }),
+      (shader) => {
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vPool;').replace('#include <begin_vertex>', '#include <begin_vertex>\n  vPool = position.xz;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying vec2 vPool;\nuniform sampler2D uNoise;\nuniform float uTime;')
+          .replace(
+            '#include <normal_fragment_maps>',
+            `vec2 ripple = texture2D(uNoise, vPool * 0.35 + uTime * vec2(0.02, 0.013)).rg + texture2D(uNoise, vPool * 0.8 - uTime * vec2(0.03, 0.02)).gr - 1.0;
+  normal = normalize(normal + vec3(ripple * 0.16, 0.0));`,
+          );
+      },
+      'pool',
+    ),
+  );
+  water.position.y = 0.18;
+  water.renderOrder = 9;
+  return water;
+}
+
+/** 등대에서 뻗어 나가는 빛줄기 */
+function createBeam(): Mesh {
+  const geometry = new CylinderGeometry(9, 0.5, 170, 20, 1, true).rotateX(Math.PI / 2).translate(0, 0, 85);
+  const beam = new Mesh(
+    geometry,
+    new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: 2,
+      blending: AdditiveBlending,
+      uniforms: { ...air, uPower: { value: 0 } },
+      vertexShader: /* glsl */ `
+varying float vFar, vEdge;
+varying vec3 vWorld;
+void main() {
+  vFar = position.z / 170.0;
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vWorld = world.xyz;
+  vec3 out_ = normalize(mat3(modelMatrix) * vec3(position.xy, 0.0));
+  vec3 axis = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0));
+  vec3 look = normalize(cameraPosition - world.xyz);
+  vec3 side = normalize(look - axis * dot(look, axis) + 1e-5);
+  vEdge = abs(dot(out_, side));
+  gl_Position = projectionMatrix * viewMatrix * world;
+}`,
+      fragmentShader: /* glsl */ `
+uniform float uPower, uNight, uLamps;
+varying float vFar, vEdge;
+varying vec3 vWorld;
+${hazeChunk}
+void main() {
+  float light = pow(vEdge, 2.2) * pow(1.0 - vFar, 1.6) * uPower * (0.05 + 0.24 * uLamps);
+  gl_FragColor = vec4(vec3(1.0, 0.86, 0.62) * light, 1.0);
+  ${outputChunk}
+}`,
+    }),
+  );
+  beam.frustumCulled = false;
+  beam.renderOrder = 27;
+  beam.visible = false;
+  return beam;
 }

@@ -134,6 +134,98 @@ export class Sound {
     if (this.context) this.burst(this.context.currentTime, 0.16, 640, 0.6, 0.5 * near);
   }
 
+  /** 큰 범종. 낮은 소리가 오래 남고, 두 음이 어긋나며 천천히 울렁거린다. */
+  bigBell(near: number): void {
+    const { context } = this;
+    if (!context) return;
+    this.burst(context.currentTime, 0.12, 210, 0.7, 0.5 * near);
+    const partials: [number, number, number][] = [
+      [64, 0.5, 9],
+      [64.7, 0.42, 9],
+      [128.4, 0.3, 7],
+      [168, 0.34, 6],
+      [169.1, 0.24, 6],
+      [262, 0.13, 3.4],
+      [351, 0.09, 2.3],
+      [478, 0.05, 1.4],
+    ];
+    for (const [pitch, level, decay] of partials) this.chime(pitch * 1.18, level * 0.62 * near, decay, 0);
+  }
+
+  tick(pitch: number): void {
+    this.chime(660 * pitch, 0.16, 0.4, 0);
+    this.chime(1320 * pitch, 0.06, 0.25, 0);
+  }
+
+  /** 불꽃이 올라가는 소리 */
+  launch(near: number): void {
+    const { context } = this;
+    if (!context || context.state !== 'running') return;
+    const start = context.currentTime;
+    const envelope = this.gain(0, this.master);
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(0.035 * near, start + 0.2);
+    envelope.gain.linearRampToValueAtTime(0, start + 1.35);
+    const tone = context.createOscillator();
+    tone.type = 'sine';
+    tone.frequency.setValueAtTime(700, start);
+    tone.frequency.exponentialRampToValueAtTime(1500, start + 1.35);
+    tone.connect(envelope);
+    tone.start(start);
+    tone.stop(start + 1.4);
+    tone.onended = () => envelope.disconnect();
+  }
+
+  /** 불꽃이 터지는 소리와 뒤따르는 타닥거림 */
+  boom(near: number): void {
+    const { context } = this;
+    if (!context || context.state !== 'running') return;
+    const now = context.currentTime;
+    this.burst(now, 0.7, 85, 0.6, 1.3 * near);
+    this.burst(now, 0.25, 260, 0.6, 0.5 * near);
+    for (let i = 0; i < 16; i++) this.burst(now + 0.5 + Math.random() * 1.3, 0.03, 2400 + Math.random() * 2600, 2, 0.12 * near * Math.random());
+  }
+
+  /** 열기구의 버너나 바람처럼 짧게 이어지는 소리 */
+  blow(level: number): void {
+    if (this.context) this.burst(this.context.currentTime, 1.1, 260, 0.5, 0.4 * level);
+  }
+
+  /** 나무 윷가락이 부딪히는 소리 */
+  clack(level: number): void {
+    if (!this.context) return;
+    this.burst(this.context.currentTime, 0.035, 1100 + Math.random() * 500, 4, 0.7 * level);
+    this.chime(720 + Math.random() * 260, 0.05 * level, 0.09, 0);
+  }
+
+  bleat(): void {
+    const { context } = this;
+    if (!context || context.state !== 'running') return;
+    const start = context.currentTime;
+    const envelope = this.gain(0, this.master);
+    const filter = context.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 900;
+    filter.Q.value = 1.1;
+    filter.connect(envelope);
+    const tone = context.createOscillator();
+    tone.type = 'sawtooth';
+    tone.frequency.setValueAtTime(330 + Math.random() * 60, start);
+    tone.frequency.linearRampToValueAtTime(270, start + 0.65);
+    const shake = context.createOscillator();
+    shake.frequency.value = 8.5;
+    shake.connect(this.gainTo(34, tone.frequency));
+    shake.start(start);
+    shake.stop(start + 0.7);
+    envelope.gain.linearRampToValueAtTime(0.11, start + 0.06);
+    envelope.gain.setValueAtTime(0.11, start + 0.45);
+    envelope.gain.linearRampToValueAtTime(0, start + 0.68);
+    tone.connect(filter);
+    tone.start(start);
+    tone.stop(start + 0.7);
+    tone.onended = () => envelope.disconnect();
+  }
+
   /** 종탑의 종. 배음마다 줄어드는 속도가 다르다. */
   bell(near: number): void {
     const base = 311;

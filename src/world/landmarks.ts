@@ -1,5 +1,6 @@
 import { Group, InstancedMesh, Matrix4, Mesh, Object3D, Quaternion, Vector3, type MeshStandardMaterial } from 'three';
 import type { Assets } from '../core/assets';
+import type { Lamp } from './night-lights';
 import { places } from './places';
 import { dress } from './props';
 import type { Terrain } from './terrain';
@@ -51,6 +52,11 @@ export const layout = {
   tea: near('village', -5.6, -4.2, 0.5),
   brazier: near('harbor', -15, 1, -1.2),
   signpost: near('start', -7, -6, 0.6),
+  /** 해변의 모닥불과 등불 띄우는 자리, 불꽃 쏘는 자리 */
+  bonfire: near('beach', -8, 18, E),
+  lantern: near('beach', 1, -13, E),
+  firework: near('beach', 2, 3.5, E),
+  kite: near('balloon', 8, 14, E),
 } satisfies Record<string, Spot>;
 
 export type LayoutName = keyof typeof layout;
@@ -111,6 +117,9 @@ export const pen = { x: places.balloon.x - 14, z: places.balloon.z + 7.8, hx: 5.
 
 const strings: Spot[] = [near('harbor', -9, -13, 0.5), near('harbor', -13.4, -10.6, 0.5), near('harbor', -4.6, -15.4, 0.5), near('harbor', -16, -1, 1.7), near('plaza', -5, 13, 0.1), near('plaza', 9, 14, -0.1)];
 
+/** 모닥불 둘레의 통나무 의자와 떡국 상 앞의 벤치 */
+export const seatsAround: Spot[] = [near('beach', -10.1, 18, E), near('beach', -7.4, 20.1, Math.PI), near('village', -5.55, 7.75, 0.7)];
+
 const iceSeats: Spot[] = [near('plaza', -4, -4, S), near('plaza', 4, -4, S)];
 
 const stoneLanterns: Spot[] = [near('camp', -8.6, 8, 1), near('camp', -2, 9, 2), near('plaza', -13.6, 2.6, E), near('camp', -1.4, 1.6, 0)];
@@ -127,6 +136,8 @@ export class Landmarks {
   readonly parts = new Map<string, Object3D>();
   /** layout의 이름으로 찾는, 땅에 놓인 자리 */
   readonly spots = new Map<LayoutName, Group>();
+  /** 밤에 주변을 비추는 등불의 자리 */
+  readonly lights: Lamp[] = [];
   private readonly waiting = new Map<string, ((node: Object3D) => void)[]>();
   private readonly ready = new Set<string>();
 
@@ -144,6 +155,13 @@ export class Landmarks {
       this.group.add(group);
     }
     this.solid();
+    // 등불은 모두 밤에 주변을 비춘다.
+    for (const [spots, height, color, power, reach] of [[lamps, 3.2, '#ffc98a', 14, 13], [lanterns, 2, '#ff9a6a', 6, 8], [stoneLanterns, 0.85, '#ffb878', 5, 7]] as const) {
+      for (const [x, z] of spots) this.lights.push({ at: new Vector3(x, terrain.land.heightAt(x, z) + height, z), color, power, reach });
+    }
+    for (const [name, x, y, z, power] of [['cafe', 0, 2.2, 3.4, 16], ['homeA', 0, 1.6, 2.4, 9], ['homeB', 0, 1.6, 2.4, 9], ['bun', 0, 1.7, 0.9, 10], ['soup', 0, 1.7, 1, 10], ['belfry', 0, 3.6, 0, 16], ['gazebo', 0, 3.2, 0, 16], ['palace', 0, 2.6, 1.2, 22]] as const) {
+      this.lights.push({ at: this.at(name, x, y, z), color: name === 'palace' ? '#9fd4ff' : '#ffc081', power, reach: 13 });
+    }
   }
 
   /** 모델이 도착하기 전에도 길이 바뀌지 않도록 벽과 바닥을 먼저 놓는다. */
@@ -211,10 +229,11 @@ export class Landmarks {
     post('soban', 0, 0, 0.5);
     post('tea', 0, 0, 0.42);
     post('brazier', 0, 0, 0.42);
+    post('bonfire', 0, 0, 0.55);
     post('signpost', 0, 0, 0.12);
     for (const [x, z, heading] of fences) terrain.add([{ type: 'box', x, z, hx: 1.2, hz: 0.1, ry: heading }]);
     for (const [x, z] of [...lamps, ...lanterns, ...stoneLanterns]) terrain.add([{ type: 'circle', x, z, r: 0.18 }]);
-    for (const [x, z, heading] of benches) terrain.add([{ type: 'box', x: x - Math.sin(heading) * 0.12, z: z - Math.cos(heading) * 0.12, hx: 0.75, hz: 0.16, ry: heading }]);
+    for (const [x, z, heading] of [...benches, ...seatsAround]) terrain.add([{ type: 'box', x: x - Math.sin(heading) * 0.12, z: z - Math.cos(heading) * 0.12, hx: 0.75, hz: 0.16, ry: heading }]);
   }
 
   /** layout에 놓인 물건을 기준으로 한 자리의 월드 좌표 */
@@ -228,6 +247,17 @@ export class Landmarks {
     const node = this.parts.get(name);
     if (node && this.ready.has(name)) use(node);
     else this.waiting.set(name, [...(this.waiting.get(name) ?? []), use]);
+  }
+
+  /** 이름이 같은 모델의 복사본. 아직 내려받는 중이면 빈 묶음에 나중에 채운다. */
+  copy(name: string): Group {
+    const group = new Group();
+    this.when(name, (node) => {
+      const inner = node.clone();
+      if (inner.type === 'Object3D' || inner.type === 'Group') inner.position.set(0, 0, 0);
+      group.add(inner);
+    });
+    return group;
   }
 
   /** 모델을 차례로 내려받아 놓는다. */
@@ -300,7 +330,7 @@ export class Landmarks {
         this.put('mailbox', 'mailbox');
         this.put('signpost', 'signpost');
         this.many('string-lights', strings, false);
-        this.many('bench', benches);
+        this.many('bench', [...benches, ...seatsAround]);
         this.many('lamp-post', lamps);
         this.many('crate', [near('harbor', -6, -10.2, 0.2), near('harbor', -5.6, -9.6, 0.9), near('harbor', -14.6, -6.4, 0.4), near('village', -16, 8.4, 0.2)]);
         break;
