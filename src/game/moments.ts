@@ -37,7 +37,7 @@ export class Moments implements Activity {
     }
     if (onIce && gap < 8 && motion.speed > 1) {
       this.skated += motion.speed * dt;
-      if (this.skated > 35) stage.stamp('skate');
+      if (this.skated > 22) stage.stamp('skate');
     }
     if (gap < 5 && flatDistance(motion.position, this.tree) < 4) {
       const before = this.bloom;
