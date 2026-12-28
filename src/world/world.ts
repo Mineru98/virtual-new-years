@@ -71,7 +71,7 @@ export class World {
     this.terrain.add(this.flora.colliders);
     const prop = createPropMaterial(surfaces);
     this.car = dress(models.car, prop);
-    this.landmarks = new Landmarks(this.terrain, prop);
+    this.landmarks = new Landmarks(this.terrain, prop, createPropMaterial(surfaces, 0.34));
     this.decorate();
     this.group.add(this.fireworks.points, this.lanterns.mesh, this.lights.group, this.beam);
     this.group.add(this.landmarks.group, createIce(this.terrain), this.hearts.points, this.bursts.points, this.prints.mesh);

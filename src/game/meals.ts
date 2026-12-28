@@ -55,7 +55,8 @@ export class Meals implements Activity {
       label: '떡국 먹으러 앉기',
       seats: pair('soban', [0.35, 0.05, -1.55], [-0.35, 0.05, -1.55]),
       heading: layout.soban[2],
-      view: layout.soban[2] + 2.5,
+      view: layout.soban[2] + 2.8,
+      distance: 4.7,
       line: '새해 첫날의 떡국이 차려져 있어요.',
       tools: () => (this.eating ? [] : [{ icon: 'bowl', label: '떡국 한 숟갈', act: () => this.soup() }]),
     });

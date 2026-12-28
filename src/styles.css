@@ -1214,9 +1214,18 @@ input.wish {
     font-size: 30px;
   }
 
-  .lobby h1 small,
-  .enter .text {
+  .lobby h1 small {
     display: none;
+  }
+
+  .enter {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    max-width: 660px;
+  }
+
+  .enter .text {
+    grid-column: auto;
+    align-self: center;
   }
 
   .headline {
@@ -1229,9 +1238,12 @@ input.wish {
     font-size: 14px;
   }
 
+  /* 왼쪽의 상대 카드와 오른쪽의 시계 사이에 놓는다. */
   .toast {
-    top: auto;
-    bottom: calc(var(--safe-bottom) + 84px);
+    top: var(--safe-top);
+    max-width: min(420px, 100vw - 470px);
+    padding: 9px 18px;
+    font-size: 15px;
   }
 
   .menu .items {

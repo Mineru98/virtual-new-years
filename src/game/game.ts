@@ -62,7 +62,7 @@ const POSE_HOLD_SECONDS = 6;
 const TRAVEL_REACH = 42;
 
 const statusText: Record<Exclude<LinkStatus, 'connected'>, [string, string]> = {
-  searching: ['상대를 기다리는 중', '초대 링크 보내기'],
+  searching: ['기다리는 중', '초대 링크 보내기'],
   full: ['이미 두 명이 있는 방이에요', '다른 창을 닫아 주세요'],
   blocked: ['연결하지 못했어요', 'Wi-Fi에 연결한 뒤 다시 들어와 주세요'],
   offline: ['인터넷 연결을 확인해 주세요', '연결되면 자동으로 다시 찾아요'],

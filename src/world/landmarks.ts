@@ -145,6 +145,8 @@ export class Landmarks {
   constructor(
     private readonly terrain: Terrain,
     private readonly material: MeshStandardMaterial,
+    /** 빛이 비치는 천 */
+    private readonly cloth: MeshStandardMaterial,
   ) {
     for (const name of Object.keys(layout) as LayoutName[]) {
       const [x, z, heading, up = 0] = layout[name];
@@ -289,7 +291,7 @@ export class Landmarks {
     const node = this.parts.get(name);
     if (!node) return;
     node.position.y += height;
-    const stand = new Mesh(new BoxGeometry(1.25, height, 0.95).translate(0, height / 2, 0), tune(new MeshStandardMaterial({ color: '#7a5636', roughness: 0.8 }), undefined, 'plain'));
+    const stand = new Mesh(new BoxGeometry(1.25, height, 0.95).translate(0, height / 2, 0), tune(new MeshStandardMaterial({ color: '#c4966a', roughness: 0.8 }), undefined, 'plain'));
     stand.castShadow = stand.receiveShadow = true;
     this.spots.get(name)?.add(stand);
   }
@@ -360,6 +362,9 @@ export class Landmarks {
         break;
       case 'balloon':
         for (const part of ['balloon-envelope', 'balloon-basket', 'balloon-flame']) this.put(part, 'balloon');
+        this.parts.get('balloon-envelope')?.traverse((node) => {
+          if (node instanceof Mesh) node.material = this.cloth;
+        });
         break;
       case 'farm':
         this.many('fence', fences);

@@ -64,7 +64,7 @@ void main() {
   float size = mix(1.3, 2.4 - 1.1 * life, step(0.5, spark.z)) * mix(0.8, 1.0, step(0.9, spark.z));
   gl_PointSize = clamp(size * uScale / max(-view.z, 1.0), 2.5, 34.0);
   float twinkle = 0.7 + 0.3 * sin(uTime * 26.0 + position.x * 3.1 + velocity.x * 17.0);
-  float light = smoothstep(0.0, 0.03, life) * pow(1.0 - life, 1.4) * mix(1.0, twinkle, smoothstep(0.35, 0.7, life));
+  float light = smoothstep(0.0, 0.03, life) * mix(0.4, 1.0, smoothstep(0.02, 0.2, life)) * pow(1.0 - life, 1.4) * mix(1.0, twinkle, smoothstep(0.35, 0.7, life));
   vColor = mix(vec3(1.0, 0.96, 0.88) * max(tint.r, max(tint.g, tint.b)), tint, smoothstep(0.0, 0.16, life)) * light * mix(0.9, 0.8, uNight);
   if (age < 0.0 || life >= 1.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
 }`,

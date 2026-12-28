@@ -1,4 +1,5 @@
 import { InstancedMesh, Matrix4, Mesh, Quaternion, Vector3, type Object3D } from 'three';
+import { MOVING_LAYER } from '../core/engine';
 import { layout } from '../world/landmarks';
 import type { WorldState } from '../net/messages';
 import { flatDistance, type Activity, type Prompt, type Quit, type Stage, type Tool } from './activity';
@@ -125,11 +126,13 @@ export class Wheel implements Activity {
     const { rig, engine } = this.stage;
     this.facing = kind === 'faces';
     const tall = engine.camera.aspect < 1;
+    // 앉은 자리에서 볼 때는 두 사람의 머리가 화면을 가리므로 잠깐 그리지 않는다.
+    engine.camera.layers[this.facing ? 'enable' : 'disable'](MOVING_LAYER);
     if (this.facing) {
       rig.chase = { distance: tall ? 5.2 : 4.4, height: 0.5, look: 0.85, turn: 0, widen: 2 };
       rig.yaw = layout.ferris[2] + Math.PI - 0.5;
     } else {
-      rig.chase = { distance: 0.75, height: 0.12, look: 1.42, turn: 0, widen: 10 };
+      rig.chase = { distance: 0.4, height: 0.08, look: 1.3, turn: 0, widen: tall ? 6 : 12 };
       rig.yaw = layout.ferris[2];
     }
     rig.pitch = -0.04;
@@ -141,6 +144,7 @@ export class Wheel implements Activity {
     this.seat = null;
     this.focus = null;
     stage.rig.chase = null;
+    stage.engine.camera.layers.enable(MOVING_LAYER);
     const { companion } = stage;
     const out = stage.world.landmarks.at('ferris', 0.6, 0, 3);
     stage.motion.place(out.x, out.z, layout.ferris[2]);

@@ -6,9 +6,10 @@ import { tune } from './air';
  * 3D Builds와 Blender에서 만든 모델이 함께 쓰는 재질.
  * 색과 가려짐은 정점 색에, 거칠기와 금속성, 발광, 질감 번호는 _surf 속성에 들어 있어서 모델 하나를 한 번에 그린다.
  */
-export function createPropMaterial(surfaces: DataArrayTexture): MeshStandardMaterial {
+/** cloth는 천을 뚫고 들어오는 빛의 세기. 열기구처럼 얇은 천에만 준다. */
+export function createPropMaterial(surfaces: DataArrayTexture, cloth = 0): MeshStandardMaterial {
   return tune(
-    new MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1 }),
+    new MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, emissive: '#fff', emissiveIntensity: cloth }),
     (shader) => {
       shader.uniforms.uSurf = { value: surfaces };
       shader.vertexShader = shader.vertexShader
@@ -20,6 +21,7 @@ export function createPropMaterial(surfaces: DataArrayTexture): MeshStandardMate
           /* glsl */ `#include <common>
 uniform mediump sampler2DArray uSurf;
 uniform float uLamps;
+uniform vec3 uSkyLight;
 varying vec4 vSurf;
 varying vec3 vLocal;
 varying vec3 vLocalN;
@@ -45,7 +47,7 @@ vec3 propBend;`,
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * vSurf.g;')
         .replace('#include <normal_fragment_maps>', 'normal = normalize(normal + propTurn * propBend);')
         .replace('vec3 propBend;', 'vec3 propBend;\nvarying mat3 vPropTurn;\n#define propTurn vPropTurn')
-        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vSurf.b * (0.25 + 5.5 * uLamps);')
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= diffuseColor.rgb * (uSkyLight + vec3(1.0, 0.5, 0.2) * uLamps);\ntotalEmissiveRadiance += diffuseColor.rgb * vSurf.b * (0.25 + 5.5 * uLamps);')
         .replace(
           '#include <aomap_fragment>',
           /* glsl */ `
