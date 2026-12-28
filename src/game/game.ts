@@ -402,8 +402,8 @@ export class Game {
 
   private onEvent(event: WorldEvent): void {
     if (event.type === 'pose') {
-      const clip = clipNames.find((name) => name === event.clip);
-      if (clip) this.remote?.avatar.playOnce(clip);
+      const clip = event.clip === 'bow' ? 'bow' : clipNames.find((name) => name === event.clip);
+      if (clip) this.remote?.avatar.act(clip);
     }
     if (event.type === 'together') this.joinPose(event);
     if (event.type === 'travel') this.askTravel(event.place, event.hand === true);
@@ -488,7 +488,7 @@ export class Game {
     this.done.add(name);
     this.sync.updateWorld({ stamps: [...this.done] });
     this.sound.ornament();
-    this.hud.announce(date.title, `데이트 수첩 ${this.done.size} / ${dates.length}`);
+    this.hud.announce(date.title, `데이트 수첩 ${dates.filter(({ id }) => this.done.has(id)).length} / ${dates.length}`);
   }
 
   private showMarks(): void {
@@ -584,7 +584,8 @@ export class Game {
         done: this.done,
         onGo: (date) => {
           close();
-          this.travel(date.place, true);
+          if (isAreaId(date.place)) void this.enterArea(date.place);
+          else this.travel(date.place, true);
           this.hud.say(date.how);
         },
         onClose: close,
@@ -905,7 +906,7 @@ export class Game {
     for (const { x, z } of area.doings.spots) marks.push({ x, z, kind: 'spot' });
     for (const { at } of area.exits) marks.push({ x: shift.x + at[0], z: shift.z + at[2], kind: 'door' });
     const [x0, x1, z0, z1] = drawing.rect;
-    this.hud.minimap.draw({ picture: drawing.canvas, rect: [x0 + shift.x, x1 + shift.x, z0 + shift.z, z1 + shift.z], reach: area.indoor ? Math.min(12, Math.max(x1 - x0, z1 - z0) * 0.55) : 46, me: { ...flat(motion.position), heading: motion.heading }, marks }, time);
+    this.hud.minimap.draw({ picture: drawing.canvas, rect: [x0 + shift.x, x1 + shift.x, z0 + shift.z, z1 + shift.z], reach: area.indoor ? Math.min(12, Math.max(x1 - x0, z1 - z0) * 0.55) : 46, me: { ...flat(motion.position), heading: motion.heading }, marks, indoor: area.indoor !== null }, time);
   }
 
   private updatePrompt(): void {
@@ -936,7 +937,7 @@ export class Game {
       this.hud.setPrompt(null);
       return;
     }
-    const screen = this.engine.project(main.at, 64) ?? { x: window.innerWidth / 2, y: window.innerHeight * 0.4 };
+    const screen = (main.fixed ? null : this.engine.project(main.at, 64)) ?? { x: window.innerWidth / 2, y: window.innerHeight * 0.4 };
     this.hud.setPrompt(main, screen.x, screen.y);
   }
 

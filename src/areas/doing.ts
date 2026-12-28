@@ -29,8 +29,8 @@ export interface Step {
   label: string;
   /** 누르면 화면에 뜨는 말. 여러 개면 번갈아 나온다. result는 창에서 고른 결과이다. */
   line?: string | ((result: string) => string);
-  /** 한 번 하는 동작 */
-  clip?: ClipName;
+  /** 한 번 하는 동작. bow는 절하기이다. */
+  clip?: ClipName | 'bow';
   /** 이때부터 손에 드는 물건. 'none'이면 내려놓는다. */
   item?: ItemName;
   /** 다음 버튼이 나오기까지의 시간(초). 방이 움직이는 연출이 있으면 그만큼 기다린다. */
@@ -216,8 +216,8 @@ export class Doings implements Activity {
     now.since = 0;
     now.wait = step.wait ?? DEFAULT_WAIT;
     if (step.clip) {
-      stage.me.playOnce(step.clip);
-      stage.companion?.avatar.playOnce(step.clip);
+      stage.me.act(step.clip);
+      stage.companion?.avatar.act(step.clip);
       stage.sync.sendEvent({ type: 'pose', clip: step.clip });
     }
     if (step.item) {

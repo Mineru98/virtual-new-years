@@ -332,9 +332,9 @@ export class Sound {
     source.onended = () => envelope.disconnect();
   }
 
-  /** 정해진 곡을 바로 연주한다. null이면 원래 음악으로 돌아간다. */
-  play(name: 'waltz' | null): void {
-    this.wanted = name === 'waltz' ? gazeboWaltz : null;
+  /** 정해진 곡을 바로 연주한다. null이면 원래 음악으로 돌아간다. 곡은 songs.ts의 Song 형식으로 직접 만들어 넘겨도 된다. */
+  play(song: 'waltz' | Song | null): void {
+    this.wanted = song === 'waltz' ? gazeboWaltz : song;
     this.changed = true;
   }
 

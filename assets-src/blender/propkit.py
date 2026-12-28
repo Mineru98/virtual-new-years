@@ -128,10 +128,16 @@ def arrays(o):
     _, first, inverse = np.unique(key, axis=0, return_index=True, return_inverse=True)
     inverse = inverse.reshape(-1)
     s = np.bincount(inverse, ao); c = np.bincount(inverse); aom = s / c
+    light = None
+    if 'lamp' in me.attributes:
+        # 방에 구워 둔 전등 빛(RGB)과 창빛(A). 어두운 곳의 단계가 끊기지 않도록 제곱근으로 담는다.
+        raw = np.empty(L * 4, np.float32); me.attributes['lamp'].data.foreach_get('color', raw); lamp = raw.reshape(-1, 4)[:, :3]
+        raw = np.empty(L * 4, np.float32); me.attributes['sky'].data.foreach_get('color', raw); sky = raw.reshape(-1, 4)[:, :3].mean(1)
+        light = np.stack([np.sqrt(np.clip(np.bincount(inverse, lamp[:, k]) / c / 4, 0, 1)) for k in range(3)] + [np.sqrt(np.clip(np.bincount(inverse, sky) / c, 0, 1))], 1)
     tri = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tri)
     p = co[vi[first]][:, [0, 2, 1]] * [1, 1, -1]; n = nr[first][:, [0, 2, 1]] * [1, 1, -1]
     color = np.concatenate([rgb[face][first], aom[:, None]], 1)
-    return p.astype(np.float32), n.astype(np.float32), color, surf[face][first], inverse[tri].astype(np.uint32)
+    return p.astype(np.float32), n.astype(np.float32), color, surf[face][first], inverse[tri].astype(np.uint32), light
 
 def write_glb(path, nodes, extras=None):
     """nodes: [{name, object 또는 없음, at(glTF 좌표), parent}]"""
@@ -151,7 +157,7 @@ def write_glb(path, nodes, extras=None):
         o = node.get('object')
         if o is not None:
             if o.name not in done:
-                p, n, c, s, i = arrays(o)
+                p, n, c, s, i, light = arrays(o)
                 if 'at' in node and node.get('world', True): p = p - np.array(node['at'], np.float32)
                 n8 = np.zeros((len(n), 4), np.int8); n8[:, :3] = np.round(n * 127)
                 prim = dict(attributes=dict(
@@ -160,6 +166,7 @@ def write_glb(path, nodes, extras=None):
                     COLOR_0=accessor(np.round(np.clip(c, 0, 1) * 65535).astype(np.uint16), 5123, 'VEC4', 34962, True),
                     _SURF=accessor(np.round(np.clip(s, 0, 1) * 255).astype(np.uint8), 5121, 'VEC4', 34962, True)),
                     indices=accessor(i, 5125, 'SCALAR', 34963), material=0)
+                if light is not None: prim['attributes']['_LIGHT'] = accessor(np.round(light * 255).astype(np.uint8), 5121, 'VEC4', 34962, True)
                 meshes.append(dict(name=o.name, primitives=[prim])); done[o.name] = len(meshes) - 1
                 print(f"  {node['name']}: {len(i) // 3} tris, {len(p)} verts")
             item['mesh'] = done[o.name]

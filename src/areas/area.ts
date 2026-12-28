@@ -63,6 +63,8 @@ export interface SignOptions {
 
 const TITLE = "'Gowun Batang', 'Nanum Myeongjo', serif";
 const PIXELS = 160;
+/** 카메라가 벽 밖으로 나갈 수 있는 거리(m) */
+const OUTSIDE = 0.9;
 
 /** 방에 구워 둔 빛으로 둘레의 풍경을 찍을 때 쓰는 가벼운 재질 */
 let probe: ShaderMaterial | null = null;
@@ -174,11 +176,16 @@ export class Area {
     const box = this.cage.find(([x0, x1, z0, z1]) => at.x > x0 - 0.5 && at.x < x1 + 0.5 && at.z > z0 - 0.5 && at.z < z1 + 0.5);
     if (!box) return;
     const [x0, x1, z0, z1, top] = box;
-    const wide = Math.max(0, x0 + this.origin.x - goal.x, goal.x - x1 - this.origin.x, z0 + this.origin.z - goal.z, goal.z - z1 - this.origin.z);
-    goal.x = Math.max(x0 + this.origin.x, Math.min(x1 + this.origin.x, goal.x));
-    goal.z = Math.max(z0 + this.origin.z, Math.min(z1 + this.origin.z, goal.z));
-    // 벽에 붙으면 그만큼 위로 올라가서 두 사람이 화면에 남게 한다.
-    goal.y = Math.min(top, goal.y + wide * 0.45);
+    // 벽은 안쪽 면만 그리므로 조금 밖으로 나가도 안이 보인다.
+    const west = x0 + this.origin.x - OUTSIDE;
+    const east = x1 + this.origin.x + OUTSIDE;
+    const north = z0 + this.origin.z - OUTSIDE;
+    const south = z1 + this.origin.z + OUTSIDE;
+    const wide = Math.max(0, west - goal.x, goal.x - east, north - goal.z, goal.z - south);
+    goal.x = Math.max(west, Math.min(east, goal.x));
+    goal.z = Math.max(north, Math.min(south, goal.z));
+    // 더 물러설 수 없으면 그만큼 위로 올라가서 두 사람이 화면에 남게 한다.
+    goal.y = Math.min(top, goal.y + wide * 0.4);
   }
 
   // 모델

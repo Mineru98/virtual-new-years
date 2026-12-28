@@ -1,4 +1,5 @@
 import { dates, placeNames, tasteOf, type DatePlan } from '../game/dates';
+import { areas, isAreaId } from '../areas/catalog';
 import { h, icon } from './dom';
 import { sheet } from './sheets';
 
@@ -26,6 +27,8 @@ interface Book {
   checked: string;
   courses: Course[];
 }
+
+const nameOf = (place: DatePlan['place']): string => (isAreaId(place) ? areas[place].name : placeNames[place]);
 
 let loading: Promise<Book> | null = null;
 
@@ -70,7 +73,7 @@ export function notebook({ done, onGo, onClose }: NotebookOptions): HTMLElement 
             { class: done.has(date.id) ? 'done' : '' },
             h('span', { class: 'stamp', attrs: { 'aria-label': done.has(date.id) ? '해 봤어요' : '아직이에요' } }, done.has(date.id) && icon('check')),
             h('div', {}, h('b', {}, date.title), h('p', {}, date.how)),
-            h('button', { type: 'button', class: 'go', onclick: () => onGo(date), attrs: { 'aria-label': `${date.title}, ${placeNames[date.place]}(으)로 가기` } }, placeNames[date.place]),
+            h('button', { type: 'button', class: 'go', onclick: () => onGo(date), attrs: { 'aria-label': `${date.title}, ${nameOf(date.place)}(으)로 가기` } }, nameOf(date.place)),
           ),
         ),
       ),

@@ -14,6 +14,8 @@ export interface MiniScene {
   reach: number;
   me: { x: number; z: number; heading: number };
   marks: MiniMark[];
+  /** 방 안이면 바다 대신 어두운 바탕에 그린다. */
+  indoor?: boolean;
 }
 
 const SIZE = 132;
@@ -42,12 +44,12 @@ export class Minimap {
     return true;
   }
 
-  draw({ picture, rect: [x0, x1, z0, z1], reach, me, marks }: MiniScene, time: number): void {
+  draw({ picture, rect: [x0, x1, z0, z1], reach, me, marks, indoor }: MiniScene, time: number): void {
     const { context, ratio } = this;
     const half = SIZE / 2;
     const scale = half / reach;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.fillStyle = '#4f7f9f';
+    context.fillStyle = indoor ? '#2a3350' : '#4f7f9f';
     context.fillRect(0, 0, SIZE, SIZE);
     context.save();
     context.translate(half, half);
@@ -65,12 +67,12 @@ export class Minimap {
         dx *= edge / far;
         dz *= edge / far;
       }
-      const r = kind === 'spot' ? 2.6 : kind === 'door' ? 3.4 : kind === 'goal' ? 5 + pulse * 1.5 : 4.6;
+      const r = kind === 'spot' ? (indoor ? 4 : 2.6) : kind === 'door' ? 3.4 : kind === 'goal' ? 5 + pulse * 1.5 : 4.6;
       context.beginPath();
       if (kind === 'goal') star(context, dx, dz, r + 2);
       else if (kind === 'car') context.roundRect(dx - 3.4, dz - 4.6, 6.8, 9.2, 2.4);
       else context.arc(dx, dz, r, 0, Math.PI * 2);
-      context.fillStyle = colors[kind];
+      context.fillStyle = indoor && kind === 'spot' ? '#e0803a' : colors[kind];
       context.fill();
       if (kind !== 'spot') {
         context.lineWidth = 1.6;

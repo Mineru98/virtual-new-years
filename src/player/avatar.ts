@@ -64,6 +64,7 @@ export type Side = 'left' | 'right';
 const clipSpeed: Partial<Record<ClipName, number>> = { walk: 1.5, run: 3.6, roll: 1, skate: 4 };
 
 const FADE = 0.22;
+const BOW_SECONDS = 2.8;
 
 /** 웃는 얼굴로 하는 동작 */
 const happyClips = new Set<ClipName | null>(['heart-left', 'heart-right', 'wave', 'cheer']);
@@ -82,6 +83,8 @@ export class Avatar {
   private blinkAt = 2;
   private smile = 0;
   private time = 0;
+  /** 절을 시작한 뒤 지난 시간. 절하고 있지 않으면 null이다. */
+  private bowing: number | null = null;
   holding: Side | null = null;
 
   constructor(gltf: Pick<GLTF, 'scene' | 'animations'>) {
@@ -145,6 +148,26 @@ export class Avatar {
     this.swap(previous, action, FADE);
   }
 
+  /** 한 번 하는 동작이나 절을 한다. */
+  act(name: ClipName | 'bow'): void {
+    if (name === 'bow') this.bowing = 0;
+    else this.playOnce(name);
+  }
+
+  /** 허리를 숙였다가 일어난다. 동작 파일에 없는 자세라서 뼈를 직접 굽힌다. */
+  private bend(dt: number): void {
+    if (this.bowing === null) return;
+    this.bowing += dt;
+    const t = this.bowing / BOW_SECONDS;
+    if (t >= 1) {
+      this.bowing = null;
+      return;
+    }
+    const depth = Math.min(1, Math.min(t / 0.3, (1 - t) / 0.3));
+    const angle = depth * depth * (3 - 2 * depth);
+    for (const [name, amount] of [['spine', 0.62], ['chest', 0.32], ['neck', 0.22]] as const) this.bones.get(name)?.rotateX(angle * amount);
+  }
+
   /** 한 번 재생하고 원래 동작으로 돌아간다. */
   playOnce(name: ClipName): void {
     const action = this.actions.get(name);
@@ -197,6 +220,7 @@ export class Avatar {
       if (this.holdWeight[side] < 0.01) continue;
       for (const [bone, rotation] of this.holdPose[side]) bone.quaternion.slerp(rotation, this.holdWeight[side]);
     }
+    this.bend(dt);
     this.blink();
     this.updateSmile(dt);
   }

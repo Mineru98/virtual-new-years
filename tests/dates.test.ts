@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { dates, placeNames, tasteOf } from '../src/game/dates';
+import { isAreaId } from '../src/areas/catalog';
 import { places } from '../src/world/places';
 
 const book = JSON.parse(fs.readFileSync('public/data/courses.json', 'utf8')) as { courses: { no: number; title: string; steps: string[]; kinds: string[]; sources: { url: string }[] }[] };
@@ -9,6 +10,7 @@ describe('데이트 수첩', () => {
   it('월드의 데이트마다 이름이 다르고, 지도에 있는 곳에서 한다', () => {
     expect(new Set(dates.map(({ id }) => id)).size).toBe(dates.length);
     for (const { place } of dates) {
+      if (isAreaId(place)) continue;
       expect(places[place]).toBeDefined();
       expect(placeNames[place]).toBeTruthy();
     }

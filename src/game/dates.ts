@@ -1,10 +1,13 @@
+import type { AreaId } from '../areas/catalog';
 import type { PlaceName } from '../world/places';
+import { areaDates } from './area-dates';
 
 /** 월드에서 해 볼 수 있는 데이트. 도장 이름(id)은 저장되므로 바꾸지 않는다. */
 export interface DatePlan {
   id: string;
   title: string;
-  place: PlaceName;
+  /** 섬의 장소이거나, 안으로 들어가는 곳의 이름 */
+  place: PlaceName | AreaId;
   how: string;
 }
 
@@ -26,7 +29,7 @@ export const placeNames: Record<PlaceName, string> = {
   plaza: '세계의 새해 광장',
 };
 
-export const dates: DatePlan[] = [
+const islandDates: DatePlan[] = [
   { id: 'sunrise', title: '새해 첫 해돋이 보기', place: 'beach', how: '해변 벤치에 나란히 앉아서 해돋이 보기를 눌러요.' },
   { id: 'drive', title: '해안 도로 드라이브', place: 'start', how: '차에 타고 섬을 한 바퀴 달려요. 알아서 달리게 두고 경치만 봐도 좋아요.' },
   { id: 'hands', title: '손잡고 걷기', place: 'beach', how: '상대 가까이에서 손잡기를 누르고 바닷가를 걸어요.' },
@@ -59,6 +62,9 @@ export const dates: DatePlan[] = [
   { id: 'ice', title: '얼음 성 구경하기', place: 'plaza', how: '얼음 성 앞의 얼음 의자에 앉아요. 밤에 불이 켜져요.' },
   { id: 'blossom', title: '한겨울의 벚꽃', place: 'plaza', how: '광장의 벚나무 아래에 함께 서 있어요.' },
 ];
+
+/** 월드에서 할 수 있는 데이트 모두 */
+export const dates: DatePlan[] = [...islandDates, ...areaDates];
 
 /** 조사한 데이트 요소의 갈래마다 월드에서 해 볼 수 있는 것 */
 export const tasteOf: Record<string, string> = {
