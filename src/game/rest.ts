@@ -60,6 +60,12 @@ export class Rest implements Activity {
     for (const seat of bench.seats) this.stage.world.terrain.addSeat(seat);
   }
 
+  remove(bench: Bench): void {
+    if (this.at === bench) this.stop();
+    this.benches.splice(this.benches.indexOf(bench), 1);
+    this.stage.world.terrain.dropSeats(bench.seats);
+  }
+
   /** 상대가 앉아 있는 자리의 번호. 없으면 null이다. */
   private taken(bench: Bench): number | null {
     const { partner } = this.stage;

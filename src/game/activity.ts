@@ -17,6 +17,8 @@ export interface Prompt {
   at: Vector3;
   distance: number;
   act: () => void;
+  /** true이면 화면 아래쪽의 정해진 자리에 띄운다. */
+  fixed?: boolean;
   /** 같은 대상으로 할 수 있는 다른 행동. 버튼 옆에 작게 보인다. */
   other?: { label: string; act: () => void };
 }

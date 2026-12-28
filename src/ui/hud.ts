@@ -1,6 +1,7 @@
 import type { StickView } from '../player/input';
 import type { Prompt, Tool } from '../game/activity';
 import { h, icon, type IconName } from './dom';
+import { Minimap } from './minimap';
 import { drawSplat } from './splat';
 
 export interface HudActions {
@@ -11,6 +12,8 @@ export interface HudActions {
   onLetter: () => void;
   onTime: () => void;
   onMute: (muted: boolean) => void;
+  /** 이어 가고 있는 코스를 펼친다. */
+  onCourse: () => void;
 }
 
 export interface PartnerView {
@@ -52,6 +55,9 @@ export class HudView {
   private readonly menuToggle = h('button', { type: 'button', class: 'round', attrs: { 'aria-label': '메뉴', 'aria-expanded': 'false' } }, icon('more'));
   private readonly toast = h('p', { class: 'toast', attrs: { role: 'status', 'data-visible': 'false' } });
   private readonly title = h('p', { class: 'headline', attrs: { 'aria-hidden': 'true' } });
+  /** 이어 가고 있는 데이트 코스의 다음 할 일 */
+  private readonly course: HTMLButtonElement;
+  readonly minimap: Minimap;
   private act: () => void = () => {};
   private otherAct: () => void = () => {};
   private sideAct: () => void = () => {};
@@ -74,8 +80,10 @@ export class HudView {
     this.promptOther = h('button', { type: 'button', class: 'other', onclick: () => this.otherAct() });
     this.prompt = h('div', { class: 'prompt', hidden: true }, this.promptMain, this.promptOther);
     this.side = h('button', { type: 'button', class: 'side', hidden: true, onclick: () => this.sideAct() });
+    this.course = h('button', { type: 'button', class: 'next-stop', hidden: true, onclick: actions.onCourse });
+    this.minimap = new Minimap(actions.onMap);
     this.stick = h('div', { class: 'stick', hidden: true, attrs: { 'aria-hidden': 'true' } }, this.knob);
-    this.element = h('div', { class: 'hud' }, this.partner, this.clock, this.menu(actions), this.stick, this.hint, this.prompt, this.side, this.tools);
+    this.element = h('div', { class: 'hud' }, this.partner, this.clock, this.menu(actions), this.course, this.stick, this.hint, this.minimap.element, this.tools, this.prompt, this.side);
     this.overlay = h('div', { class: 'overlay' }, this.title, this.toast);
     window.addEventListener('pointerdown', () => this.wake(), { passive: true });
     window.addEventListener('keydown', (event) => this.key(event));
@@ -142,6 +150,12 @@ export class HudView {
     this.partner.dataset.state = connected ? 'connected' : 'waiting';
   }
 
+  /** 코스의 다음 할 일을 보여 준다. null이면 숨긴다. */
+  setCourse(text: string | null, small = ''): void {
+    this.course.hidden = text === null;
+    if (text !== null) this.course.replaceChildren(h('small', {}, small), text);
+  }
+
   setClock(text: string): void {
     if (this.clock.textContent !== text) this.clock.textContent = text;
   }
@@ -179,7 +193,7 @@ export class HudView {
   }
 
   /** 가까이 있는 대상 옆에 행동 버튼을 띄운다. null이면 숨긴다. */
-  setPrompt(prompt: Pick<Prompt, 'label' | 'act' | 'other'> | null, x = 0, y = 0): void {
+  setPrompt(prompt: Pick<Prompt, 'label' | 'act' | 'other' | 'fixed'> | null, x = 0, y = 0): void {
     const key = prompt ? `${prompt.label}|${prompt.other?.label ?? ''}` : '';
     if (key !== this.promptKey) {
       this.promptKey = key;
@@ -194,7 +208,8 @@ export class HudView {
     this.otherAct = prompt.other?.act ?? (() => {});
     const edge = this.promptHalf + PROMPT_MARGIN;
     const inside = Math.max(edge, Math.min(window.innerWidth - edge, x));
-    const height = Math.max(150, Math.min(window.innerHeight - 170, y));
+    // 단계를 넘기는 버튼은 늘 같은 자리에 있어야 이어서 누르기 쉽다.
+    const height = prompt.fixed ? window.innerHeight - (window.innerHeight < 520 ? 118 : 152) : Math.max(150, Math.min(window.innerHeight - 170, y));
     this.prompt.style.transform = `translate(${Math.round(inside)}px, ${Math.round(height)}px) translate(-50%, -50%)`;
   }
 
@@ -265,6 +280,17 @@ export class HudView {
     const visible = opener instanceof HTMLElement && this.element.contains(opener) && opener.offsetParent !== null;
     if (HAS_KEYS && !visible) return;
     (visible ? opener : this.menuToggle).focus({ preventScroll: true });
+  }
+
+  /** 다른 곳을 내려받는 동안 화면을 가린다. 돌려받은 함수를 부르면 다시 보인다. */
+  async cover(text: string): Promise<() => void> {
+    const veil = h('div', { class: 'veil hold', attrs: { role: 'status' } }, h('p', {}, text));
+    this.overlay.append(veil);
+    await new Promise((resolve) => window.setTimeout(resolve, 380));
+    return () => {
+      veil.classList.add('lift');
+      window.setTimeout(() => veil.remove(), 620);
+    };
   }
 
   /** 다른 곳으로 옮겨 가는 동안 화면을 잠깐 가린다. */

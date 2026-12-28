@@ -22,16 +22,16 @@ const figure = (material: MeshStandardMaterial): MeshStandardMaterial =>
     material,
     (shader) => {
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform vec3 uSkyLight, uKeyDir, uKeyColor;')
+        .replace('#include <common>', '#include <common>\nuniform vec3 uFill, uKeyDir, uKeyColor;\nuniform float uInside;')
         .replace(
           '#include <aomap_fragment>',
           `#include <aomap_fragment>
   vec3 look = normalize(vViewPosition);
   float face = max(dot(normal, look), 0.0);
-  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uSkyLight * 0.3 + uKeyColor * 0.1) * face * face;
+  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uFill * 0.3 + uKeyColor * 0.1 * (1.0 - uInside)) * face * face;
   vec3 sunView = normalize((viewMatrix * vec4(uKeyDir, 0.0)).xyz);
   float rim = pow(1.0 - face, 3.0) * max(dot(-look, sunView) * 0.5 + 0.5, 0.0) * max(dot(normal, sunView) + 0.35, 0.0);
-  reflectedLight.indirectSpecular += uKeyColor * rim * 0.75;`,
+  reflectedLight.indirectSpecular += uKeyColor * rim * 0.75 * (1.0 - uInside);`,
         );
     },
     'figure',

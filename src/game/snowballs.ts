@@ -47,7 +47,7 @@ export class Snowballs implements Activity {
   tools(): Tool[] {
     const { held, motion, world } = this.stage;
     const { x, z } = motion.position;
-    if (held || this.stage.me.clip === 'sit' || world.land.snowAt(x, z) < 0.45 || world.onIce(x, z)) return [];
+    if (held || this.stage.me.clip === 'sit' || world.snowAt(x, z) < 0.45 || world.onIce(x, z)) return [];
     return [{ icon: 'snowball', label: '눈 던지기', act: () => this.throw() }];
   }
 

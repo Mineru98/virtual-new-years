@@ -10,6 +10,23 @@ import type { Terrain } from './terrain';
 const FILES = ['hanok', 'belfry', 'ferris', 'market', 'table', 'spa', 'balloon', 'farm', 'abroad', 'lighthouse', 'observatory'] as const;
 type File = (typeof FILES)[number];
 
+/** 안으로 들어갈 수 있는 건물의 너비와 깊이(m). 원점은 앞면 아래의 가운데이고, 건물은 뒤(-z)로 뻗는다. */
+export const buildings = {
+  museum: [17, 13],
+  hall: [17, 13],
+  aquarium: [18, 13],
+  hotel: [18, 13],
+  studio: [11, 9],
+  cinema: [14, 10],
+  workshop: [11, 9],
+  arcade: [15, 10],
+  tower: [12, 12],
+  sauna: [15, 11],
+  greenhouse: [16, 12],
+  eatery: [12, 9],
+  temple: [13, 9],
+} as const;
+
 /** [x, z, 방향, 땅에서의 높이] */
 type Spot = [number, number, number, number?];
 
@@ -58,6 +75,20 @@ export const layout = {
   lantern: near('beach', 1, -13, E),
   firework: near('beach', 2, 3.5, E),
   kite: near('balloon', 8, 14, E),
+  /** 새해 거리. 서쪽 줄은 바다를, 동쪽 줄은 산을 바라본다. */
+  museum: near('town', -8, -31, E),
+  hall: near('town', -8, -11, E),
+  aquarium: near('town', -8, 10, E),
+  hotel: near('town', -8, 31, E),
+  studio: near('town', 8, -33, W),
+  cinema: near('town', 8, -17, W),
+  workshop: near('town', 8, -1, W),
+  arcade: near('town', 8, 16, W),
+  tower: near('town', 13, 37, W),
+  sauna: near('camp', 6, -7, -0.4),
+  greenhouse: near('garden', -4, 0, E),
+  eatery: near('harbor', -7, 14, N),
+  temple: near('temple', 0, -3, S),
 } satisfies Record<string, Spot>;
 
 export type LayoutName = keyof typeof layout;
@@ -236,6 +267,7 @@ export class Landmarks {
     post('brazier', 0, 0, 0.42);
     post('bonfire', 0, 0, 0.55);
     post('signpost', 0, 0, 0.12);
+    for (const name of Object.keys(buildings) as (keyof typeof buildings)[]) box(name, 0, -buildings[name][1] / 2 - 0.1, buildings[name][0] / 2, buildings[name][1] / 2 - 0.1);
     for (const [x, z, heading] of fences) terrain.add([{ type: 'box', x, z, hx: 1.2, hz: 0.1, ry: heading }]);
     for (const [x, z] of [...lamps, ...lanterns, ...stoneLanterns]) terrain.add([{ type: 'circle', x, z, r: 0.18 }]);
     for (const [x, z, heading] of [...benches, ...seatsAround]) terrain.add([{ type: 'box', x: x - Math.sin(heading) * 0.12, z: z - Math.cos(heading) * 0.12, hx: 0.75, hz: 0.16, ry: heading }]);
@@ -245,6 +277,11 @@ export class Landmarks {
   at(name: LayoutName, x: number, y: number, z: number): Vector3 {
     const group = this.spots.get(name) as Group;
     return new Vector3(x, y, z).applyMatrix4(group.matrixWorld);
+  }
+
+  /** layout에 놓인 물건의 앞면이 바라보는 방향 */
+  heading(name: LayoutName): number {
+    return (this.spots.get(name) as Group).rotation.y;
   }
 
   /** 모델의 부분이 도착하면 부른다. 이미 있으면 바로 부른다. */
@@ -277,6 +314,14 @@ export class Landmarks {
           for (const use of this.waiting.get(name) ?? []) use(this.parts.get(name) as Object3D);
           this.waiting.delete(name);
         }
+      }),
+    );
+    // 건물의 겉모습은 파일 하나에 하나씩 있다.
+    await Promise.all(
+      (Object.keys(buildings) as LayoutName[]).filter((name) => assets.has(`front-${name}.glb`)).map(async (name) => {
+        const { scene } = await assets.model(`front-${name}.glb`);
+        dress({ scene }, this.material);
+        this.spots.get(name)?.add(scene);
       }),
     );
   }

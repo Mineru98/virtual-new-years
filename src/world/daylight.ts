@@ -20,9 +20,23 @@ export const SUNSET = 17 * 60 + 24;
 /** 시각(분)에 맞는 해의 고도(도). 해는 12분에 약 2.2도씩 떠오르고, 저녁에는 거꾸로 내려간다. */
 export const elevationAt = (minutes: number): number => clamp(Math.min(minutes - SUNRISE, SUNSET - minutes) * 0.185, -20, 24);
 
+/** 방 안의 빛 */
+export interface Indoor {
+  /** 전등을 켠 정도. 1이 보통이고, 0이면 창빛만 남는다. */
+  lamps: number;
+  /** 창으로 들어오는 하늘빛의 세기 */
+  sky: number;
+  /** 두 사람에게 비치는 방의 풍경 */
+  reflection: Texture | null;
+  /** 얼굴 쪽에서 비추는 빛의 색 */
+  fill: Color;
+}
+
 /** 시각에 따라 하늘과 빛을 바꾼다. */
 export class Daylight {
   readonly group = new Group();
+  /** 방 안에 있으면 해 대신 방의 빛을 쓴다. */
+  indoor: Indoor | null = null;
   readonly mood = createMood();
   elevation = -20;
   private readonly key = new DirectionalLight('#ffffff', 1);
@@ -95,6 +109,32 @@ export class Daylight {
     this.follow(focus, direction);
     this.renderer.toneMappingExposure = mood.exposure;
     this.bake(dt, e);
+    this.shade();
+  }
+
+  /** 방 안에서는 햇빛을 끄고 방의 빛으로 두 사람을 비춘다. */
+  private shade(): void {
+    const { indoor, mood, scene } = this;
+    air.uInside.value = indoor ? 1 : 0;
+    this.renderer.shadowMap.autoUpdate = !indoor;
+    if (!indoor) {
+      air.uFill.value.copy(air.uSkyLight.value);
+      scene.environment = this.environment;
+      scene.environmentIntensity = 0.95 * mood.ambient;
+      return;
+    }
+    // 바깥의 노출이 시각마다 달라도 방 안의 밝기는 같아 보이게 한다.
+    const even = 1 / mood.exposure;
+    this.key.intensity = 0;
+    air.uRoomLamps.value = indoor.lamps * even;
+    air.uRoomGlow.value = (0.04 + 0.5 * indoor.lamps) * even;
+    air.uRoomSky.value.copy(air.uSkyLight.value).multiplyScalar(2.1 * indoor.sky);
+    air.uRoomSky.value.r += mood.key.r * mood.keyGain * 0.16 * indoor.sky;
+    air.uRoomSky.value.g += mood.key.g * mood.keyGain * 0.16 * indoor.sky;
+    air.uRoomSky.value.b += mood.key.b * mood.keyGain * 0.16 * indoor.sky;
+    air.uFill.value.copy(indoor.fill).multiplyScalar((0.25 + 0.75 * indoor.lamps) * even);
+    scene.environment = indoor.reflection ?? this.environment;
+    scene.environmentIntensity = indoor.reflection ? 1 : even;
   }
 
   /** 그림자를 그리는 범위를 따라 옮긴다. 화소 단위로 끊어 옮겨야 그림자 가장자리가 떨리지 않는다. */
@@ -109,6 +149,11 @@ export class Daylight {
     const c = focus.dot(direction);
     target.position.set(0, 0, 0).addScaledVector(this.right, a).addScaledVector(this.up, b).addScaledVector(direction, c);
     this.key.position.copy(target.position).addScaledVector(direction, 120);
+  }
+
+  /** 그 자리에서 본 둘레를 찍어서 물건을 비추는 빛으로 만든다. */
+  capture(scene: Scene, position: Vector3): Texture {
+    return this.generator.fromScene(scene, 0.03, 0.1, 100, { size: 128, position }).texture;
   }
 
   /** 캐릭터와 자동차에 비치는 풍경. 하늘이 눈에 띄게 달라졌을 때만 다시 굽는다. */
@@ -127,7 +172,5 @@ export class Daylight {
     air.uDisc.value.copy(disc);
     this.environment?.dispose();
     this.environment = texture;
-    this.scene.environment = texture;
-    this.scene.environmentIntensity = 0.95 * mood.ambient;
   }
 }

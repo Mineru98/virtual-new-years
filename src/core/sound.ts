@@ -128,6 +128,30 @@ export class Sound {
     if (this.context) this.burst(this.context.currentTime, 0.05, 420, 2.5, 0.5);
   }
 
+  /** 물이나 차를 따르는 소리 */
+  pour(): void {
+    if (!this.context) return;
+    for (let i = 0; i < 9; i++) this.burst(this.context.currentTime + i * 0.09, 0.12, 900 + i * 70 + Math.random() * 200, 2.2, 0.07);
+  }
+
+  /** 불판에서 지글거리는 소리 */
+  sizzle(): void {
+    if (!this.context) return;
+    for (let i = 0; i < 16; i++) this.burst(this.context.currentTime + i * 0.07 + Math.random() * 0.03, 0.07, 3200 + Math.random() * 1600, 0.8, 0.05);
+  }
+
+  applause(): void {
+    if (!this.context) return;
+    for (let i = 0; i < 46; i++) this.burst(this.context.currentTime + Math.random() * 1.9, 0.035, 1300 + Math.random() * 900, 1.3, 0.09 * (1 - i / 80));
+  }
+
+  /** 건반이나 실로폰 한 음. pitch는 주파수(Hz)이다. */
+  note(pitch: number, seconds = 1.6): void {
+    this.chime(pitch, 0.2, seconds, 0);
+    this.chime(pitch * 2, 0.07, seconds * 0.6, 0);
+    this.chime(pitch * 3, 0.025, seconds * 0.35, 0);
+  }
+
   whoosh(): void {
     if (this.context) this.burst(this.context.currentTime, 0.22, 950, 0.8, 0.13);
   }

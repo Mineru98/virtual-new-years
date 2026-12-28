@@ -115,6 +115,7 @@ export class CameraRig {
       this.goal.lerpVectors(this.goalTarget, this.goal, clear);
       this.goal.y += (1 - clear) * 0.5;
     }
+    this.terrain.confine(this.goal, this.goalTarget);
     this.goal.y = Math.max(this.goal.y, this.terrain.heightAt(this.goal.x, this.goal.z) + 0.4, 0.45);
   }
 }

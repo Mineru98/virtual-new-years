@@ -35,13 +35,15 @@ export class NightLights {
     return lamp;
   }
 
-  update(dt: number, time: number, focus: Vector3, camera: Vector3): void {
+  /** lamps는 방이나 다른 나라의 등불이다. 없으면 섬의 등불을 쓴다. */
+  update(dt: number, time: number, focus: Vector3, camera: Vector3, lamps: readonly Lamp[] = this.lamps, indoor = false): void {
+    const lit = indoor ? 1 : air.uLamps.value;
     this.fill.position.copy(camera).sub(focus).setY(0).setLength(2.3).add(focus).setY(focus.y + 2.3);
-    this.fill.intensity = air.uLamps.value * 4.2;
+    this.fill.intensity = indoor ? 0.9 * air.uRoomLamps.value : lit * 4.2;
     this.sincePick += dt;
     if (this.sincePick > 0.4) {
       this.sincePick = 0;
-      const nearest = this.lamps
+      const nearest = lamps
         .map((lamp) => ({ lamp, distance: lamp.at.distanceTo(focus) / lamp.reach }))
         .filter(({ distance }) => distance < 3.4)
         .sort((a, b) => a.distance - b.distance)
@@ -57,7 +59,7 @@ export class NightLights {
     }
     for (const slot of this.slots) {
       const { light, lamp } = slot;
-      const goal = lamp && light.userData.keep ? (lamp.always ? Math.max(0.35, air.uLamps.value) : air.uLamps.value) : 0;
+      const goal = lamp && light.userData.keep ? (lamp.always ? Math.max(0.35, lit) : lit) : 0;
       slot.level += (goal - slot.level) * (1 - Math.exp(-5 * dt));
       if (!lamp) {
         light.intensity = 0;

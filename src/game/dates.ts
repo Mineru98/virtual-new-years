@@ -19,6 +19,10 @@ export const placeNames: Record<PlaceName, string> = {
   belfry: '종각',
   harbor: '항구 시장',
   balloon: '바람 언덕',
+  town: '새해 거리',
+  garden: '온실 정원',
+  temple: '산속 절',
+  airport: '바다 공항',
   plaza: '세계의 새해 광장',
 };
 

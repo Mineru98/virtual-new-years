@@ -1,5 +1,11 @@
 import type { Vector3 } from 'three';
+import { slotAt } from '../areas/slots';
 import type { Landscape } from './landscape';
+
+/** 땅의 높이를 알려 주는 것 */
+export interface Land {
+  heightAt(x: number, z: number): number;
+}
 
 export type Collider =
   | { type: 'circle'; x: number; z: number; r: number }
@@ -24,12 +30,25 @@ const WADE = -0.22;
 
 const key = (x: number, z: number): number => Math.floor((x + 600) / CELL) * 1000 + Math.floor((z + 600) / CELL);
 
-export class Terrain {
+/** 걸어 다니는 바닥과 벽. 방과 다른 나라는 멀리 떨어진 자리에 저마다의 바닥(patches)을 가진다. */
+export class Terrain<L extends Land = Landscape> {
+  /** 자리 번호별로 나눈, 방과 다른 나라의 바닥 */
+  readonly patches = new Map<number, Terrain<Land>>();
+  /** 카메라가 방 밖으로 나가지 않게 한다. */
+  cage: ((goal: Vector3, focus: Vector3) => void) | null = null;
   private readonly cells = new Map<number, Collider[]>();
   private readonly decks: Deck[] = [];
   private readonly seats: Vector3[] = [];
 
-  constructor(readonly land: Landscape) {}
+  constructor(
+    readonly land: L,
+    /** 걸어 다닐 수 있는 범위. 없으면 섬의 범위를 쓴다. */
+    private readonly within: ((x: number, z: number) => boolean) | null = null,
+  ) {}
+
+  private patch(x: number, z: number): Terrain<Land> | null {
+    return this.patches.size > 0 ? (this.patches.get(slotAt(x, z)) ?? null) : null;
+  }
 
   add(colliders: Collider[]): void {
     for (const collider of colliders) {
@@ -54,6 +73,14 @@ export class Terrain {
     this.seats.push(at);
   }
 
+  /** 앉는 자리를 치운다. */
+  dropSeats(seats: readonly Vector3[]): void {
+    for (const seat of seats) {
+      const at = this.seats.indexOf(seat);
+      if (at >= 0) this.seats.splice(at, 1);
+    }
+  }
+
   seatAt(x: number, z: number): number | null {
     return this.seats.find((seat) => Math.abs(seat.x - x) < 0.25 && Math.abs(seat.z - z) < 0.25)?.y ?? null;
   }
@@ -76,6 +103,8 @@ export class Terrain {
   }
 
   heightAt(x: number, z: number): number {
+    const patch = this.patch(x, z);
+    if (patch) return patch.heightAt(x, z);
     const ground = this.land.heightAt(x, z);
     const deck = this.deckAt(x, z);
     return deck === null ? ground : Math.max(ground, deck);
@@ -83,6 +112,9 @@ export class Terrain {
 
   /** 발을 디딜 수 있는 곳인지 확인한다. */
   open(x: number, z: number): boolean {
+    const patch = this.patch(x, z);
+    if (patch) return patch.open(x, z);
+    if (this.within) return this.within(x, z) && this.heightAt(x, z) > WADE;
     if (x < WALK_LIMIT.west || z < WALK_LIMIT.north || z > WALK_LIMIT.south) return false;
     return this.heightAt(x, z) > WADE;
   }
@@ -93,6 +125,8 @@ export class Terrain {
 
   /** 반지름이 radius인 원이 장애물과 겹치면 바깥으로 밀어낸다. 밀려난 거리를 돌려준다. */
   resolve(position: Vector3, radius: number): number {
+    const patch = this.patch(position.x, position.z);
+    if (patch) return patch.resolve(position, radius);
     const startX = position.x;
     const startZ = position.z;
     const seen = new Set<Collider>();
@@ -142,6 +176,8 @@ export class Terrain {
 
   /** 카메라가 건물이나 언덕 속으로 들어가지 않도록 목표 지점까지 갈 수 있는 거리의 비율을 구한다. */
   clearance(from: Vector3, to: Vector3, margin: number): number {
+    const patch = this.patch(from.x, from.z);
+    if (patch) return patch.clearance(from, to, margin);
     const steps = 12;
     for (let i = 2; i <= steps; i++) {
       const t = i / steps;
@@ -153,6 +189,13 @@ export class Terrain {
       if (ground > y - 0.15 || (y < ground + 8 && this.blocked(x, z, margin))) return (i - 1) / steps;
     }
     return 1;
+  }
+
+  /** 방 안에서는 카메라를 벽 안쪽에 둔다. */
+  confine(goal: Vector3, focus: Vector3): void {
+    const patch = this.patch(focus.x, focus.z);
+    if (patch) patch.confine(goal, focus);
+    else this.cage?.(goal, focus);
   }
 
   private blocked(x: number, z: number, margin: number): boolean {

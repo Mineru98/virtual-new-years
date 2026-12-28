@@ -45,13 +45,16 @@ export type WorldEvent =
   | { type: 'pose'; clip: string }
   | ({ type: 'together' } & Together)
   | { type: 'treat' }
-  | { type: 'travel'; place: string }
+  /** place가 'area:이름'이면 그 방에 들어갔다는 뜻이고, 'island'이면 밖으로 나왔다는 뜻이다. */
+  | { type: 'travel'; place: string; hand?: boolean }
   | { type: 'horn' }
   | { type: 'ride'; name: RideName; step: 'go' | 'stop'; at: number }
   | { type: 'firework'; at: Vec3; seed: number }
   | { type: 'countdown'; at: number }
   | { type: 'yut'; throw: number; turn: number }
-  | { type: 'show'; name: string };
+  | { type: 'show'; name: string }
+  /** step이 -1이면 자리를 잡았고, -2이면 그만두었다. note는 창에서 고른 결과이다. */
+  | { type: 'doing'; id: string; step: number; note?: string };
 
 export type Message =
   /** id는 열려 있는 창마다 다른 번호이다. rank가 큰 쪽이 의견이 갈릴 때 결정권을 가진다. */

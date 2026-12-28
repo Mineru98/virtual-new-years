@@ -10,6 +10,7 @@ export class Assets {
   private readonly ktx2: KTX2Loader;
   private readonly loaded = new Map<string, number>();
   private manifest: Record<string, number> = {};
+  private sizes: Record<string, number> = {};
 
   /** 0에서 1 사이의 전체 진행률을 전달받는다. */
   onProgress: (ratio: number) => void = () => {};
@@ -27,8 +28,12 @@ export class Assets {
 
   /** first에 적은 파일만 진행률에 넣는다. */
   async init(first: string[]): Promise<void> {
-    const sizes = await this.fetchJson<Record<string, number>>('manifest.json');
-    this.manifest = Object.fromEntries(first.map((file) => [file, sizes[file] ?? 0]));
+    this.sizes = await this.fetchJson<Record<string, number>>('manifest.json');
+    this.manifest = Object.fromEntries(first.map((file) => [file, this.sizes[file] ?? 0]));
+  }
+
+  has(file: string): boolean {
+    return file in this.sizes;
   }
 
   url(file: string): string {

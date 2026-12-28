@@ -14,11 +14,15 @@ import { CameraRig, type Shot } from '../player/camera-rig';
 import { Input } from '../player/input';
 import { Motion, wrapAngle } from '../player/motion';
 import { RemotePlayer } from '../player/remote';
+import { areaAt, areas, isAreaId, type AreaId } from '../areas/catalog';
+import { Keeper } from '../areas/keeper';
+import { slotAt } from '../areas/slots';
 import { Car } from '../ride/car';
 import { prefersReducedMotion } from '../ui/dom';
 import { HOW_TO_DRIVE, HudView } from '../ui/hud';
 import type { LobbyView } from '../ui/lobby';
-import { mapView } from '../ui/map';
+import { AREA, draw as drawMap, mapView } from '../ui/map';
+import type { MiniMark } from '../ui/minimap';
 import { notebook } from '../ui/notebook';
 import { photoResult, PhotoView } from '../ui/photo';
 import { timePicker } from '../ui/sheets';
@@ -80,10 +84,15 @@ const arrivals: Record<PlaceName, [number, number, number]> = {
   belfry: [places.belfry.x + 7.6, places.belfry.z - 5.5, 2.2 + Math.PI],
   harbor: [places.harbor.x - 6, places.harbor.z - 2, 1.1],
   balloon: [places.balloon.x - 1, places.balloon.z + 4, 2.4],
+  town: [places.town.x + 1, places.town.z - 40, 0],
+  garden: [places.garden.x + 9, places.garden.z + 2, -1.6],
+  temple: [places.temple.x + 1, places.temple.z + 9, Math.PI],
+  airport: [places.airport.x + 20, places.airport.z + 2, -Math.PI / 2],
   plaza: [places.plaza.x + 2, places.plaza.z + 13, Math.PI],
 };
 
 const other = (who: Who): Who => (who === 'a' ? 'b' : 'a');
+const flat = ({ x, z }: Vector3): { x: number; z: number } => ({ x, z });
 
 interface Play {
   activities: Activity[];
@@ -92,6 +101,7 @@ interface Play {
   letters: Letters;
   photo: PhotoMode;
   rest: Rest;
+  keeper: Keeper;
 }
 
 export class Game {
@@ -119,6 +129,12 @@ export class Game {
   private sinceSend = 0;
   private lastSent = '';
   private here: PlaceName | null = null;
+  /** 섬의 놀거리와 지금 있는 곳의 놀거리를 합친 목록 */
+  private acts: Activity[] = [];
+  /** 상대가 어디에 있는지. 처음 보일 때와 옮겨 갈 때만 확인한다. */
+  private theirSlot: number | null = null;
+  /** 섬에서 해 볼 만한 자리 */
+  private shining: Vector3[] = [];
 
   constructor(
     private readonly engine: Engine,
@@ -147,6 +163,7 @@ export class Game {
       onLetter: () => this.play?.letters.openBox(),
       onTime: () => this.openTimes(),
       onMute: (muted) => (sound.muted = muted),
+      onCourse: () => this.openBook(),
     });
     this.photoView = new PhotoView({
       onPose: (pose) => {
@@ -212,6 +229,7 @@ export class Game {
     this.rig.pitch = -0.06;
     this.companion = new Companion(this.avatars[other(this.who)], this.world.terrain, this.motion);
     this.play = this.createPlay(sync);
+    this.gather();
     this.showMarks();
     sync.events.on('status', () => this.showPartner());
     sync.events.on('partner', (partner) => this.onPartner(partner));
@@ -220,7 +238,7 @@ export class Game {
     sync.events.on('event', (event) => this.onEvent(event));
     sync.events.on('world', () => this.showWorld(false));
     document.addEventListener('visibilitychange', () => sync.setProfile({ away: document.hidden }));
-    for (const activity of this.play.activities) activity.onWorld?.(sync.world, true);
+    for (const activity of this.acts) activity.onWorld?.(sync.world, true);
     for (const name of sync.world.stamps) this.done.add(name);
 
     this.rig.shot = null;
@@ -260,8 +278,10 @@ export class Game {
       new Snowballs(stage, () => this.hud.splat()),
       new Moments(stage, hands),
     ];
-    activities.push(new Items(stage, () => activities.reduce((found, activity) => found || (activity.item ?? 0), 0)));
-    return { activities, drive, hands, letters, photo: new PhotoMode(stage, this.input), rest };
+    const keeper = new Keeper(stage, rest, (id) => void this.enterArea(id));
+    activities.push(keeper);
+    activities.push(new Items(stage, () => this.acts.reduce((found, activity) => found || (activity.item ?? 0), 0)));
+    return { activities, drive, hands, letters, photo: new PhotoMode(stage, this.input), rest, keeper };
   }
 
   /** 놀거리에 필요한 기능만 묶어서 넘긴다. 캐릭터와 상대는 바뀔 수 있으므로 getter로 읽는다. */
@@ -336,7 +356,9 @@ export class Game {
     if (!sync) return;
     if (sync.partner) {
       const { name, away } = sync.partner;
-      this.hud.setPartner({ name, status: away ? '잠시 자리를 비웠어요' : '함께 있어요', connected: !away });
+      const id = this.theirSlot === null || this.theirSlot === slotAt(this.motion.position.x, this.motion.position.z) ? null : areaAt(this.theirSlot);
+      const where = this.theirSlot === null || this.theirSlot === slotAt(this.motion.position.x, this.motion.position.z) ? '함께 있어요' : id ? `${areas[id].name}에 있어요` : '섬에 있어요';
+      this.hud.setPartner({ name, status: away ? '잠시 자리를 비웠어요' : where, connected: !away });
       return;
     }
     const [name, status] = statusText[sync.status === 'connected' ? 'searching' : sync.status];
@@ -347,14 +369,15 @@ export class Game {
     this.showPartner();
     if (!partner) {
       this.remote = null;
+      this.theirSlot = null;
       if (this.sync) this.companion = this.companionFor(other(this.who));
-      for (const activity of this.play?.activities ?? []) activity.onPartner?.();
+      for (const activity of this.acts) activity.onPartner?.();
       return;
     }
     const isNew = !this.remote;
     const avatar = this.avatars[partner.who];
     if (this.remote?.avatar !== avatar) this.remote = new RemotePlayer(avatar, this.world.terrain);
-    for (const activity of this.play?.activities ?? []) activity.onPartner?.();
+    for (const activity of this.acts) activity.onPartner?.();
     if (!isNew) return;
     this.play?.hands.letGo();
     this.hud.say(`${partner.name} 님이 들어왔어요.`);
@@ -383,8 +406,8 @@ export class Game {
       if (clip) this.remote?.avatar.playOnce(clip);
     }
     if (event.type === 'together') this.joinPose(event);
-    if (event.type === 'travel') this.askTravel(event.place);
-    for (const activity of this.play?.activities ?? []) activity.onEvent?.(event);
+    if (event.type === 'travel') this.askTravel(event.place, event.hand === true);
+    for (const activity of this.acts) activity.onEvent?.(event);
   }
 
   /** 손잡기 요청을 보여 준다. 편지를 쓰는 중이면 방해하지 않고 알림만 띄운다. */
@@ -402,7 +425,23 @@ export class Game {
     });
   }
 
-  private askTravel(name: string): void {
+  private askTravel(name: string, hand: boolean): void {
+    const [kind, id] = name.split(':');
+    const inside = this.world.area?.info.id ?? null;
+    const who = this.sync?.partner?.name ?? '상대';
+    if (kind === 'area') {
+      if (!isAreaId(id) || inside === id || areas[id].kind !== 'room') return;
+      // 손을 잡고 들어갔으면 묻지 않고 함께 들어간다.
+      if (hand) void this.enterArea(id, false);
+      else this.hud.ask(`${who} 님이 ${areas[id].name}에 들어갔어요. 따라 들어갈까요?`, '들어가기', '나중에', (accepted) => accepted && void this.enterArea(id, false));
+      return;
+    }
+    if (kind === 'island') {
+      if (inside !== id) return;
+      if (hand) this.leaveArea(false);
+      else this.hud.ask(`${who} 님이 밖으로 나갔어요. 같이 나갈까요?`, '나가기', '더 있기', (accepted) => accepted && this.leaveArea(false));
+      return;
+    }
     const place = (Object.keys(places) as PlaceName[]).find((candidate) => candidate === name);
     if (!place || flatDistance(this.motion.position, places[place]) < TRAVEL_REACH) return;
     this.hud.ask(`${this.sync?.partner?.name ?? '상대'} 님이 ${placeNames[place]}(으)로 갔어요. 따라갈까요?`, '따라가기', '나중에', (accepted) => {
@@ -411,12 +450,12 @@ export class Game {
   }
 
   private get riding(): boolean {
-    return this.play?.activities.some(({ ride }) => ride) === true;
+    return this.acts.some(({ ride }) => ride) === true;
   }
 
   /** 하던 일을 멈추고 두 손을 비운다. */
   private dropEverything(): void {
-    for (const activity of this.play?.activities ?? []) activity.stop?.();
+    for (const activity of this.acts) activity.stop?.();
     this.play?.hands.letGo();
     this.held = null;
     this.walkTo = null;
@@ -440,7 +479,7 @@ export class Game {
     const { world } = this.sync;
     this.clock.set(world.clock, instant);
     for (const name of world.stamps) this.done.add(name);
-    for (const activity of this.play?.activities ?? []) activity.onWorld?.(world, instant);
+    for (const activity of this.acts) activity.onWorld?.(world, instant);
   }
 
   private stamp(name: string): void {
@@ -456,8 +495,9 @@ export class Game {
     const { landmarks, terrain } = this.world;
     const spots = this.play?.rest.benches.map(({ seats }) => seats[0].clone().lerp(seats[1], 0.5)) ?? [];
     spots.push(landmarks.at('mailbox', 0, 0, 0.6), landmarks.at('belfry', 2.6, 0, 0), landmarks.at('yut', 0, 0, 0), landmarks.at('kite', 0, 0, 0), landmarks.at('ferris', 0, 0, 2.6), landmarks.at('balloon', 0, 0, 2.2));
-    for (const activity of this.play?.activities ?? []) spots.push(...(activity.spots ?? []).map((spot) => spot.clone()));
+    for (const activity of this.acts) spots.push(...(activity.spots ?? []).map((spot) => spot.clone()));
     for (const spot of spots) spot.y = terrain.heightAt(spot.x, spot.z);
+    this.shining = spots;
     this.world.mark(spots);
   }
 
@@ -574,19 +614,94 @@ export class Game {
     );
   }
 
+  private gather(): void {
+    this.acts = [...(this.play?.activities ?? []), ...(this.world.area?.activities ?? [])];
+  }
+
+  /** 건물 안으로 들어간다. 처음이면 그 방을 내려받는 동안 화면을 가린다. */
+  private async enterArea(id: AreaId, tell = true): Promise<void> {
+    const { play, world } = this;
+    if (!play || this.mode !== 'walk' || !this.input.canMove) return;
+    const hand = play.hands.role !== null;
+    this.dropEverything();
+    this.input.canMove = false;
+    this.sound.door();
+    if (tell) this.sync?.sendEvent({ type: 'travel', place: `area:${id}`, hand });
+    const lift = await this.hud.cover(areas[id].name);
+    try {
+      const area = await play.keeper.open(id);
+      if (areas[id].kind === 'room' && !area.exits.some(({ label }) => label === '밖으로 나가기')) area.exits.push({ at: [area.arrive[0], 0, area.arrive[1]], label: '밖으로 나가기', act: () => this.leaveArea() });
+      world.enter(area);
+      const [x, z, heading] = area.arrive;
+      const at = area.at(x, 0, z);
+      this.stand(at.x + (this.who === 'a' ? 0.35 : -0.35) * Math.cos(heading), at.z - (this.who === 'a' ? 0.35 : -0.35) * Math.sin(heading), heading);
+      await this.engine.warm();
+      this.hud.announce(areas[id].name);
+    } catch (error) {
+      console.warn('들어가지 못했습니다', error);
+      this.hud.say('안으로 들어가지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.');
+      this.input.canMove = true;
+    }
+    lift();
+  }
+
+  /** 건물 밖의 문 앞으로 나온다. */
+  private leaveArea(tell = true): void {
+    const { play, world } = this;
+    const id = world.area?.info.id;
+    if (!play || !id || !isAreaId(id)) return;
+    const hand = play.hands.role !== null;
+    this.dropEverything();
+    this.input.canMove = false;
+    this.sound.door();
+    if (tell) this.sync?.sendEvent({ type: 'travel', place: `island:${id}`, hand });
+    this.hud.curtain(() => {
+      const step = play.keeper.doorstep(id);
+      const { door } = areas[id];
+      world.enter(null);
+      const heading = door ? world.landmarks.heading(door.spot) : 0;
+      this.stand((step?.x ?? places.start.x) + Math.sin(heading) * 0.6 + Math.cos(heading) * (this.who === 'a' ? 0.4 : -0.4), (step?.z ?? places.start.z) + Math.cos(heading) * 0.6 - Math.sin(heading) * (this.who === 'a' ? 0.4 : -0.4), heading);
+    });
+  }
+
+  /** 옮겨 간 자리에 서고, 카메라와 놀거리를 그곳에 맞춘다. */
+  private stand(x: number, z: number, heading: number): void {
+    this.gather();
+    this.motion.place(x, z, heading);
+    this.world.terrain.resolve(this.motion.position, 0.3);
+    this.rig.yaw = heading;
+    this.rig.pitch = -0.08;
+    this.rig.chase = null;
+    this.rig.snap();
+    if (!this.remote) this.companion?.appear();
+    this.input.canMove = this.mode === 'walk';
+    this.showPartner();
+  }
+
+  /** 상대가 다른 곳에 있으면 화면에 그리지 않고, 처음 만났을 때는 따라갈지 물어본다. */
+  private watchPartner(): boolean {
+    const { remote } = this;
+    if (!remote) return true;
+    if (!remote.active) return false;
+    const theirs = slotAt(remote.position.x, remote.position.z);
+    const mine = slotAt(this.motion.position.x, this.motion.position.z);
+    if (theirs !== this.theirSlot) {
+      const first = this.theirSlot === null;
+      this.theirSlot = theirs;
+      this.showPartner();
+      const id = areaAt(theirs);
+      if (first && theirs !== mine && mine === -1 && id && areas[id].kind === 'room') this.askTravel(`area:${id}`, false);
+    }
+    return theirs === mine;
+  }
+
   /** 먼 곳으로 바로 옮겨 간다. 함께 다니던 캐릭터도 따라온다. */
   private travel(place: PlaceName, tell: boolean): void {
     this.dropEverything();
     this.input.canMove = false;
     this.hud.curtain(() => {
-      const [x, z, heading] = arrivals[place];
-      this.motion.place(x, z, heading);
-      this.world.terrain.resolve(this.motion.position, 0.3);
-      this.rig.yaw = heading;
-      this.rig.pitch = -0.08;
-      this.rig.snap();
-      if (!this.remote) this.companion?.appear();
-      this.input.canMove = this.mode === 'walk';
+      this.world.enter(null);
+      this.stand(...arrivals[place]);
     });
     if (tell) this.sync?.sendEvent({ type: 'travel', place });
   }
@@ -619,17 +734,18 @@ export class Game {
     else this.updateMe(dt);
     this.updatePartner(dt);
     if (this.mode === 'lobby') this.car.pose(dt);
-    for (const activity of this.play?.activities ?? []) activity.update(dt, time);
-    const riding = this.play?.activities.some(({ ride }) => ride) === true;
-    this.rig.frame = this.play?.activities.find(({ view }) => view)?.view ?? null;
-    const focus = this.play?.activities.reduce<Vector3 | null>((found, activity) => found ?? activity.focus ?? null, null) ?? this.motion.position;
+    for (const activity of this.acts) activity.update(dt, time);
+    const riding = this.acts.some(({ ride }) => ride) === true;
+    this.rig.frame = this.acts.find(({ view }) => view)?.view ?? null;
+    const focus = this.acts.reduce<Vector3 | null>((found, activity) => found ?? activity.focus ?? null, null) ?? this.motion.position;
     this.rig.update(dt, focus, this.motion.heading, this.motion.speed, !riding && this.partner ? this.partner.position : null);
     this.world.update(dt, time, focus);
-    this.sound.setWaves(1 / (1 + (Math.max(0, coast(focus.z) - focus.x) / 34) ** 2));
+    this.sound.setWaves(this.world.area ? this.world.area.waves : 1 / (1 + (Math.max(0, coast(focus.z) - focus.x) / 34) ** 2));
     if (this.mode === 'lobby') return;
     this.hud.setClock(clockText(this.clock.minutes));
-    this.watchPlace();
+    if (!this.world.area) this.watchPlace();
     if (this.mode === 'walk') this.updatePrompt();
+    if (this.hud.minimap.due(dt)) this.drawMinimap(time);
   }
 
   private updateLobby(dt: number, time: number): void {
@@ -654,7 +770,7 @@ export class Game {
 
   private updateMe(dt: number): void {
     const avatar = this.avatars[this.who];
-    const ride = this.play?.activities.reduce((found, activity) => found || (activity.ride ?? 0), 0) ?? 0;
+    const ride = this.acts.reduce((found, activity) => found || (activity.ride ?? 0), 0) ?? 0;
     if (ride) {
       // 탈것에 앉아 있으면 자리는 탈것이 정한다.
       const clip = rideClip(ride);
@@ -682,7 +798,7 @@ export class Game {
     const pushed = this.input.move.length();
     if (this.held) {
       this.heldFor -= dt;
-      if (this.heldFor <= 0 || (this.mode === 'walk' && pushed > 0.45 && !play?.activities.some(({ steering }) => steering))) this.release();
+      if (this.heldFor <= 0 || (this.mode === 'walk' && pushed > 0.45 && !this.acts.some(({ steering }) => steering))) this.release();
     }
     if (this.walkTo) this.stepAside(dt);
     if (this.held) {
@@ -700,7 +816,7 @@ export class Game {
   }
 
   private release(): void {
-    for (const activity of this.play?.activities ?? []) activity.stop?.();
+    for (const activity of this.acts) activity.stop?.();
     this.held = null;
     this.walkTo = null;
   }
@@ -718,7 +834,7 @@ export class Game {
     const buddy = this.remote ?? this.companion;
     if (!buddy) return;
     buddy.update(dt);
-    buddy.avatar.group.visible = buddy.active;
+    buddy.avatar.group.visible = buddy.active && this.watchPartner();
     if (buddy.ride === 0) this.leavePrints('partner', buddy.position, buddy.heading, buddy.speed, dt);
   }
 
@@ -727,7 +843,7 @@ export class Game {
     if (!this.sync || this.sinceSend < SEND_INTERVAL) return;
     const round = (v: number) => Math.round(v * 100) / 100;
     const { position, heading } = this.motion;
-    const activities = this.play?.activities ?? [];
+    const activities = this.acts;
     const item = activities.reduce((found, activity) => found || (activity.item ?? 0), 0);
     const ride = activities.reduce((found, activity) => found || (activity.ride ?? 0), 0);
     const pose: PoseData = [round(position.x), round(position.z), round(heading), clipNames.indexOf(clip), item, ride];
@@ -740,7 +856,7 @@ export class Game {
 
   /** 모래와 눈 위에는 발자국이 남고, 길과 나무 바닥에서는 소리만 난다. */
   private leavePrints(whose: 'me' | 'partner', position: Vector3, heading: number, speed: number, dt: number): void {
-    const { land, terrain, prints } = this.world;
+    const { land, terrain, prints, area } = this.world;
     const { x: px, z: pz } = position;
     if (speed < 0.3 || this.world.onIce(px, pz)) return;
     const stride = speed > 2.5 ? 1 : 0.62;
@@ -748,10 +864,10 @@ export class Game {
     const after = before + (speed * dt) / stride;
     this.strides[whose] = after;
     if (Math.floor(before) === Math.floor(after)) return;
-    const raised = terrain.heightAt(px, pz) > land.heightAt(px, pz) + 0.05;
-    const hard = raised || land.roadAt(px, pz) < 4;
-    const snow = land.snowAt(px, pz) > 0.35;
-    const sand = position.y < 2.4 && land.grassAt(px, pz) < 0.3;
+    const raised = !area && terrain.heightAt(px, pz) > land.heightAt(px, pz) + 0.05;
+    const snow = this.world.snowAt(px, pz) > 0.35;
+    const hard = area ? area.floor === 'stone' && !snow : raised || land.roadAt(px, pz) < 4;
+    const sand = area ? area.floor === 'sand' : position.y < 2.4 && land.grassAt(px, pz) < 0.3;
     if (!hard && (snow || sand)) {
       const side = Math.floor(after) % 2 === 0 ? 0.095 : -0.095;
       const x = px + Math.cos(heading) * side;
@@ -770,6 +886,28 @@ export class Game {
     if (found) this.hud.announce(placeNames[found]);
   }
 
+  private drawMinimap(time: number): void {
+    const { world, motion, play } = this;
+    if (!play) return;
+    const { area } = world;
+    const marks: MiniMark[] = [];
+    if (this.remote?.active && this.theirSlot === slotAt(motion.position.x, motion.position.z)) marks.push({ x: this.remote.position.x, z: this.remote.position.z, kind: 'partner' });
+    if (!area) {
+      marks.push({ x: this.car.position.x, z: this.car.position.z, kind: 'car' });
+      for (const { x, z } of play.keeper.spots) marks.push({ x, z, kind: 'door' });
+      for (const { x, z } of this.shining) marks.push({ x, z, kind: 'spot' });
+      this.hud.minimap.draw({ picture: drawMap(world.land), rect: [AREA.west, AREA.east, AREA.north, AREA.south], reach: 62, me: { ...flat(motion.position), heading: motion.heading }, marks }, time);
+      return;
+    }
+    const drawing = area.drawing();
+    if (!drawing) return;
+    const shift = area.at(0, 0, 0);
+    for (const { x, z } of area.doings.spots) marks.push({ x, z, kind: 'spot' });
+    for (const { at } of area.exits) marks.push({ x: shift.x + at[0], z: shift.z + at[2], kind: 'door' });
+    const [x0, x1, z0, z1] = drawing.rect;
+    this.hud.minimap.draw({ picture: drawing.canvas, rect: [x0 + shift.x, x1 + shift.x, z0 + shift.z, z1 + shift.z], reach: area.indoor ? Math.min(12, Math.max(x1 - x0, z1 - z0) * 0.55) : 46, me: { ...flat(motion.position), heading: motion.heading }, marks }, time);
+  }
+
   private updatePrompt(): void {
     const { play } = this;
     // 상대에게 답하는 중이거나, 정해진 구도를 보여 줄 때는 버튼을 숨긴다.
@@ -780,11 +918,11 @@ export class Game {
       return;
     }
     const at = this.motion.position;
-    const quit = play.activities.reduce<Quit | null>((found, activity) => found ?? activity.quit?.() ?? null, null);
-    const riding = play.activities.some(({ ride }) => ride);
+    const quit = this.acts.reduce<Quit | null>((found, activity) => found ?? activity.quit?.() ?? null, null);
+    const riding = this.acts.some(({ ride }) => ride);
     // 무언가를 타거나 놀고 있는 동안에는 그 놀거리의 버튼만 보여 준다. 앉아 있을 때는 옆의 놀거리도 함께 할 수 있다.
-    const busy = play.activities.find((activity) => activity !== play.hands && activity !== play.rest && (activity.ride || activity.quit?.()));
-    const open = busy ? [busy] : play.activities;
+    const busy = this.acts.find((activity) => activity !== play.hands && activity !== play.rest && (activity.ride || activity.quit?.()));
+    const open = busy ? [busy] : this.acts;
     const prompts = open.filter((activity) => activity !== play.hands).flatMap((activity) => activity.prompts(at));
     const nearest = prompts.reduce<Prompt | null>((best, prompt) => (!best || prompt.distance < best.distance ? prompt : best), null);
     const [hand] = this.held || riding || busy ? [] : play.hands.prompts(at);
@@ -805,6 +943,6 @@ export class Game {
   /** 화면 캡처와 자동 테스트에서만 사용한다. */
   get debug() {
     const { mode, motion, rig, sync, play, remote, companion, car, input, clock } = this;
-    return { mode, motion, rig, sync, play, remote, companion, car, input, clock, startPhoto: () => this.startPhoto(), travel: (place: PlaceName) => this.travel(place, true) };
+    return { mode, motion, rig, sync, play, remote, companion, car, input, clock, startPhoto: () => this.startPhoto(), travel: (place: PlaceName) => this.travel(place, true), enter: (id: AreaId) => this.enterArea(id), leave: () => this.leaveArea(), acts: this.acts };
   }
 }

@@ -6,14 +6,14 @@ import { h, icon } from './dom';
 import { sheet } from './sheets';
 
 /** 지도에 담는 범위(m) */
-const AREA = { west: -330, east: 190, north: -300, south: 262 };
+export const AREA = { west: -330, east: 190, north: -300, south: 262 };
 
 const mix = (a: number[], b: number[], t: number): number[] => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
 
 let picture: HTMLCanvasElement | null = null;
 
 /** 지형의 높이와 표면을 읽어서 위에서 내려다본 그림을 그린다. */
-function draw(land: Landscape): HTMLCanvasElement {
+export function draw(land: Landscape): HTMLCanvasElement {
   if (picture) return picture;
   const width = Math.round((AREA.east - AREA.west) / CELL);
   const height = Math.round((AREA.south - AREA.north) / CELL);

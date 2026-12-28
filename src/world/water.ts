@@ -1,7 +1,9 @@
-import { DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, RepeatWrapping, RGBAFormat, ShaderMaterial, UnsignedByteType, type Texture } from 'three';
+import { DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, RepeatWrapping, RGBAFormat, ShaderMaterial, UnsignedByteType, Vector2, type Texture } from 'three';
 import { air, hazeChunk, outputChunk, skyChunk } from './air';
-import { CELL, COLUMNS, gridChunk, NORTH, ROWS, WEST } from './landscape';
+import { CELL, COLUMNS, NORTH, ROWS, WEST } from './landscape';
 import { seeded } from './noise';
+
+let waves: DataTexture | null = null;
 
 /** 여러 방향의 잔물결을 더한 노멀. 이음새 없이 반복된다. */
 function createWaves(size = 256): DataTexture {
@@ -45,13 +47,36 @@ function createWaves(size = 256): DataTexture {
   return texture;
 }
 
-export function createSea(heights: Texture): Mesh {
-  const geometry = new PlaneGeometry(5200, 5200, 1, 1).rotateX(-Math.PI / 2).translate(2300, 0, 0);
+/** 물 밑의 땅 높이를 담은 텍스처와 그 자리 */
+export interface Shore {
+  heights: Texture;
+  /** 텍스처가 덮는 범위의 서북쪽 모서리와 크기(m), 한 칸의 크기 */
+  west: number;
+  north: number;
+  columns: number;
+  rows: number;
+  cell: number;
+  /** 바다가 펼쳐지는 자리의 가운데와 크기 */
+  x: number;
+  z: number;
+  reach: number;
+}
+
+const island = (heights: Texture): Shore => ({ heights, west: WEST, north: NORTH, columns: COLUMNS, rows: ROWS, cell: CELL, x: 2300, z: 0, reach: 5200 });
+
+export const createSea = (heights: Texture): Mesh => createWater(island(heights));
+
+/** 흐르는 물결. 배를 타고 갈 때는 물을 뒤로 흘려서 나아가는 느낌을 낸다. */
+export const drift = { value: new Vector2() };
+
+export function createWater({ heights, west, north, columns, rows, cell, x, z, reach }: Shore): Mesh {
+  const geometry = new PlaneGeometry(reach, reach, 1, 1).rotateX(-Math.PI / 2).translate(x, 0, z);
+  const uv = `(p - vec2(${west.toFixed(2)}, ${north.toFixed(2)})) / ${cell.toFixed(3)}`;
   const sea = new Mesh(
     geometry,
     new ShaderMaterial({
       transparent: true,
-      uniforms: { ...air, uHeights: { value: heights }, uWaves: { value: createWaves() } },
+      uniforms: { ...air, uHeights: { value: heights }, uWaves: { value: (waves ??= createWaves()) }, uDrift: drift },
       vertexShader: /* glsl */ `
 varying vec3 vWorld;
 void main() {
@@ -65,16 +90,17 @@ uniform float uTime, uNight;
 varying vec3 vWorld;
 ${hazeChunk}
 ${skyChunk}
-${gridChunk}
+uniform vec2 uDrift;
 void main() {
   vec2 p = vWorld.xz;
   vec3 toEye = cameraPosition - vWorld;
   float dist = length(toEye);
   vec3 V = toEye / dist;
 
-  vec2 g = (p - vec2(${WEST}.0, ${NORTH}.0)) / vec2(${COLUMNS * CELL}.0, ${ROWS * CELL}.0);
+  vec2 g = ${uv} / vec2(${columns}.0, ${rows}.0);
   float inside = step(0.0, g.x) * step(g.x, 1.0) * step(0.0, g.y) * step(g.y, 1.0);
-  float depth = mix(9.0, -texture2D(uHeights, gridUv(p)).r, inside);
+  float depth = mix(9.0, -texture2D(uHeights, (${uv} + 0.5) / vec2(${columns + 1}.0, ${rows + 1}.0)).r, inside);
+  p += uDrift;
 
   // 가까이에서는 잔물결이, 멀리에서는 긴 너울이 보인다.
   float t = uTime;

@@ -14,6 +14,8 @@
   --title: 'Gowun Batang', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
   --safe-top: max(14px, env(safe-area-inset-top));
   --safe-bottom: max(16px, env(safe-area-inset-bottom));
+  /* 미니맵의 지름 */
+  --mini: 104px;
   --safe-side: max(14px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
@@ -403,10 +405,49 @@ body {
   translate: -50% 0;
 }
 
-.tools {
+.minimap {
   position: absolute;
   right: var(--safe-side);
-  bottom: calc(var(--safe-bottom) + 8px);
+  bottom: calc(var(--safe-bottom) + 6px);
+  width: var(--mini);
+  height: var(--mini);
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid rgb(255 244 226 / 0.9);
+  border-radius: 50%;
+  background: #4f7f9f;
+  box-shadow: 0 6px 22px rgb(10 14 30 / 0.35);
+}
+
+.minimap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.next-stop {
+  position: absolute;
+  left: var(--safe-side);
+  top: calc(var(--safe-top) + 56px);
+  max-width: min(62vw, 300px);
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--night);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.next-stop small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+.tools {
+  position: absolute;
+  right: calc(var(--safe-side) + (var(--mini) - 78px) / 2);
+  bottom: calc(var(--safe-bottom) + var(--mini) + 20px);
   display: grid;
   justify-items: end;
   gap: 10px;
@@ -582,6 +623,35 @@ body {
   inset: 0;
   background: #f6d9bd;
   animation: veil 1.15s ease-in-out both;
+}
+
+.veil.hold {
+  display: grid;
+  place-content: center;
+  animation: cover 360ms ease-out both;
+}
+
+.veil.hold p {
+  color: #6b3a22;
+  font-family: var(--title);
+  font-size: 22px;
+  text-align: center;
+}
+
+.veil.lift {
+  animation: lift 600ms ease-in both;
+}
+
+@keyframes cover {
+  0% {
+    opacity: 0;
+  }
+}
+
+@keyframes lift {
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes veil {
@@ -1217,8 +1287,219 @@ input.wish {
   rotate: -1.2deg;
 }
 
+@media (min-width: 900px) and (min-height: 620px) {
+  :root {
+    --mini: 148px;
+  }
+}
+
+/* 놀거리의 작은 놀이 */
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+
+.mix,
+.timing,
+.pairs,
+.draw,
+.scratch,
+.rhythm,
+.quiz {
+  display: grid;
+  gap: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip.big {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: #efe0c4;
+  color: var(--ink);
+}
+
+.chip.big[aria-pressed='true'] {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+.track {
+  position: relative;
+  height: 44px;
+  border-radius: 22px;
+  background: #e8d6b4;
+}
+
+.track .target {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 22px;
+  background: #f5a45c;
+}
+
+.track .marker {
+  position: absolute;
+  top: -6px;
+  width: 8px;
+  height: 56px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #dcc7a0;
+}
+
+.dots .hit {
+  background: var(--red);
+}
+
+.dots .miss {
+  background: #8f8a86;
+}
+
+.pairs .table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.card {
+  aspect-ratio: 0.86;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, #b8453a 0 8px, #c9574a 8px 16px);
+  color: var(--ink);
+}
+
+.card span {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.card.up span {
+  opacity: 1;
+}
+
+.draw canvas,
+.rhythm canvas {
+  justify-self: center;
+  width: min(100%, 460px);
+  max-height: 46dvh;
+  border-radius: 14px;
+  touch-action: none;
+}
+
+.draw canvas {
+  box-shadow: 0 0 0 1px #dcc7a0;
+}
+
+.draw.square canvas,
+.rhythm canvas {
+  width: min(100%, 340px, 46dvh);
+}
+
+.inks {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ink {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+}
+
+.ink[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+
+.ticket {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fffaf0;
+}
+
+.ticket canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  transition: opacity 500ms;
+}
+
+.ticket canvas.gone {
+  opacity: 0;
+}
+
+.ticket .under {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.ticket .under b {
+  font-family: var(--title);
+  font-size: 24px;
+}
+
+.keys {
+  display: grid;
+  grid-auto-flow: column;
+  justify-self: center;
+  width: min(100%, 340px, 46dvh);
+  gap: 6px;
+}
+
+.keys button {
+  height: 46px;
+  border-radius: 12px;
+  background: #efe0c4;
+}
+
+.question {
+  margin: 0;
+  font-family: var(--title);
+  font-size: 21px;
+}
+
 /* 가로로 든 휴대폰 */
 @media (max-height: 520px) {
+  :root {
+    --mini: 92px;
+  }
+
   .lobby h1 {
     top: calc(var(--safe-top) + 2px);
     font-size: 30px;
@@ -1263,6 +1544,12 @@ input.wish {
   .tools {
     display: flex;
     gap: 4px;
+    right: calc(var(--safe-side) + var(--mini) + 10px);
+    bottom: calc(var(--safe-bottom) + 6px);
+  }
+
+  .next-stop {
+    max-width: 260px;
   }
 
   .photo .frame {

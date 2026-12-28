@@ -25,6 +25,11 @@ export const places = {
   belfry: { x: -58, z: 142 },
   harbor: { x: 52, z: 178 },
   balloon: { x: -118, z: 22 },
+  /** 새해 거리. 건물마다 안으로 들어갈 수 있다. */
+  town: { x: -20, z: 66 },
+  garden: { x: -30, z: -14 },
+  temple: { x: -130, z: 96 },
+  airport: { x: -34, z: -108 },
   /** 세계의 새해 광장 */
   plaza: { x: -124, z: -240 },
 } as const;
@@ -36,11 +41,15 @@ export const pads: Pad[] = [
   { ...places.lighthouse, r: 13, soft: 14, bare: 0.6 },
   { ...places.observatory, r: 14, soft: 16, bare: 0.5 },
   { ...places.pond, r: 19, soft: 16 },
-  { ...places.camp, r: 15, soft: 14, bare: 0.3 },
+  { ...places.camp, r: 19, soft: 14, bare: 0.3 },
   { ...places.village, r: 34, soft: 22, bare: 0.75 },
   { ...places.belfry, r: 15, soft: 14, bare: 0.65 },
   { ...places.harbor, r: 24, soft: 16, h: 2.6, bare: 0.7 },
   { ...places.balloon, r: 20, soft: 20, bare: 0.1 },
+  { ...places.town, r: 47, soft: 12, bare: 0.35 },
+  { ...places.garden, r: 19, soft: 12, bare: 0.3 },
+  { ...places.temple, r: 17, soft: 18, bare: 0.35 },
+  { ...places.airport, r: 34, soft: 14, bare: 0.2 },
   { ...places.plaza, r: 24, soft: 18, bare: 0.45 },
 ];
 

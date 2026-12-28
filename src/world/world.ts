@@ -1,4 +1,5 @@
 import { AdditiveBlending, CylinderGeometry, Group, Mesh, MeshStandardMaterial, PlaneGeometry, ShaderMaterial, Vector3, type DataArrayTexture, type Object3D, type Points } from 'three';
+import type { Area } from '../areas/area';
 import type { Assets } from '../core/assets';
 import type { Engine } from '../core/engine';
 import { air, hazeChunk, outputChunk, tune } from './air';
@@ -34,6 +35,8 @@ export class World {
   readonly hearts: Hearts;
   readonly bursts: SnowBursts;
   readonly prints = new SnowMarks('foot', 90);
+  /** 섬에 놓는 연기, 불, 반짝임처럼 모델이 아닌 것 */
+  readonly scenery = new Group();
   readonly fireworks: Fireworks;
   readonly lanterns = new SkyLanterns();
   readonly lights: NightLights;
@@ -47,9 +50,16 @@ export class World {
   private readonly ground: Ground;
   private readonly flora: Flora;
   private readonly grass;
+  /** 방과 다른 나라의 모델이 함께 쓰는 재질 */
+  readonly materials: { prop: MeshStandardMaterial; indoor: MeshStandardMaterial; baked: MeshStandardMaterial; cloth: MeshStandardMaterial };
+  /** 섬에만 있는 것. 방이나 다른 나라에 있는 동안은 그리지 않는다. */
+  private readonly island: Object3D[];
+  /** 지금 들어와 있는 방이나 나라. 섬이면 null이다. */
+  area: Area | null = null;
 
   private constructor(
     private readonly engine: Engine,
+    readonly assets: Assets,
     surfaces: DataArrayTexture,
     models: { car: Awaited<ReturnType<Assets['model']>> },
   ) {
@@ -71,11 +81,13 @@ export class World {
     this.terrain.add(this.flora.colliders);
     const prop = createPropMaterial(surfaces);
     this.car = dress(models.car, prop);
-    this.landmarks = new Landmarks(this.terrain, prop, createPropMaterial(surfaces, 0.34));
+    const cloth = createPropMaterial(surfaces, { cloth: 0.34 });
+    this.materials = { prop, cloth, indoor: createPropMaterial(surfaces, { indoor: true }), baked: createPropMaterial(surfaces, { baked: true }) };
+    this.landmarks = new Landmarks(this.terrain, prop, cloth);
     this.decorate();
     this.group.add(this.fireworks.points, this.lanterns.mesh, this.lights.group, this.beam);
-    this.group.add(this.landmarks.group, createIce(this.terrain), this.hearts.points, this.bursts.points, this.prints.mesh);
-    this.group.add(createSky(pointScale), createBackdrop(), this.ground.group, createRoads(land, surfaces), this.flora.group, this.grass, createSea(heights), this.daylight.group);
+    this.island = [this.landmarks.group, this.scenery, createIce(this.terrain), createBackdrop(), this.ground.group, createRoads(land, surfaces), this.flora.group, this.grass, createSea(heights)];
+    this.group.add(...this.island, this.hearts.points, this.bursts.points, this.prints.mesh, createSky(pointScale), this.daylight.group);
     scene.add(this.group);
   }
 
@@ -85,7 +97,7 @@ export class World {
       assets.model('car.glb'),
     ]);
     assets.done('surfaces.webp');
-    return new World(engine, surfaces, { car });
+    return new World(engine, assets, surfaces, { car });
   }
 
   /** 불, 김, 꽃처럼 모델에 없는 것을 더한다. */
@@ -95,7 +107,7 @@ export class World {
     const fireAt = landmarks.at('bonfire', 0, 0, 0);
     lights.add({ at: landmarks.at('bonfire', 0, 0.9, 0), color: '#ff8a3c', power: 26, reach: 13, flicker: true, always: true });
     lights.add({ at: landmarks.at('brazier', 0, 0.9, 0), color: '#ff7a30', power: 9, reach: 7, flicker: true, always: true });
-    this.group.add(createFire(fireAt, this.pointScale));
+    this.scenery.add(createFire(fireAt, this.pointScale));
     addLogs(landmarks.spots.get('bonfire') as Group);
     const steam = [
       { at: landmarks.at('homeA', 4.95, 2.52, -0.55), size: 1 },
@@ -105,7 +117,7 @@ export class World {
       { at: landmarks.at('soban', 0, 0.75, 0.15), size: 0.16 },
       ...[-0.9, -0.2, 0.5, 1.1].map((x, i) => ({ at: landmarks.at('onsen', x, 0.2, i % 2 ? 0.4 : -0.3), size: 0.42 })),
     ];
-    this.group.add(createSmoke(steam));
+    this.scenery.add(createSmoke(steam));
     (landmarks.spots.get('onsen') as Group).add(createPool());
     createBlossom(landmarks.spots.get('blossom') as Group, this.pointScale);
   }
@@ -133,13 +145,42 @@ export class World {
   }
 
   onIce(x: number, z: number): boolean {
-    return onPond(x, z);
+    return this.area ? this.area.icy(x, z) : onPond(x, z);
+  }
+
+  /** 눈이 쌓인 정도. 0에서 1 사이이다. */
+  snowAt(x: number, z: number): number {
+    return this.area ? this.area.snowy(x, z) : this.land.snowAt(x, z);
+  }
+
+  /** 방이나 다른 나라로 옮겨 간다. null이면 섬으로 돌아온다. */
+  enter(area: Area | null): void {
+    if (this.area === area) return;
+    if (this.area) this.area.visible = false;
+    this.area = area;
+    if (area) {
+      this.group.add(area.group, area.effects);
+      area.visible = true;
+    }
+    for (const part of this.island) part.visible = area === null;
+    if (this.motes) this.motes.visible = area === null;
+    this.daylight.indoor = area?.indoor ?? null;
+    const { camera } = this.engine;
+    camera.near = area?.indoor ? 0.08 : 0.2;
+    camera.far = area?.indoor ? 260 : 3200;
+    camera.updateProjectionMatrix();
+  }
+
+  /** 점 입자의 크기를 정할 때 쓴다. */
+  get scale(): () => number {
+    return this.pointScale;
   }
 
   /** 해 볼 만한 것이 있는 곳에 반짝임을 띄운다. */
   mark(places: Vector3[]): void {
     if (this.motes) this.group.remove(this.motes);
     this.motes = createMotes(places, this.pointScale);
+    this.motes.visible = this.area === null;
     this.group.add(this.motes);
   }
 
@@ -147,6 +188,11 @@ export class World {
     const { camera } = this.engine;
     air.uTime.value = time;
     this.daylight.update(dt, this.minutes, focus);
+    if (this.area) {
+      this.lights.update(dt, time, focus, camera.position, this.area.lamps, this.area.indoor !== null);
+      this.beam.visible = false;
+      return;
+    }
     this.ground.update(camera.position);
     this.flora.update(dt, camera);
     this.lights.update(dt, time, focus, camera.position);

@@ -25,6 +25,14 @@ export const air = {
   uKeyColor: { value: new Color() },
   /** 등불을 켠 정도. 밤에 1이다. */
   uLamps: { value: 0 },
+  /** 두 사람의 얼굴 쪽에서 비추는 옅은 빛 */
+  uFill: { value: new Color() },
+  /** 방 안이면 1. 해가 직접 닿지 않는다. */
+  uInside: { value: 0 },
+  /** 방에 구워 둔 전등 빛의 세기, 창으로 들어오는 하늘빛, 전구의 밝기 */
+  uRoomLamps: { value: 1 },
+  uRoomSky: { value: new Color() },
+  uRoomGlow: { value: 0.6 },
   uNoise: { value: createNoiseTexture() as Texture },
 };
 
