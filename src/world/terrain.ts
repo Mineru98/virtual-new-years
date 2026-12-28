@@ -1,0 +1,157 @@
+import type { Vector3 } from 'three';
+import type { Landscape } from './landscape';
+
+export type Collider =
+  | { type: 'circle'; x: number; z: number; r: number }
+  | { type: 'box'; x: number; z: number; hx: number; hz: number; ry: number };
+
+/** 걸어서 오르내리는 바닥. 부두나 전망대처럼 땅 위에 놓인 평평한 면이다. */
+export interface Deck {
+  x: number;
+  z: number;
+  hx: number;
+  hz: number;
+  ry: number;
+  y: number;
+  /** 길이 방향(+z)으로 이만큼 높아진다. 계단이나 경사로에 쓴다. */
+  rise?: number;
+}
+
+const CELL = 12;
+const WALK_LIMIT = { west: -346, north: -338, south: 338 };
+/** 발목까지만 들어갈 수 있다. */
+const WADE = -0.22;
+
+const key = (x: number, z: number): number => Math.floor((x + 600) / CELL) * 1000 + Math.floor((z + 600) / CELL);
+
+export class Terrain {
+  private readonly cells = new Map<number, Collider[]>();
+  private readonly decks: Deck[] = [];
+
+  constructor(readonly land: Landscape) {}
+
+  add(colliders: Collider[]): void {
+    for (const collider of colliders) {
+      const reach = collider.type === 'circle' ? collider.r : Math.hypot(collider.hx, collider.hz);
+      for (let x = collider.x - reach; x <= collider.x + reach + CELL; x += CELL) {
+        for (let z = collider.z - reach; z <= collider.z + reach + CELL; z += CELL) {
+          const at = key(Math.min(x, collider.x + reach), Math.min(z, collider.z + reach));
+          const list = this.cells.get(at);
+          if (!list) this.cells.set(at, [collider]);
+          else if (!list.includes(collider)) list.push(collider);
+        }
+      }
+    }
+  }
+
+  addDeck(deck: Deck): void {
+    this.decks.push(deck);
+  }
+
+  private deckAt(x: number, z: number): number | null {
+    let best: number | null = null;
+    for (const deck of this.decks) {
+      const dx = x - deck.x;
+      const dz = z - deck.z;
+      if (Math.abs(dx) > 90 || Math.abs(dz) > 90) continue;
+      const cos = Math.cos(deck.ry);
+      const sin = Math.sin(deck.ry);
+      const lx = dx * cos - dz * sin;
+      const lz = dx * sin + dz * cos;
+      if (Math.abs(lx) > deck.hx || Math.abs(lz) > deck.hz) continue;
+      const y = deck.y + (deck.rise ?? 0) * ((lz + deck.hz) / (deck.hz * 2));
+      if (best === null || y > best) best = y;
+    }
+    return best;
+  }
+
+  heightAt(x: number, z: number): number {
+    const ground = this.land.heightAt(x, z);
+    const deck = this.deckAt(x, z);
+    return deck === null ? ground : Math.max(ground, deck);
+  }
+
+  /** 발을 디딜 수 있는 곳인지 확인한다. */
+  open(x: number, z: number): boolean {
+    if (x < WALK_LIMIT.west || z < WALK_LIMIT.north || z > WALK_LIMIT.south) return false;
+    return this.heightAt(x, z) > WADE;
+  }
+
+  private near(x: number, z: number): readonly Collider[] {
+    return this.cells.get(key(x, z)) ?? [];
+  }
+
+  /** 반지름이 radius인 원이 장애물과 겹치면 바깥으로 밀어낸다. 밀려난 거리를 돌려준다. */
+  resolve(position: Vector3, radius: number): number {
+    const startX = position.x;
+    const startZ = position.z;
+    const seen = new Set<Collider>();
+    for (const [ox, oz] of [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius]]) {
+      for (const collider of this.near(startX + ox, startZ + oz)) {
+        if (seen.has(collider)) continue;
+        seen.add(collider);
+        this.push(position, radius, collider);
+      }
+    }
+    return Math.hypot(position.x - startX, position.z - startZ);
+  }
+
+  private push(position: Vector3, radius: number, collider: Collider): void {
+    const dx = position.x - collider.x;
+    const dz = position.z - collider.z;
+    if (collider.type === 'circle') {
+      const distance = Math.hypot(dx, dz);
+      const reach = collider.r + radius;
+      if (distance >= reach) return;
+      const scale = distance > 1e-5 ? reach / distance : 0;
+      position.x = collider.x + (scale ? dx * scale : reach);
+      position.z = collider.z + (scale ? dz * scale : 0);
+      return;
+    }
+    const cos = Math.cos(collider.ry);
+    const sin = Math.sin(collider.ry);
+    let lx = dx * cos - dz * sin;
+    let lz = dx * sin + dz * cos;
+    const nearX = Math.max(-collider.hx, Math.min(collider.hx, lx));
+    const nearZ = Math.max(-collider.hz, Math.min(collider.hz, lz));
+    const gapX = lx - nearX;
+    const gapZ = lz - nearZ;
+    const gap = Math.hypot(gapX, gapZ);
+    if (gap >= radius) return;
+    if (gap > 1e-5) {
+      lx = nearX + (gapX / gap) * radius;
+      lz = nearZ + (gapZ / gap) * radius;
+    } else if (collider.hx - Math.abs(lx) < collider.hz - Math.abs(lz)) {
+      lx = Math.sign(lx || 1) * (collider.hx + radius);
+    } else {
+      lz = Math.sign(lz || 1) * (collider.hz + radius);
+    }
+    position.x = collider.x + lx * cos + lz * sin;
+    position.z = collider.z - lx * sin + lz * cos;
+  }
+
+  /** 카메라가 건물이나 언덕 속으로 들어가지 않도록 목표 지점까지 갈 수 있는 거리의 비율을 구한다. */
+  clearance(from: Vector3, to: Vector3, margin: number): number {
+    const steps = 12;
+    for (let i = 2; i <= steps; i++) {
+      const t = i / steps;
+      const x = from.x + (to.x - from.x) * t;
+      const y = from.y + (to.y - from.y) * t;
+      const z = from.z + (to.z - from.z) * t;
+      if (this.land.heightAt(x, z) > y - 0.15 || this.blocked(x, z, margin)) return (i - 1) / steps;
+    }
+    return 1;
+  }
+
+  private blocked(x: number, z: number, margin: number): boolean {
+    return this.near(x, z).some((collider) => {
+      const dx = x - collider.x;
+      const dz = z - collider.z;
+      if (collider.type === 'circle') return collider.r > 1 && Math.hypot(dx, dz) < collider.r + margin;
+      if (Math.min(collider.hx, collider.hz) < 1) return false;
+      const cos = Math.cos(collider.ry);
+      const sin = Math.sin(collider.ry);
+      return Math.abs(dx * cos - dz * sin) < collider.hx + margin && Math.abs(dx * sin + dz * cos) < collider.hz + margin;
+    });
+  }
+}
