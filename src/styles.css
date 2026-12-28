@@ -1107,6 +1107,12 @@ input.wish {
   background: #04060f;
 }
 
+.scope .side-by {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
 .scope .poses {
   flex-wrap: wrap;
   justify-content: center;
@@ -1270,6 +1276,16 @@ input.wish {
 
   .paper {
     padding: 14px 20px;
+  }
+
+  .scope {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+
+  .scope canvas {
+    width: calc(100dvh - 130px);
   }
 }
 

@@ -86,13 +86,14 @@ function moon(): Draw {
   shade.addColorStop(1, 'rgb(6 8 16 / 0.97)');
   c.fillStyle = shade;
   c.fillRect(0, 0, SIZE, SIZE);
+  const halo = c.createRadialGradient(middle, middle, R - 12, middle, middle, R + 60);
+  halo.addColorStop(0, 'rgb(255 244 214 / 0.3)');
+  halo.addColorStop(1, 'rgb(255 244 214 / 0)');
   return (target, time) => {
     const sway = Math.sin(time * 0.35) * 5;
-    target.save();
-    target.shadowColor = 'rgb(255 244 214 / 0.35)';
-    target.shadowBlur = 46;
+    target.fillStyle = halo;
+    target.fillRect(0, 0, SIZE, SIZE);
     target.drawImage(canvas, sway, Math.cos(time * 0.27) * 4);
-    target.restore();
   };
 }
 
@@ -233,26 +234,24 @@ export function telescopeView(onSeen: () => void, onClose: () => void): HTMLElem
     shown = index;
     began = performance.now();
     seen.add(index);
+    // 처음에는 흐리다가 초점이 맞는다.
+    canvas.animate([{ filter: 'blur(12px)' }, { filter: 'blur(0)' }], { duration: 900, easing: 'ease-out' });
     canvas.setAttribute('aria-label', views[index].name);
     note.textContent = views[index].note;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     if (seen.size === 2) onSeen();
   };
   pick(0);
-  const element = sheet({ title: '망원경으로 본 하늘', body: h('div', { class: 'scope' }, canvas, h('div', { class: 'poses' }, ...buttons), note), wide: true, onClose });
+  const element = sheet({ title: '망원경으로 본 하늘', body: h('div', { class: 'scope' }, canvas, h('div', { class: 'side-by' }, h('div', { class: 'poses' }, ...buttons), note)), wide: true, onClose });
   const draw = (now: number) => {
     if (!element.isConnected && now - began > 1000) return;
     requestAnimationFrame(draw);
     const time = now / 1000;
-    const focus = Math.min(1, (now - began) / 900);
     const c = context;
     c.fillStyle = '#04060f';
     c.fillRect(0, 0, SIZE, SIZE);
-    // 처음에는 흐리다가 초점이 맞는다.
-    c.filter = focus < 1 ? `blur(${((1 - focus) * 14).toFixed(1)}px)` : 'none';
     views[shown].stars(c, time);
     views[shown].draw(c, time);
-    c.filter = 'none';
     const edge = c.createRadialGradient(SIZE / 2, SIZE / 2, SIZE * 0.43, SIZE / 2, SIZE / 2, SIZE * 0.5);
     edge.addColorStop(0, 'rgb(2 3 8 / 0)');
     edge.addColorStop(1, 'rgb(2 3 8 / 1)');
