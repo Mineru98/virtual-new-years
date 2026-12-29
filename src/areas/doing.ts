@@ -283,7 +283,7 @@ export class Doings implements Activity {
     if (event.step === -1) {
       if (this.theirs?.id !== doing.id) {
         this.theirs = { id: doing.id, step: 0 };
-        if (now?.doing !== doing && stage.world.area === this.area) stage.say(`${stage.partnerName} 님이 기다려요. ‘${doing.label}’ 자리로 가 보세요.`);
+        if (now?.doing !== doing && stage.world.here === this.area) stage.say(`${stage.partnerName} 님이 기다려요. ‘${doing.label}’ 자리로 가 보세요.`);
         // 나중에 온 사람에게 지금까지의 단계를 알려 준다.
         else if (now && now.step > 0) this.tell(now.step - 1);
       }

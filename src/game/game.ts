@@ -237,6 +237,7 @@ export class Game {
     this.play = this.createPlay(sync);
     this.gather();
     this.showMarks();
+    this.spread();
     sync.events.on('status', () => this.showPartner());
     sync.events.on('partner', (partner) => this.onPartner(partner));
     sync.events.on('me', (me) => this.changeCharacter(me.who));
@@ -443,6 +444,12 @@ export class Game {
       else this.hud.ask(`${who} 님이 ${areas[id].name}에 들어갔어요. 따라 들어갈까요?`, '들어가기', '나중에', (accepted) => accepted && void this.enterArea(id, false));
       return;
     }
+    if (kind === 'date') {
+      const date = dates.find((candidate) => candidate.id === id);
+      if (!date || inside) return;
+      this.hud.ask(`${who} 님이 ‘${date.title}’ 하러 갔어요. 따라갈까요?`, '따라가기', '나중에', (accepted) => accepted && void this.hop(id));
+      return;
+    }
     if (kind === 'island') {
       if (inside !== id) return;
       if (hand) this.leaveArea(false);
@@ -618,17 +625,19 @@ export class Game {
       return;
     }
     if (isAreaId(place)) void this.enterArea(place);
+    else if (!here && this.hop(date.id)) this.sync?.sendEvent({ type: 'travel', place: `date:${date.id}` });
     else this.travel(place, true);
     if (!isAreaId(place) || areas[place].kind === 'room') this.hud.say(date.how);
   }
 
   /** 같은 곳 안에서 놀거리 앞으로 간다. */
-  private hop(id: string): void {
-    const at = this.world.area?.activities.map(({ named }) => named?.get(id)).find(Boolean);
-    if (!at) return;
+  private hop(id: string): boolean {
+    const at = this.world.here?.activities.map(({ named }) => named?.get(id)).find(Boolean);
+    if (!at) return false;
     this.dropEverything();
     this.input.canMove = false;
     this.hud.curtain(() => this.stand(at.x, at.z, this.motion.heading));
+    return true;
   }
 
   private offerHome(): void {
@@ -686,7 +695,20 @@ export class Game {
   }
 
   private gather(): void {
-    this.acts = [...(this.play?.activities ?? []), ...(this.world.area?.activities ?? [])];
+    this.acts = [...(this.play?.activities ?? []), ...(this.world.here?.activities ?? [])];
+  }
+
+  /** 케이블카, 열차, 눈썰매처럼 섬 곳곳에 더한 놀거리를 첫 화면이 뜬 뒤에 내려받는다. */
+  private spread(): void {
+    window.setTimeout(() => {
+      this.play?.keeper.spread().then(
+        () => {
+          this.gather();
+          if (!this.world.area) this.showMarks();
+        },
+        (error: unknown) => console.warn('섬의 놀거리를 받지 못했어요.', error),
+      );
+    }, 1200);
   }
 
   /** 건물 안으로 들어간다. 처음이면 그 방을 내려받는 동안 화면을 가린다. */

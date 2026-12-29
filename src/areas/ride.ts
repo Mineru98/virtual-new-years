@@ -233,7 +233,7 @@ export class Ride implements Activity {
     if (event.step === -2) this.theirs = false;
     else if (event.step === -1) {
       this.theirs = true;
-      if (this.seat === null && this.stage.world.area === this.area) this.stage.say(`${this.stage.partnerName} 님이 기다려요. 함께 타요.`);
+      if (this.seat === null && this.stage.world.here === this.area) this.stage.say(`${this.stage.partnerName} 님이 기다려요. 함께 타요.`);
     } else this.go(false);
   }
 

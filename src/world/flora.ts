@@ -22,7 +22,7 @@ import {
 import { tune } from './air';
 import type { Landscape } from './landscape';
 import { bump, seeded, smoothstep, solidEdges, valueNoise } from './noise';
-import { coast, pads } from './places';
+import { coast, pads, spared } from './places';
 import type { Collider } from './terrain';
 
 /** 솔잎 뭉치(왼쪽 위), 동백 잎과 꽃(오른쪽 위), 마른 가지(왼쪽 아래)를 그린 그림 */
@@ -328,7 +328,7 @@ varying float vBarkY;`,
     const shrubs: Spot[] = [];
     const taken: [number, number, number][] = [];
     const free = (x: number, z: number, gap: number) => taken.every(([a, b, r]) => Math.hypot(a - x, b - z) > Math.max(r, gap));
-    const clearOfPads = (x: number, z: number, margin: number) => pads.every((pad) => Math.hypot(pad.x - x, pad.z - z) > pad.r + margin);
+    const clearOfPads = (x: number, z: number, margin: number) => pads.every((pad) => Math.hypot(pad.x - x, pad.z - z) > pad.r + margin) && spared.every(([sx, sz, r]) => Math.hypot(sx - x, sz - z) > r);
     const up = new Vector3(0, 1, 0);
     const put = (list: Spot[], x: number, z: number, scale: number, height: number, tint: number) => {
       const y = land.heightAt(x, z);

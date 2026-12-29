@@ -95,6 +95,14 @@ export class Keeper implements Activity {
   }
 
   update(dt: number, time: number): void {
-    this.stage.world.area?.update(dt, time);
+    this.stage.world.here?.update(dt, time);
+  }
+
+  /** 섬의 바깥 놀거리를 내려받아 놓는다. 못 받으면 섬은 그대로 쓸 수 있다. */
+  async spread(): Promise<void> {
+    const { default: build } = await import('./outdoors');
+    const area = new Area({ id: 'island', name: '둘만의 섬', kind: 'land', slot: -1 }, this.stage, this.rest);
+    await build(area);
+    this.stage.world.spread(area);
   }
 }

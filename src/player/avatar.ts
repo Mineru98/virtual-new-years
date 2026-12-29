@@ -7,7 +7,7 @@ import {
   Quaternion,
   Vector3,
   type AnimationAction,
-  type AnimationClip,
+  AnimationClip,
   type MeshStandardMaterial,
   type Object3D,
 } from 'three';
@@ -80,6 +80,9 @@ export class Avatar {
   private readonly face: Mesh[] = [];
   private base: ClipName = 'idle';
   private once: ClipName | null = null;
+  private onceAction: AnimationAction | undefined;
+  /** 앉은 채로 하는 동작. 다리는 앉은 자세이고 팔과 머리만 움직인다. */
+  private readonly seated = new Map<ClipName, AnimationAction>();
   private blinkAt = 2;
   private smile = 0;
   private time = 0;
@@ -170,17 +173,32 @@ export class Avatar {
 
   /** 한 번 재생하고 원래 동작으로 돌아간다. */
   playOnce(name: ClipName): void {
-    const action = this.actions.get(name);
+    const action = this.base === 'sit' ? this.whileSitting(name) : this.actions.get(name);
     if (!action) return;
-    const previous = this.actions.get(this.once ?? this.base);
+    const previous = this.once ? this.onceAction : this.actions.get(this.base);
     this.once = name;
+    this.onceAction = action;
     action.reset();
     this.swap(previous === action ? undefined : previous, action, 0.12);
   }
 
+  private whileSitting(name: ClipName): AnimationAction | undefined {
+    const made = this.seated.get(name);
+    if (made) return made;
+    const clip = this.actions.get(name)?.getClip();
+    const sit = this.actions.get('sit')?.getClip();
+    if (!clip || !sit) return undefined;
+    const below = (track: string) => /^(hips|hem|upper-leg|lower-leg|foot|toe)/.test(track);
+    const action = this.mixer.clipAction(new AnimationClip(`${name}-sit`, clip.duration, [...clip.tracks.filter((track) => !below(track.name)), ...sit.tracks.filter((track) => below(track.name)).map((track) => track.clone())]));
+    action.setLoop(LoopOnce, 1);
+    action.clampWhenFinished = true;
+    this.seated.set(name, action);
+    return action;
+  }
+
   private finishOnce(): void {
     if (!this.once) return;
-    const done = this.actions.get(this.once);
+    const done = this.onceAction;
     this.once = null;
     this.swap(done, this.actions.get(this.base), FADE);
   }

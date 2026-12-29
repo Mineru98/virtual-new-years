@@ -57,6 +57,8 @@ export class World {
   private readonly island: Object3D[];
   /** 지금 들어와 있는 방이나 나라. 섬이면 null이다. */
   area: Area | null = null;
+  /** 섬의 바깥에 더한 놀거리. 들어온 뒤에 따로 내려받는다. */
+  private outdoors: Area | null = null;
 
   private constructor(
     private readonly engine: Engine,
@@ -145,6 +147,19 @@ export class World {
     return copy;
   }
 
+  /** 지금 있는 곳의 놀거리 묶음. 섬이면 바깥 놀거리이고, 아직 내려받는 중이면 null이다. */
+  get here(): Area | null {
+    return this.area ?? this.outdoors;
+  }
+
+  /** 섬의 바깥 놀거리를 놓는다. */
+  spread(outdoors: Area): void {
+    this.outdoors = outdoors;
+    for (const lamp of outdoors.lamps) this.lights.add(lamp);
+    this.group.add(outdoors.group, outdoors.effects);
+    outdoors.visible = this.area === null;
+  }
+
   onIce(x: number, z: number): boolean {
     return this.area ? this.area.icy(x, z) : onPond(x, z);
   }
@@ -165,6 +180,7 @@ export class World {
     }
     for (const part of this.island) part.visible = area === null;
     if (this.motes) this.motes.visible = area === null;
+    if (this.outdoors) this.outdoors.visible = area === null;
     this.daylight.indoor = area?.indoor ?? null;
     this.daylight.mist = area?.mist ?? 1;
     const { camera } = this.engine;

@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, DataTexture, HalfFloatType, LinearFilter, RedFormat, RGBAFormat, UnsignedByteType, Vector3 } from 'three';
 import { DataUtils } from 'three';
 import { bump, clamp, fbm, lerp, smoothstep, valueNoise } from './noise';
-import { capeRoad, clearings, coast, loopRoad, pads } from './places';
+import { capeRoad, clearings, coast, loopRoad, pads, spared } from './places';
 
 export const CELL = 2;
 export const WEST = -360;
@@ -65,6 +65,8 @@ function traceRoad(corners: [number, number][], closed: boolean): RoadLine {
   });
   return { points, tangents, closed, length };
 }
+
+const mowed = [...clearings, ...spared];
 
 /** 땅의 높이와 표면 종류를 격자로 만든다. 식으로 계산하므로 내려받을 파일이 없고 두 기기에서 결과가 같다. */
 export class Landscape {
@@ -158,7 +160,7 @@ export class Landscape {
         const rock = smoothstep(0.62, 0.95, slope + (valueNoise(x / 6, z / 6) - 0.5) * 0.3);
         const inland = coast(z) - x;
         const grass = smoothstep(24, 40, inland + (valueNoise(x / 8, z / 8) - 0.5) * 12) * (1 - rock) * smoothstep(1.6, 2.2, h);
-        const mown = clearings.reduce((least, [cx, cz, r]) => Math.min(least, smoothstep(r - 1.5, r + 2, Math.hypot(x - cx, z - cz))), 1);
+        const mown = mowed.reduce((least, [cx, cz, r]) => Math.min(least, smoothstep(r - 1.5, r + 2, Math.hypot(x - cx, z - cz))), 1);
         const snow = smoothstep(17, 33, h + (fbm(x / 30, z / 30, 3) - 0.5) * 26) * (1 - smoothstep(0.8, 1.3, slope));
         const worn = Math.max(bare[at], 1 - smoothstep(ROAD_HALF + 0.2, ROAD_HALF + 3.2, roadDistance[at]));
         cover[at * 4] = grass * (1 - worn) * mown * 255;

@@ -49,6 +49,8 @@ export class Sunrise implements Activity {
       if (this.rest.together || stage.motion.position.x > 30) stage.stamp('sunrise');
     }
     // 해가 다 뜨면 시간을 다시 천천히 보낸다.
-    if (stage.sync.host && stage.sync.world.clock.rate > 0.2 && now > SUNRISE + AFTER && now < SUNRISE + 200) stage.setClock(now);
+    // 다른 놀거리가 저녁으로 시각을 옮긴 때는 아침에 시작한 흐름이 아니므로 그대로 둔다.
+    const { clock } = stage.sync.world;
+    if (stage.sync.host && clock.rate > 0.2 && clock.minutes < SUNRISE + AFTER && now > SUNRISE + AFTER && now < SUNRISE + 200) stage.setClock(now);
   }
 }

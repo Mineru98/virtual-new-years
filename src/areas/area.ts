@@ -128,14 +128,18 @@ export class Area {
     readonly stage: Stage,
     private readonly rest: Rest,
   ) {
-    const { x, z } = originOf(info.slot);
+    // 자리 번호가 -1이면 섬이다. 원점이 (0, 0, 0)이고 섬의 땅을 그대로 쓴다.
+    const island = info.slot < 0;
+    const { x, z } = island ? { x: 0, z: 0 } : originOf(info.slot);
     this.origin = new Vector3(x, 0, z);
     this.group.position.copy(this.origin);
     this.group.updateMatrixWorld(true);
     this.indoor = info.kind === 'land' ? null : { lamps: 1, sky: 1, reflection: null, fill: new Color('#ffe9d2') };
-    this.terrain = new Terrain<Land>({ heightAt: (px, pz) => this.land(px - x, pz - z) }, (px, pz) => this.walkable(px - x, pz - z));
-    this.terrain.cage = (goal, focus) => this.confine(goal, focus);
-    stage.world.terrain.patches.set(info.slot, this.terrain);
+    this.terrain = island ? (stage.world.terrain as unknown as Terrain<Land>) : new Terrain<Land>({ heightAt: (px, pz) => this.land(px - x, pz - z) }, (px, pz) => this.walkable(px - x, pz - z));
+    if (!island) {
+      this.terrain.cage = (goal, focus) => this.confine(goal, focus);
+      stage.world.terrain.patches.set(info.slot, this.terrain);
+    }
     this.doings = new Doings(this);
     this.activities.push(this.doings);
   }
