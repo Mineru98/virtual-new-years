@@ -366,11 +366,13 @@ export class Area {
   }
 
   /** 땅 없이 깊은 바다만 펼친다. 배 위의 장면에 쓴다. */
-  openSea(depth = 9): void {
+  openSea(depth = 9, y = 0): void {
     const half = new Uint16Array(4).fill(DataUtils.toHalfFloat(-depth));
     const texture = new DataTexture(half, 2, 2, RedFormat, HalfFloatType);
     texture.needsUpdate = true;
-    this.effects.add(createWater({ heights: texture, west: this.origin.x, north: this.origin.z, columns: 1, rows: 1, cell: 1, x: this.origin.x, z: this.origin.z, reach: 3600 }));
+    const water = createWater({ heights: texture, west: this.origin.x, north: this.origin.z, columns: 1, rows: 1, cell: 1, x: this.origin.x, z: this.origin.z, reach: 3600 });
+    water.position.y = y;
+    this.effects.add(water);
   }
 
   // 놀거리와 효과

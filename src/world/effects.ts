@@ -299,7 +299,8 @@ void main() {
   vUv = uv;
   vec3 center = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
   vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - center));
-  vec3 world = center + side * position.x + vec3(0.0, position.y, 0.0);
+  float size = length(modelMatrix[1].xyz);
+  vec3 world = center + side * position.x * size + vec3(0.0, position.y * size, 0.0);
   gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0);
 }`,
       fragmentShader: /* glsl */ `

@@ -395,3 +395,13 @@ export function timeline(area: Area): { later: (seconds: number, run: () => void
   });
   return { later: (seconds, run) => void waiting.push({ left: seconds, run }), clear: () => (waiting = []) };
 }
+
+/** 방 모델에서 따로 만든 부분을 주어진 축을 중심으로 돌리고 옮길 수 있게 묶는다. */
+export function pivot(area: Area, node: Object3D, x: number, y: number, z: number): Group {
+  const holder = new Group();
+  holder.position.set(x, y, z);
+  area.group.add(holder, node);
+  area.group.updateWorldMatrix(true, true);
+  holder.attach(node);
+  return holder;
+}

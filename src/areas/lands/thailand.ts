@@ -103,7 +103,7 @@ export default async (area: Area): Promise<void> => {
   show(area, kitchen);
   area.box(-16, 9.7, 2.7, 0.4);
   area.lamp(-16, 2.9, 12.6, { power: 14, reach: 9, always: true });
-  const flame = area.fire(-16, Y + 0.72, 11.94, 0.16);
+  const flame = area.fire(-16, Y + 0.72, 11.94, 0.34);
   flame.visible = false;
   const steam = area.steam([[-16, Y + 1.2, 11.94, 0.4]]);
   steam.visible = false;

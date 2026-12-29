@@ -93,7 +93,7 @@ class Kit:
             for i in range(int(w / 0.22)): l.box((-w / 2 + 0.11 + i * 0.22, 0.08, d / 2 + 0.005), (0.16, h - 0.2, 0.02), color, layer='wood', bevel=0.006)
 
     # ---- 벽과 천장 ----
-    def shelf(self, x, z, w, h=2.0, d=0.34, turn=0.0, color='#a87c54', rows=4, fill='books', seed=1, dark='#5c4029', y=0.0):
+    def shelf(self, x, z, w, h=2.0, d=0.34, turn=0.0, color='#a87c54', rows=4, fill='books', seed=1, dark='#5c4029', y=0.0, wide=1.0):
         l = self.local(x, z, turn, y); rnd = random.Random(seed); step = (h - 0.12) / rows
         l.box((0, 0, -d / 2 + 0.02), (w, h, 0.03), dark, layer='wood')
         for s in (-1, 1): l.box((s * (w / 2 - 0.02), 0, 0), (0.04, h, d), color, layer='wood')
@@ -103,7 +103,7 @@ class Kit:
             while a < w / 2 - 0.1:
                 kind = fill if fill != 'mix' else rnd.choice(['books', 'books', 'jars'])
                 if kind == 'books' and rnd.random() > 0.12:
-                    q = rnd.uniform(0.03, 0.055); t = min(step - 0.07, rnd.uniform(0.2, 0.32))
+                    q = rnd.uniform(0.03, 0.055) * wide; t = min(step - 0.07, rnd.uniform(0.2, 0.32))
                     l.box((a + q / 2, base, 0.02), (q, t, d * 0.62), rnd.choice(['#b6483c', '#e6d3a8', '#4c6a80', '#6d8557', '#caa15a', '#8a5f7d', '#2f4858', '#d98a5b']), layer='fabric'); a += q + 0.004
                 else:
                     q = rnd.uniform(0.045, 0.07); t = min(step - 0.09, rnd.uniform(0.12, 0.24))
