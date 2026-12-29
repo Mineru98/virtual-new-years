@@ -1,0 +1,28 @@
+partdown 3
+part "Kiln door" {
+  material "Cypress" (density: 450 kg/m3)
+  color "#7a4f30"
+  made by saw
+
+  // 가마 문: 두꺼운 널을 이어 둥글게 오린 문. 옆으로 굴려서 연다. 원점은 문 가운데.
+  sketch plan1 on xz(-30 mm) { outline = polygon([[-618 mm, -93.28 mm], [-486 mm, -392.97 mm], [-486 mm, 392.97 mm], [-618 mm, 93.28 mm]]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xz(-35 mm) { outline = polygon([[-480 mm, -400.28 mm], [-348 mm, -519.15 mm], [-348 mm, 519.15 mm], [-480 mm, 400.28 mm]]) }
+  block4 = extrude(plan3, 70 mm)
+  sketch plan5 on xz(-30 mm) { outline = polygon([[-342 mm, -523.13 mm], [-210 mm, -588.66 mm], [-210 mm, 588.66 mm], [-342 mm, 523.13 mm]]) }
+  block6 = extrude(plan5, 70 mm)
+  sketch plan7 on xz(-35 mm) { outline = polygon([[-204 mm, -590.77 mm], [-72 mm, -620.84 mm], [-72 mm, 620.84 mm], [-204 mm, 590.77 mm]]) }
+  block8 = extrude(plan7, 70 mm)
+  sketch plan9 on xz(-30 mm) { outline = polygon([[-66 mm, -621.51 mm], [66 mm, -621.51 mm], [66 mm, 621.51 mm], [-66 mm, 621.51 mm]]) }
+  block10 = extrude(plan9, 70 mm)
+  sketch plan11 on xz(-35 mm) { outline = polygon([[72 mm, -620.84 mm], [204 mm, -590.77 mm], [204 mm, 590.77 mm], [72 mm, 620.84 mm]]) }
+  block12 = extrude(plan11, 70 mm)
+  sketch plan13 on xz(-30 mm) { outline = polygon([[210 mm, -588.66 mm], [342 mm, -523.13 mm], [342 mm, 523.13 mm], [210 mm, 588.66 mm]]) }
+  block14 = extrude(plan13, 70 mm)
+  sketch plan15 on xz(-35 mm) { outline = polygon([[348 mm, -519.15 mm], [480 mm, -400.28 mm], [480 mm, 400.28 mm], [348 mm, 519.15 mm]]) }
+  block16 = extrude(plan15, 70 mm)
+  sketch plan17 on xz(-30 mm) { outline = polygon([[486 mm, -392.97 mm], [618 mm, -93.28 mm], [618 mm, 93.28 mm], [486 mm, 392.97 mm]]) }
+  block18 = extrude(plan17, 70 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

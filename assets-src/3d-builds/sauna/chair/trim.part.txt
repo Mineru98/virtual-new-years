@@ -1,0 +1,11 @@
+partdown 3
+part "Chair trim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#b98a4a"
+  made by bend
+
+  // 팔걸이의 조작판과 테.
+  trim = sculpt([slab(rect(76 mm, 190 mm, corner: 24 mm), 14 mm, on: xy, round: 10 mm, at: [345 mm, -190 mm, 652 mm], turn: [6 deg, 0, 0])], detail: 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

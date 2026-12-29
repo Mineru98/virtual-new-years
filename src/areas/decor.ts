@@ -383,3 +383,15 @@ export function firework(area: Area, [x, y, z]: Point, height: number, seed: num
   sound.launch(0.6);
   setTimeout(() => sound.boom(0.7), wait * 1000 + 180);
 }
+
+/** 놀거리의 연출을 시간에 맞춰 이어 준다. clear를 부르면 남은 것을 모두 취소한다. */
+export function timeline(area: Area): { later: (seconds: number, run: () => void) => void; clear: () => void } {
+  let waiting: { left: number; run: () => void }[] = [];
+  area.onUpdate((dt) => {
+    if (waiting.length === 0) return;
+    const due = waiting.filter((item) => (item.left -= dt) <= 0);
+    waiting = waiting.filter((item) => item.left > 0);
+    due.forEach(({ run }) => run());
+  });
+  return { later: (seconds, run) => void waiting.push({ left: seconds, run }), clear: () => (waiting = []) };
+}

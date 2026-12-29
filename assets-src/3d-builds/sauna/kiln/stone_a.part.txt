@@ -1,0 +1,11 @@
+partdown 3
+part "Kiln stone" {
+  material "Granite" (density: 2650 kg/m3)
+  color "#8f867b"
+  made by "weathering"
+
+  // 입구를 두른 냇돌.
+  rock = sculpt([ball([0, 0, 0], d: [340 mm, 270 mm, 260 mm]), cut(slab(rect(900 mm, 900 mm), 900 mm, on: yz, turn: [0, -6.8 deg, -7.9 deg], at: [589 mm, -82 mm, 0]), blend: 18 mm), cut(slab(rect(900 mm, 900 mm), 900 mm, on: yz, turn: [0, -6.8 deg, 49.6 deg], at: [372 mm, 438 mm, 0]), blend: 18 mm), cut(slab(rect(900 mm, 900 mm), 900 mm, on: yz, turn: [0, -11.2 deg, 132.5 deg], at: [-399 mm, 435 mm, 0]), blend: 18 mm), cut(slab(rect(900 mm, 900 mm), 900 mm, on: yz, turn: [0, -5.3 deg, 171.7 deg], at: [-597 mm, 88 mm, 0]), blend: 18 mm), cut(slab(rect(900 mm, 900 mm), 900 mm, on: yz, turn: [0, -4.6 deg, 230.2 deg], at: [-368 mm, -442 mm, 0]), blend: 18 mm), cut(slab(rect(900 mm, 900 mm), 900 mm, on: yz, turn: [0, -11.7 deg, 312.8 deg], at: [401 mm, -433 mm, 0]), blend: 18 mm), raise(ball([0, 0, 0], d: 1200 mm), by: 7 mm, rough: 70 mm)], blend: 30 mm, detail: 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

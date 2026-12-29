@@ -1,0 +1,19 @@
+partdown 3
+part "Kiln body" {
+  material "Yellow clay" (density: 1700 kg/m3)
+  color "#c98a55"
+  made by "plastering"
+
+  // 가마 몸: 황토를 손으로 바른 반구. 앞에 둥근 입구가 튀어나오고 밑에는 앉는 턱이 있다.
+  clay = sculpt([
+    ball([0, 50 mm, 0], d: [3900 mm, 3300 mm, 5500 mm]),
+    ball([0, -120 mm, 860 mm], d: [2500 mm, 3300 mm, 2300 mm], blend: 420 mm),
+    limb([[0, -900 mm, 860 mm], [0, -1560 mm, 860 mm]], d: [[2050 mm, 500 mm, 1980 mm], [1880 mm, 320 mm, 1840 mm]], blend: 260 mm),
+    slab(rect(4300 mm, 1500 mm, corner: 420 mm), 300 mm, on: xy, round: 120 mm, at: [0, -760 mm, 90 mm], blend: 160 mm),
+    raise(ball([0, -500 mm, 900 mm], d: [5600 mm, 5600 mm, 5600 mm]), by: 22 mm, rough: 300 mm),
+    cut(limb([[0, -2400 mm, 860 mm], [0, -700 mm, 860 mm]], d: [1224 mm, 1320 mm]), blend: 60 mm),
+    keep(slab(rect(6000 mm, 6000 mm), 6000 mm, on: xy, at: [0, -3000 mm, 3000 mm]), blend: 2 mm)
+  ], blend: 120 mm, detail: 26 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

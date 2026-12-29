@@ -458,7 +458,7 @@ export class Area {
       copy.matrix.copy(node.matrixWorld);
       scene.add(copy);
     });
-    const [x0, x1, z0, z1] = this.cage[0] ?? [-1, 1, -1, 1];
+    const [x0, x1, z0, z1] = [...this.cage].sort((a, b) => (b[1] - b[0]) * (b[3] - b[2]) - (a[1] - a[0]) * (a[3] - a[2]))[0] ?? [-1, 1, -1, 1];
     indoor.reflection?.dispose();
     indoor.reflection = this.stage.world.daylight.capture(scene, this.at((x0 + x1) / 2, 1.5, (z0 + z1) / 2));
   }

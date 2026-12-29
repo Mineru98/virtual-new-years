@@ -1,0 +1,14 @@
+partdown 3
+assembly "안마의자" {
+  // 둥글게 감싸는 옆판과 폭신한 등받이, 종아리 받침
+  use chair__shell = part("shell.part")
+  use chair__pad = part("pad.part")
+  use chair__trim = part("trim.part")
+
+  frame chair__shell_at0 = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint chair__shell_set0 = fixed(chair__shell_at0, chair__shell.base, same_way: true)
+  frame chair__pad_at0 = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint chair__pad_set0 = fixed(chair__pad_at0, chair__pad.base, same_way: true)
+  frame chair__trim_at0 = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint chair__trim_set0 = fixed(chair__trim_at0, chair__trim.base, same_way: true)
+}

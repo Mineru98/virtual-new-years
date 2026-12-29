@@ -1,0 +1,19 @@
+partdown 3
+part "Door irons" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a3532"
+  made by forge
+
+  // 널을 묶은 쇠띠와 고리 손잡이.
+  sketch plan1 on xy(-335 mm) { outline = rect(1043.41 mm, 34 mm, center: [0 mm, -45 mm]) }
+  block2 = extrude(plan1, 70 mm)
+  sketch plan3 on xy(265 mm) { outline = rect(1043.41 mm, 34 mm, center: [0 mm, -45 mm]) }
+  block4 = extrude(plan3, 70 mm)
+  frame start5 = place(origin: [100 mm, -75 mm, -50 mm], z: [-0.2588648331, 0, 0.9659135563], x: [0.9659135563, -0, 0.2588648331])
+  sketch cross6 on start5 { outline = polygon([[13 mm, 0 mm], [6.5 mm, 11.26 mm], [-6.5 mm, 11.26 mm], [-13 mm, 0 mm], [-6.5 mm, -11.26 mm], [6.5 mm, -11.26 mm]]) }
+  run7 = sweep(cross6, along: [[100 mm, -75 mm, -50 mm], [86.6 mm, -75 mm, -0 mm], [50 mm, -75 mm, 36.6 mm], [0 mm, -75 mm, 50 mm], [-50 mm, -75 mm, 36.6 mm], [-86.6 mm, -75 mm, -0 mm], [-100 mm, -75 mm, -50 mm], [-86.6 mm, -75 mm, -100 mm], [-50 mm, -75 mm, -136.6 mm], [-0 mm, -75 mm, -150 mm], [50 mm, -75 mm, -136.6 mm], [86.6 mm, -75 mm, -100 mm], [100 mm, -75 mm, -50 mm]], bend: 0)
+  sketch plan8 on xy(30 mm) { outline = rect(60 mm, 62 mm, center: [0 mm, -59 mm]) }
+  block9 = extrude(plan8, 40 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

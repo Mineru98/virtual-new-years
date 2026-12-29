@@ -1,0 +1,15 @@
+partdown 3
+part "Chair shell" {
+  material "Leather" (density: 900 kg/m3)
+  color "#5b3b2e"
+  made by mold
+
+  // 바깥 껍데기: 양옆이 팔걸이로 이어지는 둥근 옆판과 뒤판.
+  shell = sculpt([
+    slab(spline([[-430 mm, 90 mm], [-470 mm, 300 mm], [-400 mm, 560 mm], [-180 mm, 640 mm], [90 mm, 690 mm], [230 mm, 900 mm], [400 mm, 1120 mm], [560 mm, 1090 mm], [590 mm, 760 mm], [470 mm, 330 mm], [330 mm, 70 mm], [-60 mm, 30 mm]]), 130 mm, on: yz, round: 110 mm, at: [345 mm, 0, 0], pair: true),
+    slab(spline([[330 mm, 120 mm], [440 mm, 90 mm], [620 mm, 1080 mm], [540 mm, 1160 mm], [440 mm, 1050 mm]]), 660 mm, on: yz, round: 90 mm),
+    slab(rect(640 mm, 700 mm, corner: 60 mm), 180 mm, on: xy, round: 60 mm, at: [0, 0, 130 mm])
+  ], blend: 50 mm, detail: 9 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

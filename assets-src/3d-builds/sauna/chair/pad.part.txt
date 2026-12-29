@@ -1,0 +1,22 @@
+partdown 3
+part "Chair pads" {
+  material "Leather" (density: 900 kg/m3)
+  color "#d8b48c"
+  made by sew
+
+  // 폭신한 앉는 자리와 등받이. 가로로 누빈 골이 있다.
+  pad = sculpt([
+    slab(rect(560 mm, 620 mm, corner: 80 mm), 160 mm, on: xy, round: 110 mm, at: [0, -40 mm, 360 mm]),
+    group([
+      slab(rect(560 mm, 860 mm, corner: 110 mm), 170 mm, on: xz, round: 120 mm),
+      slab(rect(120 mm, 620 mm, corner: 50 mm), 120 mm, on: xz, round: 90 mm, at: [235 mm, -70 mm, -40 mm], pair: true, blend: 40 mm),
+      ball([0, -95 mm, 330 mm], d: [400 mm, 130 mm, 190 mm], blend: 20 mm)
+    ], at: [0, 350 mm, 770 mm], turn: [-15 deg, 0, 0], blend: 40 mm),
+    group([
+      slab(rect(560 mm, 420 mm, corner: 80 mm), 150 mm, on: xz, round: 100 mm),
+      cut(limb([[130 mm, -110 mm, -260 mm], [130 mm, -110 mm, 260 mm]], d: 170 mm, pair: true), blend: 40 mm)
+    ], at: [0, -420 mm, 240 mm], turn: [-14 deg, 0, 0], blend: 30 mm)
+  ], blend: 40 mm, detail: 8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
