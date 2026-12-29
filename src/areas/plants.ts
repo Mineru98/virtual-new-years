@@ -38,6 +38,11 @@ export class Shape {
     return this;
   }
 
+  /** 위를 보는 둥근 판. 원뿔이나 기둥에는 뚜껑이 없으므로 상판에는 이것을 얹는다. */
+  disc(at: number[], r: number, sides: number, color: string, layer: Layer = 'none'): this {
+    return this.cone(at, r, 0.001, 0.002, sides, () => color, layer);
+  }
+
   /** 상자. at은 밑면의 가운데이고 size는 [너비, 높이, 깊이], turn은 도는 각도이다. */
   box([x, y, z]: number[], [w, h, d]: number[], color: string, layer: Layer = 'none', turn = 0): this {
     const c = Math.cos(turn);
