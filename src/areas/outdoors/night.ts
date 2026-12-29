@@ -61,7 +61,7 @@ export async function night(out: Outside): Promise<void> {
     const a = (k / 26) * N * 2;
     papers.box([mx + Math.cos(a) * 1.72, my + 1.0 + 0.3 * (k % 4), mz + Math.sin(a) * 1.72], [0.03, 0.42, 0.13], ['#ffffff', '#ffd9d9', '#fff0b8', '#d9ecff'][k % 4], 'fabric', -a);
   }
-  zone(mx, mz, 200, () => {
+  zone(mx, mz, 140, () => {
     show(area, pyre);
     show(area, papers);
   });
@@ -211,7 +211,7 @@ void main() {
   // 빛 정원
   const [gx, gz] = GARDEN;
   const walk: [number, number][] = [[gx + 14, gz + 9], [gx + 7, gz + 8], [gx - 2, gz + 9], [gx - 10, gz + 4], [gx - 11, gz - 4], [gx - 4, gz - 9], [gx + 5, gz - 8], [gx + 9, gz - 2], [gx + 13, gz + 5]];
-  zone(gx, gz, 170, () => {
+  zone(gx, gz, 125, () => {
     const frames = new Shape();
     const lit = new Shape();
     // 빛 터널: 처음 네 걸음 위를 덮는 아치
@@ -221,7 +221,7 @@ void main() {
       const y = g(x, z);
       for (let q = 0; q <= 14; q++) {
         const a = (q / 14) * N;
-        lit.ball([x, y + Math.sin(a) * 2.7, z + Math.cos(a) * 1.7], 0.045, 1, () => ['#ffb84a', '#ffe0a0', '#ff8aa8'][(k + q) % 3], 'none', 3, 5, 0);
+        lit.ball([x, y + Math.sin(a) * 2.7, z + Math.cos(a) * 1.7], 0.045, 1, () => ['#ffb84a', '#ffe0a0', '#ff8aa8'][(k + q) % 3], 'none', 2, 4, 0);
       }
       frames.box([x, y, z - 1.72], [0.05, 0.9, 0.05], '#4a4f5a', 'metal').box([x, y, z + 1.72], [0.05, 0.9, 0.05], '#4a4f5a', 'metal');
     }
@@ -239,7 +239,7 @@ void main() {
       for (let q = 0; q < 84; q++) {
         const b = q * 2.4;
         const h = q / 84;
-        lit.ball([x + Math.cos(b) * (1.15 - h) * 0.95, y + tall * 0.42 + h * tall * 0.72, z + Math.sin(b) * (1.15 - h) * 0.95], 0.036, 1, () => palette[k % 5][q % 2], 'none', 3, 4, 0);
+        lit.ball([x + Math.cos(b) * (1.15 - h) * 0.95, y + tall * 0.42 + h * tall * 0.72, z + Math.sin(b) * (1.15 - h) * 0.95], 0.036, 1, () => palette[k % 5][q % 2], 'none', 2, 4, 0);
       }
       area.post(x, z, 0.35);
     }
@@ -249,7 +249,7 @@ void main() {
       const r = 1.2 + 0.56 * Math.sqrt(k);
       const x = gx - 1 + Math.cos(a) * r;
       const z = gz - 0.4 + Math.sin(a) * r * 0.72;
-      lit.ball([x, g(x, z) + 0.28 + 0.1 * Math.sin(k), z], 0.045, 0.7, () => ['#ff4a80', '#ffd050', '#4aa8ff', '#ff9a4a'][k % 4], 'none', 3, 5, 0);
+      lit.ball([x, g(x, z) + 0.28 + 0.1 * Math.sin(k), z], 0.045, 0.7, () => ['#ff4a80', '#ffd050', '#4aa8ff', '#ff9a4a'][k % 4], 'none', 2, 4, 0);
     }
     for (const [sx, sz, s] of [[gx + 2.4, gz + 3.4, 1], [gx - 4, gz + 3.8, 0.8], [gx + 0.4, gz - 4.6, 0.9]]) {
       const y = g(sx, sz);
@@ -257,7 +257,7 @@ void main() {
         const b = q * 2.4;
         const h = 1 - (2 * (q + 0.5)) / 60;
         const f = Math.sqrt(1 - h * h);
-        lit.ball([sx + Math.cos(b) * f * 0.85 * s, y + (0.95 + h * 0.5) * s, sz + Math.sin(b) * f * 0.6 * s], 0.045, 1, () => '#ffe6b0', 'none', 3, 5, 0);
+        lit.ball([sx + Math.cos(b) * f * 0.85 * s, y + (0.95 + h * 0.5) * s, sz + Math.sin(b) * f * 0.6 * s], 0.045, 1, () => '#ffe6b0', 'none', 2, 4, 0);
       }
       frames.ball([sx + 0.95 * s, y + 1.2 * s, sz], 0.24 * s, 1.15, () => '#5a4a44', 'fabric', 6, 9, 0);
       for (const [lx, lz] of [[-0.45, 0.26], [0.45, 0.26], [-0.45, -0.26], [0.45, -0.26]]) frames.cone([sx + lx * s, y, sz + lz * s], 0.05, 0.05, 0.55 * s, 6, () => '#5a4a44', 'none');

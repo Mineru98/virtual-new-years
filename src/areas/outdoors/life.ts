@@ -22,7 +22,7 @@ export async function life(out: Outside): Promise<void> {
 
   // 돌담길
   const lane = trace(out, LANE, 2);
-  zone(-22, 134, 130, () => {
+  zone(-22, 134, 110, () => {
     const wall = new Shape();
     const bloom = new Shape();
     lane.slice(1).forEach(([x1, , z1], i) => {
@@ -78,15 +78,15 @@ export async function life(out: Outside): Promise<void> {
   });
 
   // 겨울 숲
-  zone(-66, 0, 150, () => {
+  zone(-66, 0, 115, () => {
     const random = seeded(21);
     const birch = new Shape();
     birch.cone([0, 0, 0], 0.11, 0.05, 5.6, 7, (up) => (Math.floor(up * 23) % 5 === 0 ? '#4a4644' : '#f0ece4'), 'bark');
     for (let q = 0; q < 8; q++) birch.box([Math.cos(q * 2.1) * 0.35, 2.7 + q * 0.34, Math.sin(q * 2.1) * 0.35], [0.8, 0.035, 0.035], '#d8d2c8', 'bark', q * 2.1);
-    for (let q = 0; q < 14; q++) birch.ball([Math.cos(q * 2.4) * 0.62, 3.0 + q * 0.2, Math.sin(q * 2.4) * 0.62], 0.17, 0.6, () => ['#f2f6fc', '#e4ecf6'][q % 2], 'snow', 4, 6, 0.2);
+    for (let q = 0; q < 11; q++) birch.ball([Math.cos(q * 2.4) * 0.62, 3.0 + q * 0.25, Math.sin(q * 2.4) * 0.62], 0.19, 0.6, () => ['#f2f6fc', '#e4ecf6'][q % 2], 'snow', 3, 5, 0.2);
     const cane = new Shape();
     cane.cone([0, 0, 0], 0.055, 0.035, 6.4, 6, (up) => (Math.floor(up * 40) % 4 === 0 ? '#8fae5a' : '#6f9a48'), 'none');
-    for (let q = 0; q < 13; q++) cane.ball([Math.cos(q * 2.4) * 0.45, 3.4 + q * 0.24, Math.sin(q * 2.4) * 0.45], 0.36, 0.34, () => ['#5f8f42', '#78a552', '#4f7f3a'][q % 3], 'grass', 3, 6, 0.3);
+    for (let q = 0; q < 10; q++) cane.ball([Math.cos(q * 2.4) * 0.45, 3.4 + q * 0.31, Math.sin(q * 2.4) * 0.45], 0.4, 0.34, () => ['#5f8f42', '#78a552', '#4f7f3a'][q % 3], 'grass', 3, 5, 0.3);
     const path = trace(out, GROVE, 2);
     const spots: [number, number, number, number, number][][] = [[], []];
     for (let k = 0; k < 420; k++) {
@@ -133,7 +133,7 @@ export async function life(out: Outside): Promise<void> {
   // 첫 5km
   const [ax, az] = TRACK[0];
   const [bx, bz] = TRACK[TRACK.length - 1];
-  zone(43, 70, 170, () => {
+  zone(43, 70, 115, () => {
     const gate = new Shape();
     for (const [x, z, color] of [[ax, az, '#3f8fd0'], [bx, bz, '#e2574a']] as const) {
       const y = g(x, z);
@@ -228,7 +228,7 @@ export async function life(out: Outside): Promise<void> {
   // 헌혈 버스. 옆이 열려 있어서 안이 보인다.
   const [hx, hz] = [-20, 22];
   const hy = g(hx, hz);
-  zone(hx, hz, 130, () => {
+  zone(hx, hz, 100, () => {
     const bus = new Shape();
     bus.box([hx, hy + 0.35, hz], [6.4, 0.14, 2.5], '#cfd4da', 'metal').box([hx, hy + 0.49, hz - 1.2], [6.4, 1.95, 0.1], '#ffffff', 'metal').box([hx - 3.15, hy + 0.49, hz], [0.1, 1.95, 2.5], '#ffffff', 'metal').box([hx + 3.15, hy + 0.49, hz], [0.1, 1.95, 2.5], '#ffffff', 'metal').box([hx, hy + 2.44, hz], [6.5, 0.16, 2.6], '#f4f6f8', 'metal');
     bus.box([hx, hy + 2.02, hz + 1.26], [6.4, 0.42, 0.06], '#e8505a', 'metal').box([hx, hy + 0.3, hz + 1.24], [6.4, 0.2, 0.06], '#e8505a', 'metal');
