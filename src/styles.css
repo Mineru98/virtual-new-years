@@ -590,8 +590,29 @@ body {
 }
 
 /* 코스를 따라가는 동안에는 알림을 다음 할 일 아래에 띄운다. */
-#ui:has(.next-stop:not([hidden])) .toast {
-  top: calc(var(--safe-top) + 124px);
+@media (min-height: 521px) {
+  #ui:has(.next-stop:not([hidden])) .toast {
+    top: calc(var(--safe-top) + 118px);
+  }
+
+  #ui:has(.next-stop:not([hidden])) .headline {
+    top: max(14vh, calc(var(--safe-top) + 200px));
+  }
+}
+
+/* 폭이 아주 좁은 휴대폰 */
+@media (max-width: 350px) {
+  .tag {
+    max-width: calc(100vw - 194px);
+    padding-inline: 12px;
+  }
+
+  .side {
+    left: auto;
+    right: calc(var(--safe-side) + var(--mini) + 8px);
+    padding: 0 16px;
+    translate: none;
+  }
 }
 
 /* 메뉴를 열면 알림이 항목을 가리지 않도록 메뉴 아래로 내린다. */
@@ -1635,10 +1656,16 @@ input.wish {
     font-size: 14px;
   }
 
+  /* 왼쪽 위의 다음 할 일과 겹치지 않게 오른쪽으로 비킨다. */
+  #ui:has(.next-stop:not([hidden])) .headline {
+    left: 190px;
+    font-size: 23px;
+  }
+
   /* 왼쪽의 상대 카드와 오른쪽의 시계 사이에 놓는다. */
   .toast {
     top: var(--safe-top);
-    max-width: min(420px, 100vw - 470px);
+    max-width: clamp(190px, 100vw - 376px, 420px);
     padding: 9px 18px;
     font-size: 15px;
   }
@@ -1655,7 +1682,7 @@ input.wish {
   }
 
   .next-stop {
-    max-width: 260px;
+    max-width: min(260px, 170px + 10vw);
   }
 
   .photo .frame {

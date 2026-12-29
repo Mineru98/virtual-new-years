@@ -902,8 +902,9 @@ export class Game {
       this.theirSlot = theirs;
       this.showPartner();
       const id = areaAt(theirs);
-      if (first && theirs !== mine && mine === -1 && id) {
-        if (areas[id].kind === 'room') this.askTravel(`area:${id}`, false);
+      // 방에 들어갈 때는 알림이 따로 온다. 다른 나라에 혼자 먼저 도착한 상대에게는 언제든 따라갈 수 있게 묻는다.
+      if (theirs !== mine && mine === -1 && id && !this.play?.travel.travelling) {
+        if (first && areas[id].kind === 'room') this.askTravel(`area:${id}`, false);
         else if (areas[id].kind === 'land') this.hud.ask(`${this.sync?.partner?.name ?? '상대'} 님은 지금 ${areas[id].name}에 있어요. 비행기로 따라갈까요?`, '따라가기', '나중에', (yes) => yes && this.play?.travel.start(id, 'plane', false));
       }
     }

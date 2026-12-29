@@ -163,9 +163,9 @@ export class Sync {
     this.events.emit('status', status);
   }
 
-  private sendHello(): void {
+  private sendHello(reply = false): void {
     const { mine, outbox, version, world } = this.saved;
-    this.transport.send({ t: 'hello', id: this.id, rank: this.rank, profile: this.me, wishes: mine, letters: outbox, version, world });
+    this.transport.send({ t: 'hello', id: this.id, rank: this.rank, profile: this.me, wishes: mine, letters: outbox, version, world, ...(reply && { reply }) });
   }
 
   private onMessage(message: Message): void {
@@ -202,6 +202,7 @@ export class Sync {
 
   private receiveHello(message: Extract<Message, { t: 'hello' }>): void {
     this.partnerRank = message.rank;
+    if (!message.reply) this.sendHello(true);
     // 두 사람이 같은 캐릭터를 고르면 초대받은 쪽이 다른 캐릭터로 바꾼다.
     if (message.profile.who === this.me.who && !this.host) {
       this.setProfile({ who: other(this.me.who) });

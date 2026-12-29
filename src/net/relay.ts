@@ -140,7 +140,11 @@ export function openRelay(invite: Invite, url: string): Transport {
     seal = created;
     open();
   });
+  let checkedAt = Date.now();
   const beacon = window.setInterval(() => {
+    // 무거운 곳을 여느라 이 화면이 멈춰 있었으면, 그동안 온 신호를 아직 못 읽은 것이므로 조금 더 기다린다.
+    if (Date.now() - checkedAt > BEACON_MS * 2) seenAt = heardAt = Date.now();
+    checkedAt = Date.now();
     if (partner && Date.now() - seenAt > LOST_MS) losePartner();
     if (Date.now() - heardAt > SILENT_MS) revive();
     post({});

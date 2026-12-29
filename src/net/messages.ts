@@ -61,8 +61,9 @@ export type WorldEvent =
   | { type: 'doing'; id: string; step: number; note?: string };
 
 export type Message =
-  /** id는 열려 있는 창마다 다른 번호이다. rank가 큰 쪽이 의견이 갈릴 때 결정권을 가진다. */
-  | { t: 'hello'; id: string; rank: number; profile: Profile; wishes: Wishes; letters: Letter[]; version: number; world: WorldState }
+  /** reply가 없는 인사를 받으면 reply를 붙여 답한다. 한쪽만 잠깐 끊겼다 이어져도 두 쪽이 모두 새로 맞춘다.
+   *  id는 열려 있는 창마다 다른 번호이다. rank가 큰 쪽이 의견이 갈릴 때 결정권을 가진다. */
+  | { t: 'hello'; id: string; rank: number; profile: Profile; wishes: Wishes; letters: Letter[]; version: number; world: WorldState; reply?: true }
   | { t: 'profile'; profile: Profile }
   | { t: 'pose'; d: PoseData }
   | { t: 'car'; d: CarData }

@@ -44,6 +44,11 @@ function pair() {
   return {
     left: left.transport,
     right: right.transport,
+    /** 왼쪽만 잠깐 끊겼다가 이어진다. 오른쪽은 끊긴 줄 모른다. */
+    blip() {
+      left.status('searching');
+      left.status('connected');
+    },
     connect() {
       // 두 쪽이 모두 연결된 뒤에 인사를 주고받는 상황을 만든다.
       const queue: (() => void)[] = [];
@@ -106,6 +111,16 @@ describe('상태 동기화', () => {
     expect(guest.partner?.name).toBe('가');
     expect(host.wishes).toEqual({ 3: ['건강하기', 0], 7: ['bell', 2] });
     expect(guest.wishes).toEqual(host.wishes);
+  });
+
+  it('한쪽만 끊겼다 이어져도 두 사람이 다시 서로를 본다', () => {
+    const { left, right, connect, blip } = pair();
+    const mine = new Sync(left, 'room', true, profile('가', 'a'), new MemoryStorage());
+    const theirs = new Sync(right, 'room', false, profile('나', 'b'), new MemoryStorage());
+    connect();
+    blip();
+    expect(mine.partner?.name).toBe('나');
+    expect(theirs.partner?.name).toBe('가');
   });
 
   it('같은 캐릭터를 고르면 초대받은 쪽이 바뀐다', () => {
