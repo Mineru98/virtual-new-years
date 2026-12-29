@@ -18,6 +18,8 @@ export type WorldState = {
   stamps: string[];
   /** 등대의 불을 켰는지 여부 */
   beacon: boolean;
+  /** 둘이 따라가고 있는 데이트 코스. 예전에 저장한 방에는 없다. */
+  course?: { no: number; did: number[] } | null;
 };
 
 /** at은 보낸 시각이며, 편지를 구별하는 번호로도 쓴다. */

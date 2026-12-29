@@ -589,6 +589,11 @@ body {
   visibility: hidden;
 }
 
+/* 코스를 따라가는 동안에는 알림을 다음 할 일 아래에 띄운다. */
+#ui:has(.next-stop:not([hidden])) .toast {
+  top: calc(var(--safe-top) + 124px);
+}
+
 /* 메뉴를 열면 알림이 항목을 가리지 않도록 메뉴 아래로 내린다. */
 #ui:has(.items:not([hidden])) .toast {
   top: auto;
@@ -1092,7 +1097,7 @@ input.wish {
   font-size: 15px;
 }
 
-.taste {
+.follow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1100,11 +1105,57 @@ input.wish {
   margin: 14px 0;
 }
 
-.taste p {
+.follow p {
   width: 100%;
   margin: 0;
   color: var(--ink-soft);
   font-size: 15px;
+}
+
+.follow .quit {
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.stops {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 5px 13px;
+  border-radius: 12px;
+  background: rgb(39 51 79 / 0.08);
+  font-size: 15px;
+  text-align: left;
+}
+
+.stop small {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.stop svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.stop.next {
+  background: rgb(255 154 85 / 0.32);
+}
+
+.stop.done {
+  opacity: 0.62;
 }
 
 .course summary {

@@ -1,57 +1,29 @@
-import { dates, placeNames, tasteOf, type DatePlan } from '../game/dates';
+import { dates, placeNames, type DatePlan } from '../game/dates';
 import { areas, isAreaId } from '../areas/catalog';
+import { courseStamp, loadBook, nextStop, stopsOf, type Book, type Course, type CourseRun } from '../game/course-book';
 import { h, icon } from './dom';
 import { sheet } from './sheets';
 
-interface Source {
-  name: string;
-  url: string;
-  status: 'confirmed' | 'prev' | 'unconfirmed';
-}
-
-export interface Course {
-  no: number;
-  title: string;
-  group: string;
-  region: string;
-  when: string;
-  cost: string;
-  tags: string[];
-  steps: string[];
-  note: string;
-  kinds: string[];
-  sources: Source[];
-}
-
-interface Book {
-  checked: string;
-  courses: Course[];
-}
-
 const nameOf = (place: DatePlan['place']): string => (isAreaId(place) ? areas[place].name : placeNames[place]);
 
-let loading: Promise<Book> | null = null;
-
-/** 데이트 코스 자료는 수첩을 처음 펼칠 때 내려받는다. */
-const loadBook = (): Promise<Book> => {
-  loading ??= fetch(`${import.meta.env.BASE_URL}data/courses.json`).then((response) => {
-    if (!response.ok) throw new Error(String(response.status));
-    return response.json() as Promise<Book>;
-  });
-  loading.catch(() => (loading = null));
-  return loading;
-};
-
-const statusNote: Record<Source['status'], string> = { confirmed: '', prev: ' (지난 회차 기준)', unconfirmed: ' (확인하지 못함)' };
+const statusNote: Record<Course['sources'][number]['status'], string> = { confirmed: '', prev: ' (지난 회차 기준)', unconfirmed: ' (확인하지 못함)' };
 
 export interface NotebookOptions {
   done: ReadonlySet<string>;
+  /** 지금 따라가고 있는 코스 */
+  run: CourseRun | null;
+  /** 열자마자 지금 따라가는 코스를 펼친다. */
+  toRun?: boolean;
   onGo: (date: DatePlan) => void;
+  onStart: (course: Course) => void;
+  onQuit: () => void;
   onClose: () => void;
 }
 
-/** 데이트 수첩. 월드에서 해 볼 것과, 실제로 가 볼 만한 데이트 코스를 함께 담는다. */
-export function notebook({ done, onGo, onClose }: NotebookOptions): HTMLElement {
+const dateOf = new Map(dates.map((date) => [date.id, date]));
+
+/** 데이트 수첩. 월드에서 해 볼 것과, 실제로 가 볼 만하고 월드에서도 차례로 따라 할 수 있는 데이트 코스를 함께 담는다. */
+export function notebook({ done, run, toRun, onGo, onStart, onQuit, onClose }: NotebookOptions): HTMLElement {
   const page = h('div', { class: 'page' });
   const tab = (label: string, show: () => void) => h('button', { type: 'button', onclick: show, attrs: { role: 'tab', 'aria-selected': 'false' } }, label);
   const select = (chosen: HTMLElement) => {
@@ -82,7 +54,24 @@ export function notebook({ done, onGo, onClose }: NotebookOptions): HTMLElement 
 
   const showCourse = (book: Book, course: Course, back: () => void) => {
     page.scrollTop = 0;
-    const taste = course.kinds.map((kind) => dates.find(({ id }) => id === tasteOf[kind])).filter((date, i, all): date is DatePlan => date !== undefined && all.indexOf(date) === i);
+    const stops = stopsOf(course);
+    const mine = run?.no === course.no ? run : null;
+    const next = mine ? nextStop(mine, stops) : -1;
+    const nextDate = dateOf.get(stops[next] ?? '');
+    // 코스의 순서마다 월드에서 하는 일을 바로 아래에 이어 보여 준다.
+    let count = 0;
+    let last = '';
+    const rows = course.steps.map((step, i) => {
+      const chips = (course.stops[i] ?? []).flatMap((id) => {
+        const date = dateOf.get(id);
+        if (id !== last) count++;
+        last = id;
+        const at = count - 1;
+        const finished = mine ? mine.did.includes(at) : false;
+        return date ? [h('button', { type: 'button', class: `stop${finished ? ' done' : ''}${mine && at === next ? ' next' : ''}`, onclick: () => onGo(date), attrs: { 'aria-label': `${date.title}, ${nameOf(date.place)}(으)로 가기` } }, finished && icon('check'), date.title, h('small', {}, nameOf(date.place)))] : [];
+      });
+      return h('li', {}, step, chips.length > 0 && h('div', { class: 'stops' }, ...chips));
+    });
     const links = course.sources.filter(({ url }, i, all) => /^https:\/\//.test(url) && all.findIndex((other) => other.url === url) === i);
     page.replaceChildren(
       h('button', { type: 'button', class: 'back', onclick: back }, icon('back'), '목록'),
@@ -90,10 +79,16 @@ export function notebook({ done, onGo, onClose }: NotebookOptions): HTMLElement 
         'article',
         { class: 'course' },
         h('h3', {}, course.title),
+        h(
+          'div',
+          { class: 'follow' },
+          h('p', {}, mine ? `이 코스를 하는 중이에요. ${stops.length}가지 가운데 ${mine.did.length}가지를 마쳤어요.` : done.has(courseStamp(course.no)) ? '이 월드에서 끝까지 해 본 코스예요.' : `이 월드에서 ${stops.length}가지로 따라 해 볼 수 있어요.`),
+          mine && nextDate ? h('button', { type: 'button', class: 'go', onclick: () => onGo(nextDate) }, `${nextDate.title} 하러 가기`) : h('button', { type: 'button', class: 'go', onclick: () => onStart(course) }, '이 코스 시작하기'),
+          mine && h('button', { type: 'button', class: 'quit', onclick: onQuit }, '그만하기'),
+        ),
         h('dl', {}, h('dt', {}, '어디'), h('dd', {}, course.region), h('dt', {}, '언제'), h('dd', {}, course.when), h('dt', {}, '둘이서'), h('dd', {}, course.cost)),
-        h('ol', {}, ...course.steps.map((step) => h('li', {}, step))),
+        h('ol', {}, ...rows),
         course.note && h('p', { class: 'note' }, course.note),
-        taste.length > 0 && h('div', { class: 'taste' }, h('p', {}, '여기서 먼저 해 보기'), ...taste.slice(0, 3).map((date) => h('button', { type: 'button', class: 'go', onclick: () => onGo(date) }, date.title))),
         links.length > 0 &&
           h(
             'details',
@@ -116,7 +111,7 @@ export function notebook({ done, onGo, onClose }: NotebookOptions): HTMLElement 
         const surprise = h('button', { type: 'button', class: 'go', onclick: () => showCourse(book, shown[Math.floor(Math.random() * shown.length)], () => showReal(group)) }, '하나 골라 주기');
         page.replaceChildren(
           h('div', { class: 'filter' }, picker, surprise),
-          h('ul', { class: 'courses' }, ...shown.map((course) => h('li', {}, h('button', { type: 'button', onclick: () => showCourse(book, course, () => showReal(group)) }, h('b', {}, course.title), h('span', {}, `${course.region} · ${course.cost}`))))),
+          h('ul', { class: 'courses' }, ...shown.map((course) => h('li', {}, h('button', { type: 'button', onclick: () => showCourse(book, course, () => showReal(group)) }, h('b', {}, done.has(courseStamp(course.no)) && icon('check'), course.title), h('span', {}, `${course.region} · ${course.cost}`))))),
         );
       },
       () => page.replaceChildren(h('p', { class: 'lead' }, '코스를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')),
@@ -124,7 +119,15 @@ export function notebook({ done, onGo, onClose }: NotebookOptions): HTMLElement 
   };
 
   const here = tab('여기서 할 것', showHere);
-  const real = tab('실제로 갈 곳', () => showReal());
+  const real = tab('데이트 코스', () => showReal());
   showHere();
+  if (toRun && run) {
+    select(real);
+    page.replaceChildren(h('p', { class: 'lead' }, '코스를 불러오고 있어요.'));
+    loadBook().then((book) => {
+      const course = book.courses.find(({ no }) => no === run.no);
+      if (course) showCourse(book, course, () => showReal());
+    }, showHere);
+  }
   return sheet({ title: '데이트 수첩', wide: true, body: h('div', { class: 'notebook' }, h('div', { class: 'tabs', attrs: { role: 'tablist' } }, here, real), page), onClose });
 }

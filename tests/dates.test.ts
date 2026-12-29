@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { dates, placeNames, tasteOf } from '../src/game/dates';
+import { dates, placeNames } from '../src/game/dates';
 import { isAreaId } from '../src/areas/catalog';
 import { places } from '../src/world/places';
 
@@ -14,15 +14,6 @@ describe('데이트 수첩', () => {
       expect(places[place]).toBeDefined();
       expect(placeNames[place]).toBeTruthy();
     }
-  });
-
-  it('조사한 갈래가 모두 월드의 데이트와 이어진다', () => {
-    for (const course of book.courses) for (const kind of course.kinds) expect(tasteOf[kind], kind).toBeDefined();
-  });
-
-  it('갈래에 연결한 데이트가 실제로 있다', () => {
-    const ids = new Set(dates.map(({ id }) => id));
-    for (const id of Object.values(tasteOf)) expect(ids).toContain(id);
   });
 
   it('실제 데이트 코스가 100개를 넘고, 모두 순서와 갈래가 있다', () => {

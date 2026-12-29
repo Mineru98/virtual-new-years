@@ -1,0 +1,163 @@
+# 데이트 코스 번호: 순서마다 월드에서 하는 일. 한 칸이 코스의 한 순서이고, 둘을 하면 +로 잇는다.
+# -는 오가는 길이나 약속 잡기처럼 월드에서 따로 할 일이 없는 순서이다.
+1: tower/glass wish arcade/parade bell
+2: aquarium/sealion tower/dinner firework
+3: arcade/carousel arcade/parade+moonboat snack
+4: museum/house firework hotel/bar
+5: museum/crown eatery/feast hall/program+hall/concert -
+6: home/tv sydney/harbor countdown+studio/record home/tv
+7: drones hotel/night train+sunrise temple/candle
+8: snack countdown hotel/night sunrise
+9: hall/concert+bell drive drones+soup sunrise forest
+10: firework sunrise hanok bookcafe/coffee
+11: countdown+drones hotel/night sunrise eatery/soup cable
+12: workshop/suncatcher+firework sunrise snack+cruise cable
+13: tower/sunrise soup aquarium/sealion
+14: sunrise home/cook hanok hands
+15: train cable+sunrise eatery/soup -
+16: eatery/oyster lantern hotel/night sunrise+soup
+17: eatery/feast firework+sunrise temple/candle prague/market
+18: temple/candle+firework sunrise cable
+19: firework sunrise soup aquarium/tunnel
+20: temple/stupa+temple/bell bookcafe/card eatery/feast
+21: home/table home/plan cinema/live
+22: museum/sheep studio/costume+hanok snack museum/love
+23: museum/love museum/quiet balloon
+24: museum/media wall museum/love tower/glass
+25: museum/love hands hotel/buffet
+26: museum/crown museum/love hands museum/media
+27: hanok wall museum/house museum/house
+28: museum/crown eatery/makgeolli greenhouse/tea
+29: museum/love eatery/feast hall/musical
+30: hands hall/concert snack
+31: hanok eatery/feast hall/drum hands
+32: ice hands studio/record
+33: studio/camera studio/photo museum/media
+34: artsnow workshop/ring tea
+35: snack+bookcafe/coffee eatery/feast sled
+36: cruise sled ferris
+37: greenhouse/orchid greenhouse/strawberry hands
+38: skate museum/quiet lights
+39: skate eatery/feast cinema/film
+40: museum/love hands hall/musical
+41: museum/love eatery/feast hall/musical
+42: tower/aurora hotel/pool flight
+43: onsen eatery/feast ferris
+44: studio/camera hanok wall bookcafe/coffee
+45: museum/media arcade/mission arcade/claw lights
+46: onsen+sauna/kiln hotel/pool arcade/carousel
+47: forest eatery/feast lights
+48: sled onsen lights
+49: - museum/love hands
+50: kazakh/ski campfire onsen
+51: icefish icefish workshop/bread sled
+52: studio/capsule cable letter
+53: sheep eatery/feast cable
+54: icefish sauna/kiln ice stars
+55: snow/festival snowman hotel/night forest
+56: sled kazakh/ski hotel/night
+57: bridge eatery/feast skate
+58: ice+sled chestnut onsen
+59: museum/crown chestnut wall
+60: skate artsnow arcade/carousel snack
+61: cable forest eatery/soup kazakh/ski
+62: forest studio/camera workshop/chopsticks
+63: drive dome/meteor stars eatery/soup
+64: eatery/feast - dome/planetarium+dome/planets
+65: train cable tower/glass
+66: museum/quiet bookcafe/coffee forest
+67: railbike balloon cable
+68: museum/love railbike museum/media
+69: train train sled+letter -
+70: tea museum/sheep home/tv
+71: wall bookcafe/coffee onsen
+72: tower/glass aquarium/tunnel+aquarium/touch lights
+73: hanok wall hands
+74: hands sauna/foot onsen hotel/night
+75: cable train tower/dinner lights
+76: bookcafe/gift drones eatery/feast drones
+77: aquarium/tunnel hands beacon
+78: photo lights snack
+79: sauna/towel eatery/feast lights
+80: museum/crown stars lights
+81: museum/sheep museum/media moonboat
+82: tower/glass snack eatery/feast
+83: eatery/feast hands drive onsen+hotel/night
+84: hanok hall/drum eatery/feast bridge
+85: eatery/makgeolli eatery/feast lights
+86: cable arcade/race eatery/oyster lights
+87: greenhouse/jungle cruise ferris
+88: fortune wall lantern
+89: train train - eatery/feast+hotel/night
+90: greenhouse/strawberry museum/love cable
+91: museum/media forest bridge
+92: studio/costume workshop/suncatcher eatery/makgeolli
+93: museum/crown wall temple/stupa
+94: museum/love bridge lights
+95: wall lights photo
+96: forest hands hanok bookcafe/coffee
+97: studio/costume drive cable tea
+98: sauna/foot eatery/feast bookcafe/gift
+99: greenhouse/orchid studio/costume cable
+100: hotel/pool hands hotel/night forest
+101: greenhouse/strawberry studio/camera hotel/night sheep
+102: drive forest snack
+103: greenhouse/orchid greenhouse/tangerine snack
+104: museum/media forest eatery/show
+105: voyage eatery/feast onsen
+106: arcade/race museum/media ferris
+107: forest eatery/soup hotel/pool
+108: hanok museum/sheep yut
+109: home/table hall/drum yut+kite
+110: home/cook home/bow yut bookcafe/fortune
+111: temple/bell temple/candle temple/quiet temple/meal
+112: snack hotel/night hall/drum bookcafe/card
+113: snow/festival home/bow sheep
+114: bridge bridge eatery/feast bridge
+115: moonfire moonfire moonfire hands
+116: home/tv home/cook home/game home/plan
+117: snack home/table home/tv
+118: bookcafe/diary bookcafe/diary home/plan home/plan
+119: workshop/chopsticks workshop/ring home/cook
+120: workshop/perfume hands workshop/suncatcher workshop/suncatcher
+121: run run photo eatery/soup+onsen
+122: drive forest+snowball eatery/soup
+123: donate donate cinema/popcorn+cinema/film
+124: - coal eatery/soup+onsen
+125: onsen sauna/kiln sauna/egg sauna/nap
+126: hotel/night hotel/pool hotel/scratch hotel/buffet
+127: yut - home/game
+128: flight snow/festival snow/canal ice
+129: japan/lantern japan/firemountain japan/pagoda
+130: japan/luminarie snack japan/shop
+131: flight japan/pagoda+sunrise japan/shop+museum/media japan/relay
+132: tower/dinner arcade/parade+firework -
+133: japan/lantern japan/lantern lights japan/shop
+134: hotel/night ferris snow/icebreaker -
+135: flight snow/gassho snack
+136: taiwan/tower onsen+taiwan/market bookcafe/coffee
+137: flight taiwan/lantern+lanterns taiwan/goat -
+138: taiwan/harbor arcade/carousel+taiwan/harbor taiwan/market -
+139: hongkong/harbor+hongkong/junk hongkong/pastel hongkong/dimsum
+140: hongkong/flower arcade/parade hongkong/harbor -
+141: flight china/slide+china/promise china/hotpot -
+142: china/bund china/crown bookcafe/coffee
+143: vietnam/flowerboat vietnam/banh vietnam/lantern hotel/night -
+144: hotel/night vietnam/beach vietnam/kissbridge hotel/pool -
+145: snack vietnam/cherry tea bookcafe/coffee -
+146: flight vietnam/lantern thailand/massage vietnam/kissbridge -
+147: thailand/temple thailand/river thailand/massage -
+148: thailand/river thailand/temple temple/quiet thailand/cook -
+149: singapore/parade singapore/hawker singapore/garden
+150: singapore/mural temple/candle singapore/clan
+151: flight philippines/dance philippines/dance philippines/beach -
+152: flight kazakh/gondola kazakh/ski kazakh/yurt -
+153: flight vienna/ball vienna/cafe vienna/skate waltz -
+154: flight venice/mask venice/carnival venice/island venice/gondola -
+155: flight nice/parade nice/chairs nice/hearts nice/parade nice/flowers -
+156: flight quebec/castle quebec/canoe quebec/oldtown+quebec/taffy train ice -
+157: sydney/harbor sydney/stage sydney/surf - sydney/tennis bookcafe/coffee -
+158: countdown+flight pacific/midnight+pacific/lei pacific/drive+pacific/beach -
+159: pacific/midnight pacific/beach pacific/drive -
+160: flight prague/market+prague/clock+prague/bridge train vienna/market -
+161: flight california/tram+california/bridge california/dragon california/chinatown -

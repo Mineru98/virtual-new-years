@@ -204,7 +204,10 @@ export class Drive implements Activity {
     const tall = stage.engine.camera.aspect < 1;
     rig.chase = { distance: tall ? 7.4 : 6.1, height: tall ? 1.3 : 0.95, look: 1.05, turn: 2.3, widen: 3 + Math.min(9, Math.abs(car.speed) * 0.6) };
     this.driven += Math.abs(car.speed) * dt;
-    if (this.driven > 60) stage.stamp('drive');
+    if (this.driven > 60) {
+      this.driven = 0;
+      stage.stamp('drive');
+    }
   }
 
   private send(dt: number): void {

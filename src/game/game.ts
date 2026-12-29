@@ -34,6 +34,7 @@ import { coast, places, type PlaceName } from '../world/places';
 import type { World } from '../world/world';
 import { flatDistance, type Activity, type Prompt, type Quit, type Stage } from './activity';
 import { Clock, clockText, times } from './clock';
+import { advance, courseStamp, loadBook, nextStop, stopsOf, type CourseRun } from './course-book';
 import { dates, placeNames, type DatePlan } from './dates';
 import { Balloon } from './balloon';
 import { Beacon } from './beacon';
@@ -123,6 +124,13 @@ export class Game {
   private readonly point = new Vector3();
   private readonly strides = { me: 0, partner: 0 };
   private readonly done = new Set<string>();
+  /** 따라가고 있는 코스의 할 일과, 그 가운데 다음에 할 일 */
+  private stops: string[] | null = null;
+  private goal: DatePlan | null = null;
+  private title = '';
+  private runNo = 0;
+  private shownCourse: CourseRun | null = null;
+  private followed = { name: '', at: -Infinity };
   private who: Who;
   private sync: Sync | null = null;
   private play: Play | null = null;
@@ -169,7 +177,7 @@ export class Game {
       onLetter: () => this.play?.letters.openBox(),
       onTime: () => this.openTimes(),
       onMute: (muted) => (sound.muted = muted),
-      onCourse: () => this.openBook(),
+      onCourse: () => this.openBook(true),
     });
     this.photoView = new PhotoView({
       onPose: (pose) => {
@@ -238,6 +246,8 @@ export class Game {
     this.gather();
     this.showMarks();
     this.spread();
+    this.shownCourse = sync.world.course ?? null;
+    this.showCourse();
     sync.events.on('status', () => this.showPartner());
     sync.events.on('partner', (partner) => this.onPartner(partner));
     sync.events.on('me', (me) => this.changeCharacter(me.who));
@@ -493,10 +503,73 @@ export class Game {
     const { world } = this.sync;
     this.clock.set(world.clock, instant);
     for (const name of world.stamps) this.done.add(name);
+    if ((world.course ?? null) !== this.shownCourse) {
+      this.shownCourse = world.course ?? null;
+      this.showCourse();
+    }
     for (const activity of this.acts) activity.onWorld?.(world, instant);
   }
 
+  /** 따라가는 코스에 있는 일을 마치면 다음 순서로 넘어간다. 두 화면이 함께 알려 와도 한 번만 넘긴다. */
+  private follow(name: string): void {
+    const run = this.sync?.world.course;
+    if (!this.sync || !run || !this.stops) return;
+    if (this.followed.name === name && performance.now() - this.followed.at < 15_000) return;
+    const next = advance(run, this.stops, name);
+    if (!next) return;
+    this.followed = { name, at: performance.now() };
+    if (nextStop(next, this.stops) >= 0) {
+      this.sync.updateWorld({ course: next });
+      return;
+    }
+    this.done.add(courseStamp(run.no));
+    this.sync.updateWorld({ course: null, stamps: [...this.done] });
+  }
+
+  /** 화면 위쪽에 코스의 다음 할 일을 보여 준다. 상대가 시작하거나 마친 코스도 똑같이 보인다. */
+  private showCourse(): void {
+    const run = this.sync?.world.course ?? null;
+    if (!run) {
+      const { title } = this;
+      if (title && this.runNo && this.done.has(courseStamp(this.runNo))) {
+        window.setTimeout(() => this.hud.announce('코스 완주!', title), 4200);
+        this.sound.applause();
+      }
+      this.runNo = 0;
+      this.stops = this.goal = null;
+      this.hud.setCourse(null);
+      return;
+    }
+    loadBook().then(
+      ({ courses }) => {
+        const course = courses.find(({ no }) => no === run.no);
+        if (!course || this.sync?.world.course !== run) return;
+        const stops = stopsOf(course);
+        const at = nextStop(run, stops);
+        this.runNo = run.no;
+        this.title = course.title;
+        this.stops = stops;
+        this.goal = dates.find(({ id }) => id === stops[at]) ?? null;
+        this.hud.setCourse(this.goal?.title ?? null, `${course.title} · ${run.did.length}/${stops.length}`);
+      },
+      () => {},
+    );
+  }
+
+  /** 코스의 다음 할 일이 있는 자리. 다른 나라에 있으면 공항을 가리킨다. */
+  private goalSpot(): { x: number; z: number } | null {
+    const { goal, world } = this;
+    if (!goal) return null;
+    const named = (world.here?.activities ?? []).map(({ named }) => named?.get(goal.id)).find(Boolean);
+    if (named) return named;
+    const inside = world.area;
+    if (inside) return inside.exits[0] ? inside.at(...inside.exits[0].at) : null;
+    if (!isAreaId(goal.place)) return places[goal.place];
+    return areas[goal.place].kind === 'room' ? (this.play?.keeper.doorstep(goal.place) ?? null) : places.airport;
+  }
+
   private stamp(name: string): void {
+    this.follow(name);
     const date = dates.find(({ id }) => id === name);
     if (!this.sync || !date || this.done.has(name)) return;
     this.done.add(name);
@@ -598,10 +671,22 @@ export class Game {
     );
   }
 
-  private openBook(): void {
+  private openBook(toRun = false): void {
     this.openSheet((close) =>
       notebook({
         done: this.done,
+        run: this.sync?.world.course ?? null,
+        toRun,
+        onStart: ({ no, title }) => {
+          close();
+          this.sync?.updateWorld({ course: { no, did: [] } });
+          this.hud.announce(title, '위에 뜬 할 일을 차례로 해 보세요');
+        },
+        onQuit: () => {
+          close();
+          this.runNo = 0;
+          this.sync?.updateWorld({ course: null });
+        },
         onGo: (date) => {
           close();
           this.goTo(date);
@@ -1031,6 +1116,8 @@ export class Game {
     if (!play) return;
     const { area } = world;
     const marks: MiniMark[] = [];
+    const goal = this.goalSpot();
+    if (goal) marks.push({ x: goal.x, z: goal.z, kind: 'goal' });
     if (this.remote?.active && this.theirSlot === slotAt(motion.position.x, motion.position.z)) marks.push({ x: this.remote.position.x, z: this.remote.position.z, kind: 'partner' });
     if (!area) {
       marks.push({ x: this.car.position.x, z: this.car.position.z, kind: 'car' });

@@ -28,7 +28,10 @@ export class Moments implements Activity {
     const gap = flatDistance(motion.position, partner.position);
     if (this.hands.role && motion.speed > 0.5) {
       this.walked += motion.speed * dt;
-      if (this.walked > 20) stage.stamp('hands');
+      if (this.walked > 20) {
+        this.walked = 0;
+        stage.stamp('hands');
+      }
     }
     const onIce = world.onIce(motion.position.x, motion.position.z);
     if (onIce && !this.spoke) {
@@ -37,13 +40,19 @@ export class Moments implements Activity {
     }
     if (onIce && gap < 8 && motion.speed > 1) {
       this.skated += motion.speed * dt;
-      if (this.skated > 22) stage.stamp('skate');
+      if (this.skated > 22) {
+        this.skated = 0;
+        stage.stamp('skate');
+      }
     }
     if (gap < 5 && flatDistance(motion.position, this.tree) < 4) {
       const before = this.bloom;
       this.bloom += dt;
       if (before < 0.4 && this.bloom >= 0.4) stage.say('한겨울에 벚꽃이 피었어요. 따뜻한 나라에서는 1월에도 벚꽃을 봐요.');
-      if (this.bloom > 3) stage.stamp('blossom');
+      if (this.bloom > 3) {
+        this.bloom = 0.5;
+        stage.stamp('blossom');
+      }
     }
   }
 }
