@@ -1,0 +1,17 @@
+partdown 3
+part "Projector case" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#4c6a72"
+  made by cast then "painting"
+
+  // 영사기 몸통: 둥근 모서리의 상자와 등을 넣는 뒤 집.
+  sketch plan on xy(980 mm) { outline = rect(200 mm, 420 mm, center: [0, 20 mm], corner: 30 mm) }
+  case = extrude(plan, 260 mm)
+  soft = fillet(edges(case.top, case.sides), 22 mm)
+  sketch lamp_plan on xy(1000 mm) { outline = rect(260 mm, 190 mm, center: [0, 140 mm], corner: 40 mm) }
+  lamp_house = extrude(lamp_plan, 200 mm)
+  sketch chimney on xy(1190 mm) { outline = circle(d: 80 mm, center: [0, 150 mm]) }
+  vent = extrude(chimney, 90 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

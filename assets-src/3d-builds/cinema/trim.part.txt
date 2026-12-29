@@ -1,0 +1,31 @@
+partdown 3
+part "Gold trim" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#d9ab4c"
+  made by bend then braze
+
+  // 금빛 테: 상판과 바닥의 몰딩, 액자 테, 네 기둥, 손잡이 봉.
+  sketch plan1 on xy(735 mm) { outline = rect(720 mm, 540 mm, center: [0 mm, 0 mm]) }
+  block2 = extrude(plan1, 30 mm)
+  edge3 = fillet(edges(block2.sides), 12 mm)
+  sketch plan4 on xy(285 mm) { outline = rect(700 mm, 520 mm, center: [0 mm, 0 mm]) }
+  block5 = extrude(plan4, 25 mm)
+  edge6 = fillet(edges(block5.sides), 10 mm)
+  sketch plan7 on xy(760 mm) { outline = rect(24 mm, 24 mm, center: [-330 mm, -250 mm]) }
+  block8 = extrude(plan7, 630 mm)
+  sketch plan9 on xy(760 mm) { outline = rect(24 mm, 24 mm, center: [-330 mm, 250 mm]) }
+  block10 = extrude(plan9, 630 mm)
+  sketch plan11 on xy(760 mm) { outline = rect(24 mm, 24 mm, center: [330 mm, -250 mm]) }
+  block12 = extrude(plan11, 630 mm)
+  sketch plan13 on xy(760 mm) { outline = rect(24 mm, 24 mm, center: [330 mm, 250 mm]) }
+  block14 = extrude(plan13, 630 mm)
+  sketch plan15 on xy(1385 mm) { outline = rect(700 mm, 540 mm, center: [0 mm, 0 mm]) }
+  block16 = extrude(plan15, 25 mm)
+  sketch frame_front on xz(236 mm) { whole = rect(572 mm, 332 mm, center: [0, 520 mm], corner: 28 mm)
+    gap = rect(540 mm, 300 mm, center: [0, 520 mm], corner: 20 mm)
+    outline = whole - gap }
+  frame_front_bar = extrude(frame_front, 10 mm)
+  bar = tube(along: [[-200 mm, 250 mm, 690 mm], [-200 mm, 350 mm, 720 mm], [200 mm, 350 mm, 720 mm], [200 mm, 250 mm, 690 mm]], d: 20 mm, bend: 30 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

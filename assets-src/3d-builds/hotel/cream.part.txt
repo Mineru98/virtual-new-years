@@ -1,0 +1,17 @@
+partdown 3
+part "Custard cream" {
+  material "Cake" (density: 500 kg/m3)
+  color "#fff0cf"
+  made by "whipping"
+
+  // 타르트 위의 크림.
+  sketch ring1 on xy(22 mm) { outline = polygon([[40 mm, 0 mm], [36.04 mm, 17.36 mm], [24.94 mm, 31.27 mm], [8.9 mm, 39 mm], [-8.9 mm, 39 mm], [-24.94 mm, 31.27 mm], [-36.04 mm, 17.36 mm], [-40 mm, 0 mm], [-36.04 mm, -17.36 mm], [-24.94 mm, -31.27 mm], [-8.9 mm, -39 mm], [8.9 mm, -39 mm], [24.94 mm, -31.27 mm], [36.04 mm, -17.36 mm]]) }
+  sketch ring2 on xy(27 mm) { outline = polygon([[40 mm, 0 mm], [36.04 mm, 17.36 mm], [24.94 mm, 31.27 mm], [8.9 mm, 39 mm], [-8.9 mm, 39 mm], [-24.94 mm, 31.27 mm], [-36.04 mm, 17.36 mm], [-40 mm, 0 mm], [-36.04 mm, -17.36 mm], [-24.94 mm, -31.27 mm], [-8.9 mm, -39 mm], [8.9 mm, -39 mm], [24.94 mm, -31.27 mm], [36.04 mm, -17.36 mm]]) }
+  sketch ring3 on xy(36 mm) { outline = polygon([[28 mm, 0 mm], [25.23 mm, 12.15 mm], [17.46 mm, 21.89 mm], [6.23 mm, 27.3 mm], [-6.23 mm, 27.3 mm], [-17.46 mm, 21.89 mm], [-25.23 mm, 12.15 mm], [-28 mm, 0 mm], [-25.23 mm, -12.15 mm], [-17.46 mm, -21.89 mm], [-6.23 mm, -27.3 mm], [6.23 mm, -27.3 mm], [17.46 mm, -21.89 mm], [25.23 mm, -12.15 mm]]) }
+  sketch ring4 on xy(40 mm) { outline = polygon([[8 mm, 0 mm], [7.21 mm, 3.47 mm], [4.99 mm, 6.25 mm], [1.78 mm, 7.8 mm], [-1.78 mm, 7.8 mm], [-4.99 mm, 6.25 mm], [-7.21 mm, 3.47 mm], [-8 mm, 0 mm], [-7.21 mm, -3.47 mm], [-4.99 mm, -6.25 mm], [-1.78 mm, -7.8 mm], [1.78 mm, -7.8 mm], [4.99 mm, -6.25 mm], [7.21 mm, -3.47 mm]]) }
+  band5 = loft([ring1, ring2])
+  band6 = loft([ring2, ring3])
+  band7 = loft([ring3, ring4])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

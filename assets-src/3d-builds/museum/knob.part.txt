@@ -1,0 +1,12 @@
+partdown 3
+part "Neck cap" {
+  material "Walnut" (density: 640 kg/m3)
+  color "#6b4a33"
+  made by turn
+
+  // 목 위의 나무 마개.
+  sketch half on xz { outline = polygon([[0, 1310 mm], [44 mm, 1310 mm], [44 mm, 1322 mm], [16 mm, 1330 mm], [20 mm, 1348 mm], [10 mm, 1364 mm], [0, 1366 mm]]) }
+  cap = revolve(half, axis: y)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

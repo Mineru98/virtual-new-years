@@ -1,0 +1,15 @@
+partdown 3
+part "Pedestal" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#38474d"
+  made by cast
+
+  // 영사기를 받치는 기둥과 발.
+  sketch f on xy { outline = rect(420 mm, 520 mm, corner: 60 mm) }
+  sketch g on xy(60 mm) { outline = rect(200 mm, 260 mm, corner: 40 mm) }
+  sketch h on xy(980 mm) { outline = rect(150 mm, 260 mm, corner: 40 mm) }
+  foot = loft([f, g])
+  post = loft([g, h])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

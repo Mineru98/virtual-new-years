@@ -1,0 +1,15 @@
+partdown 3
+part "Canopy roof" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#b8322c"
+  made by laser then bend
+
+  // 네 귀가 경사진 지붕. 처마에 물결 모양 자락이 있다.
+  sketch low on xy(1410 mm) { outline = rect(720 mm, 560 mm, corner: 20 mm) }
+  sketch mid_ on xy(1470 mm) { outline = rect(600 mm, 450 mm, corner: 20 mm) }
+  sketch top_ on xy(1560 mm) { outline = rect(260 mm, 190 mm, corner: 20 mm) }
+  lower = loft([low, mid_])
+  upper = loft([mid_, top_])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

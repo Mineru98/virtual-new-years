@@ -1,0 +1,21 @@
+partdown 3
+part "Walnut foot" {
+  material "Walnut" (density: 620 kg/m3)
+  color "#5b3826"
+  made by turn
+
+  // 둥근 호두나무 받침. 두 단으로 깎았다.
+  sketch ring1 on xy(0 mm) { outline = polygon([[88 mm, 0 mm], [85 mm, 22.78 mm], [76.21 mm, 44 mm], [62.23 mm, 62.23 mm], [44 mm, 76.21 mm], [22.78 mm, 85 mm], [0 mm, 88 mm], [-22.78 mm, 85 mm], [-44 mm, 76.21 mm], [-62.23 mm, 62.23 mm], [-76.21 mm, 44 mm], [-85 mm, 22.78 mm], [-88 mm, 0 mm], [-85 mm, -22.78 mm], [-76.21 mm, -44 mm], [-62.23 mm, -62.23 mm], [-44 mm, -76.21 mm], [-22.78 mm, -85 mm], [-0 mm, -88 mm], [22.78 mm, -85 mm], [44 mm, -76.21 mm], [62.23 mm, -62.23 mm], [76.21 mm, -44 mm], [85 mm, -22.78 mm]]) }
+  sketch ring2 on xy(6 mm) { outline = polygon([[92 mm, 0 mm], [88.87 mm, 23.81 mm], [79.67 mm, 46 mm], [65.05 mm, 65.05 mm], [46 mm, 79.67 mm], [23.81 mm, 88.87 mm], [0 mm, 92 mm], [-23.81 mm, 88.87 mm], [-46 mm, 79.67 mm], [-65.05 mm, 65.05 mm], [-79.67 mm, 46 mm], [-88.87 mm, 23.81 mm], [-92 mm, 0 mm], [-88.87 mm, -23.81 mm], [-79.67 mm, -46 mm], [-65.05 mm, -65.05 mm], [-46 mm, -79.67 mm], [-23.81 mm, -88.87 mm], [-0 mm, -92 mm], [23.81 mm, -88.87 mm], [46 mm, -79.67 mm], [65.05 mm, -65.05 mm], [79.67 mm, -46 mm], [88.87 mm, -23.81 mm]]) }
+  sketch ring3 on xy(14 mm) { outline = polygon([[92 mm, 0 mm], [88.87 mm, 23.81 mm], [79.67 mm, 46 mm], [65.05 mm, 65.05 mm], [46 mm, 79.67 mm], [23.81 mm, 88.87 mm], [0 mm, 92 mm], [-23.81 mm, 88.87 mm], [-46 mm, 79.67 mm], [-65.05 mm, 65.05 mm], [-79.67 mm, 46 mm], [-88.87 mm, 23.81 mm], [-92 mm, 0 mm], [-88.87 mm, -23.81 mm], [-79.67 mm, -46 mm], [-65.05 mm, -65.05 mm], [-46 mm, -79.67 mm], [-23.81 mm, -88.87 mm], [-0 mm, -92 mm], [23.81 mm, -88.87 mm], [46 mm, -79.67 mm], [65.05 mm, -65.05 mm], [79.67 mm, -46 mm], [88.87 mm, -23.81 mm]]) }
+  sketch ring4 on xy(18 mm) { outline = polygon([[80 mm, 0 mm], [77.27 mm, 20.71 mm], [69.28 mm, 40 mm], [56.57 mm, 56.57 mm], [40 mm, 69.28 mm], [20.71 mm, 77.27 mm], [0 mm, 80 mm], [-20.71 mm, 77.27 mm], [-40 mm, 69.28 mm], [-56.57 mm, 56.57 mm], [-69.28 mm, 40 mm], [-77.27 mm, 20.71 mm], [-80 mm, 0 mm], [-77.27 mm, -20.71 mm], [-69.28 mm, -40 mm], [-56.57 mm, -56.57 mm], [-40 mm, -69.28 mm], [-20.71 mm, -77.27 mm], [-0 mm, -80 mm], [20.71 mm, -77.27 mm], [40 mm, -69.28 mm], [56.57 mm, -56.57 mm], [69.28 mm, -40 mm], [77.27 mm, -20.71 mm]]) }
+  sketch ring5 on xy(24 mm) { outline = polygon([[78 mm, 0 mm], [75.34 mm, 20.19 mm], [67.55 mm, 39 mm], [55.15 mm, 55.15 mm], [39 mm, 67.55 mm], [20.19 mm, 75.34 mm], [0 mm, 78 mm], [-20.19 mm, 75.34 mm], [-39 mm, 67.55 mm], [-55.15 mm, 55.15 mm], [-67.55 mm, 39 mm], [-75.34 mm, 20.19 mm], [-78 mm, 0 mm], [-75.34 mm, -20.19 mm], [-67.55 mm, -39 mm], [-55.15 mm, -55.15 mm], [-39 mm, -67.55 mm], [-20.19 mm, -75.34 mm], [-0 mm, -78 mm], [20.19 mm, -75.34 mm], [39 mm, -67.55 mm], [55.15 mm, -55.15 mm], [67.55 mm, -39 mm], [75.34 mm, -20.19 mm]]) }
+  sketch ring6 on xy(28 mm) { outline = polygon([[66 mm, 0 mm], [63.75 mm, 17.08 mm], [57.16 mm, 33 mm], [46.67 mm, 46.67 mm], [33 mm, 57.16 mm], [17.08 mm, 63.75 mm], [0 mm, 66 mm], [-17.08 mm, 63.75 mm], [-33 mm, 57.16 mm], [-46.67 mm, 46.67 mm], [-57.16 mm, 33 mm], [-63.75 mm, 17.08 mm], [-66 mm, 0 mm], [-63.75 mm, -17.08 mm], [-57.16 mm, -33 mm], [-46.67 mm, -46.67 mm], [-33 mm, -57.16 mm], [-17.08 mm, -63.75 mm], [-0 mm, -66 mm], [17.08 mm, -63.75 mm], [33 mm, -57.16 mm], [46.67 mm, -46.67 mm], [57.16 mm, -33 mm], [63.75 mm, -17.08 mm]]) }
+  band7 = loft([ring1, ring2])
+  band8 = loft([ring2, ring3])
+  band9 = loft([ring3, ring4])
+  band10 = loft([ring4, ring5])
+  band11 = loft([ring5, ring6])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Hanging pendant" {
+  material "Gold leaf on brass" (density: 8500 kg/m3)
+  color "#e8ba55"
+  made by form then solder
+
+  // 양옆에 늘어지는 드리개: 구슬 넷과 끝의 새잎.
+  sketch half on xz { outline = polygon([[0, 0], [1.2 mm, 0], [1.2 mm, -78 mm], [0, -78 mm]]) }
+  thread = revolve(half, axis: y)
+  sketch bead_half on xz { outline = path([0, -14 mm], arc([0, -4 mm], through: [5 mm, -9 mm]), line([0, -14 mm])) }
+  bead = revolve(bead_half, axis: y)
+  beads = repeat(bead, count: 4, by: [0, 0, -18 mm])
+  sketch tip_plan on xz(-1.5 mm) { outline = spline([[0, -74 mm], [9 mm, -88 mm], [7 mm, -98 mm], [0, -108 mm], [-7 mm, -98 mm], [-9 mm, -88 mm]]) }
+  tip = extrude(tip_plan, 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Strawberry" {
+  material "Cake" (density: 500 kg/m3)
+  color "#d8262f"
+  made by "growing"
+
+  // 딸기: 어깨가 둥글고 끝이 뾰족하며, 씨 자리가 옴폭하다.
+  let seeds = plot(t, from: 0, to: 1, count: 34, at: [sin(t * 2340 deg) * 22 mm * sin(20 deg + t * 130 deg), cos(t * 2340 deg) * 22 mm * sin(20 deg + t * 130 deg), 4 mm + 44 mm * t])
+  body = sculpt([
+    limb([[0, 0, 11 mm], [0, 0, 28 mm], [0, 0, 41 mm]], d: [18 mm, 38 mm, 40 mm], blend: 12 mm),
+    ball([[9 mm, 6 mm, 46 mm], [-9 mm, 5 mm, 46 mm], [0, -9 mm, 46 mm]], d: 22 mm, blend: 10 mm),
+    raise(ball(seeds, d: 3.4 mm, on_surface: 0), by: -0.9 mm, blend: 1.4 mm)
+  ], blend: 8 mm, detail: 0.9 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

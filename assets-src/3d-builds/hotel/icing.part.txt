@@ -1,0 +1,14 @@
+partdown 3
+part "Cream layers" {
+  material "Cake" (density: 500 kg/m3)
+  color "#fffaf2"
+  made by "whipping"
+
+  // 케이크 사이와 위의 생크림.
+  sketch plan1 on xy(19.5 mm) { outline = polygon([[-60 mm, -32 mm], [60 mm, -32 mm], [0 mm, 89 mm]]) }
+  block2 = extrude(plan1, 7 mm)
+  sketch plan3 on xy(45.5 mm) { outline = polygon([[-60 mm, -32 mm], [60 mm, -32 mm], [0 mm, 89 mm]]) }
+  block4 = extrude(plan3, 11 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

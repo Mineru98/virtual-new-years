@@ -1,0 +1,14 @@
+partdown 3
+part "Kettle lid" {
+  material "Aluminum" (density: 2700 kg/m3)
+  color "#aab1b8"
+  made by spin
+
+  // 솥 뚜껑 반쪽 둘과 꼭지. 튀는 동안 달그락거린다.
+  sketch half on xz { outline = path([0, 1206 mm], line([92 mm, 1206 mm]), line([92 mm, 1212 mm]), spline([[50 mm, 1228 mm], [0, 1234 mm]])) }
+  cover = revolve(half, axis: y)
+  sketch nub on xz { outline = polygon([[0, 1230 mm], [9 mm, 1230 mm], [14 mm, 1246 mm], [8 mm, 1254 mm], [0, 1255 mm]]) }
+  nub_ = revolve(nub, axis: y)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

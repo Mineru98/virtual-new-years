@@ -1,0 +1,25 @@
+partdown 3
+part "Whipped cream crown" {
+  material "Cake" (density: 500 kg/m3)
+  color "#fffaf2"
+  made by "piping"
+
+  // 맨 위의 소용돌이 생크림.
+  sketch ring1 on xy(0 mm) { outline = polygon([[42 mm, 0 mm], [36.37 mm, 21 mm], [21 mm, 36.37 mm], [0 mm, 42 mm], [-21 mm, 36.37 mm], [-36.37 mm, 21 mm], [-42 mm, 0 mm], [-36.37 mm, -21 mm], [-21 mm, -36.37 mm], [-0 mm, -42 mm], [21 mm, -36.37 mm], [36.37 mm, -21 mm]]) }
+  sketch ring2 on xy(14 mm) { outline = polygon([[50 mm, 0 mm], [43.3 mm, 25 mm], [25 mm, 43.3 mm], [0 mm, 50 mm], [-25 mm, 43.3 mm], [-43.3 mm, 25 mm], [-50 mm, 0 mm], [-43.3 mm, -25 mm], [-25 mm, -43.3 mm], [-0 mm, -50 mm], [25 mm, -43.3 mm], [43.3 mm, -25 mm]]) }
+  sketch ring3 on xy(26 mm) { outline = polygon([[38 mm, 0 mm], [32.91 mm, 19 mm], [19 mm, 32.91 mm], [0 mm, 38 mm], [-19 mm, 32.91 mm], [-32.91 mm, 19 mm], [-38 mm, 0 mm], [-32.91 mm, -19 mm], [-19 mm, -32.91 mm], [-0 mm, -38 mm], [19 mm, -32.91 mm], [32.91 mm, -19 mm]]) }
+  band4 = loft([ring1, ring2])
+  band5 = loft([ring2, ring3])
+  sketch ring6 on xy(26 mm) { outline = polygon([[40 mm, 0 mm], [34.64 mm, 20 mm], [20 mm, 34.64 mm], [0 mm, 40 mm], [-20 mm, 34.64 mm], [-34.64 mm, 20 mm], [-40 mm, 0 mm], [-34.64 mm, -20 mm], [-20 mm, -34.64 mm], [-0 mm, -40 mm], [20 mm, -34.64 mm], [34.64 mm, -20 mm]]) }
+  sketch ring7 on xy(38 mm) { outline = polygon([[42 mm, 0 mm], [36.37 mm, 21 mm], [21 mm, 36.37 mm], [0 mm, 42 mm], [-21 mm, 36.37 mm], [-36.37 mm, 21 mm], [-42 mm, 0 mm], [-36.37 mm, -21 mm], [-21 mm, -36.37 mm], [-0 mm, -42 mm], [21 mm, -36.37 mm], [36.37 mm, -21 mm]]) }
+  sketch ring8 on xy(50 mm) { outline = polygon([[28 mm, 0 mm], [24.25 mm, 14 mm], [14 mm, 24.25 mm], [0 mm, 28 mm], [-14 mm, 24.25 mm], [-24.25 mm, 14 mm], [-28 mm, 0 mm], [-24.25 mm, -14 mm], [-14 mm, -24.25 mm], [-0 mm, -28 mm], [14 mm, -24.25 mm], [24.25 mm, -14 mm]]) }
+  band9 = loft([ring6, ring7])
+  band10 = loft([ring7, ring8])
+  sketch ring11 on xy(50 mm) { outline = polygon([[30 mm, 0 mm], [25.98 mm, 15 mm], [15 mm, 25.98 mm], [0 mm, 30 mm], [-15 mm, 25.98 mm], [-25.98 mm, 15 mm], [-30 mm, 0 mm], [-25.98 mm, -15 mm], [-15 mm, -25.98 mm], [-0 mm, -30 mm], [15 mm, -25.98 mm], [25.98 mm, -15 mm]]) }
+  sketch ring12 on xy(60 mm) { outline = polygon([[31 mm, 0 mm], [26.85 mm, 15.5 mm], [15.5 mm, 26.85 mm], [0 mm, 31 mm], [-15.5 mm, 26.85 mm], [-26.85 mm, 15.5 mm], [-31 mm, 0 mm], [-26.85 mm, -15.5 mm], [-15.5 mm, -26.85 mm], [-0 mm, -31 mm], [15.5 mm, -26.85 mm], [26.85 mm, -15.5 mm]]) }
+  sketch ring13 on xy(74 mm) { outline = polygon([[16 mm, 0 mm], [13.86 mm, 8 mm], [8 mm, 13.86 mm], [0 mm, 16 mm], [-8 mm, 13.86 mm], [-13.86 mm, 8 mm], [-16 mm, 0 mm], [-13.86 mm, -8 mm], [-8 mm, -13.86 mm], [-0 mm, -16 mm], [8 mm, -13.86 mm], [13.86 mm, -8 mm]]) }
+  band14 = loft([ring11, ring12])
+  band15 = loft([ring12, ring13])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Sponge slice" {
+  material "Cake" (density: 500 kg/m3)
+  color "#f3d9a4"
+  made by "baking"
+
+  // 세모난 케이크 시트 두 장.
+  sketch plan1 on xy(0 mm) { outline = polygon([[-58 mm, -30 mm], [58 mm, -30 mm], [0 mm, 85 mm]]) }
+  block2 = extrude(plan1, 20 mm)
+  sketch plan3 on xy(26 mm) { outline = polygon([[-58 mm, -30 mm], [58 mm, -30 mm], [0 mm, 85 mm]]) }
+  block4 = extrude(plan3, 20 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
