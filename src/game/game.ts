@@ -885,10 +885,10 @@ export class Game {
 
   private updateMe(dt: number): void {
     const avatar = this.avatars[this.who];
-    const ride = this.acts.reduce((found, activity) => found || (activity.ride ?? 0), 0) ?? 0;
-    if (ride) {
+    const riding = this.acts.find((activity) => activity.ride);
+    if (riding?.ride) {
       // 탈것에 앉아 있으면 자리는 탈것이 정한다.
-      const clip = rideClip(ride);
+      const clip = riding.stance ?? rideClip(riding.ride);
       avatar.setBase(clip);
       avatar.update(dt);
       this.sound.setSkating(0);

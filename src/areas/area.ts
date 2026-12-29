@@ -107,6 +107,8 @@ export class Area {
   ice: (x: number, z: number) => boolean = () => false;
   /** 파도 소리의 크기. 0에서 1 사이이다. */
   waves = 0;
+  /** 안개의 짙기. 1이 보통이다. */
+  mist = 1;
   /** 다른 나라에 닿는 시각(분). 둘이 함께 왔거나 혼자이면 이 시각으로 맞춘다. */
   hour: number | null = null;
   /** 바닥을 밟을 때 나는 소리 */

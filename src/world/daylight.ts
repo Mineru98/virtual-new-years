@@ -34,6 +34,8 @@ export interface Indoor {
 
 /** 시각에 따라 하늘과 빛을 바꾼다. */
 export class Daylight {
+  /** 안개의 짙기. 1이 보통이다. */
+  mist = 1;
   readonly group = new Group();
   /** 방 안에 있으면 해 대신 방의 빛을 쓴다. */
   indoor: Indoor | null = null;
@@ -90,7 +92,7 @@ export class Daylight {
     air.uCloudLit.value.copy(mood.cloudLit);
     air.uCloudDark.value.copy(mood.cloudDark);
     air.uNight.value = mood.night;
-    air.uFogDensity.value = mood.fog;
+    air.uFogDensity.value = mood.fog * this.mist;
     air.uLamps.value = mood.lamps;
     air.uSkyLight.value.copy(mood.sky).multiplyScalar(0.62);
     air.uGroundLight.value.copy(mood.ground).multiplyScalar(0.62);

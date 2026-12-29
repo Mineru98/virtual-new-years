@@ -33,6 +33,8 @@ const SIDE = 1.05;
 
 /** 상대가 아직 들어오지 않았을 때 옆에서 함께 다니는 캐릭터 */
 export class Companion implements Buddy {
+  /** 탈것에서 앉지 않고 서 있을 때의 동작 */
+  stance: ClipName | null = null;
   readonly position = new Vector3();
   readonly real = false;
   readonly active = true;
@@ -76,7 +78,7 @@ export class Companion implements Buddy {
   update(dt: number): void {
     this.avatar.update(dt);
     if (this.ride > 0) {
-      this.avatar.setBase(rideClip(this.ride));
+      this.avatar.setBase(this.stance ?? rideClip(this.ride));
       return;
     }
     const before = this.position.clone();

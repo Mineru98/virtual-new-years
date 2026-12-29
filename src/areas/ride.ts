@@ -119,6 +119,10 @@ export class Ride implements Activity {
     return this.seat === null ? 0 : this.code * 2 + this.seat;
   }
 
+  get stance(): ClipName | undefined {
+    return this.seat === null ? undefined : (this.options.seats[this.seat].clip ?? 'sit');
+  }
+
   get item(): number {
     return this.seat === null ? 0 : itemCode(this.hand);
   }
@@ -170,7 +174,10 @@ export class Ride implements Activity {
     const taken = this.theirs && stage.partner?.real ? stage.partner.ride & 1 : null;
     this.seat = taken === null ? 0 : ((1 - taken) as 0 | 1);
     this.hand = 'none';
-    if (stage.companion) stage.companion.ride = this.code * 2 + (1 - this.seat);
+    if (stage.companion) {
+      stage.companion.ride = this.code * 2 + (1 - this.seat);
+      stage.companion.stance = this.options.seats[1 - this.seat].clip ?? null;
+    }
     this.focus = new Vector3();
     stage.rig.yaw = this.root.rotation.y + 0.4;
     stage.rig.pitch = -0.12;
@@ -196,6 +203,7 @@ export class Ride implements Activity {
     stage.rig.chase = null;
     if (stage.companion) {
       stage.companion.ride = 0;
+      stage.companion.stance = null;
       stage.companion.item = 0;
     }
     const { at, heading } = options.exit ?? { at: options.at, heading: this.root.rotation.y };

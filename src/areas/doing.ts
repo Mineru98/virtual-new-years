@@ -184,6 +184,8 @@ export class Doings implements Activity {
     const back = this.stage.engine.camera.aspect < 0.8 && !view.still ? this.area.room(view.eye, view.look, 0.34) : 0;
     this.shot.target.copy(look);
     this.shot.position.copy(eye).addScaledVector(eye.clone().sub(look), back);
+    // 올려다보는 구도에서 땅속으로 내려가지 않게 한다.
+    this.shot.position.y = Math.max(this.shot.position.y, eye.y);
     this.stage.rig.chase = null;
   }
 

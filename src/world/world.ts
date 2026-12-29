@@ -166,6 +166,7 @@ export class World {
     for (const part of this.island) part.visible = area === null;
     if (this.motes) this.motes.visible = area === null;
     this.daylight.indoor = area?.indoor ?? null;
+    this.daylight.mist = area?.mist ?? 1;
     const { camera } = this.engine;
     camera.near = area?.indoor ? 0.08 : 0.2;
     camera.far = area?.indoor ? 260 : 3200;

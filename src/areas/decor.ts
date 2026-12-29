@@ -112,7 +112,7 @@ export function recolor(node: Object3D, color: string, glow = 1): Object3D {
   const copy = node.clone();
   const tint = new Color(color);
   copy.traverse((child) => {
-    if (!(child instanceof Mesh)) return;
+    if (!(child instanceof Mesh) || !child.geometry.attributes._surf) return;
     child.geometry = child.geometry.clone();
     const { color: colors, _surf } = child.geometry.attributes;
     for (let i = 0; i < colors.count; i++) {
