@@ -395,7 +395,7 @@ export default async (area: Area): Promise<void> => {
     steps: [
       { label: '떡 속 고르기', game: mix('떡 속 고르기', '세 가지를 골라요.', [{ name: '찹쌀', color: '#fbf6e8' }, { name: '녹두', color: '#f0d060' }, { name: '돼지고기', color: '#e59a8c' }, { name: '달콤한 팥', color: '#8a3f3a' }, { name: '바나나', color: '#f6e08a' }], 3, '잎 위에 담기'), line: (result) => `${josa(result, '을/를')} 차곡차곡 올렸어요.`, clip: 'reach', wait: 1.8 },
       { label: '네모나게 접고 묶기', game: trace('잎 접고 끈 묶기', '네모를 따라 한 바퀴 그어요.', '다 묶었어요', square, '#4f7d34'), line: '네모난 떡은 땅을 닮은 모양이래요. 두 개나 쌌어요.', clip: 'reach', sound: 'ornament', hearts: true, wait: 2, view: { eye: [-4.5, 1.3, -9.7], look: [-3.45, 0.75, -7.6] }, run: () => (cakes.visible = true) },
-      { label: '솥에 넣기', line: '물이 끓는 솥에 살며시 넣었어요. 이제 열두 시간을 기다려요.', clip: 'throw', sound: 'pour', wait: 2.4, view: { eye: [-3.1, 2.1, -12.2], look: [-5.4, 0.75, -8.3] }, run: () => { cakes.visible = false; boiled.visible = steam.visible = true; boiling = 0.5; } },
+      { label: '솥에 넣기', line: '물이 끓는 솥에 살며시 넣었어요. 이제 열두 시간을 기다려요.', clip: 'throw', sound: 'pour', wait: 2.4, view: { still: true, eye: [-3.1, 2.1, -12.2], look: [-5.4, 0.75, -8.3] }, run: () => { cakes.visible = false; boiled.visible = steam.visible = true; boiling = 0.5; } },
       { label: '장작 넣고 불 지키기', game: timing({ title: '불 지키기', guide: '불이 사그라들기 전에 장작을 넣어요.', button: '장작 넣기', rounds: 3, pace: 1.9 }), line: '타닥타닥, 솥 앞에서는 옛날이야기가 끝나지 않아요.', sound: 'sizzle', wait: 3, run: () => (boiling = 1) },
       { label: '첫 떡 나눠 먹기', line: '잎 향이 밴 초록빛 떡이에요. 한 입씩 먹여 줘요.', item: 'bun', clip: 'reach', hearts: true, wait: 2.4, view: matView, run: () => { cakes.visible = true; boiled.visible = false; } },
     ],

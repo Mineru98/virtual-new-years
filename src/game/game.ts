@@ -713,7 +713,9 @@ export class Game {
       world.enter(area);
       const [x, z, heading] = area.arrive;
       const at = area.at(x, 0, z);
-      this.stand(at.x + (this.who === 'a' ? 0.35 : -0.35) * Math.cos(heading), at.z - (this.who === 'a' ? 0.35 : -0.35) * Math.sin(heading), heading);
+      // 문에서 몇 걸음 들어와 서야 카메라가 물러날 자리가 생긴다.
+      const side = this.who === 'a' ? 0.35 : -0.35;
+      this.stand(at.x + side * Math.cos(heading) + 1.4 * Math.sin(heading), at.z - side * Math.sin(heading) + 1.4 * Math.cos(heading), heading);
       await this.engine.warm();
       this.hud.announce(areas[id].name);
     } catch (error) {

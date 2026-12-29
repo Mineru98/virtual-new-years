@@ -20,6 +20,8 @@ export interface Place {
 export interface View {
   eye: Point;
   look: Point;
+  /** true이면 세로로 긴 화면에서도 물러서지 않는다. 뒤에 가구가 있는 자리에 쓴다. */
+  still?: boolean;
 }
 
 export type Cue = 'click' | 'door' | 'thud' | 'ornament' | 'sparkle' | 'whoosh' | 'tick' | 'bell' | 'clack' | 'pour' | 'sizzle' | 'cheer';
@@ -179,7 +181,7 @@ export class Doings implements Activity {
     const eye = this.area.at(...view.eye);
     const look = this.area.at(...view.look);
     // 세로로 긴 화면에서는 두 사람이 다 들어오도록 물러선다.
-    const back = this.stage.engine.camera.aspect < 0.8 ? 0.34 : 0;
+    const back = this.stage.engine.camera.aspect < 0.8 && !view.still ? this.area.room(view.eye, view.look, 0.34) : 0;
     this.shot.target.copy(look);
     this.shot.position.copy(eye).addScaledVector(eye.clone().sub(look), back);
     this.stage.rig.chase = null;

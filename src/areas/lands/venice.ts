@@ -576,10 +576,10 @@ export default async (area: Area): Promise<void> => {
         sound: 'cheer',
         hearts: true,
         wait: 2.4,
-        view: { eye: [-7.9, 2.9, -15.2], look: [-3.4, 2.1, -22] },
+        view: { still: true, eye: [-7.9, 2.9, -15.2], look: [-3.4, 2.1, -22] },
         run: () => (party = 1),
       },
-      { label: '색종이 뿌리기', line: '하늘에서 색종이가 눈처럼 내려요.', clip: 'cheer', sound: 'whoosh', wait: 3.4, view: { eye: [-2.4, 1.5, -15.4], look: [-4.4, 4.4, -26] }, run: () => (confetti.level = 1) },
+      { label: '색종이 뿌리기', line: '하늘에서 색종이가 눈처럼 내려요.', clip: 'cheer', sound: 'whoosh', wait: 3.4, view: { still: true, eye: [-2.4, 1.5, -15.4], look: [-4.4, 4.4, -26] }, run: () => (confetti.level = 1) },
       { label: '가면 벗고 눈 맞추기', line: '역시 당신이었네요.', hearts: true, sound: 'sparkle', wait: 2.6, view: { eye: [-3.5, 2.35, -16.8], look: [-4, 1.95, -19.6] }, run: () => (worn = false) },
     ],
     finish: '종탑의 종이 저녁을 알려요.',
@@ -614,7 +614,7 @@ export default async (area: Area): Promise<void> => {
     view: { eye: [house.x + 4.6, 2.5, 2.6], look: [house.x - 0.3, 2.5, -6] },
     line: '이 섬에는 똑같은 색의 집이 나란히 없어요. 하얀 집 하나가 비어 있대요.',
     steps: [
-      { label: '물에 비친 집 보기', line: '집들이 물속에 거꾸로 서서 흔들려요.', wait: 3, view: { eye: [house.x + 7.2, 1.5, 2.3], look: [house.x - 3, 1.5, -6.4] } },
+      { label: '물에 비친 집 보기', line: '집들이 물속에 거꾸로 서서 흔들려요.', wait: 3, view: { still: true, eye: [house.x + 7.2, 1.5, 2.3], look: [house.x - 3, 1.5, -6.4] } },
       {
         label: '우리 집 색 고르기',
         game: choose('어떤 색 집에서 살까요?', Object.entries(colorOf).map(([name_, color]) => ({ name: name_, color }))),
@@ -635,7 +635,7 @@ export default async (area: Area): Promise<void> => {
         },
         view: { eye: [house.x + 1.9, 2.5, -1.2], look: [house.x + 0.35, 2.5, -6] },
       },
-      { label: '창에 불 켜기', line: '노을이 지고, 물속의 우리 집에도 불이 켜졌어요.', sound: 'sparkle', hearts: true, wait: 3, view: { eye: [house.x + 4.4, 1.75, 2.5], look: [house.x - 0.4, 2.2, -6] }, run: () => (glow = 1) },
+      { label: '창에 불 켜기', line: '노을이 지고, 물속의 우리 집에도 불이 켜졌어요.', sound: 'sparkle', hearts: true, wait: 3, view: { still: true, eye: [house.x + 4.4, 1.75, 2.5], look: [house.x - 0.4, 2.2, -6] }, run: () => (glow = 1) },
     ],
     finish: '언젠가 정말로 이런 집에서 살아요.',
     reset: () => {

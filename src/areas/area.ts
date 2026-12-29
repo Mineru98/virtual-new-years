@@ -181,7 +181,21 @@ export class Area {
     goal.x = Math.max(west, Math.min(east, goal.x));
     goal.z = Math.max(north, Math.min(south, goal.z));
     // 더 물러설 수 없으면 그만큼 위로 올라가서 두 사람이 화면에 남게 한다.
-    goal.y = Math.min(top, goal.y + wide * 0.4);
+    goal.y = Math.min(top, goal.y + wide * 0.24);
+  }
+
+  /** eye에서 look의 반대쪽으로 물러설 수 있는 정도. 벽 뒤의 선반이나 기둥에 가리지 않게 방 안에 머문다. */
+  room(eye: Point, look: Point, most: number): number {
+    const slack = 0.2;
+    const box = this.cage.find(([x0, x1, z0, z1]) => look[0] > x0 && look[0] < x1 && look[2] > z0 && look[2] < z1);
+    if (!box) return most;
+    let back = most;
+    for (const [at, to, low, high] of [[eye[0], look[0], box[0] - slack, box[1] + slack], [eye[2], look[2], box[2] - slack, box[3] + slack]]) {
+      const step = at - to;
+      if (step > 0.01) back = Math.min(back, (high - at) / step);
+      else if (step < -0.01) back = Math.min(back, (low - at) / step);
+    }
+    return Math.max(0, back);
   }
 
   // 모델

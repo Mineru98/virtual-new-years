@@ -956,7 +956,7 @@ export default async (area: Area): Promise<void> => {
       }
       shoal.instanceMatrix.needsUpdate = true;
     });
-    const stage = { eye: [2.35, 1.78, 1.4], look: [5.6, 1.2, 1.6] } as const;
+    const stage = { eye: [2.2, 2.5, 1.6], look: [5.7, 1.0, 1.6] } as const;
     const faces = { eye: [4.7, 1.42, 0.85], look: [2.95, 0.92, 1.62] } as const;
     const go = (next: number) => {
       scene = next;
