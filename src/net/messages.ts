@@ -32,8 +32,8 @@ export type RideName = (typeof rideNames)[number];
 /** [x, z, 방향, 동작 번호, 손에 든 물건 번호, 탈것 번호 * 2 + 자리] */
 export type PoseData = [number, number, number, number, number, number];
 
-/** [x, z, 방향, 속력, 앞바퀴 각도] */
-export type CarData = [number, number, number, number, number];
+/** [x, z, 방향, 속력, 앞바퀴 각도, 기어] */
+export type CarData = [number, number, number, number, number, number];
 
 /** 사진을 함께 찍도록 알려 주는 옆자리와 포즈 */
 export type Together = { at: Vec3; heading: number; clip: string };
@@ -50,6 +50,8 @@ export type WorldEvent =
   /** place가 'area:이름'이면 그 방에 들어갔다는 뜻이고, 'island'이면 밖으로 나왔다는 뜻이다. */
   | { type: 'travel'; place: string; hand?: boolean }
   | { type: 'horn' }
+  /** 뛰어오른다. car이면 함께 탄 차가, hand이면 손을 잡은 두 사람이 함께 뛴다. */
+  | { type: 'hop'; car?: true; hand?: true }
   | { type: 'ride'; name: RideName; step: 'go' | 'stop'; at: number }
   | { type: 'firework'; at: Vec3; seed: number }
   | { type: 'countdown'; at: number }

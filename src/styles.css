@@ -500,6 +500,158 @@ body {
   background: var(--text);
 }
 
+.dial {
+  position: absolute;
+  left: calc(50% - 46px);
+  bottom: calc(var(--safe-bottom) + 84px);
+  display: grid;
+  place-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--night);
+  text-align: center;
+  translate: -50% 0;
+}
+
+:is(.dial, .shifter)[hidden] {
+  display: none;
+}
+
+.dial svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.dial .scale {
+  stroke: rgb(255 248 238 / 0.5);
+}
+
+.dial .red {
+  stroke: #ff6a4d;
+  stroke-width: 5;
+}
+
+.dial .ticks {
+  stroke: rgb(255 248 238 / 0.7);
+  stroke-width: 1.6;
+}
+
+.dial .needle {
+  stroke: var(--sun);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  transform-origin: 50px 50px;
+}
+
+.dial b {
+  font: 700 40px/1 'Gowun Dodum', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial b.rise {
+  animation: gear-rise 0.26s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.dial b.drop {
+  animation: gear-drop 0.26s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes gear-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(1.5);
+  }
+}
+
+@keyframes gear-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+}
+
+.dial small {
+  margin-top: 3px;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dial small span {
+  color: var(--text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial[data-hot='true'] {
+  box-shadow: 0 0 0 3px #ff6a4d;
+}
+
+.dial[data-shifting='true'] b {
+  color: var(--sun);
+}
+
+/* 기어를 올리고 내리는 손잡이 */
+.shifter {
+  position: absolute;
+  right: calc(var(--safe-side) + var(--mini) / 2 + 37px);
+  bottom: calc(var(--safe-bottom) + var(--mini) - 4px);
+  display: grid;
+  width: 50px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 25px;
+  background: var(--night-solid);
+}
+
+.shifter button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  height: 54px;
+}
+
+.shifter button:active {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+.shifter button:disabled {
+  opacity: 0.4;
+}
+
+.shifter .mode {
+  height: 32px;
+  border-block: 1px solid var(--edge);
+  font-size: 12.5px;
+  letter-spacing: -0.04em;
+}
+
+.shifter kbd {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+  color: var(--text-soft);
+  font: 400 11px/1 'Gowun Dodum', sans-serif;
+}
+
+/* 계기판이 보이는 동안에는 내리기 버튼을 그 아래에 맞춘다. */
+@media (min-width: 351px) and (min-height: 521px) {
+  .hud:has(.dial:not([hidden])) .side {
+    left: calc(50% - 46px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial b:is(.rise, .drop) {
+    animation: none;
+  }
+}
+
 .hint {
   position: absolute;
   left: var(--safe-side);
@@ -1672,6 +1824,43 @@ input.wish {
 
   .menu .items {
     grid-template-columns: auto auto;
+  }
+
+  /* 왼쪽부터 계기판, 내리기, 둥근 버튼 세 개, 미니맵 순서로 한 줄에 놓는다. */
+  .dial {
+    left: auto;
+    right: calc(var(--safe-side) + var(--mini) + 326px);
+    bottom: calc(var(--safe-bottom) + 6px);
+    width: 88px;
+    height: 88px;
+    translate: none;
+  }
+
+  .hud:has(.dial:not([hidden])) .side {
+    left: auto;
+    right: calc(var(--safe-side) + var(--mini) + 220px);
+    translate: none;
+  }
+
+  .hud:has(.dial:not([hidden])) .tool {
+    width: 66px;
+  }
+
+  .dial b {
+    font-size: 32px;
+  }
+
+  .shifter {
+    right: calc(var(--safe-side) + (var(--mini) - 50px) / 2);
+    bottom: calc(var(--safe-bottom) + var(--mini) + 14px);
+  }
+
+  .shifter button {
+    height: 48px;
+  }
+
+  .shifter .mode {
+    height: 30px;
   }
 
   .tools {

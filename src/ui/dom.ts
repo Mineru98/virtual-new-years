@@ -17,6 +17,31 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props<HT
   return element;
 }
 
+/**
+ * 다른 손가락이 화면을 끌고 있어도 눌리는 버튼으로 만든다. 브라우저의 click은 손가락을 하나만 댔을 때만 온다.
+ * now가 true이면 손을 떼기를 기다리지 않고 닿자마자 움직인다.
+ */
+export function pressable<T extends HTMLElement>(element: T, act: () => void, now = false): T {
+  let last = -Infinity;
+  const run = () => {
+    last = performance.now();
+    act();
+  };
+  element.addEventListener(now ? 'pointerdown' : 'pointerup', (event) => {
+    if (event.button !== 0) return;
+    const box = element.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) return;
+    run();
+  });
+  // 길게 눌렀다가 떼도 뒤따르는 click을 한 번 더 누른 것으로 세지 않는다.
+  element.addEventListener('pointerup', () => (last = performance.now()));
+  // 키보드와 화면 읽기 프로그램은 click만 보낸다.
+  element.addEventListener('click', () => {
+    if (performance.now() - last > 500) run();
+  });
+  return element;
+}
+
 /** 기기에서 동작 줄이기를 켰는지 확인한다. */
 export const prefersReducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -49,6 +74,9 @@ const paths = {
   link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
   snowball: '<circle cx="12" cy="12.5" r="7.5"/><path d="M9 10h.01M13.4 9h.01M15 13h.01M10.6 15.4h.01"/>',
   flip: '<path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5"/>',
+  jump: '<path d="m6.500 11 5.500-5.500 5.500 5.500M12 5.500V15"/><path d="M5 19.500c2-1.700 4.300-2.500 7-2.500s5 .8 7 2.500"/>',
+  plus: '<path d="M12 6v12M6 12h12"/>',
+  minus: '<path d="M6 12h12"/>',
   save: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/>',
 } as const;
 

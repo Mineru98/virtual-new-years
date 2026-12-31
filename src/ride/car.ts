@@ -4,13 +4,27 @@ import { clamp } from '../world/noise';
 import type { RoadLine } from '../world/landscape';
 import type { Terrain } from '../world/terrain';
 import { wrapAngle } from '../player/motion';
+import type { CarData } from '../net/messages';
+import { Gearbox, gears, TOP_GEAR } from './gearbox';
 
 const WHEELBASE = 2.02;
 const WHEEL_RADIUS = 0.3;
-const TOP_SPEED = 15.5;
-const ROUGH_SPEED = 7;
+export const TOP_SPEED = gears[gears.length - 1].top;
+const ROUGH_SPEED = 9.5;
 const REVERSE_SPEED = 4;
 const MAX_STEER = 0.56;
+/** 옆으로 버틸 수 있는 가속도(m/s²). 직접 몰 때와 알아서 달릴 때 */
+const GRIP = 17;
+const EASY_GRIP = 8.5;
+/** 알아서 달릴 때 곡선 앞에서 줄이는 정도(m/s²) */
+const EASY_BRAKE = 6;
+/** 알아서 달릴 때 쓰는 가장 높은 기어. 화면의 +와 -로 바꾼다. */
+const EASY_GEAR = TOP_GEAR;
+const GRAVITY = 15;
+/** 뛰어오르는 빠르기(m/s). 약 1 m까지 뜬다. */
+const HOP = 5.5;
+/** 한 번에 이보다 멀리 옮기지 않아야 가는 기둥을 뚫고 지나가지 않는다. */
+const STRIDE = 0.4;
 /** 차체를 앞뒤로 나눠 덮는 원의 중심과 반지름 */
 const HULL = [-1.05, 0, 1.05];
 const HULL_RADIUS = 0.86;
@@ -25,8 +39,17 @@ export class Car {
   heading = Math.PI;
   speed = 0;
   steer = 0;
-  /** 자동 운전 중이면 true */
-  cruising = false;
+  readonly gearbox = new Gearbox();
+  /** 알아서 달릴 때 쓰는 가장 높은 기어 */
+  pace: number = EASY_GEAR;
+  /** 땅에서 떠 있으면 true */
+  flying = false;
+  /** 땅에서 뜬 높이(m) */
+  air = 0;
+  /** 방금 땅에 닿은 빠르기(m/s). 소리와 먼지에 쓰고 나서 0으로 되돌린다. */
+  landed = 0;
+  /** 앞뒤로 받는 힘(m/s²)을 부드럽게 만든 값. 카메라가 쓴다. */
+  surge = 0;
   /** 마지막으로 부딪힌 세기. 소리와 진동에 쓰고 나서 0으로 되돌린다. */
   bumped = 0;
   private readonly body = new Group();
@@ -40,11 +63,18 @@ export class Car {
   private liftSpeed = 0;
   private lean = 0;
   private dive = 0;
+  /** 떠 있을 때 바퀴가 아래로 처지는 길이 */
+  private droop = 0;
   private lastSpeed = 0;
   private lastY: number | null = null;
+  /** 땅을 따라 오르내리는 빠르기와, 떠 있을 때의 빠르기 */
+  private climb = 0;
+  private lastGround = 0;
+  private fall = 0;
   private readonly normal = new Vector3();
   private readonly up = new Vector3(0, 1, 0);
   private readonly tilt = new Quaternion();
+  private readonly slope = new Quaternion();
   private readonly turn = new Quaternion();
   private readonly probe = new Vector3();
 
@@ -90,32 +120,68 @@ export class Car {
     this.heading = heading;
     this.speed = 0;
     this.steer = 0;
+    this.gearbox.reset();
+    this.pace = EASY_GEAR;
     this.lastY = null;
     this.pose(0);
   }
 
+  /** 그 속도에서 앞바퀴를 꺾을 수 있는 각도. 빠를수록 조금만 꺾인다. */
+  private steerLimit(): number {
+    const v = Math.max(0, this.speed);
+    return Math.min(MAX_STEER / (1 + Math.max(0, v - 3) * 0.1), Math.atan((WHEELBASE * GRIP) / Math.max(v * v, 1)));
+  }
+
   /** gas와 steer는 -1에서 1 사이이다. */
   drive(dt: number, gas: number, wheel: number): void {
-    const ahead = this.speed >= -0.2;
-    const onRoad = this.terrain.land.roadAt(this.position.x, this.position.z) < 5 || this.terrain.land.bareAt(this.position.x, this.position.z) > 0.4;
+    const { gearbox, terrain, position } = this;
+    if (this.flying) {
+      // 공중에서는 바퀴가 헛돌아서 힘도 방향도 전해지지 않는다.
+      gearbox.update(dt, this.speed, Math.max(0, gas));
+      this.steer += (wheel * this.steerLimit() - this.steer) * (1 - Math.exp(-4 * dt));
+      this.move(dt, 0);
+      return;
+    }
+    const onRoad = terrain.land.roadAt(position.x, position.z) < 5 || terrain.land.bareAt(position.x, position.z) > 0.4;
     const top = onRoad ? TOP_SPEED : ROUGH_SPEED;
-    let push = 0;
-    if (gas > 0.05) push = this.speed < 0 ? 11 : 5.6 * gas * (1 - clamp(this.speed / (top * Math.max(gas, 0.35)), 0, 1));
-    else if (gas < -0.05) push = ahead && this.speed > 0.3 ? 12 * gas : 4 * gas * (1 - clamp(-this.speed / REVERSE_SPEED, 0, 1));
-    const drag = Math.sign(this.speed) * (0.55 + Math.abs(this.speed) * 0.09 + Math.max(0, Math.abs(this.speed) - top) * 1.6);
     const before = this.speed;
-    this.speed += (push - (Math.abs(gas) > 0.05 && Math.abs(this.speed) < 0.4 ? 0 : drag)) * dt;
+    const pull = gearbox.update(dt, this.speed, before < -0.2 ? 0 : Math.max(0, gas));
+    let push = 0;
+    if (gas > 0.05) push = before < 0 ? 11 : pull;
+    else if (gas < -0.05) push = before > 0.3 ? 15 * gas : 4 * gas * (1 - clamp(-before / REVERSE_SPEED, 0, 1));
+    const v = Math.abs(before);
+    // 바람을 가르는 힘은 빠를수록 커지고, 발을 떼면 엔진이 차를 붙잡는다.
+    const hold = gas > 0.05 || before < 0 ? 0 : 0.3 + gearbox.rpm * 1.5;
+    const drag = Math.sign(before) * (0.32 + v * 0.02 + v * v * 0.0012 + hold + Math.max(0, v - top) * 1.6);
+    this.speed += (push - (Math.abs(gas) > 0.05 && v < 0.4 ? 0 : drag)) * dt;
+    if (gearbox.engaged) {
+      // 클러치가 붙는 순간 차가 툭 밀린다.
+      gearbox.engaged = false;
+      if (gas > 0.25 && before > 1) this.speed += 0.28 * gas;
+    }
     if (Math.abs(gas) <= 0.05 && Math.sign(before) !== Math.sign(this.speed)) this.speed = 0;
-    this.speed = clamp(this.speed, -REVERSE_SPEED, TOP_SPEED + 2);
-
-    // 빠를수록 앞바퀴를 덜 꺾는다.
-    const limit = MAX_STEER / (1 + Math.max(0, this.speed - 3) * 0.13);
-    this.steer += (wheel * limit - this.steer) * (1 - Math.exp(-7 * dt));
+    this.speed = clamp(this.speed, -REVERSE_SPEED, TOP_SPEED + 1);
+    this.steer += (wheel * this.steerLimit() - this.steer) * (1 - Math.exp(-7 * dt));
     this.move(dt);
   }
 
-  private move(dt: number): void {
-    this.heading = wrapAngle(this.heading + ((this.speed * Math.tan(this.steer)) / WHEELBASE) * dt);
+  /** 제자리에서 튀어 오른다. 떠 있는 동안에는 다시 뛰지 못한다. */
+  hop(): boolean {
+    if (this.flying) return false;
+    this.flying = true;
+    // 오르막이나 내리막에서도 땅에서 같은 높이만큼 뜬다.
+    this.fall = this.climb + HOP;
+    this.liftSpeed -= 0.9;
+    return true;
+  }
+
+  private move(dt: number, grip = 1): void {
+    const steps = Math.max(1, Math.ceil((Math.abs(this.speed) * dt) / STRIDE));
+    for (let i = 0; i < steps; i++) this.advance(dt / steps, grip);
+  }
+
+  private advance(dt: number, grip: number): void {
+    this.heading = wrapAngle(this.heading + ((this.speed * Math.tan(this.steer)) / WHEELBASE) * dt * grip);
     const sin = Math.sin(this.heading);
     const cos = Math.cos(this.heading);
     const x = this.position.x;
@@ -153,8 +219,8 @@ export class Car {
     return this.terrain.open(x, z) && this.terrain.land.heightAt(x, z) > 0.15;
   }
 
-  /** 길을 따라 스스로 달린다. */
-  cruise(dt: number, road: RoadLine): void {
+  /** 길을 따라 스스로 달린다. halt이면 차선을 지키며 멈춘다. */
+  cruise(dt: number, road: RoadLine, halt = false): void {
     const { points, tangents } = road;
     let nearest = 0;
     let best = Infinity;
@@ -166,20 +232,44 @@ export class Car {
       }
     });
     const forward = tangents[nearest].x * Math.sin(this.heading) + tangents[nearest].z * Math.cos(this.heading) >= 0 ? 1 : -1;
-    const look = 3 + Math.round(Math.abs(this.speed) * 0.45);
-    const at = points[(nearest + look * forward + points.length * 2) % points.length];
-    const ahead = tangents[(nearest + look * forward + points.length * 2) % points.length];
+    const n = points.length;
+    const near = (k: number) => (nearest + k * forward + n * 4) % n;
+    const look = 3 + Math.round(Math.abs(this.speed) * 0.32);
+    const at = points[near(look)];
+    const ahead = tangents[near(look)];
     // 오른쪽 차선으로 달린다.
     const goalX = at.x - ahead.z * 1.7 * forward;
     const goalZ = at.z + ahead.x * 1.7 * forward;
     const error = wrapAngle(Math.atan2(goalX - this.position.x, goalZ - this.position.z) - this.heading);
-    const wish = 10.5 - Math.min(5, Math.abs(error) * 9);
-    this.drive(dt, clamp((wish - this.speed) * 0.5, -0.6, 0.85), clamp(error * 2.1, -1, 1));
+    // 앞의 곡선을 미리 보고, 그 곡선을 편하게 돌 수 있는 빠르기까지 줄인다.
+    this.gearbox.limit = this.pace;
+    this.gearbox.auto = true;
+    const hurry = this.pace === gears.length;
+    let wish: number = gears[this.pace - 1].top * 0.94;
+    const gap = road.length / n;
+    for (let k = 0; k * gap < 70; k += 2) {
+      const from = tangents[near(k - 2)];
+      const to = tangents[near(k + 2)];
+      const bend = Math.abs(from.x * to.z - from.z * to.x) / (gap * 4);
+      const slow = Math.sqrt((hurry ? EASY_GRIP * 1.3 : EASY_GRIP) / Math.max(bend, 1e-4));
+      wish = Math.min(wish, Math.sqrt(slow * slow + 2 * EASY_BRAKE * k * gap));
+    }
+    wish = Math.max(5, wish - Math.min(9, Math.abs(error) * 10));
+    // 앞바퀴를 꺾을 각도는 목표 지점까지 그리는 원에서 바로 나온다.
+    const reach = Math.hypot(goalX - this.position.x, goalZ - this.position.z);
+    const wheel = Math.atan((2 * WHEELBASE * Math.sin(error)) / Math.max(reach, 1)) / this.steerLimit();
+    this.drive(dt, halt ? -0.9 : clamp((wish - this.speed) * 0.45, -0.75, 1), clamp(wheel, -1, 1));
   }
 
-  /** 상대가 보낸 상태로 부드럽게 옮긴다. */
-  follow(dt: number, x: number, z: number, heading: number, speed: number, steer: number): void {
-    const far = Math.hypot(x - this.position.x, z - this.position.z) > 8;
+  /** 상대가 보낸 상태로 부드럽게 옮긴다. age는 받은 뒤 지난 시간이며, 그동안 더 나아갔을 거리를 더한다. */
+  follow(dt: number, age: number, [fromX, fromZ, heading, speed, steer, gear]: CarData): void {
+    const ahead = speed * Math.min(0.5, age + 0.06);
+    const x = fromX + Math.sin(heading) * ahead;
+    const z = fromZ + Math.cos(heading) * ahead;
+    // 예전 화면을 그대로 열어 둔 상대는 기어를 보내지 않는다.
+    this.gearbox.mirror(dt, gear || this.gearbox.gear, speed);
+    this.gearbox.engaged = false;
+    const far = Math.hypot(x - this.position.x, z - this.position.z) > 12;
     const ease = far ? 1 : 1 - Math.exp(-9 * dt);
     this.speed = speed;
     this.steer += (steer - this.steer) * ease;
@@ -201,11 +291,40 @@ export class Car {
     const left = (height(1, 0.55) + height(-1, 0.55)) / 2;
     const right = (height(1, -0.55) + height(-1, -0.55)) / 2;
     const ground = (front + back) / 2;
-    if (this.lastY === null || dt === 0) this.lastY = ground;
-    this.lastY += (ground - this.lastY) * (1 - Math.exp(-22 * Math.max(dt, 1e-3)));
+    if (this.lastY === null || (dt === 0 && !this.flying)) {
+      this.lastY = ground;
+      this.climb = this.fall = 0;
+      this.flying = false;
+    }
+    if (dt > 0 && !this.flying) {
+      const y = this.lastY + (ground - this.lastY) * (1 - Math.exp(-22 * dt));
+      const rate = (y - this.lastY) / dt;
+      if (this.speed > 13 && this.climb - rate > 1.1 + GRAVITY * dt) {
+        // 언덕을 넘을 때 땅이 더 빨리 내려가면 차가 뜬다.
+        this.flying = true;
+        this.fall = Math.min(this.climb, 4);
+      } else this.lastY = y;
+      this.climb += (rate - this.climb) * (1 - Math.exp(-12 * dt));
+    }
+    if (dt > 0 && this.flying) {
+      this.fall -= GRAVITY * dt;
+      this.lastY += this.fall * dt;
+      const rate = clamp((ground - this.lastGround) / dt, -9, 9);
+      if (this.lastY <= ground && this.fall < rate) {
+        this.lastY = ground;
+        this.flying = false;
+        this.landed = rate - this.fall;
+        this.liftSpeed -= Math.min(1.7, this.landed * 0.28);
+        this.climb = rate;
+      }
+    }
+    this.lastGround = ground;
     position.y = this.lastY;
+    this.air = this.flying ? Math.max(0, this.lastY - ground) : 0;
     this.normal.set(0, 1, 0).addScaledVector(new Vector3(sin, 0, cos), -(front - back) / 2).addScaledVector(new Vector3(cos, 0, -sin), -(left - right) / 1.1).normalize();
-    this.tilt.setFromUnitVectors(this.up, this.normal);
+    // 떠 있는 동안에는 땅의 기울기를 천천히 따라간다.
+    this.slope.setFromUnitVectors(this.up, this.normal);
+    this.tilt.slerp(this.slope, dt === 0 ? 1 : 1 - Math.exp(-(this.flying ? 1.5 : 26) * dt));
     this.turn.setFromAxisAngle(this.up, this.heading);
     this.group.position.copy(position);
     this.group.quaternion.copy(this.tilt).multiply(this.turn);
@@ -214,17 +333,22 @@ export class Car {
       // 속도와 방향이 바뀌면 차체가 기울고, 거친 땅에서는 통통 튄다.
       const change = (this.speed - this.lastSpeed) / dt;
       this.lastSpeed = this.speed;
-      this.dive += (clamp(-change * 0.0055, -0.05, 0.05) - this.dive) * (1 - Math.exp(-6 * dt));
-      this.lean += (clamp(this.steer * this.speed * 0.014, -0.07, 0.07) - this.lean) * (1 - Math.exp(-5 * dt));
+      this.surge += (clamp(change, -14, 12) - this.surge) * (1 - Math.exp(-7 * dt));
+      const nose = this.flying ? clamp(-this.fall * 0.022, -0.1, 0.1) : clamp(-change * 0.0085, -0.065, 0.085);
+      this.dive += (nose - this.dive) * (1 - Math.exp(-(this.flying ? 5 : 9) * dt));
+      const side = (Math.tan(this.steer) * this.speed * this.speed) / WHEELBASE;
+      this.lean += (clamp(side * 0.0062, -0.085, 0.085) - this.lean) * (1 - Math.exp(-6 * dt));
       const rough = terrain.land.roadAt(position.x, position.z) < 4 ? 0.12 : 1;
-      const jolt = Math.abs(this.speed) * rough * (Math.random() - 0.5) * 1.6;
+      const jolt = this.flying ? 0 : Math.min(20, Math.abs(this.speed)) * rough * (Math.random() - 0.5) * 1.6;
       this.liftSpeed += (-this.lift * 160 - this.liftSpeed * 13 + jolt * 3) * dt;
       this.lift += this.liftSpeed * dt;
     }
     this.body.position.y = this.lift;
     this.body.rotation.set(this.dive, 0, this.lean);
     this.spin += (this.speed / WHEEL_RADIUS) * dt;
+    this.droop += ((this.flying ? 0.08 : 0) - this.droop) * (1 - Math.exp(-14 * dt));
     this.wheels.forEach((hub, i) => {
+      hub.position.y = WHEEL_RADIUS - this.droop;
       hub.rotation.y = i < 2 ? this.steer : 0;
       hub.children[0].rotation.x = this.spin;
     });

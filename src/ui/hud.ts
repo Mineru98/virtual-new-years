@@ -1,6 +1,7 @@
 import type { StickView } from '../player/input';
 import type { Prompt, Tool } from '../game/activity';
-import { h, icon, type IconName } from './dom';
+import { Dash } from './dash';
+import { h, icon, pressable, type IconName } from './dom';
 import { Minimap } from './minimap';
 import { drawSplat } from './splat';
 
@@ -30,8 +31,8 @@ const HINT_MS = 7000;
 const TIP_DELAY_MS = 2600;
 const TIP_MS = 6500;
 const HAS_KEYS = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const HOW_TO_WALK = HAS_KEYS ? '방향키나 WASD로 걷고, Shift로 뛰기' : '화면 왼쪽 아래를 끌어서 걷기';
-export const HOW_TO_DRIVE = HAS_KEYS ? '위아래로 달리고 멈추기, 좌우로 방향 바꾸기' : '왼쪽 아래를 위로 밀면 출발해요';
+const HOW_TO_WALK = HAS_KEYS ? '방향키나 WASD로 걷고, Shift로 달리고, 스페이스로 점프' : '화면 왼쪽 아래를 끌어서 걷기';
+export const HOW_TO_DRIVE = HAS_KEYS ? '방향키로 달리기, R과 F로 기어 바꾸기, 스페이스로 점프' : '왼쪽 아래를 위로 밀면 출발해요';
 /** 행동 버튼과 화면 가장자리 사이에 남기는 간격(px) */
 const PROMPT_MARGIN = 14;
 
@@ -58,6 +59,7 @@ export class HudView {
   /** 이어 가고 있는 데이트 코스의 다음 할 일 */
   private readonly course: HTMLButtonElement;
   readonly minimap: Minimap;
+  readonly dash = new Dash();
   private act: () => void = () => {};
   private otherAct: () => void = () => {};
   private sideAct: () => void = () => {};
@@ -67,6 +69,7 @@ export class HudView {
   private promptHalf = 0;
   private toolKey = '';
   private toolActs: (() => void)[] = [];
+  private jump: (() => void) | null = null;
   private quietTimer = 0;
   private toastTimer = 0;
   private dismissAsk: () => void = () => {};
@@ -79,22 +82,33 @@ export class HudView {
     this.promptMain = h('button', { type: 'button', class: 'main', onclick: () => this.act() });
     this.promptOther = h('button', { type: 'button', class: 'other', onclick: () => this.otherAct() });
     this.prompt = h('div', { class: 'prompt', hidden: true }, this.promptMain, this.promptOther);
-    this.side = h('button', { type: 'button', class: 'side', hidden: true, onclick: () => this.sideAct() });
+    this.side = pressable(h('button', { type: 'button', class: 'side', hidden: true }), () => this.sideAct());
     this.course = h('button', { type: 'button', class: 'next-stop', hidden: true, onclick: actions.onCourse });
     this.minimap = new Minimap(actions.onMap);
     this.stick = h('div', { class: 'stick', hidden: true, attrs: { 'aria-hidden': 'true' } }, this.knob);
-    this.element = h('div', { class: 'hud' }, this.partner, this.clock, this.menu(actions), this.course, this.stick, this.hint, this.minimap.element, this.tools, this.prompt, this.side);
+    this.element = h('div', { class: 'hud' }, this.partner, this.clock, this.menu(actions), this.course, this.stick, this.hint, this.minimap.element, this.dash.dial, this.dash.shifter, this.tools, this.prompt, this.side);
     this.overlay = h('div', { class: 'overlay' }, this.title, this.toast);
     window.addEventListener('pointerdown', () => this.wake(), { passive: true });
     window.addEventListener('keydown', (event) => this.key(event));
     this.wake();
   }
 
-  /** 컴퓨터에서는 E나 스페이스로 행동 버튼을, Q로 그만두기 버튼을 누른다. */
+  /** 컴퓨터에서는 E로 행동 버튼을, Q로 그만두기 버튼을, 스페이스로 점프 버튼을 누른다. */
   private key(event: KeyboardEvent): void {
     if (event.repeat || !this.element.isConnected || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    if (this.dash.key(event.code)) return;
+    if (event.code === 'Space') this.space(event);
     if (event.code === 'KeyE' && !this.prompt.hidden) this.act();
     if (event.code === 'KeyQ' && !this.side.hidden) this.sideAct();
+  }
+
+  /** 탭 키로 고른 버튼이 있으면 그 버튼을 누르게 두고, 아니면 뛴다. */
+  private space(event: KeyboardEvent): void {
+    const focused = document.activeElement;
+    if (!this.jump || (focused instanceof HTMLElement && focused !== document.body && focused.matches(':focus-visible'))) return;
+    event.preventDefault();
+    if (focused instanceof HTMLElement) focused.blur();
+    this.jump();
   }
 
   private menu(actions: HudActions): HTMLElement {
@@ -225,12 +239,17 @@ export class HudView {
   /** 오른쪽 아래의 둥근 버튼 */
   setTools(tools: Tool[]): void {
     this.toolActs = tools.map(({ act }) => act);
+    this.jump = tools.find(({ icon: name }) => name === 'jump')?.act ?? null;
     const key = tools.map(({ icon, label, on }) => `${icon}${label}${on ? 1 : 0}`).join('|');
     if (key === this.toolKey) return;
     this.toolKey = key;
     this.tools.replaceChildren(
       ...tools.map(({ icon: name, label, on }, i) =>
-        h('button', { type: 'button', class: 'tool', onclick: () => this.toolActs[i]?.(), attrs: { 'aria-pressed': String(on ?? false) } }, h('span', { class: 'round' }, icon(name)), h('small', {}, label)),
+        pressable(
+          h('button', { type: 'button', class: 'tool', attrs: { 'aria-pressed': String(on ?? false) } }, h('span', { class: 'round' }, icon(name)), h('small', {}, label)),
+          () => this.toolActs[i]?.(),
+          name === 'jump',
+        ),
       ),
     );
   }

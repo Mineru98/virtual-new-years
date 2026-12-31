@@ -46,6 +46,7 @@ import { Fortune } from './fortune';
 import { Hands } from './hands';
 import { Items } from './items';
 import { Kite } from './kite';
+import { Leap } from './leap';
 import { Letters } from './letters';
 import { Meals } from './meals';
 import { Moments } from './moments';
@@ -104,6 +105,7 @@ interface Play {
   activities: Activity[];
   drive: Drive;
   hands: Hands;
+  leap: Leap;
   letters: Letters;
   photo: PhotoMode;
   rest: Rest;
@@ -269,8 +271,9 @@ export class Game {
 
   private createPlay(sync: Sync): Play {
     const stage = this.createStage(sync);
-    const drive = new Drive(stage, this.car, () => this.hud.showHint(HOW_TO_DRIVE));
+    const drive = new Drive(stage, this.car, this.hud.dash, () => this.hud.showHint(HOW_TO_DRIVE));
     const hands = new Hands(stage, (name, answer) => this.askHands(name, answer));
+    const leap = new Leap(stage, hands);
     const letters = new Letters(stage);
     const rest = new Rest(stage);
     const activities: Activity[] = [
@@ -278,6 +281,7 @@ export class Game {
       new Wheel(stage),
       new Balloon(stage),
       hands,
+      leap,
       rest,
       new Sunrise(stage, rest),
       new SkyShow(stage, rest),
@@ -299,7 +303,7 @@ export class Game {
     const travel = new Travel(stage, { shift: (id, place, text) => this.shift(id, place, text), prepare: (id) => keeper.open(id), done: (id) => this.done.has(id) });
     activities.push(keeper, travel);
     activities.push(new Items(stage, () => this.acts.reduce((found, activity) => found || (activity.item ?? 0), 0)));
-    return { activities, drive, hands, letters, photo: new PhotoMode(stage, this.input), rest, keeper, travel };
+    return { activities, drive, hands, leap, letters, photo: new PhotoMode(stage, this.input), rest, keeper, travel };
   }
 
   /** 놀거리에 필요한 기능만 묶어서 넘긴다. 캐릭터와 상대는 바뀔 수 있으므로 getter로 읽는다. */
@@ -1084,7 +1088,7 @@ export class Game {
   private leavePrints(whose: 'me' | 'partner', position: Vector3, heading: number, speed: number, dt: number): void {
     const { land, terrain, prints, area } = this.world;
     const { x: px, z: pz } = position;
-    if (speed < 0.3 || this.world.onIce(px, pz)) return;
+    if (speed < 0.3 || this.world.onIce(px, pz) || (whose === 'me' ? this.avatars[this.who] : this.partner?.avatar)?.airborne) return;
     const stride = speed > 2.5 ? 1 : 0.62;
     const before = this.strides[whose];
     const after = before + (speed * dt) / stride;
@@ -1159,7 +1163,8 @@ export class Game {
     const main = nearest ?? hand;
     const side = quit ?? (nearest && hand ? hand : null);
     this.hud.setSide(side?.label ?? null, side?.act);
-    this.hud.setTools(open.flatMap((activity) => activity.tools?.() ?? []));
+    const tools = open.flatMap((activity) => activity.tools?.() ?? []);
+    this.hud.setTools(busy || this.held || riding || !this.input.canMove ? tools : [...tools, play.leap.button]);
     if (!main) {
       this.hud.setPrompt(null);
       return;

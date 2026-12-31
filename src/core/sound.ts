@@ -7,6 +7,15 @@ const PAUSE_BETWEEN_SONGS = 9;
 /** 모든 소리가 겹쳐도 최댓값이 1을 넘지 않는 음량 */
 const VOLUME = 1.3;
 
+export interface EngineState {
+  /** 빠르기(m/s) */
+  speed: number;
+  /** 회전수. 1이 한계이다. */
+  rpm: number;
+  /** 가속 페달을 밟은 정도 */
+  load: number;
+}
+
 /** 모든 소리를 WebAudio로 합성한다. 음원 파일을 내려받지 않는다. */
 export class Sound {
   private context: AudioContext | null = null;
@@ -22,7 +31,7 @@ export class Sound {
   private skateGain!: GainNode;
   private jet!: { gain: GainNode; filter: BiquadFilterNode };
   private waves!: { gain: GainNode; filter: BiquadFilterNode };
-  private engine!: { gain: GainNode; low: OscillatorNode; high: OscillatorNode; road: GainNode };
+  private engine!: ReturnType<Sound['startEngine']>;
 
   /** 모바일 브라우저는 사용자가 화면을 누른 뒤에만 소리를 허용한다. */
   unlock(): void {
@@ -82,18 +91,49 @@ export class Sound {
     if (this.context) this.waves.gain.gain.setTargetAtTime(closeness * 0.2, this.context.currentTime, 0.5);
   }
 
-  /** 자동차 엔진과 바퀴 소리. speed는 m/s이다. */
-  setEngine(speed: number, running: boolean, near = 1): void {
+  /** 자동차 엔진과 바퀴, 바람 소리. null이면 끈다. near는 가까운 정도이다. */
+  setEngine(state: EngineState | null, near = 1): void {
     const { context } = this;
     if (!context) return;
+    const { low, high, sub, gain, filter, road, wind } = this.engine;
     const now = context.currentTime;
-    // 기어를 바꾸듯 소리의 높이가 올라갔다가 내려온다.
-    const gear = speed < 5 ? speed / 5 : speed < 10 ? 0.35 + ((speed - 5) / 5) * 0.6 : 0.5 + ((speed - 10) / 7) * 0.5;
-    const pitch = 42 + gear * 48;
-    this.engine.low.frequency.setTargetAtTime(pitch, now, 0.09);
-    this.engine.high.frequency.setTargetAtTime(pitch * 2.01, now, 0.09);
-    this.engine.gain.gain.setTargetAtTime(running ? (0.05 + gear * 0.05) * near : 0, now, 0.12);
-    this.engine.road.gain.setTargetAtTime(running ? Math.min(0.11, speed * 0.0085) * near : 0, now, 0.15);
+    const { speed, rpm, load } = state ?? { speed: 0, rpm: 0, load: 0 };
+    // 소리의 높이는 회전수를 그대로 따라간다. 기어를 올리면 뚝 떨어졌다가 다시 올라간다.
+    const pitch = 34 + rpm * 104;
+    low.frequency.setTargetAtTime(pitch, now, 0.025);
+    high.frequency.setTargetAtTime(pitch * 2.01, now, 0.025);
+    sub.frequency.setTargetAtTime(pitch * 0.5, now, 0.025);
+    filter.frequency.setTargetAtTime(230 + rpm * 420 + load * 430, now, 0.05);
+    gain.gain.setTargetAtTime(state ? (0.035 + rpm * 0.05 + load * 0.05) * near : 0, now, 0.045);
+    road.gain.setTargetAtTime(state ? Math.min(0.13, speed * 0.0062) * near : 0, now, 0.15);
+    wind.gain.gain.setTargetAtTime(state ? Math.min(0.2, (speed / 33) ** 2 * 0.2) * near : 0, now, 0.2);
+    wind.filter.frequency.setTargetAtTime(500 + speed * 34, now, 0.2);
+  }
+
+  /** 기어를 바꾸는 소리. 올릴 때는 바람 빠지는 소리가, 내릴 때는 엔진이 확 도는 소리가 뒤따른다. */
+  shift(up: boolean, near = 1): void {
+    if (!this.context) return;
+    const now = this.context.currentTime;
+    this.burst(now, 0.035, 1500, 3, 0.3 * near);
+    this.burst(now + 0.03, 0.06, 260, 1.4, 0.5 * near);
+    if (up) this.burst(now + 0.07, 0.17, 3400, 0.9, 0.085 * near);
+    else this.burst(now + 0.08, 0.12, 700, 1.6, 0.16 * near);
+    this.burst(now + 0.24, 0.07, 170, 1.1, 0.5 * near);
+  }
+
+  /** 한계 회전수에서 털털거리는 소리 */
+  limiter(near = 1): void {
+    if (this.context) this.burst(this.context.currentTime, 0.045, 420, 1.8, 0.4 * near);
+  }
+
+  /** 가볍고 말랑한 것에 부딪히는 소리 */
+  knock(level: number): void {
+    if (this.context) this.burst(this.context.currentTime, 0.08, 480, 2.2, 0.55 * level);
+  }
+
+  /** 뛰어오를 때의 소리 */
+  leap(): void {
+    if (this.context) this.burst(this.context.currentTime, 0.16, 760, 0.8, 0.11);
   }
 
   horn(): void {
@@ -446,7 +486,7 @@ export class Sound {
     return node;
   }
 
-  private startEngine(): { gain: GainNode; low: OscillatorNode; high: OscillatorNode; road: GainNode } {
+  private startEngine() {
     const context = this.context as AudioContext;
     const gain = this.gain(0, this.master);
     const filter = context.createBiquadFilter();
@@ -459,9 +499,11 @@ export class Sound {
     const high = context.createOscillator();
     high.type = 'triangle';
     high.connect(filter);
-    low.start();
-    high.start();
-    return { gain, low, high, road: this.loop('bandpass', 520, 0).gain };
+    const sub = context.createOscillator();
+    sub.type = 'square';
+    sub.connect(this.gain(0.45, filter));
+    for (const source of [low, high, sub]) source.start();
+    return { gain, filter, low, high, sub, road: this.loop('bandpass', 520, 0).gain, wind: this.loop('bandpass', 700, 0) };
   }
 
   private startSkate(): GainNode {

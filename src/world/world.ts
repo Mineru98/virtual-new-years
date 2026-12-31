@@ -16,6 +16,7 @@ import { Landmarks } from './landmarks';
 import { Landscape } from './landscape';
 import { NightLights } from './night-lights';
 import { createPavement } from './pavement';
+import { RoadPosts } from './posts';
 import { createPropMaterial, dress } from './props';
 import { createRoads } from './road';
 import { createSky } from './sky';
@@ -41,6 +42,8 @@ export class World {
   readonly fireworks: Fireworks;
   readonly lanterns = new SkyLanterns();
   readonly lights: NightLights;
+  /** 해안 도로 양옆의 기둥 */
+  readonly posts: RoadPosts;
   private readonly beam: Mesh;
   /** 등대의 불이 켜져 있으면 1에 가까워진다. */
   private beaconLevel = 0;
@@ -88,8 +91,9 @@ export class World {
     this.materials = { prop, cloth, indoor: createPropMaterial(surfaces, { indoor: true }), baked: createPropMaterial(surfaces, { baked: true }) };
     this.landmarks = new Landmarks(this.terrain, prop, cloth);
     this.decorate();
+    this.posts = new RoadPosts(land, this.terrain);
     this.group.add(this.fireworks.points, this.lanterns.mesh, this.lights.group, this.beam);
-    this.island = [this.landmarks.group, this.scenery, createIce(this.terrain), createBackdrop(), this.ground.group, createRoads(land, surfaces), createPavement(land, prop), this.flora.group, this.grass, createSea(heights)];
+    this.island = [this.landmarks.group, this.scenery, createIce(this.terrain), createBackdrop(), this.ground.group, createRoads(land, surfaces), this.posts.mesh, createPavement(land, prop), this.flora.group, this.grass, createSea(heights)];
     this.group.add(...this.island, this.hearts.points, this.bursts.points, this.prints.mesh, createSky(pointScale), this.daylight.group);
     scene.add(this.group);
   }

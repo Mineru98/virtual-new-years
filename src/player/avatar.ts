@@ -65,6 +65,11 @@ const clipSpeed: Partial<Record<ClipName, number>> = { walk: 1.5, run: 3.6, roll
 
 const FADE = 0.22;
 const BOW_SECONDS = 2.8;
+/** 뛰어오르기 전에 웅크리는 시간과 내려앉은 뒤 무릎을 펴는 시간(초) */
+const CROUCH = 0.09;
+const LAND = 0.26;
+const LEAP_SPEED = 4.7;
+const LEAP_GRAVITY = 13.5;
 
 /** 웃는 얼굴로 하는 동작 */
 const happyClips = new Set<ClipName | null>(['heart-left', 'heart-right', 'wave', 'cheer']);
@@ -89,8 +94,14 @@ export class Avatar {
   /** 절을 시작한 뒤 지난 시간. 절하고 있지 않으면 null이다. */
   private bowing: number | null = null;
   holding: Side | null = null;
+  /** 뛰는 중이면 그 상태. time은 지금 단계에 들어선 뒤 지난 시간이다. */
+  private leaping: { phase: 'crouch' | 'air' | 'land'; time: number; y: number; v: number; spin: boolean } | null = null;
+  private readonly body: Object3D;
+  /** 방금 땅에 내려앉았으면 true. 소리와 발자국에 쓰고 나서 false로 되돌린다. */
+  landed = false;
 
   constructor(gltf: Pick<GLTF, 'scene' | 'animations'>) {
+    this.body = gltf.scene;
     this.group.add(gltf.scene, createContactShadow(0.92, 0.68));
     this.mixer = new AnimationMixer(gltf.scene);
     this.group.traverse((node) => node.layers.set(MOVING_LAYER));
@@ -171,6 +182,75 @@ export class Avatar {
     for (const [name, amount] of [['spine', 0.62], ['chest', 0.32], ['neck', 0.22]] as const) this.bones.get(name)?.rotateX(angle * amount);
   }
 
+  /** 발이 땅에서 떨어져 있으면 true */
+  get airborne(): boolean {
+    return this.leaping?.phase === 'air';
+  }
+
+  /** 제자리에서 뛰어오른다. 이미 뛰고 있으면 false이다. spin이면 공중에서 한 바퀴 돈다. */
+  leap(spin = false): boolean {
+    if (this.leaping && this.leaping.phase !== 'land') return false;
+    this.leaping = { phase: 'crouch', time: 0, y: 0, v: 0, spin };
+    return true;
+  }
+
+  /** 뛰는 높이와 자세를 계산한다. 캐릭터의 자리는 그대로 두고 몸만 띄우므로 그림자는 땅에 남는다. */
+  private fly(dt: number): void {
+    const leap = this.leaping;
+    if (!leap) return;
+    leap.time += dt;
+    let bend = 0;
+    let tuck = 0;
+    let arms = 0;
+    if (leap.phase === 'crouch') {
+      bend = Math.min(1, leap.time / CROUCH) * 0.8;
+      arms = -0.35 * bend;
+      if (leap.time >= CROUCH) Object.assign(leap, { phase: 'air', time: 0, v: LEAP_SPEED });
+    } else if (leap.phase === 'air') {
+      leap.v -= LEAP_GRAVITY * dt;
+      leap.y += leap.v * dt;
+      const t = Math.min(1, (leap.time * LEAP_GRAVITY) / (2 * LEAP_SPEED));
+      tuck = Math.sin(Math.PI * t) ** 0.8;
+      arms = Math.min(1, t * 5) * (1 - 0.35 * t);
+      if (leap.y <= 0 && leap.v < 0) {
+        Object.assign(leap, { phase: 'land', time: 0, y: 0 });
+        this.landed = true;
+      }
+    } else {
+      const t = leap.time / LAND;
+      bend = Math.sin(Math.PI * Math.min(1, 0.25 + t * 0.75)) * 0.9;
+      arms = 0.65 * (1 - Math.min(1, t));
+      if (t >= 1) this.leaping = null;
+    }
+    const legs = bend * 0.62 + tuck * 0.72;
+    for (const side of ['l', 'r'] as const) {
+      const more = side === 'l' ? 1 : 0.72;
+      const flex = legs * (tuck > 0 ? more : 1);
+      this.bones.get(`upper-leg-${side}`)?.rotateX(-flex);
+      this.bones.get(`lower-leg-${side}`)?.rotateX(flex * (tuck > 0 ? 1.7 : 2));
+      this.bones.get(`foot-${side}`)?.rotateX(tuck > 0 ? tuck * 0.5 : -flex);
+    }
+    this.bones.get('spine')?.rotateX(bend * 0.34 + tuck * 0.1);
+    this.raise(arms);
+    this.body.position.y = leap.y - (1 - Math.cos(bend * 0.62)) * 0.62;
+    const { spin, phase, time } = leap;
+    this.body.rotation.y = spin && phase === 'air' ? Math.min(1, (time * LEAP_GRAVITY) / (2 * LEAP_SPEED)) * Math.PI * 2 : 0;
+    if (!this.leaping) this.body.position.y = 0;
+  }
+
+  /** 두 팔을 옆으로 벌려 든다. 손을 잡고 있는 팔은 그대로 둔다. */
+  private raise(amount: number): void {
+    for (const side of ['left', 'right'] as const) {
+      const weight = 1 - this.holdWeight[side];
+      const arm = this.bones.get(side === 'left' ? 'upper-arm-l' : 'upper-arm-r');
+      if (!arm?.parent || weight < 0.05) continue;
+      // 몸을 기준으로 옆으로 드는 축을 팔의 좌표로 옮겨서 돌린다.
+      const axis = new Vector3(0, 0, side === 'left' ? 1 : -1).applyQuaternion(this.group.getWorldQuaternion(new Quaternion()));
+      const turn = new Quaternion().setFromAxisAngle(axis.applyQuaternion(arm.parent.getWorldQuaternion(new Quaternion()).invert()).normalize(), amount * 1.15 * weight);
+      arm.quaternion.premultiply(turn);
+    }
+  }
+
   /** 한 번 재생하고 원래 동작으로 돌아간다. */
   playOnce(name: ClipName): void {
     const action = this.base === 'sit' ? this.whileSitting(name) : this.actions.get(name);
@@ -231,7 +311,8 @@ export class Avatar {
 
   update(dt: number): void {
     this.time += dt;
-    this.mixer.update(dt);
+    // 공중에서는 걸음이 멈춘 듯이 다리를 벌린 채로 난다.
+    this.mixer.update(this.airborne && this.base !== 'sit' ? dt * 0.2 : dt);
     for (const side of ['left', 'right'] as const) {
       const target = this.holding === side ? 1 : 0;
       this.holdWeight[side] += (target - this.holdWeight[side]) * (1 - Math.exp(-7 * dt));
@@ -239,6 +320,7 @@ export class Avatar {
       for (const [bone, rotation] of this.holdPose[side]) bone.quaternion.slerp(rotation, this.holdWeight[side]);
     }
     this.bend(dt);
+    this.fly(dt);
     this.blink();
     this.updateSmile(dt);
   }

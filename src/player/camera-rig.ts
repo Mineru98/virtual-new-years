@@ -19,6 +19,8 @@ export interface Chase {
   turn: number;
   /** 넓히는 시야각 */
   widen: number;
+  /** 달리는 동안 쓰는 값. 화면이 떨리는 폭(m)과 옆으로 기우는 각도이며, 있으면 빠르기가 바로 드러나도록 늦지 않게 따라간다. */
+  rush?: { shake: number; roll: number };
 }
 
 const LOOK_SPEED = 0.0052;
@@ -43,6 +45,8 @@ export class CameraRig {
   private readonly goalTarget = new Vector3();
   private sinceLook = 10;
   private settled = false;
+  private roll = 0;
+  private time = 0;
 
   constructor(
     private readonly engine: Engine,
@@ -68,9 +72,17 @@ export class CameraRig {
     this.settled = true;
     this.position.lerp(this.goal, ease);
     this.target.lerp(this.goalTarget, ease);
-    this.engine.widen += ((this.chase && !shot ? this.chase.widen : 0) - this.engine.widen) * (1 - Math.exp(-2.5 * dt));
+    this.engine.widen += ((this.chase && !shot ? this.chase.widen : 0) - this.engine.widen) * (1 - Math.exp(-(this.chase?.rush ? 6 : 2.5) * dt));
     camera.position.copy(this.position);
+    const rush = shot ? undefined : this.chase?.rush;
+    this.roll += ((rush?.roll ?? 0) - this.roll) * (1 - Math.exp(-4 * dt));
+    if (rush) {
+      this.time += dt;
+      camera.position.y += Math.sin(this.time * 61) * rush.shake + Math.sin(this.time * 37 + 1.3) * rush.shake * 0.7;
+      camera.position.x += Math.sin(this.time * 47 + 0.6) * rush.shake * 0.6;
+    }
     camera.lookAt(this.target);
+    if (Math.abs(this.roll) > 1e-4) camera.rotateZ(this.roll);
   }
 
   private follow(dt: number, focus: Vector3, heading: number, speed: number, partner: Vector3 | null): void {
@@ -94,6 +106,12 @@ export class CameraRig {
     }
 
     this.goalTarget.set(focus.x, focus.y + (chase?.look ?? HEAD_HEIGHT), focus.z);
+    if (chase?.rush && dt > 0) {
+      // 부드럽게 따라가느라 뒤처지는 만큼을 미리 더한다.
+      const late = speed * Math.max(0, dt / (1 - Math.exp(-14 * dt)) - dt);
+      this.goalTarget.x += Math.sin(heading) * late;
+      this.goalTarget.z += Math.cos(heading) * late;
+    }
     // 세로로 긴 화면에서는 두 사람이 함께 들어오도록 조금 물러선다.
     let distance = chase?.distance ?? this.distance + (this.engine.camera.aspect < 0.8 ? 0.9 : 0);
     if (partner && !chase) {
