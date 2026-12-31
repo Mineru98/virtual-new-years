@@ -130,14 +130,20 @@ export class Landscape {
     const { heights, roadDistance } = this;
     const level = new Float32Array(heights.length);
     for (const road of [this.loop, this.cape]) {
-      for (const { x, y, z } of road.points) {
+      const { points, tangents, closed } = road;
+      const n = points.length;
+      points.forEach(({ x, y, z }, i) => {
+        const before = points[closed ? (i - 1 + n) % n : Math.max(0, i - 1)];
+        const after = points[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
+        const grade = (after.y - before.y) / Math.max(1, Math.hypot(after.x - before.x, after.z - before.z));
         this.around(x, z, 23, (at, px, pz) => {
           const distance = Math.hypot(px - x, pz - z);
           if (distance >= roadDistance[at]) return;
           roadDistance[at] = distance;
-          level[at] = y;
+          // 비탈에서는 점과 점 사이의 높이를 이어야 땅이 길 위로 솟지 않는다.
+          level[at] = y + clamp((px - x) * tangents[i].x + (pz - z) * tangents[i].z, -STEP, STEP) * grade;
         });
-      }
+      });
     }
     for (let at = 0; at < heights.length; at++) {
       const distance = roadDistance[at];

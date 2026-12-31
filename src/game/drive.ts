@@ -115,7 +115,7 @@ export class Drive implements Activity {
         on: this.cruising,
         act: () => {
           this.cruising = !this.cruising;
-          this.stage.say(this.cruising ? '해안 도로를 따라 알아서 달려요. ＋를 누르면 더 빨라져요.' : '다시 직접 운전해요.');
+          this.stage.say(this.cruising ? '해안 도로를 따라 알아서 달려요. －를 누르면 느긋해져요.' : '다시 직접 운전해요.');
         },
       },
       horn,

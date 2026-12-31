@@ -44,7 +44,10 @@ export class Rush {
     this.at.forEach((at, i) => {
       const fresh = at.y < -900;
       const along = this.offset.subVectors(at, center).dot(this.forward);
-      if (fresh || along < -BEHIND || along > AHEAD + 8 || Math.abs(this.offset.dot(this.side)) > 14) {
+      const across = this.offset.dot(this.side);
+      // 곡선을 돌다가 차와 카메라 앞을 가로지르게 된 줄기는 치운다.
+      const crossing = along < 9 && Math.hypot(across, this.offset.y - 1) < 2.3;
+      if (fresh || crossing || along < -BEHIND || along > AHEAD + 8 || Math.abs(across) > 14) {
         // 차에 너무 가까우면 눈에 거슬리므로 둘레에만 둔다.
         const angle = Math.random() * Math.PI;
         const away = 3 + Math.random() * 5;
